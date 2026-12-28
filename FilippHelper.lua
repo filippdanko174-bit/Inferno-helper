@@ -3412,19 +3412,31 @@ local function setupGui()
 
     local bindSearch = buf(64)
     local profileName = buf(32)
+
+    local function cleanControlLogText(value)
+        local text = tostring(value or "")
+        text = text:gsub("{%x%x%x%x%x%x}", "")
+        text = text:gsub("{%x%x%x%x%x%x%x%x}", "")
+        text = text:gsub("[%c]", " ")
+        text = text:gsub("%s+", " ")
+        return trim(text)
+    end
+
     pages[15] = { "\198\243\240\237\224\235\032\228\229\233\241\242\226\232\233", function()
         title("\198\243\240\237\224\235\032\228\229\233\241\242\226\232\233", "\200\241\242\238\240\232\255\032\241\238\225\251\242\232\233\032\239\238\236\238\249\237\232\234\224\044\032\234\238\236\224\237\228\032\232\032\240\229\239\238\240\242\238\226")
-        imgui.Text("\207\238\232\241\234")
+        imgui.Text(U("\207\238\232\241\234"))
         imgui.SameLine()
         imgui.PushItemWidth(-1) imgui.InputText("##fhlogsearch", B.search, 48) imgui.PopItemWidth()
         local q = lower1251(trim(getBuf(B.search)))
         imgui.BeginChild("##fhactivity", V2(0, fs * 22), true)
         local shown = 0
         for _, e in ipairs(FH_CTRL.data.activity) do
-            local line = e.time .. "  [" .. e.kind .. "]  " .. e.text
+            local kind = cleanControlLogText(e.kind)
+            local message = cleanControlLogText(e.text)
+            local line = e.time .. "  [" .. kind .. "]  " .. message
             if q == "" or lower1251(line):find(q, 1, true) then
-                imgui.TextColored(ACC, toUi(e.time .. "  [" .. e.kind .. "]"))
-                imgui.TextWrapped(toUi(e.text))
+                imgui.TextColored(ACC, toUi(e.time .. "  [" .. kind .. "]"))
+                imgui.TextWrapped(toUi(message))
                 imgui.Separator()
                 shown = shown + 1
                 if shown >= 60 then break end
@@ -3432,18 +3444,19 @@ local function setupGui()
         end
         if shown == 0 then hint("\199\224\239\232\241\229\233\032\237\229\032\237\224\233\228\229\237\238\046") end
         imgui.EndChild()
-        if imgui.Button("\206\247\232\241\242\232\242\252\032\230\243\240\237\224\235", V2(fs * 12, fs * 2)) then
+        if imgui.Button(U("\206\247\232\241\242\232\242\252\032\230\243\240\237\224\235"), V2(fs * 12, fs * 2)) then
             FH_CTRL.data.activity = {}
             pcall(os.remove, FH_CTRL.dataDir() .. "/FilippHelper_activity.log")
-            FH_CTRL.record("Система", "\198\243\240\237\224\235\032\238\247\232\249\229\237")
+            FH_CTRL.record("Система", "Журнал очищен")
         end
     end }
+
     pages[16] = { "\211\226\229\228\238\236\235\229\237\232\255", function()
         title("\214\229\237\242\240\032\243\226\229\228\238\236\235\229\237\232\233", "\197\228\232\237\224\255\032\235\229\237\242\224\032\241\238\238\225\249\229\237\232\233\032\232\032\241\238\225\251\242\232\233")
-        imgui.TextColored(ACC, "\205\229\239\240\238\247\232\242\224\237\237\251\245\058" .. tostring(FH_CTRL.data.unread))
-        if imgui.Button("\206\242\236\229\242\232\242\252\032\226\241\184\032\239\240\238\247\232\242\224\237\237\251\236", V2(fs * 15, fs * 2)) then FH_CTRL.data.unread = 0 end
+        imgui.TextColored(ACC, U("\205\229\239\240\238\247\232\242\224\237\237\251\245\058" .. tostring(FH_CTRL.data.unread)))
+        if imgui.Button(U("\206\242\236\229\242\232\242\252\032\226\241\184\032\239\240\238\247\232\242\224\237\237\251\236"), V2(fs * 15, fs * 2)) then FH_CTRL.data.unread = 0 end
         imgui.SameLine()
-        if imgui.Button("\206\247\232\241\242\232\242\252", V2(fs * 8, fs * 2)) then
+        if imgui.Button(U("\206\247\232\241\242\232\242\252"), V2(fs * 8, fs * 2)) then
             FH_CTRL.data.notifications = {}
             FH_CTRL.data.unread = 0
             pcall(os.remove, FH_CTRL.dataDir() .. "/FilippHelper_notifications.log")
@@ -3451,59 +3464,22 @@ local function setupGui()
         imgui.BeginChild("##fhnotifications", V2(0, fs * 23), true)
         for i = 1, math.min(#FH_CTRL.data.notifications, 80) do
             local e = FH_CTRL.data.notifications[i]
-            imgui.TextColored(ACC, toUi(e.time .. "  |  " .. e.kind))
-            imgui.TextWrapped(toUi(e.text))
+            local kind = cleanControlLogText(e.kind)
+            local message = cleanControlLogText(e.text)
+            imgui.TextColored(ACC, toUi(e.time .. "  |  " .. kind))
+            imgui.TextWrapped(toUi(message))
             imgui.Separator()
         end
         if #FH_CTRL.data.notifications == 0 then hint("\205\238\226\251\245\032\243\226\229\228\238\236\235\229\237\232\233\032\239\238\234\224\032\237\229\242\046") end
         imgui.EndChild()
     end }
-    pages[17] = { "\204\238\228\243\235\232\032\232\032\228\232\224\227\237\238\241\242\232\234\224", function()
-        title("\204\238\228\243\235\232\032\232\032\228\232\224\227\237\238\241\242\232\234\224", "\209\238\241\242\238\255\237\232\229\032\234\238\236\239\238\237\229\237\242\238\226\032\232\032\228\238\241\242\243\239\237\251\245\032\225\232\225\235\232\238\242\229\234")
-        imgui.BeginChild("##fhmodules", V2(0, fs * 9), true)
-        imgui.TextColored(ACC, U("\192\194\210\206\204\192\210\200\199\192\214\200\223"))
-        imgui.Text(U("\192\226\242\238\032\047\109\112\058\032" .. (cfg.automp and "\194\234\235\254\247\229\237\238" or "\194\251\234\235\254\247\229\237\238")))
-        imgui.Text(U("\207\240\238\226\229\240\234\224\032\224\234\242\232\226\237\238\241\242\232\058\032" .. (CHK.active and "\192\234\242\232\226\237\224" or "\205\229\032\231\224\239\243\249\229\237\224")))
-        imgui.Text(U("\193\232\237\228\229\240\058\032" .. tostring(#sortedBindNames()) .. "\032\234\238\236\224\237\228"))
-        imgui.Text(U("\200\200\045\239\238\236\238\249\237\232\234\058\032" .. (AI.ready() and "\205\224\241\242\240\238\229\237" or "\205\229\032\237\224\241\242\240\238\229\237")))
-        imgui.Text(U("\208\229\239\238\240\242\238\226\032\231\224\032\241\229\241\241\232\254\058\032" .. tostring(FH_CTRL.data.reports)))
-        imgui.Text(U("\206\242\226\229\242\238\226\032\231\224\032\241\229\241\241\232\254\058\032" .. tostring(FH_CTRL.data.replies)))
-        imgui.EndChild()
-        imgui.Spacing()
-        imgui.TextColored(ACC, U("\207\208\206\194\197\208\202\192\032\209\208\197\196\219"))
-        local notifyBuf = imgui.new.bool(FH_CTRL.prefs.notifications)
-        local smartBuf = imgui.new.bool(FH_CTRL.prefs.smart)
-        local binderBuf = imgui.new.bool(FH_CTRL.prefs.binder)
-        local aiBuf = imgui.new.bool(FH_CTRL.prefs.ai)
-        imgui.TextColored(ACC, U("\211\207\208\192\194\203\197\205\200\197\032\204\206\196\211\203\223\204\200"))
-        if imgui.Checkbox(U("\214\229\237\242\240\032\243\226\229\228\238\236\235\229\237\232\233"), notifyBuf) then FH_CTRL.prefs.notifications = notifyBuf[0] FH_CTRL.savePrefs() end
-        if imgui.Checkbox(U("\206\225\250\229\228\232\237\255\242\252\032\239\238\226\242\238\240\237\251\229\032\243\226\229\228\238\236\235\229\237\232\255"), smartBuf) then FH_CTRL.prefs.smart = smartBuf[0] FH_CTRL.savePrefs() end
-        if imgui.Checkbox(U("\193\232\237\228\229\240"), binderBuf) then FH_CTRL.prefs.binder = binderBuf[0] FH_CTRL.savePrefs() end
-        if imgui.Checkbox(U("\200\200\045\239\238\236\238\249\237\232\234"), aiBuf) then FH_CTRL.prefs.ai = aiBuf[0] FH_CTRL.savePrefs() end
-        imgui.Spacing()
-        local checks = {
-            { "mimgui", pcall(require, "mimgui") },
-            { "ffi", pcall(require, "ffi") },
-            { "samp.events", okEv },
-            { "encoding", encOk },
-            { "requests", pcall(require, "requests") },
-            { "effil", pcall(require, "effil") }
-        }
-        for _, c in ipairs(checks) do
-            imgui.TextColored(c[2] and GREEN or RED, (c[2] and "[OK] " or "[--] ") .. c[1])
-        end
-        imgui.Spacing()
-        if imgui.Button(U("\206\225\237\238\226\232\242\252\032\228\232\224\227\237\238\241\242\232\234\243"), V2(fs * 15, fs * 2)) then
-            FH_CTRL.record("Диагностика", "\207\238\235\252\231\238\226\224\242\229\235\252\032\231\224\239\243\241\242\232\235\032\239\238\226\242\238\240\237\243\254\032\239\240\238\226\229\240\234\243")
-        end
-        hint("\196\232\224\227\237\238\241\242\232\234\224\032\239\240\238\226\229\240\255\229\242\032\237\224\235\232\247\232\229\032\225\232\225\235\232\238\242\229\234\046\032\206\237\224\032\237\229\032\231\224\236\229\237\255\229\242\032\242\229\241\242\232\240\238\226\224\237\232\229\032\226\032\232\227\240\229\046")
-    end }
+
     pages[18] = { "\207\240\238\244\232\235\232\032\232\032\240\229\231\229\240\226\237\251\229\032\234\238\239\232\232", function()
         title("\207\240\238\244\232\235\232\032\232\032\240\229\231\229\240\226\237\251\229\032\234\238\239\232\232", "\209\238\245\240\224\237\229\237\232\229\032\237\224\241\242\240\238\229\234\032\232\032\226\238\241\241\242\224\237\238\226\235\229\237\232\229\032\234\238\237\244\232\227\243\240\224\246\232\232")
-        imgui.Text("\200\236\255\032\239\240\238\244\232\235\255")
+        imgui.Text(U("\200\236\255\032\239\240\238\244\232\235\255"))
         imgui.PushItemWidth(fs * 18) imgui.InputText("##fhprofilename", profileName, 32) imgui.PopItemWidth()
         local name = trim(getBuf(profileName)):gsub("[^%w_%-]", "")
-        if imgui.Button("\209\238\245\240\224\237\232\242\252\032\239\240\238\244\232\235\252", V2(fs * 13, fs * 2)) then
+        if imgui.Button(U("\209\238\245\240\224\237\232\242\252\032\239\240\238\244\232\235\252"), V2(fs * 13, fs * 2)) then
             if name ~= "" then
                 local dir = FH_CTRL.dataDir() .. "/FilippHelper_profiles"
                 pcall(createDirectory, dir)
@@ -3516,7 +3492,7 @@ local function setupGui()
             else fmsg("\211\234\224\230\232\032\232\236\255\032\239\240\238\244\232\235\255\032\235\224\242\232\237\232\246\229\233\046") end
         end
         imgui.SameLine()
-        if imgui.Button("\199\224\227\240\243\231\232\242\252\032\239\240\238\244\232\235\252", V2(fs * 13, fs * 2)) then
+        if imgui.Button(U("\199\224\227\240\243\231\232\242\252\032\239\240\238\244\232\235\252"), V2(fs * 13, fs * 2)) then
             if name ~= "" then
                 local src = io.open(FH_CTRL.dataDir() .. "/FilippHelper_profiles/" .. name .. ".ini", "rb")
                 if src then
@@ -3527,7 +3503,7 @@ local function setupGui()
             end
         end
         imgui.Separator()
-        if imgui.Button("\209\238\231\228\224\242\252\032\240\229\231\229\240\226\237\243\254\032\234\238\239\232\254", V2(fs * 18, fs * 2.2)) then
+        if imgui.Button(U("\209\238\231\228\224\242\252\032\240\229\231\229\240\226\237\243\254\032\234\238\239\232\254"), V2(fs * 18, fs * 2.2)) then
             local stamp = os.date("%Y%m%d_%H%M%S")
             local dir = FH_CTRL.dataDir() .. "/FilippHelper_backups/" .. stamp
             pcall(createDirectory, FH_CTRL.dataDir() .. "/FilippHelper_backups")
@@ -3546,7 +3522,6 @@ local function setupGui()
         end
         hint("\207\240\238\244\232\235\232\032\232\032\234\238\239\232\232\032\237\224\245\238\228\255\242\241\255\032\226\032\239\224\239\234\229\032\099\111\110\102\105\103\032\240\255\228\238\236\032\241\032\244\224\233\235\224\236\232\032\239\238\236\238\249\237\232\234\224\046")
     end }
-
 
     local navSearch = buf(64)
     local function drawBody()
