@@ -132,7 +132,6 @@ function FH_CTRL.loadHistory()
         f:close()
         for i = math.max(1, #rows - FH_CTRL.max + 1), #rows do
             table.insert(FH_CTRL.data.activity, 1, rows[i])
-            table.insert(FH_CTRL.data.notifications, 1, rows[i])
         end
         local nf = io.open(FH_CTRL.dataDir() .. "/FilippHelper_notifications.log", "rb")
         if nf then
