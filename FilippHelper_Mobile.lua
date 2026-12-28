@@ -59,7 +59,7 @@ local function sendSeq(lines, gap, onDone, startDelay)
 end
 
 
-FH_CTRL = { data = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120 }
+FH_CTRL = { data = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true } }
 function FH_CTRL.dataDir()
     local d = getWorkingDirectory() .. "/config"
     pcall(createDirectory, d)
