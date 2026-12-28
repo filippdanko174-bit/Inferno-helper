@@ -1821,9 +1821,10 @@ local MENU_ROWS = {
     { "#", "Фракции" },
     { "/fr", "окно: набор, отбор, лидерка" },
     { "/nab /otb /otbo /tlead ключ", "набор /o, отбор /aad, отбор /o, лидерка" },
-    { "#", "Объявления и памятки" },
+    { "#", "\207\208\206\194\197\208\202\192 \192\202\210\200\194\205\206\209\210\200" },
     { "/a1  /chk [ио зо gsg t=60 w=слово]", "проверка активности по должностям, таймер и слово ответа" },
     { "/chkres  /chkend", "кто отметился; закончить и объявить итог в /a" },
+    { "#", "\206\193\218\223\194\203\197\205\200\223 \200 \209\207\208\192\194\202\192" },
     { "/pravila", "нормы онлайна и час пик лидерам в чат" },
     { "/inf  /timeinfo", "инфо для игроков и акция за онлайн в /aad" },
     { "/razdintro [приз]", "вступление перед раздачей в /aad" },
@@ -2815,37 +2816,38 @@ local function setupGui()
         imgui.EndChild()
     end }
 
-    pages[11] = { "Памятки", function()
-        title("Объявления и памятки")
+    pages[11] = { "\200\237\244\238\240\236\224\246\232\255", function()
+        title("\200\237\244\238\240\236\224\246\232\255", "\206\225\250\255\226\235\229\237\232\255, \239\240\224\226\232\235\224 \232 \238\242\226\229\242\251 \235\232\228\229\240\224\236")
         local bw = V2(fs * 14, fs * 2)
-        imgui.TextColored(YEL, U("Проверка активности: выберите должности"))
-        for i, r in ipairs(ROLES) do
-            if imgui.Selectable(U(r[2]) .. "##role" .. i, sel.roles[i] == true, 0, V2(fs * 6, fs * 1.4)) then sel.roles[i] = not sel.roles[i] end
-            if i % 5 ~= 0 and i < #ROLES then imgui.SameLine() end
+        local function action(id, label, fn)
+            if imgui.Button(U(label) .. "##info" .. id, bw) then post(fn) end
         end
-        if imgui.Button(U("Проверить выбранных") .. "##i1", bw) then
-            local names = {}
-            for i, r in ipairs(ROLES) do if sel.roles[i] then names[#names + 1] = r[3] end end
-            post(function() infoDo("a1", names) end)
+
+        imgui.TextColored(ACC, U("\206\193\218\223\194\203\197\205\200\223"))
+        action(1, "\207\240\224\226\232\235\224 \235\232\228\229\240\224\236", function() infoDo("rules") end)
+        action(2, "\200\237\244\238\240\236\224\246\232\255 \232\227\240\238\234\224\236", function() infoDo("inf") end)
+        action(3, "\192\234\246\232\255 \231\224 \238\237\235\224\233\237", function() infoDo("time") end)
+        if imgui.Button(U("\194\241\242\243\239\235\229\237\232\229 \234 \240\224\231\228\224\247\229") .. "##info4", bw) then
+            post(function() infoDo("intro", getBuf(B.gwPrize)) end)
         end
+        hint("\207\240\232\231 \228\235\255 \226\241\242\243\239\235\229\237\232\255 \225\229\240\184\242\241\255 \232\231 \239\238\235\255 \240\224\231\228\224\247\232 \237\224 \241\242\240\224\237\232\246\229 \171\208\224\231\228\224\247\232\187.")
+
         imgui.Spacing()
-        imgui.SameLine()
-        if imgui.Button(U("Правила лидерам") .. "##i2", bw) then post(function() infoDo("rules") end) end
-        if imgui.Button(U("Инфо игрокам") .. "##i3", bw) then post(function() infoDo("inf") end) end
-        imgui.SameLine()
-        if imgui.Button(U("Акция за онлайн") .. "##i4", bw) then post(function() infoDo("time") end) end
-        if imgui.Button(U("Вступление к раздаче") .. "##i5", bw) then post(function() infoDo("intro", getBuf(B.gwPrize)) end) end
-        imgui.SameLine()
-        hint("Приз берётся из поля раздач.")
+        imgui.Separator()
+        imgui.TextColored(ACC, U("\207\192\204\223\210\202\200 \200 \207\208\192\194\200\203\192"))
+        action(5, "\207\240\224\226\232\235\224 \234\224\239\242\238\226", function() infoDo("capt") end)
+        action(6, "\207\240\224\226\232\235\224 \225\232\231\226\224\240\238\226", function() infoDo("biz") end)
+
         imgui.Spacing()
-        if imgui.Button(U("Правила каптов") .. "##i6", bw) then post(function() infoDo("capt") end) end
-        imgui.SameLine()
-        if imgui.Button(U("Правила бизваров") .. "##i7", bw) then post(function() infoDo("biz") end) end
-        imgui.Spacing()
-        hint("Вопрос лидеру в чат (ответ в чате только вам):")
-        for i, v in ipairs(VOPROS) do
-            if imgui.Button(tostring(i) .. "##q" .. i, V2(fs * 3, fs * 2)) then post(function() infoDo("q", tostring(i)) end) end
-            if i < #VOPROS then imgui.SameLine() end
+        imgui.Separator()
+        imgui.TextColored(ACC, U("\194\206\207\208\206\209\219 \203\200\196\197\208\192\204"))
+        hint("\194\251\225\229\240\232\242\229 \237\238\236\229\240 \226\238\239\240\238\241\224. \206\242\226\229\242 \239\238\255\226\232\242\241\255 \242\238\235\252\234\238 \243 \226\224\241 \226 \247\224\242\229.")
+        for i = 1, #VOPROS do
+            if imgui.Button(tostring(i) .. "##infoq" .. i, V2(fs * 3, fs * 2)) then
+                local n = i
+                post(function() infoDo("q", tostring(n)) end)
+            end
+            if i % 5 ~= 0 and i < #VOPROS then imgui.SameLine() end
         end
     end }
 
@@ -3229,10 +3231,11 @@ local function setupGui()
             imgui.Separator() imgui.Spacing()
 
             local groups = {
-                { "ГЛАВНОЕ", { "Главная", "Проверка", "Репорты", "Раздачи", "Мероприятия" } },
-                { "АДМИНИСТРИРОВАНИЕ", { "Фракции", "Транспорт", "Памятки", "Занять" } },
-                { "НОРМА", { "Норма" } },
-                { "ИНСТРУМЕНТЫ", { "Биндер", "Шпаргалки", "Команды" } },
+                { "\208\192\193\206\215\200\201 \209\210\206\203", { "\195\235\224\226\237\224\255", "\208\229\239\238\240\242\251", "\207\240\238\226\229\240\234\224", "\205\238\240\236\224" } },
+                { "\192\196\204\200\205\200\209\210\208\200\208\206\194\192\205\200\197", { "\204\238\228\229\240\224\246\232\255", "\212\240\224\234\246\232\232", "\199\224\237\255\242\252", "\210\240\224\237\241\239\238\240\242" } },
+                { "\209\206\193\219\210\200\223", { "\208\224\231\228\224\247\232", "\204\229\240\238\239\240\232\255\242\232\255" } },
+                { "\209\207\208\192\194\206\215\205\200\202", { "\200\237\244\238\240\236\224\246\232\255", "\202\238\236\224\237\228\251" } },
+                { "\200\205\209\210\208\211\204\197\205\210\219", { "\200\200", "\193\232\237\228\229\240", "\216\239\224\240\227\224\235\234\232" } },
             }
             local byName, used = {}, {}
             for i, p in ipairs(pages) do byName[p[1]] = i end
