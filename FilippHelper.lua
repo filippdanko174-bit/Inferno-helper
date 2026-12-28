@@ -96,7 +96,7 @@ local function saveBinds()
         end
         f:close()
     end)
-    if not ok then bmsg("�疇 籀瓣�禱簾簽羹 簽簾繭簸�穩癡簷羹 獺癡穩瓣疇簸 璽 繫�矇禱!") end
+    if not ok then bmsg("\205\229 \243\228\224\235\238\241\252 \241\238\245\240\224\237\232\242\252 \225\232\237\228\229\240 \226 \244\224\233\235!") end
 end
 
 local bindStop = false
@@ -119,7 +119,7 @@ end
 local function runBind(name, arg)
     local b = binds[name]
     if not b then return end
-    if bindRunning then bmsg("�簾疆瓣癡簷疇簽羹 簾礙簾穩繩�穩癡藩 簿簸疇瓣羶瓣籀羅疇瓊簾 獺癡穩瓣� (癡禱癡 /fstop).") return end
+    if bindRunning then bmsg("\196\238\230\228\232\242\229\241\252 \238\234\238\237\247\224\237\232\255 \239\240\229\228\251\228\243\249\229\227\238 \225\232\237\228\224 (\232\235\232 /fstop).") return end
     arg = arg or ""
     local param = tostring((arg ~= "") and arg or (watchedId or ""))
     local src, delay = b.lines, b.delay
@@ -178,31 +178,31 @@ local function loadBinds()
 end
 
 local function bindHelp()
-    sampShowDialog(4109, "FH | �癡穩瓣疇簸",
-        "{66CCFF}[ ���� ������ ]\n\n{33CC33}/fbind {FFFFFF}- 簾簷瓣疇禱羹穩簾疇 簾礙穩簾 獺癡穩瓣疇簸� (簽簾癟瓣�穩癡疇 癡 簿簸�璽礙� 獺疇癟 礙簾穫�穩瓣).\n\n" ..
-        "{FFFFFF}�簾癟瓣�繡簷 簽璽簾癡 礙簾穫�穩瓣羶: 穩�獺簸�禱癡 {FFFF00}/癡穫藩{FFFFFF} -- 簾簷簿簸�璽癡禱癡簽羹 璽簽疇 簽簷簸簾礙癡 獺癡穩瓣� 簿簾 簾繩疇簸疇瓣癡.\n\n" ..
-        "{66CCFF}/bnd add 癡穫藩 簷疇礙簽簷 {FFFFFF}- 簽簾癟瓣�簷羹 獺癡穩瓣 / 瓣簾獺�璽癡簷羹 簽簷簸簾礙籀.\n" ..
-        "{FFFFFF}  �疇簽礙簾禱羹礙簾 簽簷簸簾礙 簽簸�癟籀 簸�癟瓣疇禱藩矇簷疇 {FFFF00}&{FFFFFF} (癡禱癡 {FFFF00};;{FFFFFF}), 穩�簿簸癡穫疇簸:\n" ..
-        "{FFFF00}  /bnd add hi /aad �簸癡璽疇簷! & {wait(2000)} /aad ��礙 瓣疇禱�?\n" ..
-        "{66CCFF}/bnd rm 癡穫藩 N {FFFFFF}- 籀瓣�禱癡簷羹 簽簷簸簾礙籀 N.\n" ..
-        "{66CCFF}/bnd del 癡穫藩 {FFFFFF}- 籀瓣�禱癡簷羹 獺癡穩瓣 繹疇禱癡礙簾穫.\n" ..
-        "{66CCFF}/bnd delay 癡穫藩 穫簽 {FFFFFF}- 簿�籀癟� 穫疇疆瓣籀 簽簷簸簾礙�穫癡 (300-10000, 簿簾 籀穫簾禱繩�穩癡臘 1100).\n" ..
-        "{66CCFF}/bnd show 癡穫藩 {FFFFFF}- 簿簾礙�癟�簷羹 簽簷簸簾礙癡 獺癡穩瓣�.\n" ..
-        "{66CCFF}/bnd list {FFFFFF}- 簽簿癡簽簾礙 璽簽疇繭 獺癡穩瓣簾璽.\n\n" ..
-        "{9933FF}�簾瓣簽簷�穩簾璽礙癡 璽 簷疇礙簽簷疇: {FFFF00}{id}{FFFFFF} - ID 癡癟 礙簾穫�穩瓣羶 (/癡穫藩 12) 癡禱癡 ID 癡癟 /re,\n" ..
-        "{FFFF00}{arg}{FFFFFF} - 璽簽繡 簿簾簽禱疇 礙簾穫�穩瓣羶, {FFFF00}{myid}{FFFFFF} 癡 {FFFF00}{mynick}{FFFFFF} - 璽�繪 ID 癡 穩癡礙,\n" ..
-        "{FFFF00}{wait(穫簽)}{FFFFFF} - 簿�籀癟� 簿疇簸疇瓣 簽簷簸簾礙簾矇, {FFFF00}/fstop{FFFFFF} - 簾簽簷�穩簾璽癡簷羹 獺癡穩瓣.\n" ..
-        "{9933FF}�穫藩: 禱�簷癡穩癡繹�, 繹癡繫簸羶 癡 _ (瓣簾 20 簽癡穫璽簾禱簾璽). �癡穫癡簷: " .. BIND_MAX .. " 獺癡穩瓣簾璽 簿簾 " .. BIND_LINES .. " 簽簷簸簾礙.",
-        "��礙簸羶簷羹", "", 0)
+    sampShowDialog(4109, "FH | \193\232\237\228\229\240",
+        "{66CCFF}[ \209\194\206\201 \193\200\205\196\197\208 ]\\n\\n{33CC33}/fbind {FFFFFF}- \238\242\228\229\235\252\237\238\229 \238\234\237\238 \225\232\237\228\229\240\224 (\241\238\231\228\224\237\232\229 \232 \239\240\224\226\234\224 \225\229\231 \234\238\236\224\237\228).\\n\\n" ..
+        "{FFFFFF}\209\238\231\228\224\184\242 \241\226\238\232 \234\238\236\224\237\228\251: \237\224\225\240\224\235\232 {FFFF00}/\232\236\255{FFFFFF} -- \238\242\239\240\224\226\232\235\232\241\252 \226\241\229 \241\242\240\238\234\232 \225\232\237\228\224 \239\238 \238\247\229\240\229\228\232.\\n\\n" ..
+        "{66CCFF}/bnd add \232\236\255 \242\229\234\241\242 {FFFFFF}- \241\238\231\228\224\242\252 \225\232\237\228 / \228\238\225\224\226\232\242\252 \241\242\240\238\234\243.\\n" ..
+        "{FFFFFF}  \205\229\241\234\238\235\252\234\238 \241\242\240\238\234 \241\240\224\231\243 \240\224\231\228\229\235\255\233\242\229 {FFFF00}&{FFFFFF} (\232\235\232 {FFFF00};;{FFFFFF}), \237\224\239\240\232\236\229\240:\\n" ..
+        "{FFFF00}  /bnd add hi /aad \207\240\232\226\229\242! & {wait(2000)} /aad \202\224\234 \228\229\235\224?\\n" ..
+        "{66CCFF}/bnd rm \232\236\255 N {FFFFFF}- \243\228\224\235\232\242\252 \241\242\240\238\234\243 N.\\n" ..
+        "{66CCFF}/bnd del \232\236\255 {FFFFFF}- \243\228\224\235\232\242\252 \225\232\237\228 \246\229\235\232\234\238\236.\\n" ..
+        "{66CCFF}/bnd delay \232\236\255 \236\241 {FFFFFF}- \239\224\243\231\224 \236\229\230\228\243 \241\242\240\238\234\224\236\232 (300-10000, \239\238 \243\236\238\235\247\224\237\232\254 1100).\\n" ..
+        "{66CCFF}/bnd show \232\236\255 {FFFFFF}- \239\238\234\224\231\224\242\252 \241\242\240\238\234\232 \225\232\237\228\224.\\n" ..
+        "{66CCFF}/bnd list {FFFFFF}- \241\239\232\241\238\234 \226\241\229\245 \225\232\237\228\238\226.\\n\\n" ..
+        "{9933FF}\207\238\228\241\242\224\237\238\226\234\232 \226 \242\229\234\241\242\229: {FFFF00}{id}{FFFFFF} - ID \232\231 \234\238\236\224\237\228\251 (/\232\236\255 12) \232\235\232 ID \232\231 /re,\\n" ..
+        "{FFFF00}{arg}{FFFFFF} - \226\241\184 \239\238\241\235\229 \234\238\236\224\237\228\251, {FFFF00}{myid}{FFFFFF} \232 {FFFF00}{mynick}{FFFFFF} - \226\224\248 ID \232 \237\232\234,\\n" ..
+        "{FFFF00}{wait(\236\241)}{FFFFFF} - \239\224\243\231\224 \239\229\240\229\228 \241\242\240\238\234\238\233, {FFFF00}/fstop{FFFFFF} - \238\241\242\224\237\238\226\232\242\252 \225\232\237\228.\\n" ..
+        "{9933FF}\200\236\255: \235\224\242\232\237\232\246\224, \246\232\244\240\251 \232 _ (\228\238 20 \241\232\236\226\238\235\238\226). \203\232\236\232\242: " .. BIND_MAX .. " \225\232\237\228\238\226 \239\238 " .. BIND_LINES .. " \241\242\240\238\234.",
+        "\199\224\234\240\251\242\252", "", 0)
 end
 
 local function bindAdd(name, text)
-    if not name:match("^[%w_]+$") or #name > 20 then return false, "�穫藩: 禱�簷癡穩癡繹�, 繹癡繫簸羶 癡 _ (瓣簾 20 簽癡穫璽簾禱簾璽)." end
+    if not name:match("^[%w_]+$") or #name > 20 then return false, "\200\236\255: \235\224\242\232\237\232\246\224, \246\232\244\240\251 \232 _ (\228\238 20 \241\232\236\226\238\235\238\226)." end
     name = name:lower()
-    if bindBuiltin[name] or BIND_RESERVED[name] then return false, "�穫藩 /" .. name .. " 癟�穩藩簷簾 礙簾穫�穩瓣簾矇 繭疇禱簿疇簸�." end
+    if bindBuiltin[name] or BIND_RESERVED[name] then return false, "\200\236\255 /" .. name .. " \231\224\237\255\242\238 \234\238\236\224\237\228\238\233 \245\229\235\239\229\240\224." end
     local b = binds[name]
     if not b then
-        if #sortedBindNames() >= BIND_MAX then return false, "�簾簽簷癡瓊穩籀簷 禱癡穫癡簷 獺癡穩瓣簾璽: " .. BIND_MAX end
+        if #sortedBindNames() >= BIND_MAX then return false, "\196\238\241\242\232\227\237\243\242 \235\232\236\232\242 \225\232\237\228\238\226: " .. BIND_MAX end
         b = { delay = SEND_GAP, lines = {} }
     end
     local added = 0
@@ -214,10 +214,10 @@ local function bindAdd(name, text)
             added = added + 1
         end
     end
-    if added == 0 then return false, "�癡繩疇瓊簾 穩疇 瓣簾獺�璽禱疇穩簾 (簿籀簽簷簾矇 簷疇礙簽簷 癡禱癡 禱癡穫癡簷 簽簷簸簾礙 " .. BIND_LINES .. ")." end
+    if added == 0 then return false, "\205\232\247\229\227\238 \237\229 \228\238\225\224\226\235\229\237\238 (\239\243\241\242\238\233 \242\229\234\241\242 \232\235\232 \235\232\236\232\242 \241\242\240\238\234 " .. BIND_LINES .. ")." end
     if not binds[name] then binds[name] = b registerBind(name) end
     saveBinds()
-    return true, string.format("�癡穩瓣 /%s: 瓣簾獺�璽禱疇穩簾 簽簷簸簾礙 %d (璽簽疇瓊簾 %d).", name, added, #b.lines), name
+    return true, string.format("\193\232\237\228 /%s: \228\238\225\224\226\235\229\237\238 \241\242\240\238\234 %d (\226\241\229\227\238 %d).", name, added, #b.lines), name
 end
 
 local function bindDelete(name)
@@ -237,30 +237,30 @@ end
 
 local function uiMain()
     ui.names = sortedBindNames()
-    local t = { "{33CC33}[+] �簾癟瓣�簷羹 穩簾璽羶矇 獺癡穩瓣" }
+    local t = { "{33CC33}[+] \209\238\231\228\224\242\252 \237\238\226\251\233 \225\232\237\228" }
     for _, n in ipairs(ui.names) do
-        t[#t + 1] = string.format("{FFFFFF}/%s {A9A9A9}- 簽簷簸簾礙: %d, 簿�籀癟� %d 穫簽", n, #binds[n].lines, binds[n].delay)
+        t[#t + 1] = string.format("{FFFFFF}/%s {A9A9A9}- \241\242\240\238\234: %d, \239\224\243\231\224 %d \236\241", n, #binds[n].lines, binds[n].delay)
     end
-    uiShow(D_MAIN, "FH | �癡穩瓣疇簸", table.concat(t, "\n"), "�羶獺簸�簷羹", "��礙簸羶簷羹", 2)
+    uiShow(D_MAIN, "FH | \193\232\237\228\229\240", table.concat(t, "\n"), "\194\251\225\240\224\242\252", "\199\224\234\240\251\242\252", 2)
 end
 
 local function uiBind()
     if not binds[ui.sel] then return uiMain() end
-    uiShow(D_BIND, "�癡穩瓣 /" .. ui.sel,
-        "��簿籀簽簷癡簷羹\n�簾礙�癟�簷羹 簽簷簸簾礙癡\n�簾獺�璽癡簷羹 簽簷簸簾礙癡\n�瓣�禱癡簷羹 簽簷簸簾礙籀\n�癟穫疇穩癡簷羹 簿�籀癟籀\n{FF3333}�瓣�禱癡簷羹 獺癡穩瓣\n��癟�瓣",
-        "�羶獺簸�簷羹", "��礙簸羶簷羹", 2)
+    uiShow(D_BIND, "\193\232\237\228 /" .. ui.sel,
+        "\199\224\239\243\241\242\232\242\252\\n\207\238\234\224\231\224\242\252 \241\242\240\238\234\232\\n\196\238\225\224\226\232\242\252 \241\242\240\238\234\232\\n\211\228\224\235\232\242\252 \241\242\240\238\234\243\\n\200\231\236\229\237\232\242\252 \239\224\243\231\243\\n{FF3333}\211\228\224\235\232\242\252 \225\232\237\228\\n\205\224\231\224\228",
+        "\194\251\225\240\224\242\252", "\199\224\234\240\251\242\252", 2)
 end
 
 local function uiAddPrompt()
-    uiShow(D_ADD, "�癡穩瓣 /" .. ui.sel .. " | �簾獺�璽癡簷羹 簽簷簸簾礙癡",
-        "�璽疇瓣癡簷疇 簷疇礙簽簷 簽簷簸簾礙癡 (礙簾穫�穩瓣� 癡禱癡 簽簾簾獺羅疇穩癡疇).\n�疇簽礙簾禱羹礙簾 簽簷簸簾礙 簽簸�癟籀 簸�癟瓣疇禱藩矇簷疇 {FFFF00};;\n{A9A9A9}�簾瓣簽簷�穩簾璽礙癡: {id} - ID, {arg} - 簷疇礙簽簷 簿簾簽禱疇 礙簾穫�穩瓣羶.",
-        "�簾獺�璽癡簷羹", "��癟�瓣", 1)
+    uiShow(D_ADD, "\193\232\237\228 /" .. ui.sel .. " | \196\238\225\224\226\232\242\252 \241\242\240\238\234\232",
+        "\194\226\229\228\232\242\229 \242\229\234\241\242 \241\242\240\238\234\232 (\234\238\236\224\237\228\224 \232\235\232 \241\238\238\225\249\229\237\232\229).\\n\205\229\241\234\238\235\252\234\238 \241\242\240\238\234 \241\240\224\231\243 \240\224\231\228\229\235\255\233\242\229 {FFFF00};;\\n{A9A9A9}\207\238\228\241\242\224\237\238\226\234\232: {id} - ID, {arg} - \242\229\234\241\242 \239\238\241\235\229 \234\238\236\224\237\228\251.",
+        "\196\238\225\224\226\232\242\252", "\205\224\231\224\228", 1)
 end
 
 uiHandlers[D_MAIN] = function(button, list)
     if button == 0 then return end
     if list == 0 then
-        uiShow(D_NAME, "�簾璽羶矇 獺癡穩瓣", "�璽疇瓣癡簷疇 癡穫藩 礙簾穫�穩瓣羶 (禱�簷癡穩癡繹�, 繹癡繫簸羶, _):", "��禱疇疇", "��癟�瓣", 1)
+        uiShow(D_NAME, "\205\238\226\251\233 \225\232\237\228", "\194\226\229\228\232\242\229 \232\236\255 \234\238\236\224\237\228\251 (\235\224\242\232\237\232\246\224, \246\232\244\240\251, _):", "\196\224\235\229\229", "\205\224\231\224\228", 1)
     else
         ui.sel = ui.names[list]
         uiBind()
@@ -271,12 +271,12 @@ uiHandlers[D_NAME] = function(button, _, input)
     if button == 0 then return uiMain() end
     local name = trim(input):lower()
     if not name:match("^[%w_]+$") or #name > 20 then
-        bmsg("�穫藩: 禱�簷癡穩癡繹�, 繹癡繫簸羶 癡 _ (瓣簾 20 簽癡穫璽簾禱簾璽).")
-        return uiShow(D_NAME, "�簾璽羶矇 獺癡穩瓣", "{FF3333}�疇璽疇簸穩簾疇 癡穫藩!\n{FFFFFF}��簷癡穩癡繹�, 繹癡繫簸羶, _ (瓣簾 20 簽癡穫璽簾禱簾璽):", "��禱疇疇", "��癟�瓣", 1)
+        bmsg("\200\236\255: \235\224\242\232\237\232\246\224, \246\232\244\240\251 \232 _ (\228\238 20 \241\232\236\226\238\235\238\226).")
+        return uiShow(D_NAME, "\205\238\226\251\233 \225\232\237\228", "{FF3333}\205\229\226\229\240\237\238\229 \232\236\255!\\n{FFFFFF}\203\224\242\232\237\232\246\224, \246\232\244\240\251, _ (\228\238 20 \241\232\236\226\238\235\238\226):", "\196\224\235\229\229", "\205\224\231\224\228", 1)
     end
     if bindBuiltin[name] or BIND_RESERVED[name] then
-        bmsg("�穫藩 /" .. name .. " 癟�穩藩簷簾 礙簾穫�穩瓣簾矇 繭疇禱簿疇簸�.")
-        return uiShow(D_NAME, "�簾璽羶矇 獺癡穩瓣", "{FF3333}�穫藩 癟�穩藩簷簾 礙簾穫�穩瓣簾矇 繭疇禱簿疇簸�!\n{FFFFFF}�璽疇瓣癡簷疇 瓣簸籀瓊簾疇:", "��禱疇疇", "��癟�瓣", 1)
+        bmsg("\200\236\255 /" .. name .. " \231\224\237\255\242\238 \234\238\236\224\237\228\238\233 \245\229\235\239\229\240\224.")
+        return uiShow(D_NAME, "\205\238\226\251\233 \225\232\237\228", "{FF3333}\200\236\255 \231\224\237\255\242\238 \234\238\236\224\237\228\238\233 \245\229\235\239\229\240\224!\\n{FFFFFF}\194\226\229\228\232\242\229 \228\240\243\227\238\229:", "\196\224\235\229\229", "\205\224\231\224\228", 1)
     end
     ui.sel = name
     uiAddPrompt()
@@ -298,17 +298,17 @@ uiHandlers[D_BIND] = function(button, list)
     elseif list == 1 then
         local t = {}
         for i, l in ipairs(b.lines) do t[i] = string.format("{FFFF00}%d. {FFFFFF}%s", i, l) end
-        uiShow(D_SHOW, "�癡穩瓣 /" .. ui.sel .. " | �簷簸簾礙癡", table.concat(t, "\n"), "��癟�瓣", "", 0)
+        uiShow(D_SHOW, "\193\232\237\228 /" .. ui.sel .. " | \209\242\240\238\234\232", table.concat(t, "\n"), "\205\224\231\224\228", "", 0)
     elseif list == 2 then uiAddPrompt()
     elseif list == 3 then
         local t = {}
         for i, l in ipairs(b.lines) do t[i] = i .. ". " .. l end
-        uiShow(D_LINES, "�癡穩瓣 /" .. ui.sel .. " | ��礙籀臘 簽簷簸簾礙籀 籀瓣�禱癡簷羹?", table.concat(t, "\n"), "�瓣�禱癡簷羹", "��癟�瓣", 2)
+        uiShow(D_LINES, "\193\232\237\228 /" .. ui.sel .. " | \202\224\234\243\254 \241\242\240\238\234\243 \243\228\224\235\232\242\252?", table.concat(t, "\n"), "\211\228\224\235\232\242\252", "\205\224\231\224\228", 2)
     elseif list == 4 then
-        uiShow(D_DELAY, "�癡穩瓣 /" .. ui.sel .. " | ��籀癟�",
-            string.format("��籀癟� 穫疇疆瓣籀 簽簷簸簾礙�穫癡 璽 穫簽 (300-10000).\n�疇矇繩�簽: %d", b.delay), "�簾簷簾璽簾", "��癟�瓣", 1)
+        uiShow(D_DELAY, "\193\232\237\228 /" .. ui.sel .. " | \207\224\243\231\224",
+            string.format("\207\224\243\231\224 \236\229\230\228\243 \241\242\240\238\234\224\236\232 \226 \236\241 (300-10000).\\n\209\229\233\247\224\241: %d", b.delay), "\195\238\242\238\226\238", "\205\224\231\224\228", 1)
     elseif list == 5 then
-        uiShow(D_CONF, "�瓣�禱疇穩癡疇 獺癡穩瓣�", "�瓣�禱癡簷羹 獺癡穩瓣 /" .. ui.sel .. " 繹疇禱癡礙簾穫?", "��", "�疇簷", 0)
+        uiShow(D_CONF, "\211\228\224\235\229\237\232\229 \225\232\237\228\224", "\211\228\224\235\232\242\252 \225\232\237\228 /" .. ui.sel .. " \246\229\235\232\234\238\236?", "\196\224", "\205\229\242", 0)
     else uiMain() end
 end
 
@@ -320,11 +320,11 @@ uiHandlers[D_LINES] = function(button, list)
         table.remove(b.lines, list + 1)
         if #b.lines == 0 then
             bindDelete(ui.sel)
-            bmsg("�簷簸簾礙 穩疇 簾簽簷�禱簾簽羹, 獺癡穩瓣 籀瓣�禱繡穩.")
+            bmsg("\209\242\240\238\234 \237\229 \238\241\242\224\235\238\241\252, \225\232\237\228 \243\228\224\235\184\237.")
             return uiMain()
         end
         saveBinds()
-        bmsg("�簷簸簾礙� 籀瓣�禱疇穩�.")
+        bmsg("\209\242\240\238\234\224 \243\228\224\235\229\237\224.")
     end
     uiBind()
 end
@@ -335,8 +335,8 @@ uiHandlers[D_DELAY] = function(button, _, input)
         if ms and ms >= 300 and ms <= 10000 then
             binds[ui.sel].delay = math.floor(ms)
             saveBinds()
-            bmsg(string.format("��籀癟� 獺癡穩瓣� /%s: %d 穫簽.", ui.sel, ms))
-        else bmsg("�籀疆穩簾 繩癡簽禱簾 簾簷 300 瓣簾 10000.") end
+            bmsg(string.format("\207\224\243\231\224 \225\232\237\228\224 /%s: %d \236\241.", ui.sel, ms))
+        else bmsg("\205\243\230\237\238 \247\232\241\235\238 \238\242 300 \228\238 10000.") end
     end
     uiBind()
 end
@@ -344,7 +344,7 @@ end
 uiHandlers[D_CONF] = function(button)
     if button == 1 and binds[ui.sel] then
         bindDelete(ui.sel)
-        bmsg("�癡穩瓣 /" .. ui.sel .. " 籀瓣�禱繡穩.")
+        bmsg("\193\232\237\228 /" .. ui.sel .. " \243\228\224\235\184\237.")
         return uiMain()
     end
     uiBind()
@@ -374,49 +374,49 @@ local function setupBinder(builtin, reg)
         local sub, rest = (param or ""):match("^(%S+)%s*(.*)$")
         if sub == "add" then
             local name, text = rest:match("^(%S+)%s+(.+)$")
-            if not name then bmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /bnd add 癡穫藩 簷疇礙簽簷") return end
+            if not name then bmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /bnd add \232\236\255 \242\229\234\241\242") return end
             local _, msg = bindAdd(name, text)
             bmsg(msg)
         elseif sub == "del" then
             local name = trim(rest):lower()
-            if not binds[name] then bmsg("�癡穩瓣 穩疇 穩�矇瓣疇穩: " .. name) return end
+            if not binds[name] then bmsg("\193\232\237\228 \237\229 \237\224\233\228\229\237: " .. name) return end
             binds[name] = nil
             pcall(sampUnregisterChatCommand, name)
             saveBinds()
-            bmsg("�癡穩瓣 /" .. name .. " 籀瓣�禱繡穩.")
+            bmsg("\193\232\237\228 /" .. name .. " \243\228\224\235\184\237.")
         elseif sub == "rm" then
             local name, n = rest:match("^(%S+)%s+(%d+)$")
             name = name and name:lower()
             local b = name and binds[name]
             n = tonumber(n)
-            if not b or not b.lines[n] then bmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /bnd rm 癡穫藩 N (穩簾穫疇簸 簽簷簸簾礙癡 癡癟 /bnd show)") return end
+            if not b or not b.lines[n] then bmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /bnd rm \232\236\255 N (\237\238\236\229\240 \241\242\240\238\234\232 \232\231 /bnd show)") return end
             table.remove(b.lines, n)
             if #b.lines == 0 then
                 binds[name] = nil
                 pcall(sampUnregisterChatCommand, name)
-                bmsg("�簷簸簾礙 穩疇 簾簽簷�禱簾簽羹, 獺癡穩瓣 /" .. name .. " 籀瓣�禱繡穩.")
-            else bmsg("�簷簸簾礙� " .. n .. " 籀瓣�禱疇穩�.") end
+                bmsg("\209\242\240\238\234 \237\229 \238\241\242\224\235\238\241\252, \225\232\237\228 /" .. name .. " \243\228\224\235\184\237.")
+            else bmsg("\209\242\240\238\234\224 " .. n .. " \243\228\224\235\229\237\224.") end
             saveBinds()
         elseif sub == "delay" then
             local name, ms = rest:match("^(%S+)%s+(%d+)$")
             name = name and name:lower()
             ms = tonumber(ms)
             if not name or not binds[name] or not ms or ms < 300 or ms > 10000 then
-                bmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /bnd delay 癡穫藩 穫簽 (300-10000)") return
+                bmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /bnd delay \232\236\255 \236\241 (300-10000)") return
             end
             binds[name].delay = ms
             saveBinds()
-            bmsg(string.format("��籀癟� 獺癡穩瓣� /%s: %d 穫簽.", name, ms))
+            bmsg(string.format("\207\224\243\231\224 \225\232\237\228\224 /%s: %d \236\241.", name, ms))
         elseif sub == "show" then
             local name = trim(rest):lower()
             local b = binds[name]
-            if not b then bmsg("�癡穩瓣 穩疇 穩�矇瓣疇穩: " .. name) return end
-            bmsg(string.format("/%s (簿�籀癟� %d 穫簽):", name, b.delay))
+            if not b then bmsg("\193\232\237\228 \237\229 \237\224\233\228\229\237: " .. name) return end
+            bmsg(string.format("/%s (\239\224\243\231\224 %d \236\241):", name, b.delay))
             for i, l in ipairs(b.lines) do sampAddChatMessage(string.format("{FFFF00}%d. {FFFFFF}%s", i, l), -1) end
         elseif sub == "list" then
             local names = sortedBindNames()
-            if #names == 0 then bmsg("�癡穩瓣簾璽 簿簾礙� 穩疇簷. �簿簸�璽礙�: /binder") return end
-            bmsg("��繪癡 獺癡穩瓣羶: /" .. table.concat(names, ", /"))
+            if #names == 0 then bmsg("\193\232\237\228\238\226 \239\238\234\224 \237\229\242. \209\239\240\224\226\234\224: /binder") return end
+            bmsg("\194\224\248\232 \225\232\237\228\251: /" .. table.concat(names, ", /"))
         else
             bindHelp()
         end
@@ -433,7 +433,7 @@ local cfg = {
     aiUrl = "https://api.openai.com/v1/chat/completions",
     aiKey = "",
     aiModel = "gpt-4o-mini",
-    aiPrompt = "�羶 簿簾穫簾羅穩癡礙 �瓣穫癡穩癡簽簷簸�簷簾簸� SA-MP 簽疇簸璽疇簸�. �簷璽疇簷羹 癡瓊簸簾礙籀 穩� 簸疇簿簾簸簷 璽疇疆禱癡璽簾 癡 簿簾 瓣疇禱籀 簾瓣穩癡穫 礙簾簸簾簷礙癡穫 簽簾簾獺羅疇穩癡疇穫 (瓣簾 100 簽癡穫璽簾禱簾璽), 獺疇癟 markdown. �簽禱癡 瓣�穩穩羶繭 穫�禱簾 - 簿簾簿簸簾簽癡 籀簷簾繩穩癡簷羹 ID 穩�簸籀繪癡簷疇禱藩. �疇 璽羶瓣籀穫羶璽�矇 簿簸�璽癡禱� 癡 穩疇 簾獺疇羅�矇 穩�礙�癟�穩癡矇.",
+    aiPrompt = "\210\251 \239\238\236\238\249\237\232\234 \224\228\236\232\237\232\241\242\240\224\242\238\240\224 SA-MP \241\229\240\226\229\240\224. \206\242\226\229\242\252 \232\227\240\238\234\243 \237\224 \240\229\239\238\240\242 \226\229\230\235\232\226\238 \232 \239\238 \228\229\235\243 \238\228\237\232\236 \234\238\240\238\242\234\232\236 \241\238\238\225\249\229\237\232\229\236 (\228\238 100 \241\232\236\226\238\235\238\226), \225\229\231 markdown. \197\241\235\232 \228\224\237\237\251\245 \236\224\235\238 - \239\238\239\240\238\241\232 \243\242\238\247\237\232\242\252 ID \237\224\240\243\248\232\242\229\235\255. \205\229 \226\251\228\243\236\251\226\224\233 \239\240\224\226\232\235\224 \232 \237\229 \238\225\229\249\224\233 \237\224\234\224\231\224\237\232\233.",
 }
 
 local function configDir()
@@ -489,13 +489,13 @@ end
 local templates = {}
 local TPL_MAX, TPL_LEN = 30, 120
 local DEFAULT_TEMPLATES = {
-    "�瓣簸�璽簽簷璽籀矇簷疇! ��繪� 疆�禱簾獺� 簿簸癡穩藩簷�, 簸�癟獺癡簸�疇穫簽藩.",
-    "�疇簸疇瓣�穩簾 穩� 簸�簽簽穫簾簷簸疇穩癡疇 簽簷�簸繪疇矇 �瓣穫癡穩癡簽簷簸�繹癡癡.",
-    "�簷簾繩穩癡簷疇, 簿簾疆�禱籀矇簽簷�: ID 穩�簸籀繪癡簷疇禱藩 癡 繩簷簾 簿簸簾癡癟簾繪禱簾.",
-    "��簸籀繪疇穩癡矇 穩疇 簾獺穩�簸籀疆疇穩簾.",
-    "�瓊簸簾礙 穩�礙�癟�穩, 簽簿�簽癡獺簾 癟� 簾獺簸�羅疇穩癡疇!",
-    "� 簷�礙癡穫 璽簾簿簸簾簽簾穫 簾獺簸�簷癡簷疇簽羹 穩� 繫簾簸籀穫 簿簸簾疇礙簷�.",
-    "�簸癡藩簷穩簾矇 癡瓊簸羶 穩� 穩�繪疇穫 簽疇簸璽疇簸疇!",
+    "\199\228\240\224\226\241\242\226\243\233\242\229! \194\224\248\224 \230\224\235\238\225\224 \239\240\232\237\255\242\224, \240\224\231\225\232\240\224\229\236\241\255.",
+    "\207\229\240\229\228\224\237\238 \237\224 \240\224\241\241\236\238\242\240\229\237\232\229 \241\242\224\240\248\229\233 \224\228\236\232\237\232\241\242\240\224\246\232\232.",
+    "\211\242\238\247\237\232\242\229, \239\238\230\224\235\243\233\241\242\224: ID \237\224\240\243\248\232\242\229\235\255 \232 \247\242\238 \239\240\238\232\231\238\248\235\238.",
+    "\205\224\240\243\248\229\237\232\233 \237\229 \238\225\237\224\240\243\230\229\237\238.",
+    "\200\227\240\238\234 \237\224\234\224\231\224\237, \241\239\224\241\232\225\238 \231\224 \238\225\240\224\249\229\237\232\229!",
+    "\209 \242\224\234\232\236 \226\238\239\240\238\241\238\236 \238\225\240\224\242\232\242\229\241\252 \237\224 \244\238\240\243\236 \239\240\238\229\234\242\224.",
+    "\207\240\232\255\242\237\238\233 \232\227\240\251 \237\224 \237\224\248\229\236 \241\229\240\226\229\240\229!",
 }
 
 local function saveTemplates()
@@ -525,11 +525,11 @@ end
 
 local function tplAdd(text)
     text = trim((text or ""):gsub("%c", " "))
-    if text == "" then return false, "�籀簽簷簾矇 繪�獺禱簾穩." end
-    if #templates >= TPL_MAX then return false, "�癡穫癡簷 繪�獺禱簾穩簾璽: " .. TPL_MAX end
+    if text == "" then return false, "\207\243\241\242\238\233 \248\224\225\235\238\237." end
+    if #templates >= TPL_MAX then return false, "\203\232\236\232\242 \248\224\225\235\238\237\238\226: " .. TPL_MAX end
     templates[#templates + 1] = text:sub(1, TPL_LEN)
     saveTemplates()
-    return true, "��獺禱簾穩 瓣簾獺�璽禱疇穩 (璽簽疇瓊簾 " .. #templates .. ")."
+    return true, "\216\224\225\235\238\237 \228\238\225\224\226\235\229\237 (\226\241\229\227\238 " .. #templates .. ")."
 end
 
 local autoMp = { armed = false, t0 = 0 }
@@ -701,8 +701,8 @@ function AI.http(url, key, body, method)
         while true do
             local st = h:status()
             if st == "completed" then break end
-            if st == "failed" or st == "canceled" then return nil, "癟�簿簸簾簽 穩疇 璽羶簿簾禱穩疇穩" end
-            if os.clock() - t0 > 40 then pcall(function() h:cancel() end) return nil, "簷�矇穫�籀簷 簾簷璽疇簷� (40 簽)" end
+            if st == "failed" or st == "canceled" then return nil, "\231\224\239\240\238\241 \237\229 \226\251\239\238\235\237\229\237" end
+            if os.clock() - t0 > 40 then pcall(function() h:cancel() end) return nil, "\242\224\233\236\224\243\242 \238\242\226\229\242\224 (40 \241)" end
             wait(100)
         end
         return h:get()
@@ -752,12 +752,12 @@ function AI.http(url, key, body, method)
             pcall(os.remove, tmp)
         end
     end
-    return nil, "穩疇簷 簽簿簾簽簾獺� 簾簷簿簸�璽癡簷羹 癟�簿簸簾簽 (穩籀疆穩羶 effil+requests, ssl.https 癡禱癡 curl). �簾穫�穩瓣� /aidiag 簿簾礙�疆疇簷, 繩簷簾 疇簽簷羹"
+    return nil, "\237\229\242 \241\239\238\241\238\225\224 \238\242\239\240\224\226\232\242\252 \231\224\239\240\238\241 (\237\243\230\237\251 effil+requests, ssl.https \232\235\232 curl). \202\238\236\224\237\228\224 /aidiag \239\238\234\224\230\229\242, \247\242\238 \229\241\242\252"
 end
 
 function AI.ask(system, user, cb)
-    if AI.busy then cb(false, "簿簸疇瓣羶瓣籀羅癡矇 癟�簿簸簾簽 疇羅繡 癡瓣繡簷") return end
-    if not AI.ready() then cb(false, "穩疇 癟�簿簾禱穩疇穩羶 �瓣簸疇簽 API 癡 礙禱臘繩 (/fh - ��簽簷簸簾矇礙癡 癡禱癡 /aiset)") return end
+    if AI.busy then cb(false, "\239\240\229\228\251\228\243\249\232\233 \231\224\239\240\238\241 \229\249\184 \232\228\184\242") return end
+    if not AI.ready() then cb(false, "\237\229 \231\224\239\238\235\237\229\237\251 \224\228\240\229\241 API \232 \234\235\254\247 (/fh - \205\224\241\242\240\238\233\234\232 \232\235\232 /aiset)") return end
     AI.busy = true
     lua_thread.create(function()
         local ok, a, b = pcall(function()
@@ -773,13 +773,13 @@ function AI.ask(system, user, cb)
             if url:match("/v1$") then url = url .. "/chat/completions" end
             local code, text = AI.http(url, trim(cfg.aiKey), body)
             if not code then return false, text end
-            if code == 0 then return false, "穩疇簷 簽璽藩癟癡: " .. tostring(text):sub(1, 80) end
+            if code == 0 then return false, "\237\229\242 \241\226\255\231\232: " .. tostring(text):sub(1, 80) end
             local okJ, data = pcall(dec, text)
-            if not okJ or type(data) ~= "table" then return false, "簾簷璽疇簷 穩疇 JSON (礙簾瓣 " .. tostring(code) .. ")" end
+            if not okJ or type(data) ~= "table" then return false, "\238\242\226\229\242 \237\229 JSON (\234\238\228 " .. tostring(code) .. ")" end
             if type(data.error) == "table" and data.error.message then return false, "API: " .. tostring(data.error.message):sub(1, 100) end
             local msg = data.choices and data.choices[1] and data.choices[1].message
             local content = msg and msg.content
-            if type(content) ~= "string" or content == "" then return false, "簿籀簽簷簾矇 簾簷璽疇簷 (礙簾瓣 " .. tostring(code) .. ")" end
+            if type(content) ~= "string" or content == "" then return false, "\239\243\241\242\238\233 \238\242\226\229\242 (\234\238\228 " .. tostring(code) .. ")" end
             return true, aiClean(fromUi(content))
         end)
         AI.busy = false
@@ -794,24 +794,24 @@ function AI.diag()
     for _, n in ipairs(names) do
         if pcall(require, n) then have[#have + 1] = n else miss[#miss + 1] = n end
     end
-    fmsg("�簽簷羹: " .. (#have > 0 and table.concat(have, ", ") or "穩癡繩疇瓊簾"))
-    fmsg("�疇簷: " .. table.concat(miss, ", "))
-    fmsg("encodeJson: " .. (encodeJson and "瓣�" or "穩疇簷 (穫癡穩癡-JSON)") .. ", io.popen: " .. (io.popen and "瓣�" or "穩疇簷"))
+    fmsg("\197\241\242\252: " .. (#have > 0 and table.concat(have, ", ") or "\237\232\247\229\227\238"))
+    fmsg("\205\229\242: " .. table.concat(miss, ", "))
+    fmsg("encodeJson: " .. (encodeJson and "\228\224" or "\237\229\242 (\236\232\237\232-JSON)") .. ", io.popen: " .. (io.popen and "\228\224" or "\237\229\242"))
 end
 
 function AI.suggest(r, cb)
-    AI.status = "�� 瓣籀穫�疇簷..."
-    AI.ask(cfg.aiPrompt, "�疇簿簾簸簷 簾簷 癡瓊簸簾礙� " .. r.name .. ": " .. r.text, function(ok, text)
-        AI.status = ok and "�簷璽疇簷 瓊簾簷簾璽, 簿簸簾璽疇簸羹簷疇 癡 簾簷簿簸�璽羹簷疇." or ("�繪癡獺礙�: " .. tostring(text))
+    AI.status = "\200\200 \228\243\236\224\229\242..."
+    AI.ask(cfg.aiPrompt, "\208\229\239\238\240\242 \238\242 \232\227\240\238\234\224 " .. r.name .. ": " .. r.text, function(ok, text)
+        AI.status = ok and "\206\242\226\229\242 \227\238\242\238\226, \239\240\238\226\229\240\252\242\229 \232 \238\242\239\240\224\226\252\242\229." or ("\206\248\232\225\234\224: " .. tostring(text))
         if ok then AI.result = { id = r.id, text = text } end
         cb(ok, text)
     end)
 end
 
 function AI.test()
-    AI.status = "�簸簾璽疇簸藩臘 簽璽藩癟羹..."
-    AI.ask(cfg.aiPrompt, "�簸癡璽疇簷! �簷璽疇簷羹 簾瓣穩癡穫 礙簾簸簾簷礙癡穫 簿簸疇瓣禱簾疆疇穩癡疇穫.", function(ok, text)
-        AI.status = ok and ("��獺簾簷�疇簷: " .. text) or ("�繪癡獺礙�: " .. tostring(text))
+    AI.status = "\207\240\238\226\229\240\255\254 \241\226\255\231\252..."
+    AI.ask(cfg.aiPrompt, "\207\240\232\226\229\242! \206\242\226\229\242\252 \238\228\237\232\236 \234\238\240\238\242\234\232\236 \239\240\229\228\235\238\230\229\237\232\229\236.", function(ok, text)
+        AI.status = ok and ("\208\224\225\238\242\224\229\242: " .. text) or ("\206\248\232\225\234\224: " .. tostring(text))
     end)
 end
 
@@ -821,10 +821,10 @@ function AI.cmdAsk(p)
     for _, x in ipairs(reports) do
         if not id or x.id == id then r = x break end
     end
-    if not r then fmsg("�疇簿簾簸簷 穩疇 穩�矇瓣疇穩. �簿癡簽簾礙: /reports") return end
-    fmsg("�簿簸�繪癡璽�臘 �� 簿簸簾 簸疇簿簾簸簷 簾簷 " .. r.name .. "...")
+    if not r then fmsg("\208\229\239\238\240\242 \237\229 \237\224\233\228\229\237. \209\239\232\241\238\234: /reports") return end
+    fmsg("\209\239\240\224\248\232\226\224\254 \200\200 \239\240\238 \240\229\239\238\240\242 \238\242 " .. r.name .. "...")
     AI.suggest(r, function(ok, text)
-        fmsg("��: " .. tostring(text))
+        fmsg("\200\200: " .. tostring(text))
         if ok then
             sampSetChatInputText("/rr " .. r.id .. " " .. text)
             sampSetChatInputEnabled(true)
@@ -838,25 +838,25 @@ function AI.cmdSet(p)
     local f = k and AI_FIELDS[lower1251(k)]
     v = trim(v or "")
     if not f or v == "" then
-        fmsg("/aiset url|key|model|prompt 癟穩�繩疇穩癡疇. �疇矇繩�簽: 礙禱臘繩 " .. (trim(cfg.aiKey) ~= "" and "癟�瓣�穩" or "穩疇 癟�瓣�穩") ..
-            ", 穫簾瓣疇禱羹 " .. cfg.aiModel .. ". �簸簾璽疇簸礙�: /ai ID")
+        fmsg("/aiset url|key|model|prompt \231\237\224\247\229\237\232\229. \209\229\233\247\224\241: \234\235\254\247 " .. (trim(cfg.aiKey) ~= "" and "\231\224\228\224\237" or "\237\229 \231\224\228\224\237") ..
+            ", \236\238\228\229\235\252 " .. cfg.aiModel .. ". \207\240\238\226\229\240\234\224: /ai ID")
         return
     end
     cfg[f] = v:gsub("[\r\n]+", " ")
     saveCfg()
-    fmsg("��: " .. k .. " 簽簾繭簸�穩疇穩簾.")
+    fmsg("\200\200: " .. k .. " \241\238\245\240\224\237\229\237\238.")
 end
 
 local function uiReports()
     if #reports == 0 then
-        fmsg("�疇簿簾簸簷簾璽 簿簾礙� 穩疇簷.")
+        fmsg("\208\229\239\238\240\242\238\226 \239\238\234\224 \237\229\242.")
         return
     end
     local t = {}
     for i, r in ipairs(reports) do
         t[i] = string.format("{FFFF00}[%s] {FFFFFF}%s: {A9A9A9}%s", r.id, r.name, r.text)
     end
-    uiShow(D_RLIST, "FH | �簾簽禱疇瓣穩癡疇 簸疇簿簾簸簷羶", table.concat(t, "\n"), "�簷璽疇簷癡簷羹", "��礙簸羶簷羹", 2)
+    uiShow(D_RLIST, "FH | \207\238\241\235\229\228\237\232\229 \240\229\239\238\240\242\251", table.concat(t, "\n"), "\206\242\226\229\242\232\242\252", "\199\224\234\240\251\242\252", 2)
 end
 
 local D_RTPL = 4147
@@ -865,9 +865,9 @@ local function findReport(id)
 end
 
 local function uiTemplatesFor(r)
-    local t = { "{33CC33}��簿癡簽�簷羹 簽璽簾矇 簾簷璽疇簷" }
+    local t = { "{33CC33}\205\224\239\232\241\224\242\252 \241\226\238\233 \238\242\226\229\242" }
     for _, x in ipairs(templates) do t[#t + 1] = "{FFFFFF}" .. x end
-    uiShow(D_RTPL, "�簷璽疇簷: " .. r.name .. "[" .. r.id .. "]", table.concat(t, "\n"), "�簷簿簸�璽癡簷羹", "��癟�瓣", 2)
+    uiShow(D_RTPL, "\206\242\226\229\242: " .. r.name .. "[" .. r.id .. "]", table.concat(t, "\n"), "\206\242\239\240\224\226\232\242\252", "\205\224\231\224\228", 2)
 end
 
 uiHandlers[D_RLIST] = function(button, list)
@@ -882,8 +882,8 @@ uiHandlers[D_RTPL] = function(button, list)
     local r = ui.replyId and findReport(ui.replyId)
     if button == 0 or not r then return uiReports() end
     if list == 0 then
-        uiShow(D_RREPLY, "�簷璽疇簷 癡瓊簸簾礙籀 " .. r.name .. "[" .. r.id .. "]",
-            "��禱簾獺�: " .. r.text .. "\n\n�璽疇瓣癡簷疇 簾簷璽疇簷 (籀矇瓣繡簷 繩疇簸疇癟 /pm):", "�簷簿簸�璽癡簷羹", "��癟�瓣", 1)
+        uiShow(D_RREPLY, "\206\242\226\229\242 \232\227\240\238\234\243 " .. r.name .. "[" .. r.id .. "]",
+            "\198\224\235\238\225\224: " .. r.text .. "\\n\\n\194\226\229\228\232\242\229 \238\242\226\229\242 (\243\233\228\184\242 \247\229\240\229\231 /pm):", "\206\242\239\240\224\226\232\242\252", "\205\224\231\224\228", 1)
     elseif templates[list] then
         replyTo(r.id, templates[list])
     end
@@ -895,19 +895,19 @@ uiHandlers[D_RREPLY] = function(button, _, input)
 end
 
 local gw = { active = false, last = false, word = "", prize = "", stat = nil, amount = nil, t0 = 0 }
-local GW_TAG = "[��癟瓣�繩�]"
+local GW_TAG = "[\208\224\231\228\224\247\224]"
 local GW_IGNORE_NAMES = { Admin = true, Utka_News = true }
 
 local PRIZE_TYPES = {
-    { 7,  "bank", "獺�穩礙", "瓣疇穩羹瓊癡", "money", "簸籀獺" },
-    { 1,  "lvl", "禱璽禱", "籀簸簾璽疇穩羹", "level" },
-    { 3,  "mat", "穫�簷" },
-    { 6,  "exp", "簾簿羶簷" },
-    { 2,  "癟�礙簾穩" },
-    { 5,  "sim", "簽癡穫", "穩簾穫疇簸" },
-    { 12, "box", "獺簾礙簽" },
-    { 13, "kung", "礙籀穩瓊" },
-    { 14, "kick", "礙癡礙" },
+    { 7,  "bank", "\225\224\237\234", "\228\229\237\252\227\232", "money", "\240\243\225" },
+    { 1,  "lvl", "\235\226\235", "\243\240\238\226\229\237\252", "level" },
+    { 3,  "mat", "\236\224\242" },
+    { 6,  "exp", "\238\239\251\242" },
+    { 2,  "\231\224\234\238\237" },
+    { 5,  "sim", "\241\232\236", "\237\238\236\229\240" },
+    { 12, "box", "\225\238\234\241" },
+    { 13, "kung", "\234\243\237\227" },
+    { 14, "kick", "\234\232\234" },
 }
 
 local function parsePrize(spec)
@@ -935,16 +935,16 @@ local function gwFinish(name, id)
     local isLast = gw.last
     gw.last = false
     local sec = math.max(1, math.floor(os.clock() - gw.t0 + 0.5))
-    local lines = { string.format("/aad %s �簾獺疇瓣癡簷疇禱羹 - %s! �簸疇穫藩: %d 簽疇礙.", GW_TAG, name, sec) }
+    local lines = { string.format("/aad %s \207\238\225\229\228\232\242\229\235\252 - %s! \194\240\229\236\255: %d \241\229\234.", GW_TAG, name, sec) }
     if gw.stat then
-        lines[#lines + 1] = string.format("/pm %s �簾癟瓣簸�璽禱藩臘, 璽羶 簿疇簸璽羶矇! �簸癡癟 簽疇矇繩�簽 獺籀瓣疇簷 璽羶瓣�穩.", id)
+        lines[#lines + 1] = string.format("/pm %s \207\238\231\228\240\224\226\235\255\254, \226\251 \239\229\240\226\251\233! \207\240\232\231 \241\229\233\247\224\241 \225\243\228\229\242 \226\251\228\224\237.", id)
         lines[#lines + 1] = string.format("/setstat %s %d %s", id, gw.stat, gw.amount)
-        lines[#lines + 1] = string.format("/pm %s �簸癡癟 璽羶瓣�穩, 簿簸癡藩簷穩簾矇 癡瓊簸羶!", id)
+        lines[#lines + 1] = string.format("/pm %s \207\240\232\231 \226\251\228\224\237, \239\240\232\255\242\237\238\233 \232\227\240\251!", id)
     else
-        fmsg(string.format("{FFFF00}�羶瓣�矇簷疇 簿簸癡癟 璽簸籀繩穩籀臘: %s [%s] -> %s", name, id, gw.prize))
-        lines[#lines + 1] = string.format("/pm %s �簾癟瓣簸�璽禱藩臘, 璽羶 簿疇簸璽羶矇! �簸癡癟 璽羶瓣�穫 璽 獺禱癡疆�矇繪疇疇 璽簸疇穫藩.", id)
+        fmsg(string.format("{FFFF00}\194\251\228\224\233\242\229 \239\240\232\231 \226\240\243\247\237\243\254: %s [%s] -> %s", name, id, gw.prize))
+        lines[#lines + 1] = string.format("/pm %s \207\238\231\228\240\224\226\235\255\254, \226\251 \239\229\240\226\251\233! \207\240\232\231 \226\251\228\224\236 \226 \225\235\232\230\224\233\248\229\229 \226\240\229\236\255.", id)
     end
-    if isLast then lines[#lines + 1] = "/aad " .. GW_TAG .. " ��癟瓣�繩� 癟�璽疇簸繪疇穩�, 簽簿�簽癡獺簾 璽簽疇穫 癟� 籀繩�簽簷癡疇!" end
+    if isLast then lines[#lines + 1] = "/aad " .. GW_TAG .. " \208\224\231\228\224\247\224 \231\224\226\229\240\248\229\237\224, \241\239\224\241\232\225\238 \226\241\229\236 \231\224 \243\247\224\241\242\232\229!" end
     sendSeq(lines, SEND_GAP, nil, SEND_GAP)
 end
 
@@ -959,22 +959,22 @@ end
 local function gwStart(param, isLast)
     local word, prize = gwParse(param)
     if not word then
-        fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /" .. (isLast and "gwlast" or "gw") .. " 簽禱簾璽簾 | 簿簸癡癟   (穩�簿簸癡穫疇簸: /gw 礙簾簷癡礙 | 獺�穩礙 500000)")
+        fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /" .. (isLast and "gwlast" or "gw") .. " \241\235\238\226\238 | \239\240\232\231   (\237\224\239\240\232\236\229\240: /gw \234\238\242\232\234 | \225\224\237\234 500000)")
         return
     end
     gw.word, gw.prize, gw.last = lower1251(word), prize, isLast
     gw.stat, gw.amount = parsePrize(prize)
     gw.t0 = os.clock()
     gw.active = true
-    local head = isLast and "�����! " or ""
+    local head = isLast and "\212\200\205\192\203! " or ""
     sendSeq({
-        string.format("/aad %s %s�簸癡癟: %s", GW_TAG, head, prize),
-        string.format("/aad %s �簷簾 簿疇簸璽羶穫 簾簷簿簸�璽癡簷 璽 /rep 簽禱簾璽簾 竄%s罈 - 簷簾簷 簿簾獺疇瓣癡禱!", GW_TAG, word),
+        string.format("/aad %s %s\207\240\232\231: %s", GW_TAG, head, prize),
+        string.format("/aad %s \202\242\238 \239\229\240\226\251\236 \238\242\239\240\224\226\232\242 \226 /rep \241\235\238\226\238 \171%s\187 - \242\238\242 \239\238\225\229\228\232\235!", GW_TAG, word),
     }, SEND_GAP)
     if gw.stat then
-        fmsg(string.format("��癟瓣�繩� 癟�簿籀羅疇穩�. �禱簾璽簾: {FFFF00}%s{FFFFFF}. �簸癡癟 璽羶瓣�簽簷簽藩 簽�穫 (簽簷�簷� %d, 礙簾禱-璽簾 %s).", word, gw.stat, gw.amount))
+        fmsg(string.format("\208\224\231\228\224\247\224 \231\224\239\243\249\229\237\224. \209\235\238\226\238: {FFFF00}%s{FFFFFF}. \207\240\232\231 \226\251\228\224\241\242\241\255 \241\224\236 (\241\242\224\242\224 %d, \234\238\235-\226\238 %s).", word, gw.stat, gw.amount))
     else
-        fmsg(string.format("��癟瓣�繩� 癟�簿籀羅疇穩�. �禱簾璽簾: {FFFF00}%s{FFFFFF}. �癡簿 簿簸癡癟� 穩疇 簸�簽簿簾癟穩�穩 - 璽羶瓣�璽�簷羹 簿簸癡瓣繡簷簽藩 璽簸籀繩穩籀臘.", word))
+        fmsg(string.format("\208\224\231\228\224\247\224 \231\224\239\243\249\229\237\224. \209\235\238\226\238: {FFFF00}%s{FFFFFF}. \210\232\239 \239\240\232\231\224 \237\229 \240\224\241\239\238\231\237\224\237 - \226\251\228\224\226\224\242\252 \239\240\232\228\184\242\241\255 \226\240\243\247\237\243\254.", word))
     end
 end
 
@@ -1002,7 +1002,7 @@ end
 local function uiClaims()
     local t = {}
     for i, c in ipairs(CLAIMS) do t[i] = string.format("{FFFF00}z %s {A9A9A9}(/z %s)", c[2], c[1]) end
-    uiShow(D_Z, "FH | ��穩藩簷羹", table.concat(t, "\n"), "��穩藩簷羹", "��礙簸羶簷羹", 2)
+    uiShow(D_Z, "FH | \199\224\237\255\242\252", table.concat(t, "\n"), "\199\224\237\255\242\252", "\199\224\234\240\251\242\252", 2)
 end
 
 uiHandlers[D_Z] = function(button, list)
@@ -1015,22 +1015,22 @@ local D_EV, D_FR, D_FRACT, D_NOTES, D_NOTE, D_NOTEADD = 4140, 4141, 4142, 4144, 
 local D_EVPRIZE = 4149
 
 local EVENTS = {
-    { "svet", "�璽疇簷簾繫簾簸", "�疇疆癡穫 礙 繫癡穩癡繪籀 穩� 竄�疇禱繡穩羶矇罈 癡 癟�穫癡簸�疇穫 穩� 竄�簸�簽穩羶矇罈.", "�簷簾 瓣璽癡穩籀禱簽藩 穩� 礙簸�簽穩羶矇 - 璽羶禱疇簷�疇簷. �簾獺疇疆瓣�疇簷 簿疇簸璽羶矇 穩� 繫癡穩癡繪疇." },
-    { "poliv", "�簾禱癡璽�禱礙�", "�籀疆穩簾 籀瓣疇簸疆�簷羹簽藩 穩� 礙簸羶繪疇, 簿簾礙� 璽�簽 簿簾禱癡璽�臘簷 癡癟 ���.", "�簸籀疆癡疇 癡 簷簾禱繩礙癡 癟�簿簸疇羅疇穩羶. �簾獺疇疆瓣�疇簷 簿簾簽禱疇瓣穩癡矇 簾簽簷�璽繪癡矇簽藩." },
-    { "derbi", "�疇簸獺癡", "��瓣癡穫簽藩 璽 穫�繪癡穩羶 癡 簷�簸�穩癡簷疇簽羹 穩� �簸疇穩疇.", "�簾獺疇疆瓣�疇簷 簷簾簷, 繩羹藩 穫�繪癡穩� 簾簽簷�禱�簽羹 穩� 繭簾瓣籀 簿簾簽禱疇瓣穩疇矇." },
-    { "pryat", "�簸藩簷礙癡", "�簸藩繩羹簷疇簽羹 簾簷 璽疇瓣籀羅疇瓊簾 瓊瓣疇 籀瓊簾瓣穩簾 穩� 禱簾礙�繹癡癡.", "�簾 礙簾穫�穩瓣疇 穫簾疆穩簾 簿簾禱羹癟簾璽�簷羹簽藩 穫�簽礙�穫癡 癡 �穩癡穫�繹癡藩穫癡." },
-    { "parkur", "��簸礙籀簸", "�簷簾 獺羶簽簷簸疇疇 璽簽疇繭 瓣簾獺疇簸繡簷簽藩 瓣簾 璽疇簸繪癡穩羶 簿�簸礙籀簸-癟簾穩羶?", "�疇癟 簾簸籀疆癡藩, 簿簾穫疇繭 瓣簸籀瓊癡穫 癡 獺�瓊簾璽." },
-    { "rulet", "�籀簽簽礙�藩 簸籀禱疇簷礙�", "�簽簷�繡穫 璽 簽簷簸簾矇 癡 簿簾 簾繩疇簸疇瓣癡 簿羶簷�疇穫 籀瓣�繩籀.", "�簷簸簾矇 穩疇 穩�簸籀繪�簷羹, 簾簸籀疆癡疇 癡 �穩癡穫�繹癡癡 穩疇 癡簽簿簾禱羹癟簾璽�簷羹." },
-    { "kovsh", "�簾穩礙癡 簾簷 �簾璽繪�", "�瓊簸簾礙癡 穩� 礙璽�瓣簸簾繹癡礙禱�繭 籀璽簾簸�繩癡璽�臘簷簽藩 簾簷 �疇禱癡礙� 簽 礙簾璽繪簾穫.", "��瓊癡, 簸疇穫簾穩簷 穫�繪癡穩 癡 簽簷簾簸簾穩穩癡矇 簽簾繫簷 癟�簿簸疇羅疇穩羶. �羶疆癡璽�疇簷 簿簾簽禱疇瓣穩癡矇." },
-    { "myaso", "�藩簽簾簸籀獺礙�", "�疇瓊�疇穫 簿簾 禱簾礙�繹癡癡 癡 籀繭簾瓣癡穫 簾簷 獺疇穩癟簾簿癡禱羶 璽疇瓣籀羅疇瓊簾.", "�疇癟 簾簸籀疆癡藩, 獺簸簾穩癡 癡 穫�簽簾礙. �簾獺疇疆瓣�疇簷 簿簾簽禱疇瓣穩癡矇 璽羶疆癡璽繪癡矇." },
-    { "dogon", "�簾瓊簾穩藩禱礙癡", "�疇瓣籀羅癡矇 瓊簾穩癡簷簽藩 癟� 癡瓊簸簾礙�穫癡.", "�簾瓊簾 籀瓣�簸癡禱癡 礙籀禱�礙簾穫 - 簷簾簷 璽羶獺羶禱. �穩癡穫�繹癡癡 癡 獺�瓊癡 癟�簿簸疇羅疇穩羶." },
-    { "car", "��簸羹 瓊簾簸羶", "��獺疇簸癡簷疇簽羹 穩� 璽疇簸繪癡穩籀 瓊簾簸羶 癡癟 簾獺繳疇礙簷簾璽 癡 瓣疇簸疆癡簷疇簽羹.", "�簾禱羹礙簾 礙籀禱�礙癡, 獺疇癟 簾簸籀疆癡藩 癡 穫�簽簾礙. �簾獺疇疆瓣�疇簷 簷簾簷, 礙簷簾 簾簽簷�禱簽藩 穩�璽疇簸繭籀." },
-    { "parash", "�簸羶疆礙癡 簽 簿�簸�繪臘簷簾穫", "�簽疇 簿簾禱籀繩�臘簷 簿�簸�繪臘簷羶 癡 簿簸癡癟疇穫禱藩臘簷簽藩 穩� 穫疇簷礙籀 璽疇瓣籀羅疇瓊簾.", "�簸簾穫�癟�禱 癡禱癡 簸�癟獺癡禱簽藩 - 璽羶獺羶禱. ��疆穩� 簷簾繩穩簾簽簷羹." },
-    { "digl", "�簾簸簾禱羹 �癡瓊禱�", "��疆瓣簾穫籀 璽羶瓣�繡簷簽藩 Deagle.", "�籀疆穩簾 籀獺簸�簷羹 璽簽疇繭 簽簾簿疇簸穩癡礙簾璽. �簾獺疇疆瓣�疇簷 簿簾簽禱疇瓣穩癡矇 疆癡璽簾矇." },
-    { "sultan", "�璽疇簸穩癡簽羹 簾簷 �籀禱簷�穩�", "�瓊簸簾礙癡 璽 簽簷簸簾臘, 璽疇瓣籀羅癡矇 疇瓣疇簷 穩� 穫�繪癡穩疇.", "�簾瓊簾 癟�瓣疇禱癡 - 簷簾簷 璽羶獺羶禱. �籀疆穩簾 璽簾璽簸疇穫藩 簿簾瓣簿簸羶瓊穩籀簷羹." },
-    { "paint", "�疇矇穩簷獺簾禱", "��疆瓣羶矇 簽�穫 癟� 簽疇獺藩, 簽繩癡簷�臘簷簽藩 籀獺癡矇簽簷璽�.", "�簾獺疇疆瓣�疇簷 簷簾簷, 籀 礙簾瓊簾 璽 礙簾穩繹疇 獺簾禱羹繪疇 繫簸�瓊穫疇穩簷簾璽." },
-    { "krug", "�簸籀瓊 �穫疇簸簷癡", "�瓊簸簾礙癡 璽簽簷�臘簷 礙簸籀瓊簾穫, 璽疇瓣籀羅癡矇 璽羶瓣�繡簷 Deagle 簽 簾瓣穩癡穫 簿�簷簸簾穩簾穫.", "��瓣�繩� - 璽羶簽簷簸疇禱癡簷羹 璽 簾簿簿簾穩疇穩簷�." },
-    { "infern", "�簾瓊簾穩癡 �穩繫疇簸穩籀簽", "��矇瓣癡簷疇 穩� 礙�簸簷疇 �穡���� INFERNUS 璽疇瓣籀羅疇瓊簾 癡 簿疇簸疇瓣�矇簷疇 疇穫籀 1 簸籀獺禱羹: /pay {id} 1.", "�癡簷羶 癡 簿簾穫疇繭癡 癟�簿簸疇羅疇穩羶. �簾獺疇疆瓣�疇簷 簿疇簸璽羶矇, 礙簷簾 簿疇簸疇瓣�禱." },
+    { "svet", "\209\226\229\242\238\244\238\240", "\193\229\230\232\236 \234 \244\232\237\232\248\243 \237\224 \171\199\229\235\184\237\251\233\187 \232 \231\224\236\232\240\224\229\236 \237\224 \171\202\240\224\241\237\251\233\187.", "\202\242\238 \228\226\232\237\243\235\241\255 \237\224 \234\240\224\241\237\251\233 - \226\251\235\229\242\224\229\242. \207\238\225\229\230\228\224\229\242 \239\229\240\226\251\233 \237\224 \244\232\237\232\248\229." },
+    { "poliv", "\207\238\235\232\226\224\235\234\224", "\205\243\230\237\238 \243\228\229\240\230\224\242\252\241\255 \237\224 \234\240\251\248\229, \239\238\234\224 \226\224\241 \239\238\235\232\226\224\254\242 \232\231 \193\210\208.", "\206\240\243\230\232\229 \232 \242\238\235\247\234\232 \231\224\239\240\229\249\229\237\251. \207\238\225\229\230\228\224\229\242 \239\238\241\235\229\228\237\232\233 \238\241\242\224\226\248\232\233\241\255." },
+    { "derbi", "\196\229\240\225\232", "\209\224\228\232\236\241\255 \226 \236\224\248\232\237\251 \232 \242\224\240\224\237\232\242\229\241\252 \237\224 \224\240\229\237\229.", "\207\238\225\229\230\228\224\229\242 \242\238\242, \247\252\255 \236\224\248\232\237\224 \238\241\242\224\235\224\241\252 \237\224 \245\238\228\243 \239\238\241\235\229\228\237\229\233." },
+    { "pryat", "\207\240\255\242\234\232", "\207\240\255\247\252\242\229\241\252 \238\242 \226\229\228\243\249\229\227\238 \227\228\229 \243\227\238\228\237\238 \237\224 \235\238\234\224\246\232\232.", "\207\238 \234\238\236\224\237\228\229 \236\238\230\237\238 \239\238\235\252\231\238\226\224\242\252\241\255 \236\224\241\234\224\236\232 \232 \224\237\232\236\224\246\232\255\236\232." },
+    { "parkur", "\207\224\240\234\243\240", "\202\242\238 \225\251\241\242\240\229\229 \226\241\229\245 \228\238\225\229\240\184\242\241\255 \228\238 \226\229\240\248\232\237\251 \239\224\240\234\243\240-\231\238\237\251?", "\193\229\231 \238\240\243\230\232\255, \239\238\236\229\245 \228\240\243\227\232\236 \232 \225\224\227\238\226." },
+    { "rulet", "\208\243\241\241\234\224\255 \240\243\235\229\242\234\224", "\194\241\242\224\184\236 \226 \241\242\240\238\233 \232 \239\238 \238\247\229\240\229\228\232 \239\251\242\224\229\236 \243\228\224\247\243.", "\209\242\240\238\233 \237\229 \237\224\240\243\248\224\242\252, \238\240\243\230\232\229 \232 \224\237\232\236\224\246\232\232 \237\229 \232\241\239\238\235\252\231\238\226\224\242\252." },
+    { "kovsh", "\195\238\237\234\232 \238\242 \202\238\226\248\224", "\200\227\240\238\234\232 \237\224 \234\226\224\228\240\238\246\232\234\235\224\245 \243\226\238\240\224\247\232\226\224\254\242\241\255 \238\242 \195\229\235\232\234\224 \241 \234\238\226\248\238\236.", "\193\224\227\232, \240\229\236\238\237\242 \236\224\248\232\237 \232 \241\242\238\240\238\237\237\232\233 \241\238\244\242 \231\224\239\240\229\249\229\237\251. \194\251\230\232\226\224\229\242 \239\238\241\235\229\228\237\232\233." },
+    { "myaso", "\204\255\241\238\240\243\225\234\224", "\193\229\227\224\229\236 \239\238 \235\238\234\224\246\232\232 \232 \243\245\238\228\232\236 \238\242 \225\229\237\231\238\239\232\235\251 \226\229\228\243\249\229\227\238.", "\193\229\231 \238\240\243\230\232\255, \225\240\238\237\232 \232 \236\224\241\238\234. \207\238\225\229\230\228\224\229\242 \239\238\241\235\229\228\237\232\233 \226\251\230\232\226\248\232\233." },
+    { "dogon", "\196\238\227\238\237\255\235\234\232", "\194\229\228\243\249\232\233 \227\238\237\232\242\241\255 \231\224 \232\227\240\238\234\224\236\232.", "\202\238\227\238 \243\228\224\240\232\235\232 \234\243\235\224\234\238\236 - \242\238\242 \226\251\225\251\235. \192\237\232\236\224\246\232\232 \232 \225\224\227\232 \231\224\239\240\229\249\229\237\251." },
+    { "car", "\214\224\240\252 \227\238\240\251", "\199\224\225\229\240\232\242\229\241\252 \237\224 \226\229\240\248\232\237\243 \227\238\240\251 \232\231 \238\225\250\229\234\242\238\226 \232 \228\229\240\230\232\242\229\241\252.", "\210\238\235\252\234\238 \234\243\235\224\234\232, \225\229\231 \238\240\243\230\232\255 \232 \236\224\241\238\234. \207\238\225\229\230\228\224\229\242 \242\238\242, \234\242\238 \238\241\242\224\235\241\255 \237\224\226\229\240\245\243." },
+    { "parash", "\207\240\251\230\234\232 \241 \239\224\240\224\248\254\242\238\236", "\194\241\229 \239\238\235\243\247\224\254\242 \239\224\240\224\248\254\242\251 \232 \239\240\232\231\229\236\235\255\254\242\241\255 \237\224 \236\229\242\234\243 \226\229\228\243\249\229\227\238.", "\207\240\238\236\224\231\224\235 \232\235\232 \240\224\231\225\232\235\241\255 - \226\251\225\251\235. \194\224\230\237\224 \242\238\247\237\238\241\242\252." },
+    { "digl", "\202\238\240\238\235\252 \196\232\227\235\224", "\202\224\230\228\238\236\243 \226\251\228\224\184\242\241\255 Deagle.", "\205\243\230\237\238 \243\225\240\224\242\252 \226\241\229\245 \241\238\239\229\240\237\232\234\238\226. \207\238\225\229\230\228\224\229\242 \239\238\241\235\229\228\237\232\233 \230\232\226\238\233." },
+    { "sultan", "\211\226\229\240\237\232\241\252 \238\242 \209\243\235\242\224\237\224", "\200\227\240\238\234\232 \226 \241\242\240\238\254, \226\229\228\243\249\232\233 \229\228\229\242 \237\224 \236\224\248\232\237\229.", "\202\238\227\238 \231\224\228\229\235\232 - \242\238\242 \226\251\225\251\235. \205\243\230\237\238 \226\238\226\240\229\236\255 \239\238\228\239\240\251\227\237\243\242\252." },
+    { "paint", "\207\229\233\237\242\225\238\235", "\202\224\230\228\251\233 \241\224\236 \231\224 \241\229\225\255, \241\247\232\242\224\254\242\241\255 \243\225\232\233\241\242\226\224.", "\207\238\225\229\230\228\224\229\242 \242\238\242, \243 \234\238\227\238 \226 \234\238\237\246\229 \225\238\235\252\248\229 \244\240\224\227\236\229\237\242\238\226." },
+    { "krug", "\202\240\243\227 \209\236\229\240\242\232", "\200\227\240\238\234\232 \226\241\242\224\254\242 \234\240\243\227\238\236, \226\229\228\243\249\232\233 \226\251\228\224\184\242 Deagle \241 \238\228\237\232\236 \239\224\242\240\238\237\238\236.", "\199\224\228\224\247\224 - \226\251\241\242\240\229\235\232\242\252 \226 \238\239\239\238\237\229\237\242\224." },
+    { "infern", "\196\238\227\238\237\232 \200\237\244\229\240\237\243\241", "\205\224\233\228\232\242\229 \237\224 \234\224\240\242\229 \215\168\208\205\219\201 INFERNUS \226\229\228\243\249\229\227\238 \232 \239\229\240\229\228\224\233\242\229 \229\236\243 1 \240\243\225\235\252: /pay {id} 1.", "\215\232\242\251 \232 \239\238\236\229\245\232 \231\224\239\240\229\249\229\237\251. \207\238\225\229\230\228\224\229\242 \239\229\240\226\251\233, \234\242\238 \239\229\240\229\228\224\235." },
 }
 
 local function eventByKey(key)
@@ -1046,25 +1046,25 @@ local function announceEvent(e, arg)
     if needId then
         local a, b = arg:match("^(%d+)%s*(.*)$")
         if a then id, prize = a, b else id, prize = watchedId, arg end
-        if not id then fmsg("�籀疆疇穩 ID 璽疇瓣籀羅疇瓊簾: /ev " .. e[1] .. " ID [簿簸癡癟]") return end
+        if not id then fmsg("\205\243\230\229\237 ID \226\229\228\243\249\229\227\238: /ev " .. e[1] .. " ID [\239\240\232\231]") return end
     end
     prize = trim(prize or "")
     local lines = {
-        string.format("/aad [��] �穩癡穫�穩癡疇, 癡瓊簸簾礙癡! �礙簾簸簾 簽簷�簸簷籀疇簷 穫疇簸簾簿簸癡藩簷癡疇 竄%s罈.", e[2]),
+        string.format("/aad [\204\207] \194\237\232\236\224\237\232\229, \232\227\240\238\234\232! \209\234\238\240\238 \241\242\224\240\242\243\229\242 \236\229\240\238\239\240\232\255\242\232\229 \171%s\187.", e[2]),
     }
     for k = 3, #e do
-        lines[#lines + 1] = "/aad [��] " .. e[k]:gsub("{id}", id or "")
+        lines[#lines + 1] = "/aad [\204\207] " .. e[k]:gsub("{id}", id or "")
     end
-    if prize ~= "" then lines[#lines + 1] = "/aad [��] �簸癡癟 簿簾獺疇瓣癡簷疇禱臘: " .. prize .. "." end
-    lines[#lines + 1] = "/aad [��] �繩�簽簷癡疇 簽璽簾獺簾瓣穩簾疇 瓣禱藩 璽簽疇繭. �瓣癡簷疇 簾簷礙簸羶簷癡藩 簷疇禱疇簿簾簸簷�."
-    lines[#lines + 1] = "/aad [��] ��簸籀繪癡簷疇禱癡 簿簸�璽癡禱 �� 獺籀瓣籀簷 籀瓣�禱疇穩羶 獺疇癟 簿簸�璽� 穩� 簿簸癡癟."
+    if prize ~= "" then lines[#lines + 1] = "/aad [\204\207] \207\240\232\231 \239\238\225\229\228\232\242\229\235\254: " .. prize .. "." end
+    lines[#lines + 1] = "/aad [\204\207] \211\247\224\241\242\232\229 \241\226\238\225\238\228\237\238\229 \228\235\255 \226\241\229\245. \198\228\232\242\229 \238\242\234\240\251\242\232\255 \242\229\235\229\239\238\240\242\224."
+    lines[#lines + 1] = "/aad [\204\207] \205\224\240\243\248\232\242\229\235\232 \239\240\224\226\232\235 \204\207 \225\243\228\243\242 \243\228\224\235\229\237\251 \225\229\231 \239\240\224\226\224 \237\224 \239\240\232\231."
     sendSeq(lines, SEND_GAP, cfg.automp and function() armAutoMp() end or nil)
 end
 
 local function uiEvents()
     local t = {}
     for i, e in ipairs(EVENTS) do t[i] = string.format("{FFFFFF}%s {A9A9A9}(/ev %s)", e[2], e[1]) end
-    uiShow(D_EV, "FH | �疇簸簾簿簸癡藩簷癡藩", table.concat(t, "\n"), "�獺繳藩璽癡簷羹", "��礙簸羶簷羹", 2)
+    uiShow(D_EV, "FH | \204\229\240\238\239\240\232\255\242\232\255", table.concat(t, "\n"), "\206\225\250\255\226\232\242\252", "\199\224\234\240\251\242\252", 2)
 end
 
 uiHandlers[D_EV] = function(button, list)
@@ -1072,10 +1072,10 @@ uiHandlers[D_EV] = function(button, list)
     local e = EVENTS[list + 1]
     if not e then return end
     ui.evPick = e
-    uiShow(D_EVPRIZE, "FH | �簸癡癟 瓣禱藩 �� 竄" .. e[2] .. "罈",
-        "{FFFFFF}�璽疇瓣癡簷疇 簿簸癡癟 (穫簾疆穩簾 簾簽簷�璽癡簷羹 簿籀簽簷羶穫).\n" ..
-        (e[1] == "infern" and "{FFCC00}�禱藩 羸簷簾瓊簾 ��: ID 璽疇瓣籀羅疇瓊簾, 癟�簷疇穫 簿簸癡癟. �簸癡穫疇簸: 55 5礙礙\n" or "{A9A9A9}�簸癡穫疇簸: 5礙礙"),
-        "�獺繳藩璽癡簷羹", "��癟�瓣", 1)
+    uiShow(D_EVPRIZE, "FH | \207\240\232\231 \228\235\255 \204\207 \171" .. e[2] .. "\187",
+        "{FFFFFF}\194\226\229\228\232\242\229 \239\240\232\231 (\236\238\230\237\238 \238\241\242\224\226\232\242\252 \239\243\241\242\251\236).\\n" ..
+        (e[1] == "infern" and "{FFCC00}\196\235\255 \253\242\238\227\238 \204\207: ID \226\229\228\243\249\229\227\238, \231\224\242\229\236 \239\240\232\231. \207\240\232\236\229\240: 55 5\234\234\\n" or "{A9A9A9}\207\240\232\236\229\240: 5\234\234"),
+        "\206\225\250\255\226\232\242\252", "\205\224\231\224\228", 1)
 end
 
 uiHandlers[D_EVPRIZE] = function(button, _, input)
@@ -1086,15 +1086,15 @@ uiHandlers[D_EVPRIZE] = function(button, _, input)
 end
 
 local FRACTIONS = {
-    { "rus", "�籀簽簽礙�藩 穫�繫癡藩", 14, "mafia" }, { "jap", "�簿簾穩簽礙�藩 穫�繫癡藩", 6, "mafia" }, { "ita", "�簷�禱羹藩穩簽礙�藩 穫�繫癡藩", 5, "mafia" },
-    { "fun", "�簾繭簾簸簾穩穩簾疇 獺臘簸簾", 23, "mafia" }, { "out", "Outlaws MC", 28, "mafia" },
+    { "rus", "\208\243\241\241\234\224\255 \236\224\244\232\255", 14, "mafia" }, { "jap", "\223\239\238\237\241\234\224\255 \236\224\244\232\255", 6, "mafia" }, { "ita", "\200\242\224\235\252\255\237\241\234\224\255 \236\224\244\232\255", 5, "mafia" },
+    { "fun", "\207\238\245\238\240\238\237\237\238\229 \225\254\240\238", 23, "mafia" }, { "out", "Outlaws MC", 28, "mafia" },
     { "rif", "Rifa Gang", 18, "gang" }, { "bal", "Ballas Gang", 12, "gang" }, { "azt", "Aztec Gang", 17, "gang" },
     { "gro", "Grove Street", 15, "gang" }, { "vag", "LS Vagos", 13, "gang" },
-    { "arm", "�簸穫癡藩 ��", 3, "gov" }, { "hos", "�簾禱羹穩癡繹� ��", 4, "gov" }, { "mer", "�羸簸癡藩", 7, "gov" },
-    { "rad", "��瓣癡簾繹疇穩簷簸", 16, "gov" }, { "swt", "S.W.A.T", 25, "gov" }, { "gov", "�簸�璽癡簷疇禱羹簽簷璽簾", 26, "gov" },
-    { "lsp", "LSPD", 1, "gov" }, { "fbi", "FBI", 2, "gov" }, { "rcp", "RCPD", 27, "gov" }, { "sud", "�疇簸繭簾璽穩羶矇 簽籀瓣", 29, "gov" },
+    { "arm", "\192\240\236\232\255 \203\209", 3, "gov" }, { "hos", "\193\238\235\252\237\232\246\224 \203\209", 4, "gov" }, { "mer", "\204\253\240\232\255", 7, "gov" },
+    { "rad", "\208\224\228\232\238\246\229\237\242\240", 16, "gov" }, { "swt", "S.W.A.T", 25, "gov" }, { "gov", "\207\240\224\226\232\242\229\235\252\241\242\226\238", 26, "gov" },
+    { "lsp", "LSPD", 1, "gov" }, { "fbi", "FBI", 2, "gov" }, { "rcp", "RCPD", 27, "gov" }, { "sud", "\194\229\240\245\238\226\237\251\233 \241\243\228", 29, "gov" },
 }
-local RULES_BY_KIND = { mafia = "簿簸�璽癡禱 獺癡癟璽�簸簾璽", gang = "簿簸�璽癡禱 礙�簿簷簾璽", gov = "簾獺羅癡繭 簿簸�璽癡禱 禱癡瓣疇簸簾璽" }
+local RULES_BY_KIND = { mafia = "\239\240\224\226\232\235 \225\232\231\226\224\240\238\226", gang = "\239\240\224\226\232\235 \234\224\239\242\238\226", gov = "\238\225\249\232\245 \239\240\224\226\232\235 \235\232\228\229\240\238\226" }
 
 local function fractionByKey(key)
     key = lower1251(key or "")
@@ -1103,16 +1103,16 @@ end
 
 local function recruit(f)
     sendSeq({
-        "/o [��獺簾簸] �穩癡穫�穩癡疇! �簷礙簸羶簷 穩�獺簾簸 璽 竄" .. f[2] .. "罈.",
-        "/o [��獺簾簸] �簾瓣�矇簷疇 癟�藩璽礙籀 繩疇簸疇癟 /rep +.",
+        "/o [\205\224\225\238\240] \194\237\232\236\224\237\232\229! \206\242\234\240\251\242 \237\224\225\238\240 \226 \171" .. f[2] .. "\187.",
+        "/o [\205\224\225\238\240] \207\238\228\224\233\242\229 \231\224\255\226\234\243 \247\229\240\229\231 /rep +.",
     }, 2500)
 end
 
 local function tryoutAad(f)
     sendSeq({
-        "/aad [�簷獺簾簸] �穩癡穫�穩癡疇! �簸簾繭簾瓣癡簷 簾簷獺簾簸 穩� 簿簾簽簷 禱癡瓣疇簸�: " .. f[2] .. ".",
-        "/aad [�簷獺簾簸] �簸疇獺簾璽�穩癡藩: 璽簾癟簸�簽簷 13+, 簽璽藩癟羹 ��, 癟穩�穩癡疇 " .. RULES_BY_KIND[f[4]] .. ".",
-        "/aad [�簷獺簾簸] �瓣癡簷疇 簾簷礙簸羶簷癡藩 簷疇禱疇簿簾簸簷�.",
+        "/aad [\206\242\225\238\240] \194\237\232\236\224\237\232\229! \207\240\238\245\238\228\232\242 \238\242\225\238\240 \237\224 \239\238\241\242 \235\232\228\229\240\224: " .. f[2] .. ".",
+        "/aad [\206\242\225\238\240] \210\240\229\225\238\226\224\237\232\255: \226\238\231\240\224\241\242 13+, \241\226\255\231\252 \194\202, \231\237\224\237\232\229 " .. RULES_BY_KIND[f[4]] .. ".",
+        "/aad [\206\242\225\238\240] \198\228\232\242\229 \238\242\234\240\251\242\232\255 \242\229\235\229\239\238\240\242\224.",
     }, SEND_GAP, function()
         if cfg.automp then armAutoMp() else sampSetChatInputText("/mp ") sampSetChatInputEnabled(true) end
     end)
@@ -1120,9 +1120,9 @@ end
 
 local function tryoutO(f)
     sendSeq({
-        "/o [�簷獺簾簸] �瓣繡簷 簾簷獺簾簸 穩� 簿簾簽簷 禱癡瓣疇簸�: " .. f[2] .. ".",
-        "/o [�簷獺簾簸] �籀疆穩簾: 13+, 簽璽藩癟羹 ��, 癟穩�穩癡疇 " .. RULES_BY_KIND[f[4]] .. ".",
-        "/o [�簷獺簾簸] �疇禱�臘羅癡疇 - 簿癡繪癡簷疇 /gomp.",
+        "/o [\206\242\225\238\240] \200\228\184\242 \238\242\225\238\240 \237\224 \239\238\241\242 \235\232\228\229\240\224: " .. f[2] .. ".",
+        "/o [\206\242\225\238\240] \205\243\230\237\238: 13+, \241\226\255\231\252 \194\202, \231\237\224\237\232\229 " .. RULES_BY_KIND[f[4]] .. ".",
+        "/o [\206\242\225\238\240] \198\229\235\224\254\249\232\229 - \239\232\248\232\242\229 /gomp.",
     }, 2500, function()
         if cfg.automp then armAutoMp() else sampSetChatInputText("/mp ") sampSetChatInputEnabled(true) end
     end)
@@ -1133,7 +1133,7 @@ local function tempLeader(f) safeSend("/templeader " .. f[3]) end
 local function uiFractions()
     local t = {}
     for i, f in ipairs(FRACTIONS) do t[i] = string.format("{FFFFFF}%s {A9A9A9}(%s)", f[2], f[1]) end
-    uiShow(D_FR, "FH | �簸�礙繹癡癡", table.concat(t, "\n"), "�羶獺簸�簷羹", "��礙簸羶簷羹", 2)
+    uiShow(D_FR, "FH | \212\240\224\234\246\232\232", table.concat(t, "\n"), "\194\251\225\240\224\242\252", "\199\224\234\240\251\242\252", 2)
 end
 
 uiHandlers[D_FR] = function(button, list)
@@ -1142,8 +1142,8 @@ uiHandlers[D_FR] = function(button, list)
     if not f then return uiFractions() end
     ui.fr = list + 1
     uiShow(D_FRACT, f[2],
-        "��獺簾簸 (璽 簾獺羅癡矇 繩�簷 /o)\n�簷獺簾簸 穩� 禱癡瓣疇簸� (/aad)\n�簷獺簾簸 穩� 禱癡瓣疇簸� (簾獺羅癡矇 繩�簷 /o)\n�癟藩簷羹 璽簸疇穫疇穩穩籀臘 禱癡瓣疇簸礙籀 簽疇獺疇\n��癟�瓣",
-        "�羶獺簸�簷羹", "��礙簸羶簷羹", 2)
+        "\205\224\225\238\240 (\226 \238\225\249\232\233 \247\224\242 /o)\\n\206\242\225\238\240 \237\224 \235\232\228\229\240\224 (/aad)\\n\206\242\225\238\240 \237\224 \235\232\228\229\240\224 (\238\225\249\232\233 \247\224\242 /o)\\n\194\231\255\242\252 \226\240\229\236\229\237\237\243\254 \235\232\228\229\240\234\243 \241\229\225\229\\n\205\224\231\224\228",
+        "\194\251\225\240\224\242\252", "\199\224\234\240\251\242\252", 2)
 end
 
 uiHandlers[D_FRACT] = function(button, list)
@@ -1179,7 +1179,7 @@ local function saveNotes()
         end
         f:close()
     end)
-    if not ok then fmsg("�疇 籀瓣�禱簾簽羹 簽簾繭簸�穩癡簷羹 癟�穫疇簷礙癡 璽 繫�矇禱!") end
+    if not ok then fmsg("\205\229 \243\228\224\235\238\241\252 \241\238\245\240\224\237\232\242\252 \231\224\236\229\242\234\232 \226 \244\224\233\235!") end
 end
 
 local function loadNotes()
@@ -1208,10 +1208,10 @@ end
 
 local function noteAdd(title, text)
     title = trim(title:gsub("[%[%]]", ""))
-    if title == "" or #title > 40 then return false, "��癟璽�穩癡疇: 瓣簾 40 簽癡穫璽簾禱簾璽." end
+    if title == "" or #title > 40 then return false, "\205\224\231\226\224\237\232\229: \228\238 40 \241\232\236\226\238\235\238\226." end
     local n = findNote(title)
     if not n then
-        if #notes >= NOTE_MAX then return false, "�癡穫癡簷 癟�穫疇簷簾礙: " .. NOTE_MAX end
+        if #notes >= NOTE_MAX then return false, "\203\232\236\232\242 \231\224\236\229\242\238\234: " .. NOTE_MAX end
         n = { title = title, lines = {} }
         notes[#notes + 1] = n
     end
@@ -1222,36 +1222,36 @@ local function noteAdd(title, text)
     end
     if added == 0 then
         if #n.lines == 0 then table.remove(notes) end
-        return false, "�籀簽簷簾矇 簷疇礙簽簷, 穩癡繩疇瓊簾 穩疇 瓣簾獺�璽禱疇穩簾."
+        return false, "\207\243\241\242\238\233 \242\229\234\241\242, \237\232\247\229\227\238 \237\229 \228\238\225\224\226\235\229\237\238."
     end
     saveNotes()
-    return true, string.format("��穫疇簷礙� 竄%s罈: 瓣簾獺�璽禱疇穩簾 簽簷簸簾礙 %d (璽簽疇瓊簾 %d).", n.title, added, #n.lines)
+    return true, string.format("\199\224\236\229\242\234\224 \171%s\187: \228\238\225\224\226\235\229\237\238 \241\242\240\238\234 %d (\226\241\229\227\238 %d).", n.title, added, #n.lines)
 end
 
 local function uiNotes()
-    local t = { "{33CC33}[+] �簾璽�藩 癟�穫疇簷礙�" }
-    for _, n in ipairs(notes) do t[#t + 1] = string.format("{FFFFFF}%s {A9A9A9}- 簽簷簸簾礙: %d", n.title, #n.lines) end
-    uiShow(D_NOTES, "FH | �簿�簸瓊�禱礙癡", table.concat(t, "\n"), "�簷礙簸羶簷羹", "��礙簸羶簷羹", 2)
+    local t = { "{33CC33}[+] \205\238\226\224\255 \231\224\236\229\242\234\224" }
+    for _, n in ipairs(notes) do t[#t + 1] = string.format("{FFFFFF}%s {A9A9A9}- \241\242\240\238\234: %d", n.title, #n.lines) end
+    uiShow(D_NOTES, "FH | \216\239\224\240\227\224\235\234\232", table.concat(t, "\n"), "\206\242\234\240\251\242\252", "\199\224\234\240\251\242\252", 2)
 end
 
 uiHandlers[D_NOTES] = function(button, list)
     if button == 0 then return end
     if list == 0 then
-        uiShow(D_NOTEADD, "�簾璽�藩 癟�穫疇簷礙�",
-            "�簾簸穫�簷: 穩�癟璽�穩癡疇 | 簷疇礙簽簷\n�疇簽礙簾禱羹礙簾 簽簷簸簾礙 簸�癟瓣疇禱藩矇簷疇 {FFFF00};;\n{A9A9A9}�簸癡穫疇簸: �簾簸穫羶 | �籀瓣穩癡 - 1 繩�簽 ;; �羶繭簾瓣穩羶疇 - 1.5 繩�簽�",
-            "�簾繭簸�穩癡簷羹", "��癟�瓣", 1)
+        uiShow(D_NOTEADD, "\205\238\226\224\255 \231\224\236\229\242\234\224",
+            "\212\238\240\236\224\242: \237\224\231\226\224\237\232\229 | \242\229\234\241\242\\n\205\229\241\234\238\235\252\234\238 \241\242\240\238\234 \240\224\231\228\229\235\255\233\242\229 {FFFF00};;\\n{A9A9A9}\207\240\232\236\229\240: \205\238\240\236\251 | \193\243\228\237\232 - 1 \247\224\241 ;; \194\251\245\238\228\237\251\229 - 1.5 \247\224\241\224",
+            "\209\238\245\240\224\237\232\242\252", "\205\224\231\224\228", 1)
     else
         local n = notes[list]
         if not n then return uiNotes() end
         ui.note = list
-        uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "��癟�瓣", "�瓣�禱癡簷羹", 0)
+        uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "\205\224\231\224\228", "\211\228\224\235\232\242\252", 0)
     end
 end
 
 uiHandlers[D_NOTEADD] = function(button, _, input)
     if button == 0 then return uiNotes() end
     local title, text = input:match("^(.-)%s*|%s*(.+)$")
-    if not title then fmsg("�簾簸穫�簷: 穩�癟璽�穩癡疇 | 簷疇礙簽簷") return uiNotes() end
+    if not title then fmsg("\212\238\240\236\224\242: \237\224\231\226\224\237\232\229 | \242\229\234\241\242") return uiNotes() end
     local _, msg = noteAdd(title, text)
     fmsg(msg)
     uiNotes()
@@ -1259,7 +1259,7 @@ end
 
 uiHandlers[D_NOTE] = function(button)
     if button == 0 and ui.note and notes[ui.note] then
-        fmsg("��穫疇簷礙� 竄" .. notes[ui.note].title .. "罈 籀瓣�禱疇穩�.")
+        fmsg("\199\224\236\229\242\234\224 \171" .. notes[ui.note].title .. "\187 \243\228\224\235\229\237\224.")
         table.remove(notes, ui.note)
         saveNotes()
     end
@@ -1283,28 +1283,28 @@ local function regAlias(reg, a)
         if mode == "optargs" then safeSend(p == "" and ("/" .. full) or ("/" .. full .. " " .. p)) return end
         if mode == "idin" or mode == "idopt" then
             local id = p:match("^(%d+)") or watchedId
-            if not id then fmsg("�礙�疆癡簷疇 ID: /" .. short .. " ID") return end
+            if not id then fmsg("\211\234\224\230\232\242\229 ID: /" .. short .. " ID") return end
             if mode == "idin" then
                 sampSetChatInputText(string.format("/%s %s ", full, id)) sampSetChatInputEnabled(true)
             else safeSend(string.format("/%s %s", full, id)) end
             return
         end
-        if p == "" then fmsg("�礙�疆癡簷疇 簿�簸�穫疇簷簸羶: /" .. short .. " ...") return end
+        if p == "" then fmsg("\211\234\224\230\232\242\229 \239\224\240\224\236\229\242\240\251: /" .. short .. " ...") return end
         safeSend("/" .. full .. " " .. p)
     end)
 end
 
 local function cmdAr(id)
-    if not id then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /ar ID") return end
+    if not id then fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /ar ID") return end
     local text
     local name = "ID " .. id
     for _, r in ipairs(reports) do
         if r.id == id then text = r.text name = r.name .. "[" .. id .. "]" break end
     end
     sendSeq({
-        string.format("/pm %s �瓣簸�璽簽簷璽籀矇簷疇, 璽�繪� 疆�禱簾獺� 簿簸癡穩藩簷�, 簿疇簸疇瓣�臘 疇繡 �瓣穫癡穩癡簽簷簸�繹癡癡.", id),
-        "/a �簾禱禱疇瓊癡, 簾簷璽疇繩�疇穫 穩� 簸疇簿簾簸簷!",
-        string.format("/a %s | ��禱簾獺�: %s", name, text or "簷疇礙簽簷 穩疇 穩�矇瓣疇穩, 簽穫簾簷簸癡簷疇 /report"),
+        string.format("/pm %s \199\228\240\224\226\241\242\226\243\233\242\229, \226\224\248\224 \230\224\235\238\225\224 \239\240\232\237\255\242\224, \239\229\240\229\228\224\254 \229\184 \224\228\236\232\237\232\241\242\240\224\246\232\232.", id),
+        "/a \202\238\235\235\229\227\232, \238\242\226\229\247\224\229\236 \237\224 \240\229\239\238\240\242!",
+        string.format("/a %s | \198\224\235\238\225\224: %s", name, text or "\242\229\234\241\242 \237\229 \237\224\233\228\229\237, \241\236\238\242\240\232\242\229 /report"),
     }, SEND_GAP)
 end
 
@@ -1312,27 +1312,27 @@ local D_RULES = 4150
 
 local D_CHK, D_CHKRES = 4151, 4152
 local ROLES = {
-    { "io", "��", "�.�. �簽穩簾璽�簷疇禱藩" }, { "zo", "��", "��穫疇簽簷癡簷疇禱羹 �簽穩簾璽�簷疇禱藩" }, { "po", "��", "�簾穫簾羅穩癡礙 �簽穩簾璽�簷疇禱藩" },
-    { "ks", "��", "�籀簸�簷簾簸 簽疇簸璽疇簸�" }, { "zks", "���", "��穫疇簽簷癡簷疇禱羹 �籀簸�簷簾簸� 簽疇簸璽疇簸�" },
-    { "ga", "��", "�禱�璽穩羶矇 �瓣穫癡穩癡簽簷簸�簷簾簸" }, { "zga", "���", "��穫疇簽簷癡簷疇禱羹 �禱�璽穩簾瓊簾 �瓣穫癡穩癡簽簷簸�簷簾簸�" },
-    { "gsg", "�� 瓊簾簽簽", "�禱�璽穩羶矇 簽禱疇瓣藩羅癡矇 癟� 瓊簾簽簽. 簽簷簸籀礙簷籀簸�穫癡" }, { "gsgh", "�� 瓊疇簷簷簾", "�禱�璽穩羶矇 簽禱疇瓣藩羅癡矇 癟� 瓊疇簷簷簾" },
-    { "gsm", "�� 穫�繫癡癡", "�禱�璽穩羶矇 簽禱疇瓣藩羅癡矇 癟� 穫�繫癡藩穫癡" },
-    { "zgsg", "��� 瓊簾簽簽", "��穫疇簽簷癡簷疇禱羹 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 瓊簾簽簽. 簽簷簸籀礙簷籀簸�穫癡" },
-    { "zgsgh", "��� 瓊疇簷簷簾", "��穫疇簽簷癡簷疇禱羹 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 瓊疇簷簷簾" },
-    { "zgsm", "��� 穫�繫癡癡", "��穫疇簽簷癡簷疇禱羹 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 穫�繫癡藩穫癡" },
-    { "pgsg", "��� 瓊簾簽簽", "�簾穫簾羅穩癡礙 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 瓊簾簽簽. 簽簷簸籀礙簷籀簸�穫癡" },
-    { "pgsgh", "��� 瓊疇簷簷簾", "�簾穫簾羅穩癡礙 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 瓊疇簷簷簾" },
-    { "pgsm", "��� 穫�繫癡癡", "�簾穫簾羅穩癡礙 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 穫�繫癡藩穫癡" },
+    { "io", "\200\206", "\200.\206. \206\241\237\238\226\224\242\229\235\255" }, { "zo", "\199\206", "\199\224\236\229\241\242\232\242\229\235\252 \206\241\237\238\226\224\242\229\235\255" }, { "po", "\207\206", "\207\238\236\238\249\237\232\234 \206\241\237\238\226\224\242\229\235\255" },
+    { "ks", "\202\209", "\202\243\240\224\242\238\240 \241\229\240\226\229\240\224" }, { "zks", "\199\202\209", "\199\224\236\229\241\242\232\242\229\235\252 \202\243\240\224\242\238\240\224 \241\229\240\226\229\240\224" },
+    { "ga", "\195\192", "\195\235\224\226\237\251\233 \224\228\236\232\237\232\241\242\240\224\242\238\240" }, { "zga", "\199\195\192", "\199\224\236\229\241\242\232\242\229\235\252 \195\235\224\226\237\238\227\238 \224\228\236\232\237\232\241\242\240\224\242\238\240\224" },
+    { "gsg", "\195\209 \227\238\241\241", "\195\235\224\226\237\251\233 \241\235\229\228\255\249\232\233 \231\224 \227\238\241\241. \241\242\240\243\234\242\243\240\224\236\232" }, { "gsgh", "\195\209 \227\229\242\242\238", "\195\235\224\226\237\251\233 \241\235\229\228\255\249\232\233 \231\224 \227\229\242\242\238" },
+    { "gsm", "\195\209 \236\224\244\232\232", "\195\235\224\226\237\251\233 \241\235\229\228\255\249\232\233 \231\224 \236\224\244\232\255\236\232" },
+    { "zgsg", "\199\195\209 \227\238\241\241", "\199\224\236\229\241\242\232\242\229\235\252 \195\235\224\226\237\238\227\238 \241\235\229\228\255\249\229\227\238 \231\224 \227\238\241\241. \241\242\240\243\234\242\243\240\224\236\232" },
+    { "zgsgh", "\199\195\209 \227\229\242\242\238", "\199\224\236\229\241\242\232\242\229\235\252 \195\235\224\226\237\238\227\238 \241\235\229\228\255\249\229\227\238 \231\224 \227\229\242\242\238" },
+    { "zgsm", "\199\195\209 \236\224\244\232\232", "\199\224\236\229\241\242\232\242\229\235\252 \195\235\224\226\237\238\227\238 \241\235\229\228\255\249\229\227\238 \231\224 \236\224\244\232\255\236\232" },
+    { "pgsg", "\207\195\209 \227\238\241\241", "\207\238\236\238\249\237\232\234 \195\235\224\226\237\238\227\238 \241\235\229\228\255\249\229\227\238 \231\224 \227\238\241\241. \241\242\240\243\234\242\243\240\224\236\232" },
+    { "pgsgh", "\207\195\209 \227\229\242\242\238", "\207\238\236\238\249\237\232\234 \195\235\224\226\237\238\227\238 \241\235\229\228\255\249\229\227\238 \231\224 \227\229\242\242\238" },
+    { "pgsm", "\207\195\209 \236\224\244\232\232", "\207\238\236\238\249\237\232\234 \195\235\224\226\237\238\227\238 \241\235\229\228\255\249\229\227\238 \231\224 \236\224\244\232\255\236\232" },
 }
 
 local CHK_PRESETS = {
-    { "�籀礙簾璽簾瓣簽簷璽簾", { "io", "zo", "po", "ks", "zks" } },
-    { "�禱疇瓣藩羅癡疇", { "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
-    { "�� 癡 ���", { "ga", "zga" } },
-    { "�禱�璽穩羶疇 簽禱疇瓣藩羅癡疇", { "gsg", "gsgh", "gsm" } },
-    { "���", { "zgsg", "zgsgh", "zgsm" } },
-    { "���", { "pgsg", "pgsgh", "pgsm" } },
-    { "�簽疇", { "io", "zo", "po", "ks", "zks", "ga", "zga", "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
+    { "\208\243\234\238\226\238\228\241\242\226\238", { "io", "zo", "po", "ks", "zks" } },
+    { "\209\235\229\228\255\249\232\229", { "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
+    { "\195\192 \232 \199\195\192", { "ga", "zga" } },
+    { "\195\235\224\226\237\251\229 \241\235\229\228\255\249\232\229", { "gsg", "gsgh", "gsm" } },
+    { "\199\195\209", { "zgsg", "zgsgh", "zgsm" } },
+    { "\207\195\209", { "pgsg", "pgsgh", "pgsm" } },
+    { "\194\241\229", { "io", "zo", "po", "ks", "zks", "ga", "zga", "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
 }
 
 local CHK = { active = false, list = {}, seen = {}, word = "1", t0 = 0, total = 0, secs = 0, thread = nil, token = 0 }
@@ -1349,19 +1349,19 @@ local function chkLines(sel, word, secs)
     word = trim(word or "")
     if word == "" then word = "1" end
     secs = tonumber(secs) or 0
-    local answer = (word == "1") and "繹癡繫簸籀 1" or ("簽禱簾璽簾 竄" .. word .. "罈")
-    local tail = secs > 0 and (" �簸疇穫藩: " .. math.floor(secs) .. " 簽疇礙.") or ""
-    local lines = { "/a �簸簾璽疇簸礙� �礙簷癡璽穩簾簽簷癡 �瓣穫癡穩癡簽簷簸�繹癡癡!" }
+    local answer = (word == "1") and "\246\232\244\240\243 1" or ("\241\235\238\226\238 \171" .. word .. "\187")
+    local tail = secs > 0 and (" \194\240\229\236\255: " .. math.floor(secs) .. " \241\229\234.") or ""
+    local lines = { "/a \207\240\238\226\229\240\234\224 \224\234\242\232\226\237\238\241\242\232 \224\228\236\232\237\232\241\242\240\224\246\232\232!" }
     if sel and #sel > 0 then
 
         local function clen(x)
-            if #"藩" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
+            if #"\255" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
             return #x
         end
         local cur, first = {}, true
         local function flush(last)
             if #cur == 0 then return end
-            lines[#lines + 1] = "/a " .. (first and "�簷癟羶璽�臘簷簽藩: " or "") .. table.concat(cur, ", ") .. (last and "." or ",")
+            lines[#lines + 1] = "/a " .. (first and "\206\242\231\251\226\224\254\242\241\255: " or "") .. table.concat(cur, ", ") .. (last and "." or ",")
             first, cur = false, {}
         end
         local used = 0
@@ -1371,37 +1371,37 @@ local function chkLines(sel, word, secs)
             cur[#cur + 1] = name
         end
         flush(true)
-        lines[#lines + 1] = "/a �簾簽簷�璽羹簷疇 簽璽簾矇 簷疇瓊 癡 穩�簿癡繪癡簷疇 璽 /a " .. answer .. "." .. tail
+        lines[#lines + 1] = "/a \207\238\241\242\224\226\252\242\229 \241\226\238\233 \242\229\227 \232 \237\224\239\232\248\232\242\229 \226 /a " .. answer .. "." .. tail
     else
-        lines[#lines + 1] = "/a �禱�璽穩羶疇 癡 癟�穫疇簽簷癡簷疇禱癡 瓊禱�璽穩羶繭 簽禱疇瓣藩羅癡繭 - 簿簾簽簷�璽羹簷疇 簽璽簾矇 簷疇瓊."
-        lines[#lines + 1] = "/a �簾瓣簷璽疇簸瓣癡簷疇 簿簸癡簽籀簷簽簷璽癡疇: 穩�簿癡繪癡簷疇 璽 /a " .. answer .. "." .. tail
+        lines[#lines + 1] = "/a \195\235\224\226\237\251\229 \232 \231\224\236\229\241\242\232\242\229\235\232 \227\235\224\226\237\251\245 \241\235\229\228\255\249\232\245 - \239\238\241\242\224\226\252\242\229 \241\226\238\233 \242\229\227."
+        lines[#lines + 1] = "/a \207\238\228\242\226\229\240\228\232\242\229 \239\240\232\241\243\242\241\242\226\232\229: \237\224\239\232\248\232\242\229 \226 /a " .. answer .. "." .. tail
     end
     return lines, word, secs
 end
 
 local function chkResultText()
-    local t = { string.format("{FFFFFF}�簷穫疇簷癡禱癡簽羹: {33CC33}%d", #CHK.list) }
-    t[#t + 1] = "{A9A9A9}�簷璽疇簷: " .. CHK.word .. (CHK.active and "   (簿簸簾璽疇簸礙� 癡瓣繡簷)" or "   (簿簸簾璽疇簸礙� 癟�礙簾穩繩疇穩�)")
+    local t = { string.format("{FFFFFF}\206\242\236\229\242\232\235\232\241\252: {33CC33}%d", #CHK.list) }
+    t[#t + 1] = "{A9A9A9}\206\242\226\229\242: " .. CHK.word .. (CHK.active and "   (\239\240\238\226\229\240\234\224 \232\228\184\242)" or "   (\239\240\238\226\229\240\234\224 \231\224\234\238\237\247\229\237\224)")
     t[#t + 1] = ""
-    if #CHK.list == 0 then t[#t + 1] = "{A9A9A9}�簾礙� 穩癡礙簷簾 穩疇 簾簷璽疇簷癡禱." end
+    if #CHK.list == 0 then t[#t + 1] = "{A9A9A9}\207\238\234\224 \237\232\234\242\238 \237\229 \238\242\226\229\242\232\235." end
     for i, e in ipairs(CHK.list) do
-        t[#t + 1] = string.format("{FFFFFF}%d. %s{A9A9A9}%s  - 繩疇簸疇癟 %d 簽疇礙.", i, e.name, e.id and ("[" .. e.id .. "]") or "", e.sec)
+        t[#t + 1] = string.format("{FFFFFF}%d. %s{A9A9A9}%s  - \247\229\240\229\231 %d \241\229\234.", i, e.name, e.id and ("[" .. e.id .. "]") or "", e.sec)
     end
     return table.concat(t, "\n")
 end
 
 local function chkShow()
-    uiShow(D_CHKRES, "FH | �簷簾瓊 簿簸簾璽疇簸礙癡 �礙簷癡璽穩簾簽簷癡", chkResultText(), "��礙簸羶簷羹", "", 0)
+    uiShow(D_CHKRES, "FH | \200\242\238\227 \239\240\238\226\229\240\234\232 \224\234\242\232\226\237\238\241\242\232", chkResultText(), "\199\224\234\240\251\242\252", "", 0)
 end
 uiHandlers[D_CHKRES] = function() end
 
 local function chkEnd(announce)
-    if not CHK.active then fmsg("�簸簾璽疇簸礙� 穩疇 癟�簿籀羅疇穩�.") return end
+    if not CHK.active then fmsg("\207\240\238\226\229\240\234\224 \237\229 \231\224\239\243\249\229\237\224.") return end
     CHK.active = false
     CHK.token = CHK.token + 1
     if CHK.thread then pcall(function() CHK.thread:terminate() end) CHK.thread = nil end
-    fmsg(string.format("�簸簾璽疇簸礙� 癟�礙簾穩繩疇穩�. �簷穫疇簷癡禱癡簽羹: %d (簽簿癡簽簾礙: /chkres).", #CHK.list))
-    if announce then safeSend(string.format("/a �簸簾璽疇簸礙� �礙簷癡璽穩簾簽簷癡 癟�璽疇簸繪疇穩�. �簷穫疇簷癡禱癡簽羹: %d.", #CHK.list)) end
+    fmsg(string.format("\207\240\238\226\229\240\234\224 \231\224\234\238\237\247\229\237\224. \206\242\236\229\242\232\235\232\241\252: %d (\241\239\232\241\238\234: /chkres).", #CHK.list))
+    if announce then safeSend(string.format("/a \207\240\238\226\229\240\234\224 \224\234\242\232\226\237\238\241\242\232 \231\224\226\229\240\248\229\237\224. \206\242\236\229\242\232\235\232\241\252: %d.", #CHK.list)) end
 end
 
 local function chkCollect(text)
@@ -1458,17 +1458,17 @@ local function sayA1Args(p)
     if #bad > 0 then
         local keys = {}
         for _, r in ipairs(ROLES) do keys[#keys + 1] = r[1] end
-        fmsg("�疇 癟穩�臘: " .. table.concat(bad, ", ") .. ". �禱臘繩癡: " .. table.concat(keys, " ") .. " | t=60 w=簽禱簾璽簾")
+        fmsg("\205\229 \231\237\224\254: " .. table.concat(bad, ", ") .. ". \202\235\254\247\232: " .. table.concat(keys, " ") .. " | t=60 w=\241\235\238\226\238")
         return
     end
     sayA1(sel, opts)
 end
 
 local function uiChk()
-    local t = { "{33CC33}�獺羅�藩 簿簸簾璽疇簸礙� (獺疇癟 瓣簾禱疆穩簾簽簷疇矇)" }
-    for _, p in ipairs(CHK_PRESETS) do t[#t + 1] = "{66CCFF}��獺簾簸: {FFFFFF}" .. p[1] end
+    local t = { "{33CC33}\206\225\249\224\255 \239\240\238\226\229\240\234\224 (\225\229\231 \228\238\235\230\237\238\241\242\229\233)" }
+    for _, p in ipairs(CHK_PRESETS) do t[#t + 1] = "{66CCFF}\205\224\225\238\240: {FFFFFF}" .. p[1] end
     for _, r in ipairs(ROLES) do t[#t + 1] = "{FFFFFF}" .. r[2] end
-    uiShow(D_CHK, "FH | �簸簾璽疇簸礙� �礙簷癡璽穩簾簽簷癡", table.concat(t, "\n"), "�簸簾璽疇簸癡簷羹", "��礙簸羶簷羹", 2)
+    uiShow(D_CHK, "FH | \207\240\238\226\229\240\234\224 \224\234\242\232\226\237\238\241\242\232", table.concat(t, "\n"), "\207\240\238\226\229\240\232\242\252", "\199\224\234\240\251\242\252", 2)
 end
 
 uiHandlers[D_CHK] = function(button, list)
@@ -1482,116 +1482,116 @@ end
 
 local function sayRules()
     sendSeq({
-        "�簾簸穫� 簾穩禱�矇穩� 禱癡瓣疇簸�: 璽 獺籀瓣穩癡 1 繩�簽, 璽 璽羶繭簾瓣穩羶疇 1 繩�簽 30 穫癡穩籀簷.",
-        "�疇 簾簷羶瓊簸�禱癡 穩簾簸穫籀 - 簿簾禱籀繩�疇簷疇 璽羶瓊簾璽簾簸.",
-        "3/3 璽羶瓊簾璽簾簸簾璽 - 簽穩藩簷癡疇 簽 簿簾簽簷� 禱癡瓣疇簸� 癡 ���.",
-        "��簽 簿癡礙 璽 獺籀瓣穩癡: 簽 17:00 瓣簾 20:00.",
-        "��簽 簿癡礙 璽 璽羶繭簾瓣穩羶疇: 簽 16:00 瓣簾 19:00.",
-        "�簷簽籀簷簽簷璽癡疇 璽 繩�簽 簿癡礙 簷簾疆疇 礙�簸�疇簷簽藩 璽羶瓊簾璽簾簸簾穫.",
-        "�簾簿簸簾簽羶 - 礙 簽禱疇瓣藩羅癡穫 璽�繪疇矇 簽簷簸籀礙簷籀簸羶.",
+        "\205\238\240\236\224 \238\237\235\224\233\237\224 \235\232\228\229\240\224: \226 \225\243\228\237\232 1 \247\224\241, \226 \226\251\245\238\228\237\251\229 1 \247\224\241 30 \236\232\237\243\242.",
+        "\205\229 \238\242\251\227\240\224\235\232 \237\238\240\236\243 - \239\238\235\243\247\224\229\242\229 \226\251\227\238\226\238\240.",
+        "3/3 \226\251\227\238\226\238\240\238\226 - \241\237\255\242\232\229 \241 \239\238\241\242\224 \235\232\228\229\240\224 \232 \215\209\203.",
+        "\215\224\241 \239\232\234 \226 \225\243\228\237\232: \241 17:00 \228\238 20:00.",
+        "\215\224\241 \239\232\234 \226 \226\251\245\238\228\237\251\229: \241 16:00 \228\238 19:00.",
+        "\206\242\241\243\242\241\242\226\232\229 \226 \247\224\241 \239\232\234 \242\238\230\229 \234\224\240\224\229\242\241\255 \226\251\227\238\226\238\240\238\236.",
+        "\194\238\239\240\238\241\251 - \234 \241\235\229\228\255\249\232\236 \226\224\248\229\233 \241\242\240\243\234\242\243\240\251.",
     }, 3500)
 end
 
 local function sayInfo()
     sendSeq({
-        "/aad [INFO] �璽�疆�疇穫羶疇 癡瓊簸簾礙癡, �瓣穫癡穩癡簽簷簸�繹癡藩 璽簽疇瓊瓣� 穩� 簽璽藩癟癡!",
-        "/aad [INFO] ��繪禱癡 獺�瓊 癡禱癡 穩�簸籀繪疇穩癡疇 - 簿癡繪癡簷疇 璽 /rep.",
-        "/aad [INFO] �簾簸穫籀禱癡簸籀矇簷疇 璽簾簿簸簾簽 癡禱癡 疆�禱簾獺籀 礙簾簸簾簷礙簾 癡 簿簾穩藩簷穩簾.",
-        "/aad [INFO] �� 繫禱籀瓣, 簾繫繫簷簾簿 癡 簾簽礙簾簸獺禱疇穩癡藩 璽 簸疇簿簾簸簷疇 璽羶瓣�繡簷簽藩 穩�礙�癟�穩癡疇.",
-        "/aad [INFO] �簸癡藩簷穩簾矇 癡瓊簸羶!",
+        "/aad [INFO] \211\226\224\230\224\229\236\251\229 \232\227\240\238\234\232, \224\228\236\232\237\232\241\242\240\224\246\232\255 \226\241\229\227\228\224 \237\224 \241\226\255\231\232!",
+        "/aad [INFO] \205\224\248\235\232 \225\224\227 \232\235\232 \237\224\240\243\248\229\237\232\229 - \239\232\248\232\242\229 \226 /rep.",
+        "/aad [INFO] \212\238\240\236\243\235\232\240\243\233\242\229 \226\238\239\240\238\241 \232\235\232 \230\224\235\238\225\243 \234\238\240\238\242\234\238 \232 \239\238\237\255\242\237\238.",
+        "/aad [INFO] \199\224 \244\235\243\228, \238\244\244\242\238\239 \232 \238\241\234\238\240\225\235\229\237\232\255 \226 \240\229\239\238\240\242\229 \226\251\228\224\184\242\241\255 \237\224\234\224\231\224\237\232\229.",
+        "/aad [INFO] \207\240\232\255\242\237\238\233 \232\227\240\251!",
     }, SEND_GAP)
 end
 
 local function sayTimeInfo()
     sendSeq({
-        "/aad [INFO] �瓊簸簾礙癡, 穩�簿簾穫癡穩�疇穫 簾獺 �礙繹癡癡 癟� 簾穩禱�矇穩!",
-        "/aad [INFO] �簷羶瓊簸�矇簷疇 繩�簽 穩� 簽疇簸璽疇簸疇 癡 簿簾禱籀繩癡簷疇 簿簸癡癟.",
-        "/aad [INFO] ��瓊簸�瓣籀 穫簾疆穩簾 簿簾禱籀繩�簷羹 瓣簾 5 簸�癟 璽 瓣疇穩羹.",
-        "/aad [INFO] �簸簾璽疇簸癡簷羹 璽簸疇穫藩 癡 癟�獺簸�簷羹 簿簸癡癟: /rep time",
-        "/aad [INFO] � 籀璽�疆疇穩癡疇穫, �瓣穫癡穩癡簽簷簸�繹癡藩 簿簸簾疇礙簷�.",
+        "/aad [INFO] \200\227\240\238\234\232, \237\224\239\238\236\232\237\224\229\236 \238\225 \224\234\246\232\232 \231\224 \238\237\235\224\233\237!",
+        "/aad [INFO] \206\242\251\227\240\224\233\242\229 \247\224\241 \237\224 \241\229\240\226\229\240\229 \232 \239\238\235\243\247\232\242\229 \239\240\232\231.",
+        "/aad [INFO] \205\224\227\240\224\228\243 \236\238\230\237\238 \239\238\235\243\247\224\242\252 \228\238 5 \240\224\231 \226 \228\229\237\252.",
+        "/aad [INFO] \207\240\238\226\229\240\232\242\252 \226\240\229\236\255 \232 \231\224\225\240\224\242\252 \239\240\232\231: /rep time",
+        "/aad [INFO] \209 \243\226\224\230\229\237\232\229\236, \224\228\236\232\237\232\241\242\240\224\246\232\255 \239\240\238\229\234\242\224.",
     }, SEND_GAP)
 end
 
 local function sayGwIntro(prize)
     prize = trim(prize or "")
     local lines = {
-        "/aad [��癟瓣�繩�] �穩癡穫�穩癡疇, 癡瓊簸簾礙癡! �疇矇繩�簽 簿簸簾矇瓣繡簷 獺羶簽簷簸�藩 簸�癟瓣�繩� 簿簸癡癟簾璽.",
-        "/aad [��癟瓣�繩�] �簸癡瓊簾簷簾璽羹簷疇簽羹 簿癡簽�簷羹 礙簾瓣簾璽簾疇 簽禱簾璽簾 璽 繩�簷!",
+        "/aad [\208\224\231\228\224\247\224] \194\237\232\236\224\237\232\229, \232\227\240\238\234\232! \209\229\233\247\224\241 \239\240\238\233\228\184\242 \225\251\241\242\240\224\255 \240\224\231\228\224\247\224 \239\240\232\231\238\226.",
+        "/aad [\208\224\231\228\224\247\224] \207\240\232\227\238\242\238\226\252\242\229\241\252 \239\232\241\224\242\252 \234\238\228\238\226\238\229 \241\235\238\226\238 \226 \247\224\242!",
     }
-    if prize ~= "" then lines[#lines + 1] = "/aad [��癟瓣�繩�] �簸癡癟: " .. prize .. "." end
+    if prize ~= "" then lines[#lines + 1] = "/aad [\208\224\231\228\224\247\224] \207\240\232\231: " .. prize .. "." end
     sendSeq(lines, SEND_GAP)
 end
 
 local RULES_TEXT = {
     capt = {
-        "FH | �簸�璽癡禱� 礙�簿簷簾璽",
-        "{66CCFF}��癟簸疇繪疇穩簾\n" ..
-        "{FFFFFF}- 簽禱�矇瓣羶, 簿簾禱籀簽禱�矇瓣羶, +C, 簽獺癡璽 簿疇簸疇礙�簷�\n" ..
-        "- 礙簸羶繪癡, 穩� 礙簾簷簾簸羶疇 簿簾簿�瓣�臘簷 璽 2 簿簸羶疆礙� 癡禱癡 簿簾 禱疇簽簷穩癡繹疇\n" ..
-        "- 簽禱癡璽 璽穩疇 礙璽�瓣簸�簷� 簿簾簽禱疇 5 穫癡穩籀簷 礙�簿簷�\n" ..
-        "- 礙�簿簷 礙籀簽礙簾穫 癡禱癡 簾獺簸疇癟簾穫, 穫�繪癡穩羶 瓣禱藩 獺�簸簸癡礙�瓣\n\n" ..
-        "{FF6666}�疇禱羹癟藩 (1/3, 簽簿�璽穩, 瓣疆疇矇禱 癡禱癡 璽�簸穩)\n" ..
-        "{FFFFFF}- 籀獺癡矇簽簷璽簾 癡禱癡 癟�簿簸疇簷 璽繭簾瓣� 璽 礙璽�瓣簸�簷 瓣簾 5 穫癡穩籀簷\n" ..
-        "- 礙簸羶繪癡 璽羶繪疇 2 簿簸羶疆礙簾璽\n" ..
-        "- 癟�繭簾瓣癡簷羹 璽 癡穩簷疇簸羹疇簸 璽 獺簾臘, �� 璽 癡穩簷疇簸羹疇簸疇 獺�穩瓣羶\n" ..
-        "- 簾獺簽簷簸疇禱 簸疇簽簿�璽穩� 簽簾簿疇簸穩癡礙�\n" ..
-        "- 穫�簽礙�, 獺簸簾穩藩, �簿簷疇繩礙癡, 穩�簸礙簾簷癡礙癡 璽 獺簾臘\n" ..
-        "- 繩籀疆簾矇 簽礙癡穩, 疇簽禱癡 礙禱癡簽簷 獺�穩瓣羶 穩疇 簽簾璽簿�瓣�疇簷 簽簾 簽礙癡穩簾穫 繫簸�礙繹癡癡\n\n" ..
-        "{FF6666}�藩疆繡禱羶疇 穩�簸籀繪疇穩癡藩\n" ..
-        "{FFFFFF}- ���, 瓣疆疇簷簿�礙, 瓣簾穫 穩� 礙簾禱繡簽�繭 璽 礙璽�瓣簸�簷疇: 1/3\n" ..
-        "- �穩簷癡繫簸�瓊 (簽籀癡繹癡瓣, 簸疇禱簾瓊, 簿簾瓣簽簷�璽 簿簾瓣 瓊簾簽穩癡礙簾璽): 1/3\n" ..
-        "- 簾簷礙�癟 瓣�簷羹 簾簿簸籀 簽禱疇瓣藩羅癡穫 癡禱癡 簽礙簸羶簷癡疇 繩癡簷簾璽: 璽�簸穩 癡 穫癡穩籀簽 礙璽�瓣簸�簷\n" ..
-        "- 獺�瓊簾臘癟 Double Kill, 簽簷簸疇禱羹獺� 簿簾 礙簾禱繡簽�穫: 2/3\n" ..
-        "- 簿簸簾璽簾礙�繹癡藩 穩� 簽禱癡璽 癡禱癡 �� 籀 簸疇簽簿�璽穩�: 瓣疆疇矇禱 10 穫癡穩籀簷\n\n" ..
-        "{FFCC00}�癡瓣疇簸�穫 獺�穩瓣\n" ..
-        "{FFFFFF}- 璽 礙�簿簷疇 1-3 簸�穩瓊癡 繫簸�礙繹癡癡 癡禱癡 簿簾穫疇繭� 簷簸疇簷羹疇矇 獺�穩瓣羶: 1/3 禱癡瓣疇簸籀\n" ..
-        "- 礙�簿簷 簸疇簽簿羶 禱臘獺簾矇 獺�穩瓣羶: 璽羶瓊簾璽簾簸, 簾簷穫疇穩� 礙�簿簷�, 穫癡穩籀簽 3 礙璽�瓣簸�簷�\n" ..
-        "- 癡瓊穩簾簸 礙�簿簷� 癡禱癡 穩疇簿簸癡疇癟瓣 簽簾簽簷�璽� 穩� 癟�獺癡璽: 1/3 禱癡瓣疇簸籀",
+        "FH | \207\240\224\226\232\235\224 \234\224\239\242\238\226",
+        "{66CCFF}\208\224\231\240\229\248\229\237\238\\n" ..
+        "{FFFFFF}- \241\235\224\233\228\251, \239\238\235\243\241\235\224\233\228\251, +C, \241\225\232\226 \239\229\240\229\234\224\242\224\\n" ..
+        "- \234\240\251\248\232, \237\224 \234\238\242\238\240\251\229 \239\238\239\224\228\224\254\242 \226 2 \239\240\251\230\234\224 \232\235\232 \239\238 \235\229\241\242\237\232\246\229\\n" ..
+        "- \241\235\232\226 \226\237\229 \234\226\224\228\240\224\242\224 \239\238\241\235\229 5 \236\232\237\243\242 \234\224\239\242\224\\n" ..
+        "- \234\224\239\242 \234\243\241\234\238\236 \232\235\232 \238\225\240\229\231\238\236, \236\224\248\232\237\251 \228\235\255 \225\224\240\240\232\234\224\228\\n\\n" ..
+        "{FF6666}\205\229\235\252\231\255 (1/3, \241\239\224\226\237, \228\230\229\233\235 \232\235\232 \226\224\240\237)\\n" ..
+        "{FFFFFF}- \243\225\232\233\241\242\226\238 \232\235\232 \231\224\239\240\229\242 \226\245\238\228\224 \226 \234\226\224\228\240\224\242 \228\238 5 \236\232\237\243\242\\n" ..
+        "- \234\240\251\248\232 \226\251\248\229 2 \239\240\251\230\234\238\226\\n" ..
+        "- \231\224\245\238\228\232\242\252 \226 \232\237\242\229\240\252\229\240 \226 \225\238\254, \209\202 \226 \232\237\242\229\240\252\229\240\229 \225\224\237\228\251\\n" ..
+        "- \238\225\241\242\240\229\235 \240\229\241\239\224\226\237\224 \241\238\239\229\240\237\232\234\224\\n" ..
+        "- \236\224\241\234\224, \225\240\238\237\255, \224\239\242\229\247\234\232, \237\224\240\234\238\242\232\234\232 \226 \225\238\254\\n" ..
+        "- \247\243\230\238\233 \241\234\232\237, \229\241\235\232 \234\235\232\241\242 \225\224\237\228\251 \237\229 \241\238\226\239\224\228\224\229\242 \241\238 \241\234\232\237\238\236 \244\240\224\234\246\232\232\\n\\n" ..
+        "{FF6666}\210\255\230\184\235\251\229 \237\224\240\243\248\229\237\232\255\\n" ..
+        "{FFFFFF}- \196\205\202, \228\230\229\242\239\224\234, \228\238\236 \237\224 \234\238\235\184\241\224\245 \226 \234\226\224\228\240\224\242\229: 1/3\\n" ..
+        "- \224\237\242\232\244\240\224\227 (\241\243\232\246\232\228, \240\229\235\238\227, \239\238\228\241\242\224\226 \239\238\228 \227\238\241\237\232\234\238\226): 1/3\\n" ..
+        "- \238\242\234\224\231 \228\224\242\252 \238\239\240\243 \241\235\229\228\255\249\232\236 \232\235\232 \241\234\240\251\242\232\229 \247\232\242\238\226: \226\224\240\237 \232 \236\232\237\243\241 \234\226\224\228\240\224\242\\n" ..
+        "- \225\224\227\238\254\231 Double Kill, \241\242\240\229\235\252\225\224 \239\238 \234\238\235\184\241\224\236: 2/3\\n" ..
+        "- \239\240\238\226\238\234\224\246\232\255 \237\224 \241\235\232\226 \232\235\232 \209\202 \243 \240\229\241\239\224\226\237\224: \228\230\229\233\235 10 \236\232\237\243\242\\n\\n" ..
+        "{FFCC00}\203\232\228\229\240\224\236 \225\224\237\228\\n" ..
+        "{FFFFFF}- \226 \234\224\239\242\229 1-3 \240\224\237\227\232 \244\240\224\234\246\232\232 \232\235\232 \239\238\236\229\245\224 \242\240\229\242\252\229\233 \225\224\237\228\251: 1/3 \235\232\228\229\240\243\\n" ..
+        "- \234\224\239\242 \240\229\241\239\251 \235\254\225\238\233 \225\224\237\228\251: \226\251\227\238\226\238\240, \238\242\236\229\237\224 \234\224\239\242\224, \236\232\237\243\241 3 \234\226\224\228\240\224\242\224\\n" ..
+        "- \232\227\237\238\240 \234\224\239\242\224 \232\235\232 \237\229\239\240\232\229\231\228 \241\238\241\242\224\226\224 \237\224 \231\224\225\232\226: 1/3 \235\232\228\229\240\243",
     },
     biz = {
-        "FH | �簸�璽癡禱� 獺癡癟璽�簸簾璽",
-        "{66CCFF}�獺羅疇疇\n" ..
-        "{FFFFFF}- 癟�獺癡璽�簷羹 簽簷簸疇禱籀 穫簾瓊籀簷 簷簾禱羹礙簾 禱癡瓣疇簸 癡禱癡 癟�穫疇簽簷癡簷疇禱羹, 癟� 30+ 穫癡穩籀簷 繩疇簸疇癟 ��\n" ..
-        "- 璽簸疇穫藩 簽簷簸疇禱: 簽 12:00 瓣簾 22:00 簿簾 �簾簽礙璽疇, 穫癡穩癡穫籀穫 2 穩� 2\n" ..
-        "- 瓣禱癡簷疇禱羹穩簾簽簷羹 10 穫癡穩籀簷, 穩籀疆穩� 簾簿簸� 簾簷 禱癡瓣疇簸� 癡 癟�穫�, 疇簽禱癡 穩疇簷 簽禱疇瓣藩羅癡繭\n" ..
-        "- 3/3 籀 穫�繫癡癡: 繫簸�礙繹癡藩 簷疇簸藩疇簷 1 獺癡癟穩疇簽\n\n" ..
-        "{FF6666}�疇禱羹癟藩 (1/3)\n" ..
-        "{FFFFFF}- 礙簸羶繪癡 癡 瓊簾簸羶, 簽簷簸疇禱羹獺� 簿簾 穫�繪癡穩疇 簿簸癡 璽繳疇癟瓣疇 璽簸�瓊�\n" ..
-        "- 簷藩穩籀簷羹 璽簸疇穫藩 璽穩疇 礙璽�瓣簸�簷�, 礙�簷�簷羹簽藩 璽 礙璽�瓣簸�簷疇 穩� 穫�繪癡穩疇 瓣簾禱羹繪疇 10 簽疇礙籀穩瓣 (1/3 癡 簽簿�璽穩)\n" ..
-        "- 繩籀疆簾矇 簽礙癡穩, 簿簾穫簾羅羹 簿簾簽簷簾簸簾穩穩癡繭 (穫�繫癡癡 簽簸�癟籀 3/3)\n" ..
-        "- ��� 獺簾禱羹繪疇 30 簽疇礙籀穩瓣, 璽疇簸簷簾禱繡簷 癡禱癡 禱癡繩穩羶矇 簷簸�穩簽簿簾簸簷, 穩疇 璽簿籀簽礙�簷羹 璽簸�瓊� 璽 礙璽�瓣簸�簷\n" ..
-        "- 璽羶繭簾瓣 癡癟 礙璽�瓣簸�簷�, 穫�簽礙�, 獺簸簾穩藩, 簾簸籀疆癡疇 礙簸簾穫疇 Desert Eagle, M4, Shotgun, Rifle\n" ..
-        "- SK, DB, TK, 簽禱癡璽 癡禱癡 簽簷簸疇禱羹獺� 璽穩疇 礙璽�瓣簸�簷�, 癡瓊穩簾簸 簽簷簸疇禱羶 癡 簽禱疇瓣藩羅癡繭\n" ..
-        "- �穩簷癡繫簸�瓊: 簿簸羶疆簾礙 簽 穫簾簽簷� 癡禱癡 瓊簾簸羶, 簽籀癡繹癡瓣\n\n" ..
-        "{FF6666}�藩疆繡禱羶疇 穩�簸籀繪疇穩癡藩\n" ..
-        "{FFFFFF}- 獺�瓊癡, 簽獺癡璽 �穩癡穫�繹癡矇 璽 獺簾臘: 2/3\n" ..
-        "- 簽簷簸疇禱羹獺� 簽 簿�簽簽�疆癡簸簽礙簾瓊簾 簽癡瓣疇穩羹藩: 1/3 癡 瓣疆疇矇禱 10 穫癡穩籀簷\n" ..
-        "- 簽簷簸疇禱� 璽穩疇 12:00-22:00: 簾簽簷�穩簾璽礙� 簽簷簸疇禱羶 癡 璽羶瓊簾璽簾簸 禱癡瓣疇簸籀",
+        "FH | \207\240\224\226\232\235\224 \225\232\231\226\224\240\238\226",
+        "{66CCFF}\206\225\249\229\229\\n" ..
+        "{FFFFFF}- \231\224\225\232\226\224\242\252 \241\242\240\229\235\243 \236\238\227\243\242 \242\238\235\252\234\238 \235\232\228\229\240 \232\235\232 \231\224\236\229\241\242\232\242\229\235\252, \231\224 30+ \236\232\237\243\242 \247\229\240\229\231 \194\202\\n" ..
+        "- \226\240\229\236\255 \241\242\240\229\235: \241 12:00 \228\238 22:00 \239\238 \204\238\241\234\226\229, \236\232\237\232\236\243\236 2 \237\224 2\\n" ..
+        "- \228\235\232\242\229\235\252\237\238\241\242\252 10 \236\232\237\243\242, \237\243\230\237\224 \238\239\240\224 \238\242 \235\232\228\229\240\224 \232 \231\224\236\224, \229\241\235\232 \237\229\242 \241\235\229\228\255\249\232\245\\n" ..
+        "- 3/3 \243 \236\224\244\232\232: \244\240\224\234\246\232\255 \242\229\240\255\229\242 1 \225\232\231\237\229\241\\n\\n" ..
+        "{FF6666}\205\229\235\252\231\255 (1/3)\\n" ..
+        "{FFFFFF}- \234\240\251\248\232 \232 \227\238\240\251, \241\242\240\229\235\252\225\224 \239\238 \236\224\248\232\237\229 \239\240\232 \226\250\229\231\228\229 \226\240\224\227\224\\n" ..
+        "- \242\255\237\243\242\252 \226\240\229\236\255 \226\237\229 \234\226\224\228\240\224\242\224, \234\224\242\224\242\252\241\255 \226 \234\226\224\228\240\224\242\229 \237\224 \236\224\248\232\237\229 \228\238\235\252\248\229 10 \241\229\234\243\237\228 (1/3 \232 \241\239\224\226\237)\\n" ..
+        "- \247\243\230\238\233 \241\234\232\237, \239\238\236\238\249\252 \239\238\241\242\238\240\238\237\237\232\245 (\236\224\244\232\232 \241\240\224\231\243 3/3)\\n" ..
+        "- \192\212\202 \225\238\235\252\248\229 30 \241\229\234\243\237\228, \226\229\240\242\238\235\184\242 \232\235\232 \235\232\247\237\251\233 \242\240\224\237\241\239\238\240\242, \237\229 \226\239\243\241\234\224\242\252 \226\240\224\227\224 \226 \234\226\224\228\240\224\242\\n" ..
+        "- \226\251\245\238\228 \232\231 \234\226\224\228\240\224\242\224, \236\224\241\234\224, \225\240\238\237\255, \238\240\243\230\232\229 \234\240\238\236\229 Desert Eagle, M4, Shotgun, Rifle\\n" ..
+        "- SK, DB, TK, \241\235\232\226 \232\235\232 \241\242\240\229\235\252\225\224 \226\237\229 \234\226\224\228\240\224\242\224, \232\227\237\238\240 \241\242\240\229\235\251 \232 \241\235\229\228\255\249\232\245\\n" ..
+        "- \224\237\242\232\244\240\224\227: \239\240\251\230\238\234 \241 \236\238\241\242\224 \232\235\232 \227\238\240\251, \241\243\232\246\232\228\\n\\n" ..
+        "{FF6666}\210\255\230\184\235\251\229 \237\224\240\243\248\229\237\232\255\\n" ..
+        "{FFFFFF}- \225\224\227\232, \241\225\232\226 \224\237\232\236\224\246\232\233 \226 \225\238\254: 2/3\\n" ..
+        "- \241\242\240\229\235\252\225\224 \241 \239\224\241\241\224\230\232\240\241\234\238\227\238 \241\232\228\229\237\252\255: 1/3 \232 \228\230\229\233\235 10 \236\232\237\243\242\\n" ..
+        "- \241\242\240\229\235\224 \226\237\229 12:00-22:00: \238\241\242\224\237\238\226\234\224 \241\242\240\229\235\251 \232 \226\251\227\238\226\238\240 \235\232\228\229\240\243",
     },
 }
 
 local function showRules(kind)
     local r = RULES_TEXT[kind]
-    if r then uiShow(D_RULES, r[1], r[2], "��礙簸羶簷羹", "", 0) end
+    if r then uiShow(D_RULES, r[1], r[2], "\199\224\234\240\251\242\252", "", 0) end
 end
 uiHandlers[D_RULES] = function() end
 
 local VOPROS = {
-    { "�簷簾 簷�礙簾疇 ��?", "�� - 繩�簽 簿癡礙, 簾獺藩癟�簷疇禱羹穩簾疇 璽簸疇穫藩 簾穩禱�矇穩� 禱癡瓣疇簸簾璽." },
-    { "��礙�藩 穩簾簸穫� 簾穩禱�矇穩� 籀 禱癡瓣疇簸� 璽 獺籀瓣穩癡?", "� 獺籀瓣穩癡 穩簾簸穫� - 1 繩�簽." },
-    { "��礙�藩 穩簾簸穫� 簾穩禱�矇穩� 籀 禱癡瓣疇簸� 璽 璽羶繭簾瓣穩羶疇?", "� 璽羶繭簾瓣穩羶疇 穩簾簸穫� - 1 繩�簽 30 穫癡穩籀簷." },
-    { "�簷簾 簾獺藩癟�穩 瓣疇禱�簷羹 禱癡瓣疇簸 繫簸�礙繹癡癡?", "�禱疇瓣癡簷羹 癟� 繫簸�礙繹癡疇矇, 繫簾簸籀穫簾穫 癡 簽簾簽簷�璽簾穫." },
-    { "�簷簾 簷�礙簾疇 獺禱�簷?", "�禱�簷 - 璽羶瓣�繩� 璽羶簽簾礙簾矇 瓣簾禱疆穩簾簽簷癡 獺疇癟 簾簷繩繡簷簾璽 癡 簾獺癟璽簾穩�." },
-    { "�簾 簽礙簾禱羹礙癡 瓣簾 簽礙簾禱羹礙癡 �� 璽 獺籀瓣穩癡?", "� 獺籀瓣穩癡 �� 簽 17:00 瓣簾 20:00." },
-    { "�簾 簽礙簾禱羹礙癡 瓣簾 簽礙簾禱羹礙癡 �� 璽 璽羶繭簾瓣穩羶疇?", "� 璽羶繭簾瓣穩羶疇 �� 簽 16:00 瓣簾 19:00." },
+    { "\215\242\238 \242\224\234\238\229 \215\207?", "\215\207 - \247\224\241 \239\232\234, \238\225\255\231\224\242\229\235\252\237\238\229 \226\240\229\236\255 \238\237\235\224\233\237\224 \235\232\228\229\240\238\226." },
+    { "\202\224\234\224\255 \237\238\240\236\224 \238\237\235\224\233\237\224 \243 \235\232\228\229\240\224 \226 \225\243\228\237\232?", "\194 \225\243\228\237\232 \237\238\240\236\224 - 1 \247\224\241." },
+    { "\202\224\234\224\255 \237\238\240\236\224 \238\237\235\224\233\237\224 \243 \235\232\228\229\240\224 \226 \226\251\245\238\228\237\251\229?", "\194 \226\251\245\238\228\237\251\229 \237\238\240\236\224 - 1 \247\224\241 30 \236\232\237\243\242." },
+    { "\215\242\238 \238\225\255\231\224\237 \228\229\235\224\242\252 \235\232\228\229\240 \244\240\224\234\246\232\232?", "\209\235\229\228\232\242\252 \231\224 \244\240\224\234\246\232\229\233, \244\238\240\243\236\238\236 \232 \241\238\241\242\224\226\238\236." },
+    { "\215\242\238 \242\224\234\238\229 \225\235\224\242?", "\193\235\224\242 - \226\251\228\224\247\224 \226\251\241\238\234\238\233 \228\238\235\230\237\238\241\242\232 \225\229\231 \238\242\247\184\242\238\226 \232 \238\225\231\226\238\237\224." },
+    { "\209\238 \241\234\238\235\252\234\232 \228\238 \241\234\238\235\252\234\232 \215\207 \226 \225\243\228\237\232?", "\194 \225\243\228\237\232 \215\207 \241 17:00 \228\238 20:00." },
+    { "\209\238 \241\234\238\235\252\234\232 \228\238 \241\234\238\235\252\234\232 \215\207 \226 \226\251\245\238\228\237\251\229?", "\194 \226\251\245\238\228\237\251\229 \215\207 \241 16:00 \228\238 19:00." },
 }
 
 local function askVopros(p)
     local n = tonumber((p or ""):match("^%d+"))
     local v = n and VOPROS[n]
-    if not v then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /vopros 1-" .. #VOPROS .. " (璽簾簿簸簾簽 禱癡瓣疇簸籀 璽 繩�簷, 簾簷璽疇簷 簿簾礙�疆籀 璽�穫).") return end
+    if not v then fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /vopros 1-" .. #VOPROS .. " (\226\238\239\240\238\241 \235\232\228\229\240\243 \226 \247\224\242, \238\242\226\229\242 \239\238\234\224\230\243 \226\224\236).") return end
     safeSend(v[1])
-    fmsg("�簷璽疇簷: " .. v[2])
+    fmsg("\206\242\226\229\242: " .. v[2])
 end
 
 local INFO = {
@@ -1601,10 +1601,10 @@ local INFO = {
 local vrThread
 
 local function dvTimer(spawn)
-    if vrThread then fmsg("��矇穫疇簸 籀疆疇 癡瓣繡簷 (簾簽簷�穩簾璽癡簷羹: /vrstop).") return end
+    if vrThread then fmsg("\210\224\233\236\229\240 \243\230\229 \232\228\184\242 (\238\241\242\224\237\238\226\232\242\252: /vrstop).") return end
     vrThread = lua_thread.create(function()
         pcall(function()
-            safeSend("/a �疇簸疇癟 15 簽疇礙籀穩瓣 �瓣穫癡穩-簷簸�穩簽簿簾簸簷 獺籀瓣疇簷 籀瓣�禱繡穩" .. (spawn and " 癡 璽疇簽羹 簷簸�穩簽簿簾簸簷 簽疇簸璽疇簸� 璽簾癟璽簸�羅繡穩 穩� 穫疇簽簷�!" or "!"))
+            safeSend("/a \215\229\240\229\231 15 \241\229\234\243\237\228 \224\228\236\232\237-\242\240\224\237\241\239\238\240\242 \225\243\228\229\242 \243\228\224\235\184\237" .. (spawn and " \232 \226\229\241\252 \242\240\224\237\241\239\238\240\242 \241\229\240\226\229\240\224 \226\238\231\226\240\224\249\184\237 \237\224 \236\229\241\242\224!" or "!"))
             wait(15000)
             safeSend("/dvall")
             if spawn then wait(1500) safeSend("/spawncars") end
@@ -1616,12 +1616,12 @@ local function registerExtra(reg)
     reg("ev", function(p)
         local key, arg = p:match("^(%S+)%s*(.*)$")
         local e = key and eventByKey(key)
-        if e then announceEvent(e, arg) elseif key then fmsg("�疇簷 簷�礙簾瓊簾 ��: " .. key .. ". �簿癡簽簾礙: /ev") else uiEvents() end
+        if e then announceEvent(e, arg) elseif key then fmsg("\205\229\242 \242\224\234\238\227\238 \204\207: " .. key .. ". \209\239\232\241\238\234: /ev") else uiEvents() end
     end)
     local function byKey(cmd, fn)
         reg(cmd, function(p)
             local f = fractionByKey(trim(p))
-            if f then fn(f) else fmsg("�礙�疆癡簷疇 繫簸�礙繹癡臘: /" .. cmd .. " 礙禱臘繩 (簽簿癡簽簾礙 礙禱臘繩疇矇: /fr)") end
+            if f then fn(f) else fmsg("\211\234\224\230\232\242\229 \244\240\224\234\246\232\254: /" .. cmd .. " \234\235\254\247 (\241\239\232\241\238\234 \234\235\254\247\229\233: /fr)") end
         end)
     end
     byKey("nab", recruit) byKey("otb", tryoutAad) byKey("otbo", tryoutO) byKey("tlead", tempLeader)
@@ -1631,16 +1631,16 @@ local function registerExtra(reg)
         local sub, rest = p:match("^(%S+)%s*(.*)$")
         if sub == "add" then
             local title, text = rest:match("^(.-)%s*|%s*(.+)$")
-            if not title then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /note add 穩�癟璽�穩癡疇 | 簷疇礙簽簷") return end
+            if not title then fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /note add \237\224\231\226\224\237\232\229 | \242\229\234\241\242") return end
             local _, msg = noteAdd(title, text) fmsg(msg)
         elseif sub == "del" then
             local n, i = findNote(rest)
-            if not n then fmsg("��穫疇簷礙� 穩疇 穩�矇瓣疇穩�.") return end
-            table.remove(notes, i) saveNotes() fmsg("��穫疇簷礙� 籀瓣�禱疇穩�.")
+            if not n then fmsg("\199\224\236\229\242\234\224 \237\229 \237\224\233\228\229\237\224.") return end
+            table.remove(notes, i) saveNotes() fmsg("\199\224\236\229\242\234\224 \243\228\224\235\229\237\224.")
         elseif sub == "show" then
             local n = findNote(rest)
-            if not n then fmsg("��穫疇簷礙� 穩疇 穩�矇瓣疇穩�.") return end
-            uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "��癟�瓣", "��礙簸羶簷羹", 0)
+            if not n then fmsg("\199\224\236\229\242\234\224 \237\229 \237\224\233\228\229\237\224.") return end
+            uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "\205\224\231\224\228", "\199\224\234\240\251\242\252", 0)
         else uiNotes() end
     end)
     reg("notes", uiNotes)
@@ -1649,10 +1649,10 @@ local function registerExtra(reg)
 
     reg("poll", function(p)
         local who = trim(p)
-        if who == "" then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /poll 瓣簾禱疆穩簾簽簷羹 癡 穩癡礙 (穩�簿簸癡穫疇簸: /poll �� Ivan_Ivanov)") return end
+        if who == "" then fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /poll \228\238\235\230\237\238\241\242\252 \232 \237\232\234 (\237\224\239\240\232\236\229\240: /poll \195\192 Ivan_Ivanov)") return end
         sendSeq({
-            "/aad [�簿簸簾簽] �瓊簸簾礙癡, 籀瓣疇禱癡簷疇 穫癡穩籀簷籀!",
-            "/aad [�簿簸簾簽] �繹疇穩癡簷疇 簸�獺簾簷籀: " .. who .. ". �簷簿簸�璽羹簷疇 璽 /rep 繹癡繫簸籀 簾簷 1 瓣簾 5.",
+            "/aad [\206\239\240\238\241] \200\227\240\238\234\232, \243\228\229\235\232\242\229 \236\232\237\243\242\243!",
+            "/aad [\206\239\240\238\241] \206\246\229\237\232\242\229 \240\224\225\238\242\243: " .. who .. ". \206\242\239\240\224\226\252\242\229 \226 /rep \246\232\244\240\243 \238\242 1 \228\238 5.",
         }, SEND_GAP)
     end)
 
@@ -1688,8 +1688,8 @@ local function registerExtra(reg)
         if vrThread then
             pcall(function() vrThread:terminate() end)
             vrThread = nil
-            fmsg("��矇穫疇簸 簸疇簽簿�璽穩� 簾簽簷�穩簾璽禱疇穩.")
-        else fmsg("��矇穫疇簸 穩疇 癟�簿籀羅疇穩.") end
+            fmsg("\210\224\233\236\229\240 \240\229\241\239\224\226\237\224 \238\241\242\224\237\238\226\235\229\237.")
+        else fmsg("\210\224\233\236\229\240 \237\229 \231\224\239\243\249\229\237.") end
     end)
 
     reg("tpl", function(p)
@@ -1698,10 +1698,10 @@ local function registerExtra(reg)
             local _, msg = tplAdd(rest) fmsg(msg)
         elseif sub == "del" then
             local n = tonumber(rest)
-            if n and templates[n] then table.remove(templates, n) saveTemplates() fmsg("��獺禱簾穩 籀瓣�禱繡穩.")
-            else fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /tpl del N") end
+            if n and templates[n] then table.remove(templates, n) saveTemplates() fmsg("\216\224\225\235\238\237 \243\228\224\235\184\237.")
+            else fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /tpl del N") end
         else
-            fmsg("��獺禱簾穩羶 簾簷璽疇簷簾璽 (簾簷簿簸�璽癡簷羹: /rt [ID] N; 瓣簾獺�璽癡簷羹: /tpl add 簷疇礙簽簷; 籀瓣�禱癡簷羹: /tpl del N):")
+            fmsg("\216\224\225\235\238\237\251 \238\242\226\229\242\238\226 (\238\242\239\240\224\226\232\242\252: /rt [ID] N; \228\238\225\224\226\232\242\252: /tpl add \242\229\234\241\242; \243\228\224\235\232\242\252: /tpl del N):")
             for i, t in ipairs(templates) do sampAddChatMessage(string.format("{FFFF00}%d. {FFFFFF}%s", i, t), -1) end
         end
     end)
@@ -1709,7 +1709,7 @@ local function registerExtra(reg)
         local id, n = p:match("^(%d+)%s+(%d+)$")
         if not id then n = p:match("^(%d+)$") id = watchedId end
         n = tonumber(n)
-        if not id or not n or not templates[n] then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /rt [ID] 穩簾穫疇簸_繪�獺禱簾穩� (簽簿癡簽簾礙: /tpl)") return end
+        if not id or not n or not templates[n] then fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /rt [ID] \237\238\236\229\240_\248\224\225\235\238\237\224 (\241\239\232\241\238\234: /tpl)") return end
         replyTo(id, templates[n])
     end)
     reg("mpa", function() armAutoMp(true) end)
@@ -1717,73 +1717,73 @@ local function registerExtra(reg)
         local k, v = p:match("^(%S+)%s+(%S+)$")
         if k == "automp" and (v == "on" or v == "off") then
             cfg.automp = (v == "on") saveCfg()
-            fmsg("�璽簷簾-/mp 簿簾簽禱疇 �穩簾穩簽� ��: " .. (cfg.automp and "璽礙禱臘繩疇穩簾" or "璽羶礙禱臘繩疇穩簾"))
-        else fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /fhset automp on|off (簽疇矇繩�簽: " .. (cfg.automp and "on" or "off") .. ")") end
+            fmsg("\192\226\242\238-/mp \239\238\241\235\229 \224\237\238\237\241\224 \204\207: " .. (cfg.automp and "\226\234\235\254\247\229\237\238" or "\226\251\234\235\254\247\229\237\238"))
+        else fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /fhset automp on|off (\241\229\233\247\224\241: " .. (cfg.automp and "on" or "off") .. ")") end
     end)
     loadNotes()
 end
 
 local D_CMDS, D_CMDPAGE = 4130, 4131
 local CMD_PAGES = {
-    { "��癟瓣�繩癡",
-      "{66CCFF}/gw 簽禱簾璽簾 | 簿簸癡癟 {FFFFFF}- 癟�簿籀簽簷癡簷羹 簸�癟瓣�繩籀\n" ..
-      "{66CCFF}/gwlast 簽禱簾璽簾 | 簿簸癡癟 {FFFFFF}- 繫癡穩�禱羹穩羶矇 簸�籀穩瓣, 簽�穫 癟�礙簸簾疇簷 簸�癟瓣�繩籀\n" ..
-      "{66CCFF}/gwstop {FFFFFF}- 簾簷穫疇穩癡簷羹 簸�癟瓣�繩籀\n\n" ..
-      "{A9A9A9}�簸癡癟: 簷癡簿 癡 繩癡簽禱簾. �簸癡穫疇簸羶: {FFFF00}獺�穩礙 500000{A9A9A9}, {FFFF00}禱璽禱 3{A9A9A9}, {FFFF00}#9 15{A9A9A9} (穩簾穫疇簸 簽簷�簷羶).\n" ..
-      "�癡簿羶: 獺�穩礙, 禱璽禱, 穫�簷, 簾簿羶簷, 癟�礙簾穩, 簽癡穫, 獺簾礙簽, 礙籀穩瓊, 礙癡礙." },
-    { "�疇簿簾簸簷羶",
-      "{66CCFF}/reports {FFFFFF}- 簿簾簽禱疇瓣穩癡疇 15 簸疇簿簾簸簷簾璽, 璽羶獺簸�禱癡 - 簾簷璽疇簷癡禱癡\n" ..
-      "{66CCFF}/rr [ID] 簷疇礙簽簷 {FFFFFF}- 簾簷璽疇簷 癡瓊簸簾礙籀 繩疇簸疇癟 /pm\n\n" ..
-      "{A9A9A9}�簽禱癡 ID 穩疇 籀礙�癟�穩, 獺疇簸繡簷簽藩 癡瓊簸簾礙 癡癟 簿簾簽禱疇瓣穩疇矇 礙簾穫�穩瓣羶 /re." },
-    { "�癡穩瓣疇簸",
-      "{66CCFF}/fbind {FFFFFF}- 簾礙穩簾 獺癡穩瓣疇簸�\n" ..
-      "{66CCFF}/bnd add 癡穫藩 簷疇礙簽簷 {FFFFFF}- 簽簾癟瓣�簷羹 獺癡穩瓣 / 瓣簾獺�璽癡簷羹 簽簷簸簾礙籀 (穩疇簽礙簾禱羹礙簾 繩疇簸疇癟 ;;)\n" ..
-      "{66CCFF}/bnd rm 癡穫藩 N {FFFFFF}- 籀瓣�禱癡簷羹 簽簷簸簾礙籀\n" ..
-      "{66CCFF}/bnd del 癡穫藩 {FFFFFF}- 籀瓣�禱癡簷羹 獺癡穩瓣\n" ..
-      "{66CCFF}/bnd delay 癡穫藩 穫簽 {FFFFFF}- 簿�籀癟� 穫疇疆瓣籀 簽簷簸簾礙�穫癡\n" ..
-      "{66CCFF}/bnd show 癡穫藩, /bnd list {FFFFFF}- 簿簸簾簽穫簾簷簸\n\n" ..
-      "{A9A9A9}� 簷疇礙簽簷疇: {FFFF00}{id}{A9A9A9} - ID 癡瓊簸簾礙�, {FFFF00}{arg}{A9A9A9} - 簷疇礙簽簷 簿簾簽禱疇 礙簾穫�穩瓣羶.\n" ..
-      "�簷簸簾礙� 簽 / 籀繭簾瓣癡簷 礙�礙 礙簾穫�穩瓣�, 簾簽簷�禱羹穩簾疇 - 璽 簾獺羶繩穩羶矇 繩�簷." },
-    { "�疇簸簾簿簸癡藩簷癡藩",
-      "{66CCFF}/ev {FFFFFF}- 簽簿癡簽簾礙 ��, 璽羶獺簸�禱癡 - 簾獺繳藩璽禱疇穩癡疇 籀繪禱簾 璽 /aad\n" ..
-      "{66CCFF}/ev 礙禱臘繩 {FFFFFF}- 簽簸�癟籀 簾獺繳藩璽癡簷羹 (穩�簿簸癡穫疇簸 /ev svet). �禱藩 竄infern罈: /ev infern ID. �簸癡癟: /ev svet 5礙礙 癡禱癡 /ev infern ID 5礙礙\n\n" ..
-      "{A9A9A9}�禱臘繩癡: svet poliv derbi pryat parkur rulet kovsh myaso dogon car parash digl sultan paint krug infern" },
-    { "�簸�礙繹癡癡",
-      "{66CCFF}/fr {FFFFFF}- 簾礙穩簾 繫簸�礙繹癡矇: 穩�獺簾簸, 簾簷獺簾簸, 璽簸疇穫疇穩穩�藩 禱癡瓣疇簸礙�\n" ..
-      "{66CCFF}/nab 礙禱臘繩 {FFFFFF}- 穩�獺簾簸 璽 /o\n" ..
-      "{66CCFF}/otb 礙禱臘繩 {FFFFFF}- 簾簷獺簾簸 穩� 禱癡瓣疇簸� 璽 /aad (簿簾簷簾穫 簾簷礙簸簾疇簷簽藩 璽璽簾瓣 /mp)\n" ..
-      "{66CCFF}/otbo 礙禱臘繩 {FFFFFF}- 簾簷獺簾簸 穩� 禱癡瓣疇簸� 璽 /o\n" ..
-      "{66CCFF}/tlead 礙禱臘繩 {FFFFFF}- 璽癟藩簷羹 璽簸疇穫疇穩穩籀臘 禱癡瓣疇簸礙籀 (/templeader)\n\n" ..
-      "{A9A9A9}�禱臘繩癡: rus jap ita fun out rif bal azt gro vag arm hos mer rad swt gov lsp fbi rcp sud" },
-    { "��礙�癟�穩癡藩",
-      "{FFFFFF}�簽簷�璽禱藩臘簷 礙簾穫�穩瓣籀 簽 ID 璽 簽簷簸簾礙籀 璽璽簾瓣�: {66CCFF}/jj /mut /ww {A9A9A9}(jail, mute, warn)\n" ..
-      "{FFFFFF}� 簿�簸�穫疇簷簸�穫癡: {66CCFF}/bb /uw /uj /unm /ub /ib /ip /bip /ofl /mkl /gzc /bp\n" ..
-      "{FFFFFF}�簾 ID 癡禱癡 癡癟 /re: {66CCFF}/gs /inv {A9A9A9}(getstats, checkinv)\n" ..
-      "{FFFFFF}�疇癟 簿�簸�穫疇簷簸簾璽: {66CCFF}/fuel /gh /wh\n\n" ..
-      "{A9A9A9}��簽繪癡繫簸簾璽礙�: bb-ban, uw-unwarn, uj-unjail, unm-unmute, ub-unban, ib-iban, ip-pgetip,\nbip-banip, ofl-offleader, mkl-makeleader, gzc-gzcolor, bp-setbizprod, wh-warehouse." },
-    { "�簸簾繩疇疇",
-      "{66CCFF}/ar ID {FFFFFF}- 簾簷璽疇簷 穩� 簸疇簿簾簸簷: /pm 癡瓊簸簾礙籀 + 簷疇礙簽簷 疆�禱簾獺羶 璽 /a\n" ..
-      "{66CCFF}/poll 瓣簾禱疆穩簾簽簷羹 穩癡礙 {FFFFFF}- 簾簿簸簾簽 癡瓊簸簾礙簾璽 簾獺 簾繹疇穩礙疇 簸�獺簾簷羶 �瓣穫癡穩�\n" ..
-      "{66CCFF}/vr {FFFFFF}- 繩疇簸疇癟 15 簽疇礙 籀瓣�禱癡簷羹 癡 璽疇簸穩籀簷羹 璽疇簽羹 簷簸�穩簽簿簾簸簷, {66CCFF}/vrstop {FFFFFF}- 簾簷穫疇穩�\n" ..
-      "{66CCFF}/notes {FFFFFF}- 繪簿�簸瓊�禱礙癡; {66CCFF}/note add 穩�癟璽�穩癡疇 | 簷疇礙簽簷{FFFFFF}, {66CCFF}/note del 穩�癟璽�穩癡疇" },
-    { "�獺羅疇疇",
-      "{66CCFF}/fh {FFFFFF}- 瓊禱�璽穩簾疇 穫疇穩臘\n" ..
-      "{66CCFF}/fcmd {FFFFFF}- 羸簷簾 簾礙穩簾 簽簾 簽簿癡簽礙簾穫 礙簾穫�穩瓣\n" ..
-      "{66CCFF}/binder {FFFFFF}- 簽簿簸�璽礙� 簿簾 獺癡穩瓣疇簸籀\n\n" ..
-      "{A9A9A9}�璽簾癡 簽簾礙簸�羅疇穩癡藩 簽簾癟瓣�璽�矇簷疇 璽 獺癡穩瓣疇簸疇, 穩�簿簸癡穫疇簸:\n{FFFF00}/bnd add jl /jail {id} {arg}" },
+    { "\208\224\231\228\224\247\232",
+      "{66CCFF}/gw \241\235\238\226\238 | \239\240\232\231 {FFFFFF}- \231\224\239\243\241\242\232\242\252 \240\224\231\228\224\247\243\\n" ..
+      "{66CCFF}/gwlast \241\235\238\226\238 | \239\240\232\231 {FFFFFF}- \244\232\237\224\235\252\237\251\233 \240\224\243\237\228, \241\224\236 \231\224\234\240\238\229\242 \240\224\231\228\224\247\243\\n" ..
+      "{66CCFF}/gwstop {FFFFFF}- \238\242\236\229\237\232\242\252 \240\224\231\228\224\247\243\\n\\n" ..
+      "{A9A9A9}\207\240\232\231: \242\232\239 \232 \247\232\241\235\238. \207\240\232\236\229\240\251: {FFFF00}\225\224\237\234 500000{A9A9A9}, {FFFF00}\235\226\235 3{A9A9A9}, {FFFF00}#9 15{A9A9A9} (\237\238\236\229\240 \241\242\224\242\251).\\n" ..
+      "\210\232\239\251: \225\224\237\234, \235\226\235, \236\224\242, \238\239\251\242, \231\224\234\238\237, \241\232\236, \225\238\234\241, \234\243\237\227, \234\232\234." },
+    { "\208\229\239\238\240\242\251",
+      "{66CCFF}/reports {FFFFFF}- \239\238\241\235\229\228\237\232\229 15 \240\229\239\238\240\242\238\226, \226\251\225\240\224\235\232 - \238\242\226\229\242\232\235\232\\n" ..
+      "{66CCFF}/rr [ID] \242\229\234\241\242 {FFFFFF}- \238\242\226\229\242 \232\227\240\238\234\243 \247\229\240\229\231 /pm\\n\\n" ..
+      "{A9A9A9}\197\241\235\232 ID \237\229 \243\234\224\231\224\237, \225\229\240\184\242\241\255 \232\227\240\238\234 \232\231 \239\238\241\235\229\228\237\229\233 \234\238\236\224\237\228\251 /re." },
+    { "\193\232\237\228\229\240",
+      "{66CCFF}/fbind {FFFFFF}- \238\234\237\238 \225\232\237\228\229\240\224\\n" ..
+      "{66CCFF}/bnd add \232\236\255 \242\229\234\241\242 {FFFFFF}- \241\238\231\228\224\242\252 \225\232\237\228 / \228\238\225\224\226\232\242\252 \241\242\240\238\234\243 (\237\229\241\234\238\235\252\234\238 \247\229\240\229\231 ;;)\\n" ..
+      "{66CCFF}/bnd rm \232\236\255 N {FFFFFF}- \243\228\224\235\232\242\252 \241\242\240\238\234\243\\n" ..
+      "{66CCFF}/bnd del \232\236\255 {FFFFFF}- \243\228\224\235\232\242\252 \225\232\237\228\\n" ..
+      "{66CCFF}/bnd delay \232\236\255 \236\241 {FFFFFF}- \239\224\243\231\224 \236\229\230\228\243 \241\242\240\238\234\224\236\232\\n" ..
+      "{66CCFF}/bnd show \232\236\255, /bnd list {FFFFFF}- \239\240\238\241\236\238\242\240\\n\\n" ..
+      "{A9A9A9}\194 \242\229\234\241\242\229: {FFFF00}{id}{A9A9A9} - ID \232\227\240\238\234\224, {FFFF00}{arg}{A9A9A9} - \242\229\234\241\242 \239\238\241\235\229 \234\238\236\224\237\228\251.\\n" ..
+      "\209\242\240\238\234\224 \241 / \243\245\238\228\232\242 \234\224\234 \234\238\236\224\237\228\224, \238\241\242\224\235\252\237\238\229 - \226 \238\225\251\247\237\251\233 \247\224\242." },
+    { "\204\229\240\238\239\240\232\255\242\232\255",
+      "{66CCFF}/ev {FFFFFF}- \241\239\232\241\238\234 \204\207, \226\251\225\240\224\235\232 - \238\225\250\255\226\235\229\237\232\229 \243\248\235\238 \226 /aad\\n" ..
+      "{66CCFF}/ev \234\235\254\247 {FFFFFF}- \241\240\224\231\243 \238\225\250\255\226\232\242\252 (\237\224\239\240\232\236\229\240 /ev svet). \196\235\255 \171infern\187: /ev infern ID. \207\240\232\231: /ev svet 5\234\234 \232\235\232 /ev infern ID 5\234\234\\n\\n" ..
+      "{A9A9A9}\202\235\254\247\232: svet poliv derbi pryat parkur rulet kovsh myaso dogon car parash digl sultan paint krug infern" },
+    { "\212\240\224\234\246\232\232",
+      "{66CCFF}/fr {FFFFFF}- \238\234\237\238 \244\240\224\234\246\232\233: \237\224\225\238\240, \238\242\225\238\240, \226\240\229\236\229\237\237\224\255 \235\232\228\229\240\234\224\\n" ..
+      "{66CCFF}/nab \234\235\254\247 {FFFFFF}- \237\224\225\238\240 \226 /o\\n" ..
+      "{66CCFF}/otb \234\235\254\247 {FFFFFF}- \238\242\225\238\240 \237\224 \235\232\228\229\240\224 \226 /aad (\239\238\242\238\236 \238\242\234\240\238\229\242\241\255 \226\226\238\228 /mp)\\n" ..
+      "{66CCFF}/otbo \234\235\254\247 {FFFFFF}- \238\242\225\238\240 \237\224 \235\232\228\229\240\224 \226 /o\\n" ..
+      "{66CCFF}/tlead \234\235\254\247 {FFFFFF}- \226\231\255\242\252 \226\240\229\236\229\237\237\243\254 \235\232\228\229\240\234\243 (/templeader)\\n\\n" ..
+      "{A9A9A9}\202\235\254\247\232: rus jap ita fun out rif bal azt gro vag arm hos mer rad swt gov lsp fbi rcp sud" },
+    { "\205\224\234\224\231\224\237\232\255",
+      "{FFFFFF}\194\241\242\224\226\235\255\254\242 \234\238\236\224\237\228\243 \241 ID \226 \241\242\240\238\234\243 \226\226\238\228\224: {66CCFF}/jj /mut /ww {A9A9A9}(jail, mute, warn)\\n" ..
+      "{FFFFFF}\209 \239\224\240\224\236\229\242\240\224\236\232: {66CCFF}/bb /uw /uj /unm /ub /ib /ip /bip /ofl /mkl /gzc /bp\\n" ..
+      "{FFFFFF}\207\238 ID \232\235\232 \232\231 /re: {66CCFF}/gs /inv {A9A9A9}(getstats, checkinv)\\n" ..
+      "{FFFFFF}\193\229\231 \239\224\240\224\236\229\242\240\238\226: {66CCFF}/fuel /gh /wh\\n\\n" ..
+      "{A9A9A9}\208\224\241\248\232\244\240\238\226\234\224: bb-ban, uw-unwarn, uj-unjail, unm-unmute, ub-unban, ib-iban, ip-pgetip,\\nbip-banip, ofl-offleader, mkl-makeleader, gzc-gzcolor, bp-setbizprod, wh-warehouse." },
+    { "\207\240\238\247\229\229",
+      "{66CCFF}/ar ID {FFFFFF}- \238\242\226\229\242 \237\224 \240\229\239\238\240\242: /pm \232\227\240\238\234\243 + \242\229\234\241\242 \230\224\235\238\225\251 \226 /a\\n" ..
+      "{66CCFF}/poll \228\238\235\230\237\238\241\242\252 \237\232\234 {FFFFFF}- \238\239\240\238\241 \232\227\240\238\234\238\226 \238\225 \238\246\229\237\234\229 \240\224\225\238\242\251 \224\228\236\232\237\224\\n" ..
+      "{66CCFF}/vr {FFFFFF}- \247\229\240\229\231 15 \241\229\234 \243\228\224\235\232\242\252 \232 \226\229\240\237\243\242\252 \226\229\241\252 \242\240\224\237\241\239\238\240\242, {66CCFF}/vrstop {FFFFFF}- \238\242\236\229\237\224\\n" ..
+      "{66CCFF}/notes {FFFFFF}- \248\239\224\240\227\224\235\234\232; {66CCFF}/note add \237\224\231\226\224\237\232\229 | \242\229\234\241\242{FFFFFF}, {66CCFF}/note del \237\224\231\226\224\237\232\229" },
+    { "\206\225\249\229\229",
+      "{66CCFF}/fh {FFFFFF}- \227\235\224\226\237\238\229 \236\229\237\254\\n" ..
+      "{66CCFF}/fcmd {FFFFFF}- \253\242\238 \238\234\237\238 \241\238 \241\239\232\241\234\238\236 \234\238\236\224\237\228\\n" ..
+      "{66CCFF}/binder {FFFFFF}- \241\239\240\224\226\234\224 \239\238 \225\232\237\228\229\240\243\\n\\n" ..
+      "{A9A9A9}\209\226\238\232 \241\238\234\240\224\249\229\237\232\255 \241\238\231\228\224\226\224\233\242\229 \226 \225\232\237\228\229\240\229, \237\224\239\240\232\236\229\240:\\n{FFFF00}/bnd add jl /jail {id} {arg}" },
 }
 
 local function uiCommands()
     local t = {}
     for i, p in ipairs(CMD_PAGES) do t[i] = "{FFFFFF}" .. p[1] end
-    uiShow(D_CMDS, "FH | �簾穫�穩瓣羶", table.concat(t, "\n"), "�簷礙簸羶簷羹", "��礙簸羶簷羹", 2)
+    uiShow(D_CMDS, "FH | \202\238\236\224\237\228\251", table.concat(t, "\n"), "\206\242\234\240\251\242\252", "\199\224\234\240\251\242\252", 2)
 end
 
 uiHandlers[D_CMDS] = function(button, list)
     if button == 0 then return end
     local p = CMD_PAGES[list + 1]
     if not p then return uiCommands() end
-    uiShow(D_CMDPAGE, "FH | " .. p[1], p[2], "��癟�瓣", "��礙簸羶簷羹", 0)
+    uiShow(D_CMDPAGE, "FH | " .. p[1], p[2], "\205\224\231\224\228", "\199\224\234\240\251\242\252", 0)
 end
 
 uiHandlers[D_CMDPAGE] = function(button)
@@ -1801,56 +1801,56 @@ end
 local function infoDo(kind, arg) local f = INFO[kind] if f then f(arg) end end
 
 local MENU_ROWS = {
-    { "#", "��癟瓣�繩癡" },
-    { "/gw 簽禱簾璽簾 | 簿簸癡癟", "癟�簿籀簽簷癡簷羹 簸�癟瓣�繩籀 (獺�穩礙 500000, 禱璽禱 3, #9 15)" },
-    { "/gwlast 簽禱簾璽簾 | 簿簸癡癟", "繫癡穩�禱羹穩羶矇 簸�籀穩瓣, 簽�穫 癟�礙簸簾疇簷 簸�癟瓣�繩籀" },
-    { "/gwstop", "簾簷穫疇穩癡簷羹 簸�癟瓣�繩籀" },
-    { "#", "�疇簿簾簸簷羶" },
-    { "/reports", "簿簾簽禱疇瓣穩癡疇 15 簸疇簿簾簸簷簾璽, 獺羶簽簷簸羶矇 簾簷璽疇簷" },
-    { "/rr [ID] 簷疇礙簽簷", "簾簷璽疇簷癡簷羹 癡瓊簸簾礙籀 繩疇簸疇癟 /pm" },
-    { "/ai [ID]  /aiset  /aidiag", "��-簿簾瓣簽礙�癟礙� 簾簷璽疇簷� 穩� 簸疇簿簾簸簷; 穩�簽簷簸簾矇礙� API (/aiset url|key|model|prompt); /aidiag - 繩簷簾 瓣簾簽簷籀簿穩簾 瓣禱藩 癟�簿簸簾簽簾璽" },
-    { "/ar ID", "簾簷璽疇簷 + 簷疇礙簽簷 疆�禱簾獺羶 璽 /a" },
-    { "/tpl  /rt [ID] N", "繪�獺禱簾穩羶 簾簷璽疇簷簾璽: 簽簿癡簽簾礙, 簾簷簿簸�璽礙�" },
-    { "#", "�疇簸簾簿簸癡藩簷癡藩 癡 簾簿簸簾簽羶" },
-    { "/ev [礙禱臘繩] [ID] [簿簸癡癟]", "�穩簾穩簽 �� 璽 /aad 簽 簿簸癡癟簾穫 (簽簿癡簽簾礙: /ev)" },
-    { "/poll 瓣簾禱疆穩簾簽簷羹 穩癡礙", "簾簿簸簾簽 簾獺 簾繹疇穩礙疇 簸�獺簾簷羶 �瓣穫癡穩�" },
-    { "#", "�簸�礙繹癡癡" },
-    { "/fr", "簾礙穩簾: 穩�獺簾簸, 簾簷獺簾簸, 禱癡瓣疇簸礙�" },
-    { "/nab /otb /otbo /tlead 礙禱臘繩", "穩�獺簾簸 /o, 簾簷獺簾簸 /aad, 簾簷獺簾簸 /o, 禱癡瓣疇簸礙�" },
+    { "#", "\208\224\231\228\224\247\232" },
+    { "/gw \241\235\238\226\238 | \239\240\232\231", "\231\224\239\243\241\242\232\242\252 \240\224\231\228\224\247\243 (\225\224\237\234 500000, \235\226\235 3, #9 15)" },
+    { "/gwlast \241\235\238\226\238 | \239\240\232\231", "\244\232\237\224\235\252\237\251\233 \240\224\243\237\228, \241\224\236 \231\224\234\240\238\229\242 \240\224\231\228\224\247\243" },
+    { "/gwstop", "\238\242\236\229\237\232\242\252 \240\224\231\228\224\247\243" },
+    { "#", "\208\229\239\238\240\242\251" },
+    { "/reports", "\239\238\241\235\229\228\237\232\229 15 \240\229\239\238\240\242\238\226, \225\251\241\242\240\251\233 \238\242\226\229\242" },
+    { "/rr [ID] \242\229\234\241\242", "\238\242\226\229\242\232\242\252 \232\227\240\238\234\243 \247\229\240\229\231 /pm" },
+    { "/ai [ID]  /aiset  /aidiag", "\200\200-\239\238\228\241\234\224\231\234\224 \238\242\226\229\242\224 \237\224 \240\229\239\238\240\242; \237\224\241\242\240\238\233\234\224 API (/aiset url|key|model|prompt); /aidiag - \247\242\238 \228\238\241\242\243\239\237\238 \228\235\255 \231\224\239\240\238\241\238\226" },
+    { "/ar ID", "\238\242\226\229\242 + \242\229\234\241\242 \230\224\235\238\225\251 \226 /a" },
+    { "/tpl  /rt [ID] N", "\248\224\225\235\238\237\251 \238\242\226\229\242\238\226: \241\239\232\241\238\234, \238\242\239\240\224\226\234\224" },
+    { "#", "\204\229\240\238\239\240\232\255\242\232\255 \232 \238\239\240\238\241\251" },
+    { "/ev [\234\235\254\247] [ID] [\239\240\232\231]", "\224\237\238\237\241 \204\207 \226 /aad \241 \239\240\232\231\238\236 (\241\239\232\241\238\234: /ev)" },
+    { "/poll \228\238\235\230\237\238\241\242\252 \237\232\234", "\238\239\240\238\241 \238\225 \238\246\229\237\234\229 \240\224\225\238\242\251 \224\228\236\232\237\224" },
+    { "#", "\212\240\224\234\246\232\232" },
+    { "/fr", "\238\234\237\238: \237\224\225\238\240, \238\242\225\238\240, \235\232\228\229\240\234\224" },
+    { "/nab /otb /otbo /tlead \234\235\254\247", "\237\224\225\238\240 /o, \238\242\225\238\240 /aad, \238\242\225\238\240 /o, \235\232\228\229\240\234\224" },
     { "#", "\207\208\206\194\197\208\202\192 \192\202\210\200\194\205\206\209\210\200" },
-    { "/a1  /chk [癡簾 癟簾 gsg t=60 w=簽禱簾璽簾]", "簿簸簾璽疇簸礙� �礙簷癡璽穩簾簽簷癡 簿簾 瓣簾禱疆穩簾簽簷藩穫, 簷�矇穫疇簸 癡 簽禱簾璽簾 簾簷璽疇簷�" },
-    { "/chkres  /chkend", "礙簷簾 簾簷穫疇簷癡禱簽藩; 癟�礙簾穩繩癡簷羹 癡 簾獺繳藩璽癡簷羹 癡簷簾瓊 璽 /a" },
+    { "/a1  /chk [\232\238 \231\238 gsg t=60 w=\241\235\238\226\238]", "\239\240\238\226\229\240\234\224 \224\234\242\232\226\237\238\241\242\232 \239\238 \228\238\235\230\237\238\241\242\255\236, \242\224\233\236\229\240 \232 \241\235\238\226\238 \238\242\226\229\242\224" },
+    { "/chkres  /chkend", "\234\242\238 \238\242\236\229\242\232\235\241\255; \231\224\234\238\237\247\232\242\252 \232 \238\225\250\255\226\232\242\252 \232\242\238\227 \226 /a" },
     { "#", "\206\193\218\223\194\203\197\205\200\223 \200 \209\207\208\192\194\202\192" },
-    { "/pravila", "穩簾簸穫羶 簾穩禱�矇穩� 癡 繩�簽 簿癡礙 禱癡瓣疇簸�穫 璽 繩�簷" },
-    { "/inf  /timeinfo", "癡穩繫簾 瓣禱藩 癡瓊簸簾礙簾璽 癡 �礙繹癡藩 癟� 簾穩禱�矇穩 璽 /aad" },
-    { "/razdintro [簿簸癡癟]", "璽簽簷籀簿禱疇穩癡疇 簿疇簸疇瓣 簸�癟瓣�繩疇矇 璽 /aad" },
-    { "/captlist  /bizwarlist", "簿�穫藩簷礙癡 簿簾 簿簸�璽癡禱�穫 礙�簿簷簾璽 癡 獺癡癟璽�簸簾璽" },
-    { "/vopros 1-7", "璽簾簿簸簾簽 禱癡瓣疇簸籀 璽 繩�簷, 簾簷璽疇簷 簿簾礙�疆疇簷 璽�穫" },
-    { "#", "��礙�癟�穩癡藩" },
-    { "/jj /mut /ww [ID]", "jail, mute, warn - 璽簽簷�璽藩簷 礙簾穫�穩瓣籀 璽 璽璽簾瓣" },
+    { "/pravila", "\237\238\240\236\251 \238\237\235\224\233\237\224 \232 \247\224\241 \239\232\234 \235\232\228\229\240\224\236 \226 \247\224\242" },
+    { "/inf  /timeinfo", "\232\237\244\238 \228\235\255 \232\227\240\238\234\238\226 \232 \224\234\246\232\255 \231\224 \238\237\235\224\233\237 \226 /aad" },
+    { "/razdintro [\239\240\232\231]", "\226\241\242\243\239\235\229\237\232\229 \239\229\240\229\228 \240\224\231\228\224\247\229\233 \226 /aad" },
+    { "/captlist  /bizwarlist", "\239\224\236\255\242\234\232 \239\238 \239\240\224\226\232\235\224\236 \234\224\239\242\238\226 \232 \225\232\231\226\224\240\238\226" },
+    { "/vopros 1-7", "\226\238\239\240\238\241 \235\232\228\229\240\243 \226 \247\224\242, \238\242\226\229\242 \239\238\234\224\230\229\242 \226\224\236" },
+    { "#", "\205\224\234\224\231\224\237\232\255" },
+    { "/jj /mut /ww [ID]", "jail, mute, warn - \226\241\242\224\226\255\242 \234\238\236\224\237\228\243 \226 \226\226\238\228" },
     { "/bb /uw /uj /unm /ub", "ban, unwarn, unjail, unmute, unban" },
     { "/ib /ip /bip /ofl /mkl", "iban, pgetip, banip, offleader, makeleader" },
-    { "/admnorm /admcheck [穩癡礙]", "穩簾簸穫� �瓣穫癡穩簾璽: 簾礙穩簾 (穩禱癡簽簷 癡癟 ��), 簿簸簾璽疇簸礙� 繩疇簸疇癟 /getoffstats" },
-    { "/lds /ldrefresh /ldnorm [ghetto|mafia|gov|all]", "禱癡瓣疇簸羶: 簾礙穩簾, 簾獺穩簾璽癡簷羹 癡癟 /aleaders 癡 /leaders, 穩簾簸穫� 璽 繫�矇禱 (list - 簿簸簾簽簷簾矇 簽簿癡簽簾礙, 癡穩�繩疇 BBCode)" },
-    { "/gs /inv [ID]", "getstats, checkinv (ID 癡禱癡 癡癟 /re)" },
+    { "/admnorm /admcheck [\237\232\234]", "\237\238\240\236\224 \224\228\236\232\237\238\226: \238\234\237\238 (\237\235\232\241\242 \232\231 \194\202), \239\240\238\226\229\240\234\224 \247\229\240\229\231 /getoffstats" },
+    { "/lds /ldrefresh /ldnorm [ghetto|mafia|gov|all]", "\235\232\228\229\240\251: \238\234\237\238, \238\225\237\238\226\232\242\252 \232\231 /aleaders \232 /leaders, \237\238\240\236\224 \226 \244\224\233\235 (list - \239\240\238\241\242\238\233 \241\239\232\241\238\234, \232\237\224\247\229 BBCode)" },
+    { "/gs /inv [ID]", "getstats, checkinv (ID \232\235\232 \232\231 /re)" },
     { "/fuel /fc /gh /wh /gzc /bp", "fuelcars, ghetto, warehouse, gzcolor, setbizprod" },
-    { "/spc /dva /dvs", "spawncars; 籀瓣�禱疇穩癡疇 �瓣穫癡穩-礙�簸簾璽 (簷�矇穫疇簸 15 簽 璽 /a); 簷簾 疆疇 + spawncars" },
-    { "/vr  /vrstop", "簷簾 疆疇, 繩簷簾 /dvs; 簾簷穫疇穩� 簷�矇穫疇簸�" },
-    { "#", "�簸簾繩疇疇" },
-    { "/z [礙禱臘繩]", "癟�穩藩簷羹 癟�瓣�繩籀: 3 簸�癟� 竄z ...罈 璽 /a (簽簿癡簽簾礙: /z)" },
-    { "/vr  /vrstop", "簸疇簽簿�璽穩 簷簸�穩簽簿簾簸簷� 繩疇簸疇癟 15 簽疇礙 / 簾簷穫疇穩�" },
-    { "/mpa  /fhset automp on|off", "璽璽疇簽簷癡 /mp 癡 穩�疆�簷羹 1-臘 簽簷簸簾礙籀 / �璽簷簾-簸疇疆癡穫" },
-    { "/fbind  /bnd", "簽璽簾矇 獺癡穩瓣疇簸: 簾礙穩簾 癡 礙簾穫�穩瓣羶 (簽簿簸�璽礙� /binder)" },
-    { "/notes", "繪簿�簸瓊�禱礙癡 (簽璽簾癡 癟�穫疇簷礙癡)" },
+    { "/spc /dva /dvs", "spawncars; \243\228\224\235\229\237\232\229 \224\228\236\232\237-\234\224\240\238\226 (\242\224\233\236\229\240 15 \241 \226 /a); \242\238 \230\229 + spawncars" },
+    { "/vr  /vrstop", "\242\238 \230\229, \247\242\238 /dvs; \238\242\236\229\237\224 \242\224\233\236\229\240\224" },
+    { "#", "\207\240\238\247\229\229" },
+    { "/z [\234\235\254\247]", "\231\224\237\255\242\252 \231\224\228\224\247\243: 3 \240\224\231\224 \171z ...\187 \226 /a (\241\239\232\241\238\234: /z)" },
+    { "/vr  /vrstop", "\240\229\241\239\224\226\237 \242\240\224\237\241\239\238\240\242\224 \247\229\240\229\231 15 \241\229\234 / \238\242\236\229\237\224" },
+    { "/mpa  /fhset automp on|off", "\226\226\229\241\242\232 /mp \232 \237\224\230\224\242\252 1-\254 \241\242\240\238\234\243 / \224\226\242\238-\240\229\230\232\236" },
+    { "/fbind  /bnd", "\241\226\238\233 \225\232\237\228\229\240: \238\234\237\238 \232 \234\238\236\224\237\228\251 (\241\239\240\224\226\234\224 /binder)" },
+    { "/notes", "\248\239\224\240\227\224\235\234\232 (\241\226\238\232 \231\224\236\229\242\234\232)" },
 }
 
 local function uiMenu()
-    local t = { "{A9A9A9}�簾穫�穩瓣�\t{A9A9A9}�簷簾 瓣疇禱�疇簷" }
+    local t = { "{A9A9A9}\202\238\236\224\237\228\224\\t{A9A9A9}\215\242\238 \228\229\235\224\229\242" }
     for _, r in ipairs(MENU_ROWS) do
         if r[1] == "#" then t[#t + 1] = "{66CCFF}" .. r[2] .. "\t"
         else t[#t + 1] = "{FFFF00}" .. r[1] .. "\t{FFFFFF}" .. r[2] end
     end
-    uiShow(D_MENU, "FH " .. VERSION .. " | �簾穫�穩瓣羶", table.concat(t, "\n"), "��礙簸羶簷羹", "", 5)
+    uiShow(D_MENU, "FH " .. VERSION .. " | \202\238\236\224\237\228\251", table.concat(t, "\n"), "\199\224\234\240\251\242\252", "", 5)
 end
 
 uiHandlers[D_MENU] = function() end
@@ -1903,7 +1903,7 @@ local function ldCat(fr)
     for _, g in ipairs(LD_GHETTO) do
         if low:find(g.key, 1, true) then return "ghetto" end
     end
-    if fr:find("�繫癡藩", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
+    if fr:find("\224\244\232\255", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
     return "gov"
 end
 
@@ -1916,7 +1916,7 @@ local function ldParse(text)
     text = fromGame(tostring(text or "")):gsub("{%x%x%x%x%x%x}", ""):gsub("\r", "")
     for line in (text .. "\n"):gmatch("(.-)\n") do
         line = trim(line:gsub("\t", " "))
-        local fr, nick, rest = line:match("^�癡瓣疇簸%s+(.-):%s*([%w_%.%[%]]+)(.*)$")
+        local fr, nick, rest = line:match("^\203\232\228\229\240%s+(.-):%s*([%w_%.%[%]]+)(.*)$")
         if not fr then
             fr, nick, rest = line:match("^(.-):%s*([%a][%w%.%[%]]*_[%w_%.%[%]]+)(.*)$")
         end
@@ -1939,7 +1939,7 @@ function LD.capture(id, style, title, text)
     local body = fromGame(tostring(text or ""))
     if #list == 0 then
         local ttl = fromGame(tostring(title or ""))
-        if not (ttl:find("癡瓣疇簸", 1, true) or body:find("癡瓣疇簸", 1, true)) then return false end
+        if not (ttl:find("\232\228\229\240", 1, true) or body:find("\232\228\229\240", 1, true)) then return false end
         LD.rawMiss[LD.expect] = body
     else
         LD.raw[LD.expect] = body
@@ -1980,7 +1980,7 @@ function LD.saveRaw()
         local f = assert(io.open(ldDir() .. "/FilippHelper_leaders_raw.txt", "wb"))
         for _, k in ipairs { "all", "online" } do
             f:write("=== ", k == "all" and "/aleaders" or "/leaders", " ===\r\n")
-            f:write(((LD.raw[k] or LD.rawMiss[k] or "(瓣癡�禱簾瓊 穩疇 簿簸癡繪繡禱)"):gsub("\r?\n", "\r\n")), "\r\n")
+            f:write(((LD.raw[k] or LD.rawMiss[k] or "(\228\232\224\235\238\227 \237\229 \239\240\232\248\184\235)"):gsub("\r?\n", "\r\n")), "\r\n")
         end
         f:close()
     end)
@@ -1989,7 +1989,7 @@ end
 function LD.refresh()
     if LD.busy then return end
     LD.busy = true
-    LD.status = "��簿簸�繪癡璽�臘 /aleaders..."
+    LD.status = "\199\224\239\240\224\248\232\226\224\254 /aleaders..."
     LD.raw, LD.rawMiss = {}, {}
     lua_thread.create(function()
         local ok, err = pcall(function()
@@ -2002,7 +2002,7 @@ function LD.refresh()
                 return LD.got
             end
             ask("/aleaders", "all")
-            LD.status = "��簿簸�繪癡璽�臘 /leaders..."
+            LD.status = "\199\224\239\240\224\248\232\226\224\254 /leaders..."
             wait(2000)
             ask("/leaders", "online")
             LD.merge()
@@ -2011,29 +2011,29 @@ function LD.refresh()
         LD.busy, LD.expect = false, nil
         if not ok then
             print("[FH] leaders error: " .. tostring(err))
-            LD.status = "�繪癡獺礙�, 簽穫簾簷簸癡簷疇 moonloader.log"
+            LD.status = "\206\248\232\225\234\224, \241\236\238\242\240\232\242\229 moonloader.log"
             return
         end
         if #LD.rows == 0 then
-            LD.status = "�癡瓣疇簸羶 穩疇 穩�矇瓣疇穩羶 (繫簾簸穫�簷 瓣癡�禱簾瓊� 穩疇 簸�簽簿簾癟穩�穩)."
-            fmsg("{FF6666}�疇 籀瓣�禱簾簽羹 簸�癟簾獺簸�簷羹 瓣癡�禱簾瓊癡. �羶簸簾矇 簷疇礙簽簷 簽簾繭簸�穩繡穩: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
+            LD.status = "\203\232\228\229\240\251 \237\229 \237\224\233\228\229\237\251 (\244\238\240\236\224\242 \228\232\224\235\238\227\224 \237\229 \240\224\241\239\238\231\237\224\237)."
+            fmsg("{FF6666}\205\229 \243\228\224\235\238\241\252 \240\224\231\238\225\240\224\242\252 \228\232\224\235\238\227\232. \209\251\240\238\233 \242\229\234\241\242 \241\238\245\240\224\237\184\237: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
         else
-            LD.status = string.format("�癡瓣疇簸簾璽: %d (璽 簽疇簷癡: %d)", #LD.rows, #LD.online)
-            fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}�礙穩簾: {FFFF00}/lds")
+            LD.status = string.format("\203\232\228\229\240\238\226: %d (\226 \241\229\242\232: %d)", #LD.rows, #LD.online)
+            fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}\206\234\237\238: {FFFF00}/lds")
         end
     end)
 end
 
 function LD.report(scope)
-    local out = { "[CENTER][SIZE=4][B][COLOR=#FFD700]������ �������� �� " .. os.date("%d.%m") .. "[/COLOR][/B][/SIZE][/CENTER]", "" }
+    local out = { "[CENTER][SIZE=4][B][COLOR=#FFD700]\206\205\203\192\201\205 \209\210\208\211\202\210\211\208 \205\192 " .. os.date("%d.%m") .. "[/COLOR][/B][/SIZE][/CENTER]", "" }
     local function block(name, color, items, cat)
         out[#out + 1] = string.format("[COLOR=#%s][B]%s:[/B][/COLOR]", color, name)
         if #items == 0 then
-            out[#out + 1] = "[COLOR=#C9D1D9]�癡瓣疇簸: 簾簷簽籀簷簽簷璽籀疇簷[/COLOR]"
+            out[#out + 1] = "[COLOR=#C9D1D9]\203\232\228\229\240: \238\242\241\243\242\241\242\226\243\229\242[/COLOR]"
         else
             for _, r in ipairs(items) do
-                out[#out + 1] = string.format("[COLOR=#C9D1D9]�癡瓣疇簸: %s | �穩禱�矇穩: %s | %s[/COLOR]", r.nick, ldHM(r.min),
-                    r.min >= LD.norm[cat] and "�羶簿簾禱穩疇穩簾" or "�疇 璽羶簿簾禱穩疇穩簾")
+                out[#out + 1] = string.format("[COLOR=#C9D1D9]\203\232\228\229\240: %s | \206\237\235\224\233\237: %s | %s[/COLOR]", r.nick, ldHM(r.min),
+                    r.min >= LD.norm[cat] and "\194\251\239\238\235\237\229\237\238" or "\205\229 \226\251\239\238\235\237\229\237\238")
             end
         end
         out[#out + 1] = ""
@@ -2067,7 +2067,7 @@ function LD.plain(scope)
     local out = {}
     local function add(name, items)
         if #items == 0 then
-            out[#out + 1] = name .. ": 簾簷簽籀簷簽簷璽籀疇簷"
+            out[#out + 1] = name .. ": \238\242\241\243\242\241\242\226\243\229\242"
         else
             for _, r in ipairs(items) do out[#out + 1] = string.format("%s: %s | %s", name, r.nick, ldHM(r.min)) end
         end
@@ -2142,22 +2142,22 @@ function LD.cmdNorm(p)
         if w == "list" or w == "struct" or w == "forum" then fmt = w
         elseif ({ ghetto = true, mafia = true, gov = true, all = true, lead = true })[w] then scope = w end
     end
-    if #LD.rows == 0 and not (fmt == "struct" and #AD.list > 0) then fmsg("�簿癡簽簾礙 禱癡瓣疇簸簾璽 簿籀簽簷. �穩�繩�禱� /ldrefresh.") return end
+    if #LD.rows == 0 and not (fmt == "struct" and #AD.list > 0) then fmsg("\209\239\232\241\238\234 \235\232\228\229\240\238\226 \239\243\241\242. \209\237\224\247\224\235\224 /ldrefresh.") return end
     local text = LD.build(scope, fmt)
     if scope == "lead" then text = nrOut(text) end
     local path = LD.saveReport(text)
-    if path then fmsg("{66FF66}�簾簸穫� 簽簾繭簸�穩疇穩� 璽 繫�矇禱: {FFFFFF}" .. path)
-    else fmsg("{FF6666}�疇 籀瓣�禱簾簽羹 簽簾繭簸�穩癡簷羹 繫�矇禱 穩簾簸穫羶.") end
+    if path then fmsg("{66FF66}\205\238\240\236\224 \241\238\245\240\224\237\229\237\224 \226 \244\224\233\235: {FFFFFF}" .. path)
+    else fmsg("{FF6666}\205\229 \243\228\224\235\238\241\252 \241\238\245\240\224\237\232\242\252 \244\224\233\235 \237\238\240\236\251.") end
 end
 
-local IS_UTF8 = ("藩"):byte(1) == 209
+local IS_UTF8 = ("\255"):byte(1) == 209
 local function lowAny(s)
     s = tostring(s or ""):lower()
     if IS_UTF8 then return lower1251(s) end
     return (s:gsub("[\192-\223]", function(c) return string.char(c:byte() + 32) end))
 end
 
-AD = { list = {}, res = {}, expect = nil, cap = nil, busy = false, status = "", norm = 120, key = "簾穩禱�矇穩", pageIdx = 14 }
+AD = { list = {}, res = {}, expect = nil, cap = nil, busy = false, status = "", norm = 120, key = "\238\237\235\224\233\237", pageIdx = 14 }
 
 function AD.parse(text)
     local out = {}
@@ -2247,7 +2247,7 @@ function AD.dialog(id, style, title, text)
     local body = fromGame(tostring(text or ""))
     local ttl = fromGame(tostring(title or ""))
     local nl = AD.expect:lower()
-    if not (body:lower():find(nl, 1, true) or ttl:lower():find(nl, 1, true) or lowAny(ttl):find("簽簷�簷", 1, true)) then return false end
+    if not (body:lower():find(nl, 1, true) or ttl:lower():find(nl, 1, true) or lowAny(ttl):find("\241\242\224\242", 1, true)) then return false end
     body = body:gsub("{%x%x%x%x%x%x}", ""):gsub("\r", "")
     for line in (body .. "\n"):gmatch("(.-)\n") do
         line = trim(line:gsub("\t", " "))
@@ -2278,7 +2278,7 @@ function AD.extract(lines)
         local s, e = lowAny(ln):find(key, 1, true)
         if s then
             local tail = ln:sub(e + 1)
-            local h, m = tail:match("(%d+)%s*繩%D-(%d+)%s*穫")
+            local h, m = tail:match("(%d+)%s*\247%D-(%d+)%s*\236")
             if not h then h, m = tail:match("(%d+):(%d+)") end
             if h then return tonumber(h) * 60 + tonumber(m), ln end
             local n = tail:match("(%d+)")
@@ -2302,7 +2302,7 @@ function AD.saveRaw()
             local r = AD.res[a.nick:lower()]
             if r then
                 f:write("=== ", a.nick, " ===\r\n")
-                if #r.lines == 0 then f:write("(簾簷璽疇簷� 穩疇 獺羶禱簾)\r\n") end
+                if #r.lines == 0 then f:write("(\238\242\226\229\242\224 \237\229 \225\251\235\238)\\r\\n") end
                 for _, ln in ipairs(r.lines) do f:write(ln, "\r\n") end
             end
         end
@@ -2312,14 +2312,14 @@ end
 
 function AD.run(nicks)
     if AD.busy then return end
-    if #nicks == 0 then AD.status = "�簿癡簽簾礙 �瓣穫癡穩簾璽 簿籀簽簷." return end
+    if #nicks == 0 then AD.status = "\209\239\232\241\238\234 \224\228\236\232\237\238\226 \239\243\241\242." return end
     local queue = {}
     for i, a in ipairs(nicks) do queue[i] = a end
     AD.busy = true
     lua_thread.create(function()
         local ok, err = pcall(function()
             for i, a in ipairs(queue) do
-                AD.status = string.format("�簸簾璽疇簸礙� %d/%d: %s", i, #queue, a.nick)
+                AD.status = string.format("\207\240\238\226\229\240\234\224 %d/%d: %s", i, #queue, a.nick)
                 local cap = { lines = {}, last = nil, dialog = false }
                 AD.cap, AD.expect = cap, a.nick
                 safeSend("/getoffstats " .. a.nick)
@@ -2337,27 +2337,27 @@ function AD.run(nicks)
         AD.busy, AD.expect, AD.cap = false, nil, nil
         if not ok then
             print("[FH] AD.run error: " .. tostring(err))
-            AD.status = "�繪癡獺礙�, 簽穫簾簷簸癡簷疇 moonloader.log"
+            AD.status = "\206\248\232\225\234\224, \241\236\238\242\240\232\242\229 moonloader.log"
         else
             local got = 0
             for _, a in ipairs(queue) do
                 local r = AD.res[a.nick:lower()]
                 if r and r.value then got = got + 1 end
             end
-            AD.status = string.format("�簸簾璽疇簸疇穩簾: %d, 穩簾簸穫� 穩�矇瓣疇穩� 籀 %d", #queue, got)
+            AD.status = string.format("\207\240\238\226\229\240\229\237\238: %d, \237\238\240\236\224 \237\224\233\228\229\237\224 \243 %d", #queue, got)
             pcall(AD.saveRaw)
-            fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}�礙穩簾: {FFFF00}/admnorm")
+            fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}\206\234\237\238: {FFFF00}/admnorm")
         end
     end)
 end
 
 function AD.report()
-    local lines = { "�簾簸穫� �瓣穫癡穩簾璽 (" .. AD.key .. " >= " .. AD.norm .. ")" }
+    local lines = { "\205\238\240\236\224 \224\228\236\232\237\238\226 (" .. AD.key .. " >= " .. AD.norm .. ")" }
     for _, a in ipairs(AD.list) do
         local r = AD.res[a.nick:lower()]
         local st
-        if r and r.value then st = r.value .. " | " .. (r.value >= AD.norm and "�羶簿簾禱穩疇穩簾" or "�疇 璽羶簿簾禱穩疇穩簾")
-        else st = "穩疇簷 瓣�穩穩羶繭" end
+        if r and r.value then st = r.value .. " | " .. (r.value >= AD.norm and "\194\251\239\238\235\237\229\237\238" or "\205\229 \226\251\239\238\235\237\229\237\238")
+        else st = "\237\229\242 \228\224\237\237\251\245" end
         lines[#lines + 1] = a.nick .. " | " .. a.role .. " | " .. st
     end
     return table.concat(lines, "\n")
@@ -2376,15 +2376,15 @@ end
 local NR_TAG = { ghetto = "#ghetto", mafia = "#mafia", gov = "#goss" }
 
 local function nrHM(min)
-    return string.format("%d繩 %d穫癡穩", math.floor(min / 60), min % 60)
+    return string.format("%d\247 %d\236\232\237", math.floor(min / 60), min % 60)
 end
 
 function AD.cat(role)
     local low = lowAny(role)
-    if low:find("礙籀簸�簷簾簸", 1, true) then return nil end
-    if low:find("goss", 1, true) or low:find("gov", 1, true) or low:find("瓊簾簽簽", 1, true) then return "gov" end
-    if low:find("mafia", 1, true) or low:find("穫�繫癡", 1, true) then return "mafia" end
-    if low:find("ghetto", 1, true) or low:find("瓊疇簷簷簾", 1, true) then return "ghetto" end
+    if low:find("\234\243\240\224\242\238\240", 1, true) then return nil end
+    if low:find("goss", 1, true) or low:find("gov", 1, true) or low:find("\227\238\241\241", 1, true) then return "gov" end
+    if low:find("mafia", 1, true) or low:find("\236\224\244\232", 1, true) then return "mafia" end
+    if low:find("ghetto", 1, true) or low:find("\227\229\242\242\238", 1, true) then return "ghetto" end
     return nil
 end
 
@@ -2394,18 +2394,18 @@ function LD.struct(scope)
         if scope == "all" or scope == cat then
             out[#out + 1] = NR_TAG[cat]
             out[#out + 1] = ""
-            out[#out + 1] = "�禱疇瓣藩羅癡疇 :"
+            out[#out + 1] = "\209\235\229\228\255\249\232\229 :"
             local n = 0
             for _, a in ipairs(AD.list) do
                 if AD.cat(a.role) == cat then
                     n = n + 1
                     local r = AD.res[a.nick:lower()]
-                    out[#out + 1] = string.format("%d. %s | %s | %s", n, a.nick, a.role, (r and r.value) and nrHM(r.value) or "穩疇簷 瓣�穩穩羶繭")
+                    out[#out + 1] = string.format("%d. %s | %s | %s", n, a.nick, a.role, (r and r.value) and nrHM(r.value) or "\237\229\242 \228\224\237\237\251\245")
                 end
             end
-            if n == 0 then out[#out + 1] = "簾簷簽籀簷簽簷璽籀臘簷" end
+            if n == 0 then out[#out + 1] = "\238\242\241\243\242\241\242\226\243\254\242" end
             out[#out + 1] = ""
-            out[#out + 1] = "�癡瓣疇簸羶 :"
+            out[#out + 1] = "\203\232\228\229\240\251 :"
             local m = 0
             for _, r in ipairs(LD.rows) do
                 if r.cat == cat then
@@ -2413,7 +2413,7 @@ function LD.struct(scope)
                     out[#out + 1] = string.format("%s | %s | %s", r.nick, r.fr, nrHM(r.min or 0))
                 end
             end
-            if m == 0 then out[#out + 1] = "簾簷簽籀簷簽簷璽籀臘簷" end
+            if m == 0 then out[#out + 1] = "\238\242\241\243\242\241\242\226\243\254\242" end
             out[#out + 1] = ""
         end
     end
@@ -2438,44 +2438,44 @@ end
 
 function AD.rank(role)
     local low = " " .. lowAny(role) .. " "
-    if low:find("礙籀簸�簷簾簸", 1, true) and (low:find("簽疇簸璽疇簸", 1, true) or low:find(" 礙簽 ", 1, true)) or (low:find(" 礙簽 ", 1, true) and low:find("癟�穫", 1, true)) then
-        if low:find("癟�穫", 1, true) then return "R", 2, "��穫疇簽簷癡簷疇禱羹 �籀簸�簷簾簸� �疇簸璽疇簸�" end
-        return "R", 1, "�籀簸�簷簾簸 �疇簸璽疇簸"
+    if low:find("\234\243\240\224\242\238\240", 1, true) and (low:find("\241\229\240\226\229\240", 1, true) or low:find(" \234\241 ", 1, true)) or (low:find(" \234\241 ", 1, true) and low:find("\231\224\236", 1, true)) then
+        if low:find("\231\224\236", 1, true) then return "R", 2, "\199\224\236\229\241\242\232\242\229\235\252 \202\243\240\224\242\238\240\224 \209\229\240\226\229\240\224" end
+        return "R", 1, "\202\243\240\224\242\238\240 \209\229\240\226\229\240"
     end
-    if low:find(" 癟瓊� ", 1, true) or (low:find("瓊禱�璽穩", 1, true) and low:find("�瓣穫癡穩癡簽簷簸�簷簾簸", 1, true) and low:find("癟�穫", 1, true)) then
-        return "L", 2, "��穫疇簽簷癡簷疇禱羹 �禱�璽穩簾瓊簾 �瓣穫癡穩癡簽簷簸�簷簾簸�"
+    if low:find(" \231\227\224 ", 1, true) or (low:find("\227\235\224\226\237", 1, true) and low:find("\224\228\236\232\237\232\241\242\240\224\242\238\240", 1, true) and low:find("\231\224\236", 1, true)) then
+        return "L", 2, "\199\224\236\229\241\242\232\242\229\235\252 \195\235\224\226\237\238\227\238 \192\228\236\232\237\232\241\242\240\224\242\238\240\224"
     end
-    if low:find(" 瓊� ", 1, true) or (low:find("瓊禱�璽穩", 1, true) and low:find("�瓣穫癡穩癡簽簷簸�簷簾簸", 1, true)) then
-        return "L", 1, "�禱�璽穩羶矇 �瓣穫癡穩癡簽簷簸�簷簾簸"
+    if low:find(" \227\224 ", 1, true) or (low:find("\227\235\224\226\237", 1, true) and low:find("\224\228\236\232\237\232\241\242\240\224\242\238\240", 1, true)) then
+        return "L", 1, "\195\235\224\226\237\251\233 \192\228\236\232\237\232\241\242\240\224\242\238\240"
     end
-    if low:find(" gs ", 1, true) or low:find(" 瓊簽 ", 1, true) then
+    if low:find(" gs ", 1, true) or low:find(" \227\241 ", 1, true) then
         local c = AD.cat(role)
-        if c == "ghetto" then return "G", 1, "�禱�璽穩羶矇 �禱疇瓣藩羅癡矇 癟� �疇禱疇瓊�禱羹穩羶穫癡 �簸籀簿簿癡簸簾璽礙�穫癡" end
-        if c == "gov" then return "G", 2, "�禱�璽穩羶矇 �禱疇瓣藩羅癡矇 癟� �簾簽籀瓣�簸簽簷璽疇穩穩羶穫癡 �簷簸籀礙簷籀簸�穫癡" end
-        if c == "mafia" then return "G", 3, "�禱�璽穩羶矇 �禱疇瓣藩羅癡矇 癟� �簸疇簽簷籀簿穩羶穫癡 �簸籀簿簿癡簸簾璽礙�穫癡" end
+        if c == "ghetto" then return "G", 1, "\195\235\224\226\237\251\233 \209\235\229\228\255\249\232\233 \231\224 \205\229\235\229\227\224\235\252\237\251\236\232 \195\240\243\239\239\232\240\238\226\234\224\236\232" end
+        if c == "gov" then return "G", 2, "\195\235\224\226\237\251\233 \209\235\229\228\255\249\232\233 \231\224 \195\238\241\243\228\224\240\241\242\226\229\237\237\251\236\232 \209\242\240\243\234\242\243\240\224\236\232" end
+        if c == "mafia" then return "G", 3, "\195\235\224\226\237\251\233 \209\235\229\228\255\249\232\233 \231\224 \207\240\229\241\242\243\239\237\251\236\232 \195\240\243\239\239\232\240\238\226\234\224\236\232" end
     end
     return nil
 end
 
 function LD.lead()
     local date = os.date("%d.%m")
-    local out = { "穩簾簸穫� " .. date, "" }
-    for _, g in ipairs { { "R", "������� �������������" }, { "L", "������� �������������" }, { "G", "������� ��������" } } do
+    local out = { "\237\238\240\236\224 " .. date, "" }
+    for _, g in ipairs { { "R", "\202\208\192\209\205\192\223 \192\196\204\200\205\200\209\210\208\192\214\200\223" }, { "L", "\194\197\196\211\217\192\223 \192\196\204\200\205\200\209\210\208\192\214\200\223" }, { "G", "\195\203\192\194\205\219\197 \209\203\197\196\223\217\200\197" } } do
         local items = {}
         for i, a in ipairs(AD.list) do
             local k, ord, ttl = AD.rank(a.role)
             if k == g[1] then
                 local r = AD.res[a.nick:lower()]
-                local t = (r and r.value) and string.format("%d繩 %d穫", math.floor(r.value / 60), r.value % 60) or "穩疇簷 瓣�穩穩羶繭"
+                local t = (r and r.value) and string.format("%d\247 %d\236", math.floor(r.value / 60), r.value % 60) or "\237\229\242 \228\224\237\237\251\245"
                 items[#items + 1] = { ord = ord, i = i, line = string.format("<<%s>> %s � %s � %s", k, ttl, a.nick, t) }
             end
         end
         table.sort(items, function(x, y) if x.ord ~= y.ord then return x.ord < y.ord end return x.i < y.i end)
         out[#out + 1] = "<<P>> " .. g[2] .. ":"
         out[#out + 1] = ""
-        if #items == 0 then out[#out + 1] = "簾簷簽籀簷簽簷璽籀臘簷" out[#out + 1] = "" end
+        if #items == 0 then out[#out + 1] = "\238\242\241\243\242\241\242\226\243\254\242" out[#out + 1] = "" end
         for _, it in ipairs(items) do out[#out + 1] = it.line out[#out + 1] = "" end
-        out[#out + 1] = "#穩簾簸穫� " .. date
+        out[#out + 1] = "#\237\238\240\236\224 " .. date
         out[#out + 1] = ""
     end
     return table.concat(out, "\n")
@@ -2583,9 +2583,9 @@ local function setupGui()
     local function hint(s) return imgui.TextColored(GRAY, U(s)) end
     local pages = {}
 
-    pages[1] = { "�簾穫�穩瓣羶", function()
-        title("�簽疇 礙簾穫�穩瓣羶")
-        imgui.Text(U("�簾癡簽礙")) imgui.SameLine()
+    pages[1] = { "\202\238\236\224\237\228\251", function()
+        title("\194\241\229 \234\238\236\224\237\228\251")
+        imgui.Text(U("\207\238\232\241\234")) imgui.SameLine()
         imgui.PushItemWidth(fs * 16) imgui.InputText("##cmdsearch", B.search, 40) imgui.PopItemWidth()
         local q = lower1251(trim(getBuf(B.search)))
         local head
@@ -2600,36 +2600,36 @@ local function setupGui()
         end
     end }
 
-    pages[2] = { "��癟瓣�繩癡", function()
-        title("��癟瓣�繩� 簿簸癡癟簾璽")
-        imgui.Text(U("�簾瓣簾璽簾疇 簽禱簾璽簾")) imgui.PushItemWidth(-1) imgui.InputText("##gwword", B.gwWord, 64) imgui.PopItemWidth()
-        imgui.Text(U("�簸癡癟")) imgui.PushItemWidth(-1) imgui.InputText("##gwprize", B.gwPrize, 96) imgui.PopItemWidth()
-        hint("�簾簸穫�簷 簿簸癡癟�: 簷癡簿 癡 繩癡簽禱簾. ��簿簸癡穫疇簸: 獺�穩礙 500000, 禱璽禱 3, #9 15 (穩簾穫疇簸 簽簷�簷羶).")
+    pages[2] = { "\208\224\231\228\224\247\232", function()
+        title("\208\224\231\228\224\247\224 \239\240\232\231\238\226")
+        imgui.Text(U("\202\238\228\238\226\238\229 \241\235\238\226\238")) imgui.PushItemWidth(-1) imgui.InputText("##gwword", B.gwWord, 64) imgui.PopItemWidth()
+        imgui.Text(U("\207\240\232\231")) imgui.PushItemWidth(-1) imgui.InputText("##gwprize", B.gwPrize, 96) imgui.PopItemWidth()
+        hint("\212\238\240\236\224\242 \239\240\232\231\224: \242\232\239 \232 \247\232\241\235\238. \205\224\239\240\232\236\229\240: \225\224\237\234 500000, \235\226\235 3, #9 15 (\237\238\236\229\240 \241\242\224\242\251).")
         imgui.Spacing()
         local function start(isLast)
             local w, p = getBuf(B.gwWord), getBuf(B.gwPrize)
             post(function() gwStart(w .. " | " .. p, isLast) end)
         end
-        if imgui.Button(U("�簷�簸簷"), V2(fs * 7, fs * 2)) then start(false) end
+        if imgui.Button(U("\209\242\224\240\242"), V2(fs * 7, fs * 2)) then start(false) end
         imgui.SameLine()
-        if imgui.Button(U("�癡穩�禱羹穩羶矇 簸�籀穩瓣"), V2(fs * 10, fs * 2)) then start(true) end
+        if imgui.Button(U("\212\232\237\224\235\252\237\251\233 \240\224\243\237\228"), V2(fs * 10, fs * 2)) then start(true) end
         imgui.SameLine()
-        if imgui.Button(U("�簷簾簿"), V2(fs * 6, fs * 2)) then post(function() gw.active = false gw.last = false fmsg("��癟瓣�繩� 簾簷穫疇穩疇穩�.") end) end
+        if imgui.Button(U("\209\242\238\239"), V2(fs * 6, fs * 2)) then post(function() gw.active = false gw.last = false fmsg("\208\224\231\228\224\247\224 \238\242\236\229\237\229\237\224.") end) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
         if gw.active then
-            imgui.TextColored(GREEN, U("�瓣繡簷 簸�癟瓣�繩�"))
-            imgui.Text(U("�禱簾璽簾: " .. gw.word))
-            imgui.Text(U("�簸癡癟: " .. gw.prize))
-            if not gw.stat then imgui.TextColored(RED, U("�癡簿 簿簸癡癟� 穩疇 簸�簽簿簾癟穩�穩 - 璽羶瓣�璽�簷羹 璽簸籀繩穩籀臘.")) end
+            imgui.TextColored(GREEN, U("\200\228\184\242 \240\224\231\228\224\247\224"))
+            imgui.Text(U("\209\235\238\226\238: " .. gw.word))
+            imgui.Text(U("\207\240\232\231: " .. gw.prize))
+            if not gw.stat then imgui.TextColored(RED, U("\210\232\239 \239\240\232\231\224 \237\229 \240\224\241\239\238\231\237\224\237 - \226\251\228\224\226\224\242\252 \226\240\243\247\237\243\254.")) end
         else
-            imgui.TextColored(GRAY, U("��癟瓣�繩� 穩疇 癟�簿籀羅疇穩�."))
+            imgui.TextColored(GRAY, U("\208\224\231\228\224\247\224 \237\229 \231\224\239\243\249\229\237\224."))
         end
     end }
 
-    pages[3] = { "�疇簿簾簸簷羶", function()
-        title("�簾簽禱疇瓣穩癡疇 簸疇簿簾簸簷羶")
+    pages[3] = { "\208\229\239\238\240\242\251", function()
+        title("\207\238\241\235\229\228\237\232\229 \240\229\239\238\240\242\251")
         if #reports == 0 then
-            hint("�疇簿簾簸簷簾璽 簿簾礙� 穩疇簷.")
+            hint("\208\229\239\238\240\242\238\226 \239\238\234\224 \237\229\242.")
         else
             imgui.BeginChild("##replist", V2(0, fs * 9), true)
             for i, r in ipairs(reports) do
@@ -2644,25 +2644,25 @@ local function setupGui()
             end
             if r then
                 imgui.Spacing()
-                imgui.PushItemWidth(-1) imgui.InputTextWithHint("##reply", U("�簷璽疇簷 癡瓊簸簾礙籀 (籀矇瓣繡簷 繩疇簸疇癟 /pm)"), B.reply, 512) imgui.PopItemWidth()
-                if imgui.Button(U("�簷璽疇簷癡簷羹"), V2(fs * 8, fs * 2)) then
+                imgui.PushItemWidth(-1) imgui.InputTextWithHint("##reply", U("\206\242\226\229\242 \232\227\240\238\234\243 (\243\233\228\184\242 \247\229\240\229\231 /pm)"), B.reply, 512) imgui.PopItemWidth()
+                if imgui.Button(U("\206\242\226\229\242\232\242\252"), V2(fs * 8, fs * 2)) then
                     local text, id = getBuf(B.reply), r.id
                     post(function() if replyTo(id, text) then clearBuf(B.reply) end end)
                 end
                 imgui.SameLine()
-                if imgui.Button(U("�簸癡穩藩簷羹 璽 /a"), V2(fs * 9, fs * 2)) then
+                if imgui.Button(U("\207\240\232\237\255\242\252 \226 /a"), V2(fs * 9, fs * 2)) then
                     local id = r.id
                     post(function() cmdAr(id) end)
                 end
                 imgui.SameLine()
-                if primary("�� 簾簷璽疇簷##aibtn", V2(fs * 8, fs * 2)) then
+                if primary("\200\200 \238\242\226\229\242##aibtn", V2(fs * 8, fs * 2)) then
                     local rr = r
                     post(function() AI.suggest(rr, function() end) end)
                 end
                 if AI.status ~= "" then imgui.TextColored(GRAY, toUi(AI.status)) end
-            else hint("�羶獺疇簸癡簷疇 簸疇簿簾簸簷 癡癟 簽簿癡簽礙�.") end
+            else hint("\194\251\225\229\240\232\242\229 \240\229\239\238\240\242 \232\231 \241\239\232\241\234\224.") end
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("��獺禱簾穩羶 簾簷璽疇簷簾璽 (穩�疆穫癡簷疇 - 簷疇礙簽簷 簿簾簿�瓣繡簷 璽 簿簾禱疇 簾簷璽疇簷�)"))
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("\216\224\225\235\238\237\251 \238\242\226\229\242\238\226 (\237\224\230\236\232\242\229 - \242\229\234\241\242 \239\238\239\224\228\184\242 \226 \239\238\235\229 \238\242\226\229\242\224)"))
         for i, t in ipairs(templates) do
             if imgui.SmallButton(U("x") .. "##td" .. i) then
                 local idx = i
@@ -2671,9 +2671,9 @@ local function setupGui()
             imgui.SameLine()
             if imgui.Selectable(toUi(t) .. "##tp" .. i, false) then ffi.copy(B.reply, toUi(t):sub(1, 500)) end
         end
-        imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##tplnew", U("穩簾璽羶矇 繪�獺禱簾穩"), B.tpl, 160) imgui.PopItemWidth()
+        imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##tplnew", U("\237\238\226\251\233 \248\224\225\235\238\237"), B.tpl, 160) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("�簾獺�璽癡簷羹 繪�獺禱簾穩"), V2(fs * 8, 0)) then
+        if imgui.Button(U("\196\238\225\224\226\232\242\252 \248\224\225\235\238\237"), V2(fs * 8, 0)) then
             local text = getBuf(B.tpl)
             post(function()
                 local ok, msg = tplAdd(text)
@@ -2683,11 +2683,11 @@ local function setupGui()
         end
     end }
 
-    pages[4] = { "�疇簸簾簿簸癡藩簷癡藩", function()
-        title("�穩簾穩簽羶 �� 璽 /aad")
-        imgui.Text(U("ID 璽疇瓣籀羅疇瓊簾 (瓣禱藩 竄�簾瓊簾穩癡 �穩繫疇簸穩籀簽罈)")) imgui.SameLine()
+    pages[4] = { "\204\229\240\238\239\240\232\255\242\232\255", function()
+        title("\192\237\238\237\241\251 \204\207 \226 /aad")
+        imgui.Text(U("ID \226\229\228\243\249\229\227\238 (\228\235\255 \171\196\238\227\238\237\232 \200\237\244\229\240\237\243\241\187)")) imgui.SameLine()
         imgui.PushItemWidth(fs * 5) imgui.InputText("##evid", B.evId, 12) imgui.PopItemWidth()
-        imgui.Text(U("�簸癡癟 (穩疇簾獺藩癟�簷疇禱羹穩簾)")) imgui.SameLine()
+        imgui.Text(U("\207\240\232\231 (\237\229\238\225\255\231\224\242\229\235\252\237\238)")) imgui.SameLine()
         imgui.PushItemWidth(fs * 14) imgui.InputText("##evprize", B.evPrize, 90) imgui.PopItemWidth()
         imgui.Spacing()
         for i, e in ipairs(EVENTS) do
@@ -2699,19 +2699,19 @@ local function setupGui()
         end
     end }
 
-    pages[10] = { "�簸�穩簽簿簾簸簷", function()
-        title("�簸�穩簽簿簾簸簷 簽疇簸璽疇簸�")
+    pages[10] = { "\210\240\224\237\241\239\238\240\242", function()
+        title("\210\240\224\237\241\239\238\240\242 \241\229\240\226\229\240\224")
         local bw = V2(fs * 14, fs * 2)
-        if imgui.Button(U("��簽簿�璽穩癡簷羹 礙�簸羶 簽疇簸璽疇簸�") .. "##cs", bw) then post(function() carsDo("spawn") end) end
+        if imgui.Button(U("\199\224\241\239\224\226\237\232\242\252 \234\224\240\251 \241\229\240\226\229\240\224") .. "##cs", bw) then post(function() carsDo("spawn") end) end
         imgui.SameLine()
-        if imgui.Button(U("�瓣�禱癡簷羹 �瓣穫癡穩-礙�簸羶") .. "##cd", bw) then post(function() carsDo("dv") end) end
-        if imgui.Button(U("�瓣�禱癡簷羹 + 癟�簽簿�璽穩癡簷羹") .. "##cds", bw) then post(function() carsDo("dvs") end) end
+        if imgui.Button(U("\211\228\224\235\232\242\252 \224\228\236\232\237-\234\224\240\251") .. "##cd", bw) then post(function() carsDo("dv") end) end
+        if imgui.Button(U("\211\228\224\235\232\242\252 + \231\224\241\239\224\226\237\232\242\252") .. "##cds", bw) then post(function() carsDo("dvs") end) end
         imgui.SameLine()
-        if imgui.Button(U("��簿簸�璽癡簷羹 礙�簸羶") .. "##cf", bw) then post(function() carsDo("fuel") end) end
+        if imgui.Button(U("\199\224\239\240\224\226\232\242\252 \234\224\240\251") .. "##cf", bw) then post(function() carsDo("fuel") end) end
         imgui.Spacing()
         imgui.Spacing()
-        hint("�瓣�禱疇穩癡疇 �瓣穫癡穩-礙�簸簾璽: 簽穩�繩�禱� 簿簸疇瓣籀簿簸疇疆瓣疇穩癡疇 璽 /a, 繩疇簸疇癟 15 簽疇礙籀穩瓣 /dvall.")
-        if imgui.Button(U("�簷穫疇穩癡簷羹 籀瓣�禱疇穩癡疇") .. "##cvs", bw) then post(function() pcall(sampProcessChatInput, "/vrstop") end) end
+        hint("\211\228\224\235\229\237\232\229 \224\228\236\232\237-\234\224\240\238\226: \241\237\224\247\224\235\224 \239\240\229\228\243\239\240\229\230\228\229\237\232\229 \226 /a, \247\229\240\229\231 15 \241\229\234\243\237\228 /dvall.")
+        if imgui.Button(U("\206\242\236\229\237\232\242\252 \243\228\224\235\229\237\232\229") .. "##cvs", bw) then post(function() pcall(sampProcessChatInput, "/vrstop") end) end
     end }
 
     local function selNames()
@@ -2723,10 +2723,18 @@ local function setupGui()
     pages[12] = { "\195\235\224\226\237\224\255", function()
         title("\208\224\225\238\247\232\233 \241\242\238\235", "\209\226\238\228\234\224 \241\238\241\242\238\255\237\232\255 \232 \225\251\241\242\240\251\233 \228\238\241\242\243\239 \234 \244\243\237\234\246\232\255\236")
         local active = CHK and CHK.active
+        imgui.BeginChild("##dashboardHero", V2(0, fs * 4.2), true)
+        hint("\209\206\209\210\206\223\205\200\197 \209\197\209\209\200\200")
+        bigText(active and "\207\208\206\194\197\208\202\192 \192\202\210\200\194\205\192" or "\207\206\204\206\217\205\200\202 \195\206\210\206\194", active and GREEN or ACC)
+        hint("\208\229\239\238\240\242\251, \224\234\242\232\226\237\238\241\242\252 \232 \225\251\241\242\240\251\229 \228\229\233\241\242\226\232\255 \226 \238\228\237\238\236 \236\229\241\242\229.")
+        imgui.EndChild()
+        imgui.Spacing()
         local cardW = math.max(fs * 8, math.min(fs * 18, (sw - fs * 8) / 2))
         local function metric(id, label, value, color)
-            imgui.BeginChild("##metric" .. id, V2(cardW, fs * 4.8), true)
+            imgui.BeginChild("##metric" .. id, V2(cardW, fs * 5.2), true)
             hint(label)
+            imgui.Spacing()
+            imgui.Separator()
             bigText(value, color or ACC)
             imgui.EndChild()
         end
@@ -2741,7 +2749,7 @@ local function setupGui()
         local actionW = cardW
         local function jump(id, label, page, primaryAction)
             local clicked
-            if primaryAction then clicked = primary(label .. "##home" .. id, V2(actionW, fs * 2.4))
+            if primaryAction then clicked = primary(label .. "##home" .. id, V2(actionW, fs * 2.65))
             else clicked = imgui.Button(U(label) .. "##home" .. id, V2(actionW, fs * 2.4)) end
             if clicked then G.page = page end
         end
@@ -2765,9 +2773,9 @@ local function setupGui()
         hint("\194\241\229 \234\238\236\224\237\228\251 \232 \239\238\232\241\234 \239\238 \237\232\236 \237\224\245\238\228\255\242\241\255 \226 \240\224\231\228\229\235\229 \171\202\238\236\224\237\228\251\187.")
     end }
 
-    pages[13] = { "�簸簾璽疇簸礙�", function()
-        title("�簸簾璽疇簸礙� �礙簷癡璽穩簾簽簷癡")
-        hint("�羶獺疇簸癡簷疇 瓣簾禱疆穩簾簽簷癡 癡禱癡 穩�獺簾簸. �簽禱癡 穩癡礙簾瓊簾 穩疇 璽羶獺簸�簷羹 - 簾獺羅�藩 簿簸簾璽疇簸礙�.")
+    pages[13] = { "\207\240\238\226\229\240\234\224", function()
+        title("\207\240\238\226\229\240\234\224 \224\234\242\232\226\237\238\241\242\232")
+        hint("\194\251\225\229\240\232\242\229 \228\238\235\230\237\238\241\242\232 \232\235\232 \237\224\225\238\240. \197\241\235\232 \237\232\234\238\227\238 \237\229 \226\251\225\240\224\242\252 - \238\225\249\224\255 \239\240\238\226\229\240\234\224.")
         for i, p in ipairs(CHK_PRESETS) do
             if imgui.Button(U(p[1]) .. "##pre" .. i, V2(fs * 9, fs * 1.8)) then
                 sel.roles = {}
@@ -2777,51 +2785,51 @@ local function setupGui()
             end
             imgui.SameLine()
         end
-        if imgui.Button(U("�獺簸簾簽癡簷羹") .. "##prer", V2(fs * 7, fs * 1.8)) then sel.roles = {} end
+        if imgui.Button(U("\209\225\240\238\241\232\242\252") .. "##prer", V2(fs * 7, fs * 1.8)) then sel.roles = {} end
         imgui.Spacing()
         local function roleBtn(i)
             if imgui.Selectable(U(ROLES[i][2]) .. "##crole" .. i, sel.roles[i] == true, 0, V2(fs * 6, fs * 1.4)) then sel.roles[i] = not sel.roles[i] end
         end
-        imgui.TextColored(ACC, U("�籀礙簾璽簾瓣藩羅癡疇"))
+        imgui.TextColored(ACC, U("\208\243\234\238\226\238\228\255\249\232\229"))
         for i = 1, 7 do
             roleBtn(i)
             if i ~= 4 and i < 7 then imgui.SameLine() end
         end
-        imgui.Spacing() imgui.TextColored(ACC, U("�禱疇瓣藩羅癡疇 (��, ���, ��� 簿簾 簽簷簸籀礙簷籀簸�穫)"))
+        imgui.Spacing() imgui.TextColored(ACC, U("\209\235\229\228\255\249\232\229 (\195\209, \199\195\209, \207\195\209 \239\238 \241\242\240\243\234\242\243\240\224\236)"))
         for i = 8, #ROLES do
             roleBtn(i)
             if (i - 7) % 3 ~= 0 and i < #ROLES then imgui.SameLine() end
         end
         imgui.Spacing()
-        imgui.Text(U("�簷璽疇簷")) imgui.SameLine()
+        imgui.Text(U("\206\242\226\229\242")) imgui.SameLine()
         imgui.PushItemWidth(fs * 6) imgui.InputText("##chkword", B.chkWord, 20) imgui.PopItemWidth()
-        imgui.SameLine() imgui.Text(U("�疇礙籀穩瓣")) imgui.SameLine()
+        imgui.SameLine() imgui.Text(U("\209\229\234\243\237\228")) imgui.SameLine()
         imgui.PushItemWidth(fs * 4) imgui.InputText("##chksecs", B.chkSecs, 6) imgui.PopItemWidth()
-        imgui.SameLine() hint("(0 - 獺疇癟 簷�矇穫疇簸�)")
+        imgui.SameLine() hint("(0 - \225\229\231 \242\224\233\236\229\240\224)")
         local word = trim(getBuf(B.chkWord))
         local secs = tonumber(getBuf(B.chkSecs)) or 0
         imgui.Spacing()
-        imgui.TextColored(YEL, U("�簷簾 籀矇瓣繡簷 璽 /a:"))
+        imgui.TextColored(YEL, U("\215\242\238 \243\233\228\184\242 \226 /a:"))
         local lines = chkLines(selNames(), word, secs)
         for _, l in ipairs(lines) do imgui.TextWrapped(U(l)) end
         imgui.Spacing()
         local bw = V2(fs * 11, fs * 2.2)
-        if primary("��繩�簷羹 簿簸簾璽疇簸礙籀##chkgo", bw) then
+        if primary("\205\224\247\224\242\252 \239\240\238\226\229\240\234\243##chkgo", bw) then
             local names = selNames()
             post(function() sayA1(names, { word = word, seconds = secs }) end)
         end
         imgui.SameLine()
-        if imgui.Button(U("��璽疇簸繪癡簷羹 癡 簾獺繳藩璽癡簷羹") .. "##chkfin", bw) then post(function() chkEnd(true) end) end
+        if imgui.Button(U("\199\224\226\229\240\248\232\242\252 \232 \238\225\250\255\226\232\242\252") .. "##chkfin", bw) then post(function() chkEnd(true) end) end
         imgui.SameLine()
-        if imgui.Button(U("�簷簾瓊 簾礙穩簾穫") .. "##chkres", bw) then post(chkShow) end
+        if imgui.Button(U("\200\242\238\227 \238\234\237\238\236") .. "##chkres", bw) then post(chkShow) end
         imgui.Spacing()
-        if CHK.active then imgui.TextColored(GREEN, U("�瓣繡簷 簿簸簾璽疇簸礙�. �簷穫疇簷癡禱癡簽羹: " .. #CHK.list))
-        else imgui.TextColored(GRAY, U("�簸簾璽疇簸礙� 穩疇 癡瓣繡簷. �簾簽禱疇瓣穩癡矇 簸疇癟籀禱羹簷�簷: " .. #CHK.list)) end
+        if CHK.active then imgui.TextColored(GREEN, U("\200\228\184\242 \239\240\238\226\229\240\234\224. \206\242\236\229\242\232\235\232\241\252: " .. #CHK.list))
+        else imgui.TextColored(GRAY, U("\207\240\238\226\229\240\234\224 \237\229 \232\228\184\242. \207\238\241\235\229\228\237\232\233 \240\229\231\243\235\252\242\224\242: " .. #CHK.list)) end
         imgui.BeginChild("##chkans", V2(0, fs * 7), true)
-        if #CHK.list == 0 then hint("�簾礙� 穩癡礙簷簾 穩疇 簾簷璽疇簷癡禱.") end
+        if #CHK.list == 0 then hint("\207\238\234\224 \237\232\234\242\238 \237\229 \238\242\226\229\242\232\235.") end
         for i, e in ipairs(CHK.list) do
             imgui.Text(U(i .. ". " .. e.name .. (e.id and ("[" .. e.id .. "]") or "")))
-            imgui.SameLine(fs * 16) imgui.TextColored(GRAY, U("繩疇簸疇癟 " .. e.sec .. " 簽疇礙."))
+            imgui.SameLine(fs * 16) imgui.TextColored(GRAY, U("\247\229\240\229\231 " .. e.sec .. " \241\229\234."))
         end
         imgui.EndChild()
     end }
@@ -2861,8 +2869,8 @@ local function setupGui()
         end
     end }
 
-    pages[5] = { "�簸�礙繹癡癡", function()
-        title("��獺簾簸羶, 簾簷獺簾簸羶, 禱癡瓣疇簸礙癡")
+    pages[5] = { "\212\240\224\234\246\232\232", function()
+        title("\205\224\225\238\240\251, \238\242\225\238\240\251, \235\232\228\229\240\234\232")
         imgui.BeginChild("##frlist", V2(0, fs * 11), true)
         for i, f in ipairs(FRACTIONS) do
             if imgui.Selectable(U(f[2]) .. "##f" .. i, sel.fraction == i) then sel.fraction = i end
@@ -2870,18 +2878,18 @@ local function setupGui()
         imgui.EndChild()
         local f = FRACTIONS[sel.fraction]
         imgui.Spacing()
-        if not f then hint("�羶獺疇簸癡簷疇 繫簸�礙繹癡臘.") return end
+        if not f then hint("\194\251\225\229\240\232\242\229 \244\240\224\234\246\232\254.") return end
         imgui.TextColored(YEL, U(f[2]))
-        if imgui.Button(U("��獺簾簸 (/o)"), V2(fs * 9, fs * 2)) then post(function() recruit(f) end) end
+        if imgui.Button(U("\205\224\225\238\240 (/o)"), V2(fs * 9, fs * 2)) then post(function() recruit(f) end) end
         imgui.SameLine()
-        if imgui.Button(U("�簷獺簾簸 (/aad)"), V2(fs * 9, fs * 2)) then post(function() tryoutAad(f) end) end
+        if imgui.Button(U("\206\242\225\238\240 (/aad)"), V2(fs * 9, fs * 2)) then post(function() tryoutAad(f) end) end
         imgui.SameLine()
-        if imgui.Button(U("�簷獺簾簸 (/o)"), V2(fs * 9, fs * 2)) then post(function() tryoutO(f) end) end
-        if imgui.Button(U("�癟藩簷羹 禱癡瓣疇簸礙籀"), V2(fs * 9, fs * 2)) then post(function() tempLeader(f) end) end
+        if imgui.Button(U("\206\242\225\238\240 (/o)"), V2(fs * 9, fs * 2)) then post(function() tryoutO(f) end) end
+        if imgui.Button(U("\194\231\255\242\252 \235\232\228\229\240\234\243"), V2(fs * 9, fs * 2)) then post(function() tempLeader(f) end) end
     end }
 
-    pages[6] = { "�癡穩瓣疇簸", function()
-        title("�璽簾癡 獺癡穩瓣羶")
+    pages[6] = { "\193\232\237\228\229\240", function()
+        title("\209\226\238\232 \225\232\237\228\251")
         local names = sortedBindNames()
         imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
         for _, n in ipairs(names) do
@@ -2892,21 +2900,21 @@ local function setupGui()
         imgui.BeginChild("##bindinfo", V2(0, fs * 10), true)
         local b = binds[sel.bind]
         if b then
-            imgui.TextColored(YEL, U("/" .. sel.bind .. "  (簿�籀癟� " .. b.delay .. " 穫簽)"))
+            imgui.TextColored(YEL, U("/" .. sel.bind .. "  (\239\224\243\231\224 " .. b.delay .. " \236\241)"))
             for i, l in ipairs(b.lines) do imgui.TextWrapped(toUi(i .. ". " .. l)) end
-        else hint("�羶獺疇簸癡簷疇 獺癡穩瓣 簽禱疇璽� 癡禱癡 簽簾癟瓣�矇簷疇 穩簾璽羶矇 穩癡疆疇.") end
+        else hint("\194\251\225\229\240\232\242\229 \225\232\237\228 \241\235\229\226\224 \232\235\232 \241\238\231\228\224\233\242\229 \237\238\226\251\233 \237\232\230\229.") end
         imgui.EndChild()
         if b then
             local name = sel.bind
-            if imgui.Button(U("��簿籀簽簷癡簷羹"), V2(fs * 8, fs * 2)) then post(function() runBind(name, "") end) end
+            if imgui.Button(U("\199\224\239\243\241\242\232\242\252"), V2(fs * 8, fs * 2)) then post(function() runBind(name, "") end) end
             imgui.SameLine()
-            if imgui.Button(U("�瓣�禱癡簷羹 獺癡穩瓣"), V2(fs * 9, fs * 2)) then post(function() bindDelete(name) sel.bind = "" end) end
+            if imgui.Button(U("\211\228\224\235\232\242\252 \225\232\237\228"), V2(fs * 9, fs * 2)) then post(function() bindDelete(name) sel.bind = "" end) end
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("�簾璽羶矇 獺癡穩瓣 / 瓣簾獺�璽癡簷羹 簽簷簸簾礙籀"))
-        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U("癡穫藩"), B.bindName, 24) imgui.PopItemWidth()
-        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U("簷疇礙簽簷; 穩疇簽礙簾禱羹礙簾 簽簷簸簾礙 繩疇簸疇癟 ;;"), B.bindText, 256) imgui.PopItemWidth()
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("\205\238\226\251\233 \225\232\237\228 / \228\238\225\224\226\232\242\252 \241\242\240\238\234\243"))
+        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U("\232\236\255"), B.bindName, 24) imgui.PopItemWidth()
+        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U("\242\229\234\241\242; \237\229\241\234\238\235\252\234\238 \241\242\240\238\234 \247\229\240\229\231 ;;"), B.bindText, 256) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("�簾獺�璽癡簷羹"), V2(fs * 6, 0)) then
+        if imgui.Button(U("\196\238\225\224\226\232\242\252"), V2(fs * 6, 0)) then
             local name, text = trim(getBuf(B.bindName)):lower(), getBuf(B.bindText)
             post(function()
                 local ok, msg, n2 = bindAdd(name, text)
@@ -2916,8 +2924,8 @@ local function setupGui()
         end
     end }
 
-    pages[7] = { "�簿�簸瓊�禱礙癡", function()
-        title("�璽簾癡 癟�穫疇簷礙癡")
+    pages[7] = { "\216\239\224\240\227\224\235\234\232", function()
+        title("\209\226\238\232 \231\224\236\229\242\234\232")
         imgui.BeginChild("##notelist", V2(fs * 12, fs * 10), true)
         for i, n in ipairs(notes) do
             if imgui.Selectable(toUi(n.title) .. "##n" .. i, sel.note == i) then sel.note = i end
@@ -2927,17 +2935,17 @@ local function setupGui()
         imgui.BeginChild("##noteinfo", V2(0, fs * 10), true)
         local n = notes[sel.note]
         if n then for _, l in ipairs(n.lines) do imgui.TextWrapped(toUi(l)) end
-        else hint("�羶獺疇簸癡簷疇 癟�穫疇簷礙籀 簽禱疇璽� 癡禱癡 簽簾癟瓣�矇簷疇 穩簾璽籀臘 穩癡疆疇.") end
+        else hint("\194\251\225\229\240\232\242\229 \231\224\236\229\242\234\243 \241\235\229\226\224 \232\235\232 \241\238\231\228\224\233\242\229 \237\238\226\243\254 \237\232\230\229.") end
         imgui.EndChild()
-        if n and imgui.Button(U("�瓣�禱癡簷羹 癟�穫疇簷礙籀"), V2(fs * 10, fs * 2)) then
+        if n and imgui.Button(U("\211\228\224\235\232\242\252 \231\224\236\229\242\234\243"), V2(fs * 10, fs * 2)) then
             local idx = sel.note
             post(function() table.remove(notes, idx) saveNotes() sel.note = 0 end)
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("�簾璽�藩 癟�穫疇簷礙� / 瓣簾獺�璽癡簷羹 簽簷簸簾礙籀"))
-        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##ntitle", U("穩�癟璽�穩癡疇"), B.noteTitle, 48) imgui.PopItemWidth()
-        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##ntext", U("簷疇礙簽簷; 穩疇簽礙簾禱羹礙簾 簽簷簸簾礙 繩疇簸疇癟 ;;"), B.noteText, 256) imgui.PopItemWidth()
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("\205\238\226\224\255 \231\224\236\229\242\234\224 / \228\238\225\224\226\232\242\252 \241\242\240\238\234\243"))
+        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##ntitle", U("\237\224\231\226\224\237\232\229"), B.noteTitle, 48) imgui.PopItemWidth()
+        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##ntext", U("\242\229\234\241\242; \237\229\241\234\238\235\252\234\238 \241\242\240\238\234 \247\229\240\229\231 ;;"), B.noteText, 256) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("�簾繭簸�穩癡簷羹"), V2(fs * 6, 0)) then
+        if imgui.Button(U("\209\238\245\240\224\237\232\242\252"), V2(fs * 6, 0)) then
             local t, x = getBuf(B.noteTitle), getBuf(B.noteText)
             post(function()
                 local ok, msg = noteAdd(t, x)
@@ -2956,22 +2964,22 @@ local function setupGui()
         post(saveCfg)
     end
     local PRESETS = {
-        { "�癡穩藩藩", 0.26, 0.62, 0.96 }, { "�簸�簽穩�藩", 0.92, 0.30, 0.30 }, { "�疇禱繡穩�藩", 0.30, 0.78, 0.45 },
-        { "�癡簾禱疇簷簾璽�藩", 0.62, 0.40, 0.95 }, { "�簸�穩疆疇璽�藩", 0.98, 0.58, 0.20 },
+        { "\209\232\237\255\255", 0.26, 0.62, 0.96 }, { "\202\240\224\241\237\224\255", 0.92, 0.30, 0.30 }, { "\199\229\235\184\237\224\255", 0.30, 0.78, 0.45 },
+        { "\212\232\238\235\229\242\238\226\224\255", 0.62, 0.40, 0.95 }, { "\206\240\224\237\230\229\226\224\255", 0.98, 0.58, 0.20 },
     }
 
-    pages[8] = { "��簽簷簸簾矇礙癡", function()
-        title("�繫簾簸穫禱疇穩癡疇 簾礙穩�")
-        imgui.Text(U("�璽疇簷 �礙繹疇穩簷�")) imgui.PushItemWidth(fs * 16)
+    pages[8] = { "\205\224\241\242\240\238\233\234\232", function()
+        title("\206\244\238\240\236\235\229\237\232\229 \238\234\237\224")
+        imgui.Text(U("\214\226\229\242 \224\234\246\229\237\242\224")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##acc", accBuf) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Text(U("�璽疇簷 繫簾穩�")) imgui.PushItemWidth(fs * 16)
+        imgui.Text(U("\214\226\229\242 \244\238\237\224")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##bg", bgBuf) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Text(U("�簸簾癟簸�繩穩簾簽簷羹 繫簾穩�")) imgui.PushItemWidth(fs * 16)
+        imgui.Text(U("\207\240\238\231\240\224\247\237\238\241\242\252 \244\238\237\224")) imgui.PushItemWidth(fs * 16)
         if imgui.SliderFloat("##alpha", alphaBuf, 0.5, 1.0) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Spacing() imgui.Text(U("�簾簷簾璽羶疇 繹璽疇簷� �礙繹疇穩簷�:"))
+        imgui.Spacing() imgui.Text(U("\195\238\242\238\226\251\229 \246\226\229\242\224 \224\234\246\229\237\242\224:"))
         for i, p in ipairs(PRESETS) do
             if imgui.Button(U(p[1]) .. "##pr" .. i, V2(fs * 8, fs * 1.8)) then
                 accBuf[0], accBuf[1], accBuf[2] = p[2], p[3], p[4]
@@ -2979,51 +2987,51 @@ local function setupGui()
             end
             if i < #PRESETS then imgui.SameLine() end
         end
-        if imgui.Button(U("�獺簸簾簽癡簷羹 繹璽疇簷�"), V2(fs * 10, fs * 1.8)) then
+        if imgui.Button(U("\209\225\240\238\241\232\242\252 \246\226\229\242\224"), V2(fs * 10, fs * 1.8)) then
             accBuf[0], accBuf[1], accBuf[2] = 0.26, 0.62, 0.96
             bgBuf[0], bgBuf[1], bgBuf[2] = 0.07, 0.08, 0.10
             alphaBuf[0] = 0.97
             applyColors()
         end
         imgui.Spacing()
-        if imgui.Checkbox(U("�繡瓊礙癡矇 簸疇疆癡穫 (疇簽禱癡 簾礙穩簾 禱�瓊�疇簷)"), liteBuf) then
+        if imgui.Checkbox(U("\203\184\227\234\232\233 \240\229\230\232\236 (\229\241\235\232 \238\234\237\238 \235\224\227\224\229\242)"), liteBuf) then
             cfg.lite = liteBuf[0] and true or false
             applyStyle()
             post(saveCfg)
         end
-        hint("�獺癡簸�疇簷 獺禱癡礙癡 癡 簿簸簾癟簸�繩穩簾簽簷羹 簾礙穩� - 癟�穫疇簷穩簾 穫疇穩羹繪疇 穩�瓊簸籀癟礙� 穩� 簷疇禱疇繫簾穩疇.")
+        hint("\211\225\232\240\224\229\242 \225\235\232\234\232 \232 \239\240\238\231\240\224\247\237\238\241\242\252 \238\234\237\224 - \231\224\236\229\242\237\238 \236\229\237\252\248\229 \237\224\227\240\243\231\234\224 \237\224 \242\229\235\229\244\238\237\229.")
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("�疇簸簾簿簸癡藩簷癡藩")
-        if imgui.Checkbox(U("�簾簽禱疇 �穩簾穩簽� �� 璽璽簾瓣癡簷羹 /mp 癡 穩�疆癡穫�簷羹 1-臘 簽簷簸簾礙籀"), autoBuf) then
+        title("\204\229\240\238\239\240\232\255\242\232\255")
+        if imgui.Checkbox(U("\207\238\241\235\229 \224\237\238\237\241\224 \204\207 \226\226\238\228\232\242\252 /mp \232 \237\224\230\232\236\224\242\252 1-\254 \241\242\240\238\234\243"), autoBuf) then
             cfg.automp = autoBuf[0] and true or false
             post(saveCfg)
         end
-        hint("�簾 疆疇 璽簸籀繩穩籀臘: /mpa. �疇簸疇礙禱臘繩�簷疇禱羹 礙簾穫�穩瓣簾矇: /fhset automp on|off.")
+        hint("\210\238 \230\229 \226\240\243\247\237\243\254: /mpa. \207\229\240\229\234\235\254\247\224\242\229\235\252 \234\238\236\224\237\228\238\233: /fhset automp on|off.")
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("��-簾簷璽疇簷羶 穩� 簸疇簿簾簸簷羶")
-        hint("�臘獺簾矇 簽疇簸璽癡簽 簽 OpenAI-簽簾璽穫疇簽簷癡穫羶穫 API (chat/completions). �籀疆穩羶 獺癡獺禱癡簾簷疇礙癡 effil 癡 requests.")
-        hint("�禱臘繩 繭簸�穩癡簷簽藩 璽 moonloader/config/FilippHelper_settings.txt - 穩疇 璽羶礙禱�瓣羶璽�矇簷疇 羸簷簾簷 繫�矇禱.")
+        title("\200\200-\238\242\226\229\242\251 \237\224 \240\229\239\238\240\242\251")
+        hint("\203\254\225\238\233 \241\229\240\226\232\241 \241 OpenAI-\241\238\226\236\229\241\242\232\236\251\236 API (chat/completions). \205\243\230\237\251 \225\232\225\235\232\238\242\229\234\232 effil \232 requests.")
+        hint("\202\235\254\247 \245\240\224\237\232\242\241\255 \226 moonloader/config/FilippHelper_settings.txt - \237\229 \226\251\234\235\224\228\251\226\224\233\242\229 \253\242\238\242 \244\224\233\235.")
         local pw = (imgui.InputTextFlags and imgui.InputTextFlags.Password) or 0
-        imgui.Text(U("�瓣簸疇簽 API")) imgui.PushItemWidth(-1) imgui.InputText("##aiurl", B.aiUrl, 200) imgui.PopItemWidth()
-        imgui.Text(U("�禱臘繩 API")) imgui.PushItemWidth(-1) imgui.InputText("##aikey", B.aiKey, 200, pw) imgui.PopItemWidth()
-        imgui.Text(U("�簾瓣疇禱羹")) imgui.PushItemWidth(-1) imgui.InputText("##aimodel", B.aiModel, 60) imgui.PopItemWidth()
-        imgui.Text(U("�穩簽簷簸籀礙繹癡藩 瓣禱藩 �� (簿簸�璽癡禱� 璽�繪疇瓊簾 簽疇簸璽疇簸�, 簽簷癡禱羹 簾簷璽疇簷�)"))
+        imgui.Text(U("\192\228\240\229\241 API")) imgui.PushItemWidth(-1) imgui.InputText("##aiurl", B.aiUrl, 200) imgui.PopItemWidth()
+        imgui.Text(U("\202\235\254\247 API")) imgui.PushItemWidth(-1) imgui.InputText("##aikey", B.aiKey, 200, pw) imgui.PopItemWidth()
+        imgui.Text(U("\204\238\228\229\235\252")) imgui.PushItemWidth(-1) imgui.InputText("##aimodel", B.aiModel, 60) imgui.PopItemWidth()
+        imgui.Text(U("\200\237\241\242\240\243\234\246\232\255 \228\235\255 \200\200 (\239\240\224\226\232\235\224 \226\224\248\229\227\238 \241\229\240\226\229\240\224, \241\242\232\235\252 \238\242\226\229\242\224)"))
         imgui.PushItemWidth(-1) imgui.InputText("##aiprompt", B.aiPrompt, 690) imgui.PopItemWidth()
-        if imgui.Button(U("�簾繭簸�穩癡簷羹") .. "##aisave", V2(fs * 9, fs * 2)) then post(function() saveAi() fmsg("��簽簷簸簾矇礙癡 �� 簽簾繭簸�穩疇穩羶.") end) end
+        if imgui.Button(U("\209\238\245\240\224\237\232\242\252") .. "##aisave", V2(fs * 9, fs * 2)) then post(function() saveAi() fmsg("\205\224\241\242\240\238\233\234\232 \200\200 \241\238\245\240\224\237\229\237\251.") end) end
         imgui.SameLine()
-        if imgui.Button(U("�簾繭簸�穩癡簷羹 癡 簿簸簾璽疇簸癡簷羹") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
+        if imgui.Button(U("\209\238\245\240\224\237\232\242\252 \232 \239\240\238\226\229\240\232\242\252") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
         if AI.status ~= "" then imgui.TextWrapped(toUi(AI.status)) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("� 簽礙簸癡簿簷疇")
-        imgui.Text(U("FilippHelper - 礙簸籀簷簾矇 簿簾穫簾羅穩癡礙 �瓣穫癡穩癡簽簷簸�簷簾簸�: 簸疇簿簾簸簷羶, 簸�癟瓣�繩癡, 簿簸簾璽疇簸礙癡,"))
-        imgui.Text(U("獺癡穩瓣疇簸, 穩簾簸穫� 禱癡瓣疇簸簾璽 癡 簽禱疇瓣藩羅癡繭. �疇簸簽癡藩 " .. VERSION .. "."))
+        title("\206 \241\234\240\232\239\242\229")
+        imgui.Text(U("FilippHelper - \234\240\243\242\238\233 \239\238\236\238\249\237\232\234 \224\228\236\232\237\232\241\242\240\224\242\238\240\224: \240\229\239\238\240\242\251, \240\224\231\228\224\247\232, \239\240\238\226\229\240\234\232,"))
+        imgui.Text(U("\225\232\237\228\229\240, \237\238\240\236\224 \235\232\228\229\240\238\226 \232 \241\235\229\228\255\249\232\245. \194\229\240\241\232\255 " .. VERSION .. "."))
         imgui.Spacing()
         imgui.Text("Author: ByFilipp")
     end }
 
-    pages[9] = { "��穩藩簷羹", function()
-        title("��穩藩簷羹 癟�瓣�繩籀")
-        hint("��疆穫癡簷疇 礙穩簾簿礙籀 - 璽 /a 簷簸癡 簸�癟� 簿簾瓣簸藩瓣 籀矇瓣繡簷 竄z ...罈.")
+    pages[9] = { "\199\224\237\255\242\252", function()
+        title("\199\224\237\255\242\252 \231\224\228\224\247\243")
+        hint("\205\224\230\236\232\242\229 \234\237\238\239\234\243 - \226 /a \242\240\232 \240\224\231\224 \239\238\228\240\255\228 \243\233\228\184\242 \171z ...\187.")
         imgui.Spacing()
         for i, c in ipairs(CLAIMS) do
             if imgui.Button(toUi("z " .. c[2]) .. "##z" .. i, V2(fs * 11, fs * 2)) then
@@ -3033,10 +3041,10 @@ local function setupGui()
             if i % 3 ~= 0 then imgui.SameLine() end
         end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        imgui.Text(U("�璽簾矇 簷疇礙簽簷 (簿簾簽禱疇 竄z 罈)"))
+        imgui.Text(U("\209\226\238\233 \242\229\234\241\242 (\239\238\241\235\229 \171z \187)"))
         imgui.PushItemWidth(-fs * 7) imgui.InputText("##claimtext", B.claim, 64) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("��穩藩簷羹") .. "##claimgo", V2(fs * 6, 0)) then
+        if imgui.Button(U("\199\224\237\255\242\252") .. "##claimgo", V2(fs * 6, 0)) then
             local txt = getBuf(B.claim)
             post(function() claim(txt) end)
         end
@@ -3053,17 +3061,17 @@ local function setupGui()
 
     local ldBuf = { ghetto = imgui.new.int(LD.norm.ghetto), mafia = imgui.new.int(LD.norm.mafia), gov = imgui.new.int(LD.norm.gov) }
     local ldScope, ldFmt = "all", "struct"
-    local LD_SCOPES = { { "all", "�簽疇" }, { "ghetto", "�疇簷簷簾" }, { "mafia", "��繫癡癡" }, { "gov", "�簾簽簽 (��)" }, { "lead", "�疇瓣籀羅癡疇" } }
+    local LD_SCOPES = { { "all", "\194\241\229" }, { "ghetto", "\195\229\242\242\238" }, { "mafia", "\204\224\244\232\232" }, { "gov", "\195\238\241\241 (\210\196)" }, { "lead", "\194\229\228\243\249\232\229" } }
     local adNorm = imgui.new.int(AD.norm)
     local adKey = buf(40)
     ffi.copy(adKey, cutUtf8(toUi(AD.key), 39))
     local adPaste = buf(8192)
 
     local function nrSettings()
-        hint("�簾簸穫� 禱癡瓣疇簸簾璽, 穫癡穩籀簷 簾穩禱�矇穩:")
+        hint("\205\238\240\236\224 \235\232\228\229\240\238\226, \236\232\237\243\242 \238\237\235\224\233\237:")
         for i, k in ipairs { "ghetto", "mafia", "gov" } do
             if i > 1 then imgui.SameLine() end
-            imgui.Text(U(k == "ghetto" and "�疇簷簷簾" or (k == "mafia" and "��繫癡癡" or "�簾簽簽")))
+            imgui.Text(U(k == "ghetto" and "\195\229\242\242\238" or (k == "mafia" and "\204\224\244\232\232" or "\195\238\241\241")))
             imgui.SameLine() imgui.PushItemWidth(fs * 5)
             if imgui.InputInt("##ldn" .. k, ldBuf[k], 0) then
                 LD.norm[k] = math.max(0, math.min(1440, ldBuf[k][0]))
@@ -3072,14 +3080,14 @@ local function setupGui()
             imgui.PopItemWidth()
         end
         imgui.Spacing()
-        hint("�簾簸穫� 簽禱疇瓣藩羅癡繭: 簽禱簾璽簾 癡癟 簾簷璽疇簷� /getoffstats 癡 穫癡穩癡穫籀穫:")
+        hint("\205\238\240\236\224 \241\235\229\228\255\249\232\245: \241\235\238\226\238 \232\231 \238\242\226\229\242\224 /getoffstats \232 \236\232\237\232\236\243\236:")
         imgui.PushItemWidth(fs * 10)
         if imgui.InputText("##adkey", adKey, 40) then
             AD.key = getBuf(adKey)
             post(function() AD.recalc() AD.saveCfg() end)
         end
         imgui.PopItemWidth()
-        imgui.SameLine() imgui.Text(U("穫癡穩癡穫籀穫"))
+        imgui.SameLine() imgui.Text(U("\236\232\237\232\236\243\236"))
         imgui.SameLine() imgui.PushItemWidth(fs * 5)
         if imgui.InputInt("##adnorm", adNorm, 0) then
             AD.norm = math.max(0, math.min(100000, adNorm[0]))
@@ -3087,36 +3095,36 @@ local function setupGui()
         end
         imgui.PopItemWidth()
         imgui.Spacing()
-        hint("�簽簷�璽羹簷疇 穩禱癡簽簷 癡癟 �� (獺疇簸籀簷簽藩 簷簾禱羹礙簾 穩癡礙 癡 瓣簾禱疆穩簾簽簷羹):")
+        hint("\194\241\242\224\226\252\242\229 \237\235\232\241\242 \232\231 \194\202 (\225\229\240\243\242\241\255 \242\238\235\252\234\238 \237\232\234 \232 \228\238\235\230\237\238\241\242\252):")
         imgui.InputTextMultiline("##adpaste", adPaste, 8192, V2(-1, fs * 6))
-        if imgui.Button(U("�簾獺�璽癡簷羹 癡癟 簿簾禱藩") .. "##adaddf", V2(fs * 10, fs * 1.9)) then
+        if imgui.Button(U("\196\238\225\224\226\232\242\252 \232\231 \239\238\235\255") .. "##adaddf", V2(fs * 10, fs * 1.9)) then
             local text = getBuf(adPaste)
             post(function()
                 local a, u = AD.add(text)
-                AD.status = string.format("�簾獺�璽禱疇穩簾: %d, 簾獺穩簾璽禱疇穩簾: %d, 璽簽疇瓊簾: %d", a, u, #AD.list)
+                AD.status = string.format("\196\238\225\224\226\235\229\237\238: %d, \238\225\237\238\226\235\229\237\238: %d, \226\241\229\227\238: %d", a, u, #AD.list)
                 ffi.fill(adPaste, ffi.sizeof(adPaste), 0)
             end)
         end
         imgui.SameLine()
-        if imgui.Button(U("�簾獺�璽癡簷羹 癡癟 獺籀繫疇簸�") .. "##adaddc", V2(fs * 11, fs * 1.9)) then
+        if imgui.Button(U("\196\238\225\224\226\232\242\252 \232\231 \225\243\244\229\240\224") .. "##adaddc", V2(fs * 11, fs * 1.9)) then
             local okc, clip = pcall(function() return ffi.string(imgui.GetClipboardText()) end)
             if okc and clip then
                 clip = fromUi(clip)
                 post(function()
                     local a, u = AD.add(clip)
-                    AD.status = string.format("�簾獺�璽禱疇穩簾: %d, 簾獺穩簾璽禱疇穩簾: %d, 璽簽疇瓊簾: %d", a, u, #AD.list)
+                    AD.status = string.format("\196\238\225\224\226\235\229\237\238: %d, \238\225\237\238\226\235\229\237\238: %d, \226\241\229\227\238: %d", a, u, #AD.list)
                 end)
             else
-                AD.status = "�籀繫疇簸 簾獺穫疇穩� 簿籀簽簷."
+                AD.status = "\193\243\244\229\240 \238\225\236\229\237\224 \239\243\241\242."
             end
         end
         imgui.SameLine()
         local armedClr = AD.armClear and os.clock() - AD.armClear < 5
         if armedClr then imgui.PushStyleColor(imgui.Col.Button, RED) end
-        if imgui.Button(U(armedClr and "�簾繩穩簾?" or "�繩癡簽簷癡簷羹 簽簿癡簽簾礙") .. "##adclr", V2(fs * 9, fs * 1.9)) then
+        if imgui.Button(U(armedClr and "\210\238\247\237\238?" or "\206\247\232\241\242\232\242\252 \241\239\232\241\238\234") .. "##adclr", V2(fs * 9, fs * 1.9)) then
             if armedClr then
                 AD.armClear = nil
-                post(function() AD.list, AD.res = {}, {} AD.save() AD.status = "�簿癡簽簾礙 簽禱疇瓣藩羅癡繭 簾繩癡羅疇穩." end)
+                post(function() AD.list, AD.res = {}, {} AD.save() AD.status = "\209\239\232\241\238\234 \241\235\229\228\255\249\232\245 \238\247\232\249\229\237." end)
             else
                 AD.armClear = os.clock()
             end
@@ -3124,12 +3132,12 @@ local function setupGui()
         if armedClr then imgui.PopStyleColor() end
     end
 
-    pages[14] = { "�簾簸穫�", function()
-        title("�簾簸穫�", "�癡瓣疇簸羶 (/aleaders, /leaders) 癡 簽禱疇瓣藩羅癡疇 (穩禱癡簽簷, /getoffstats) 簿簾 簽簷簸籀礙簷籀簸�穫")
-        if primary("�獺穩簾璽癡簷羹 璽簽繡##nrall", V2(fs * 9, fs * 2)) then post(LD.updateAll) end
+    pages[14] = { "\205\238\240\236\224", function()
+        title("\205\238\240\236\224", "\203\232\228\229\240\251 (/aleaders, /leaders) \232 \241\235\229\228\255\249\232\229 (\237\235\232\241\242, /getoffstats) \239\238 \241\242\240\243\234\242\243\240\224\236")
+        if primary("\206\225\237\238\226\232\242\252 \226\241\184##nrall", V2(fs * 9, fs * 2)) then post(LD.updateAll) end
         imgui.SameLine()
         local st = (AD.busy and AD.status) or (LD.busy and LD.status) or (AD.status ~= "" and AD.status) or LD.status
-        imgui.TextColored((AD.busy or LD.busy) and YEL or GRAY, EU(st ~= "" and st or "��疆穫癡簷疇 竄�獺穩簾璽癡簷羹 璽簽繡罈."))
+        imgui.TextColored((AD.busy or LD.busy) and YEL or GRAY, EU(st ~= "" and st or "\205\224\230\236\232\242\229 \171\206\225\237\238\226\232\242\252 \226\241\184\187."))
         imgui.Spacing()
         for i, sc in ipairs(LD_SCOPES) do
             if i > 1 then imgui.SameLine() end
@@ -3139,7 +3147,7 @@ local function setupGui()
             if act then imgui.PopStyleColor() end
         end
         imgui.Spacing()
-        for i, f in ipairs { { "struct", "�簷簸籀礙簷籀簸羶" }, { "forum", "�禱藩 繫簾簸籀穫�" }, { "list", "�簸簾簽簷簾矇 簽簿癡簽簾礙" } } do
+        for i, f in ipairs { { "struct", "\209\242\240\243\234\242\243\240\251" }, { "forum", "\196\235\255 \244\238\240\243\236\224" }, { "list", "\207\240\238\241\242\238\233 \241\239\232\241\238\234" } } do
             if i > 1 then imgui.SameLine() end
             local act = ldFmt == f[1]
             if act then imgui.PushStyleColor(imgui.Col.Button, ACC) end
@@ -3147,11 +3155,11 @@ local function setupGui()
             if act then imgui.PopStyleColor() end
         end
         imgui.Spacing()
-        if imgui.CollapsingHeader(U("��簽簷簸簾矇礙癡 穩簾簸穫羶 癡 簽簿癡簽簾礙 簽禱疇瓣藩羅癡繭") .. "##nrset") then nrSettings() end
+        if imgui.CollapsingHeader(U("\205\224\241\242\240\238\233\234\232 \237\238\240\236\251 \232 \241\239\232\241\238\234 \241\235\229\228\255\249\232\245") .. "##nrset") then nrSettings() end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
 
         if ldScope ~= "lead" then
-            imgui.TextColored(ACC, U("�癡瓣疇簸羶"))
+            imgui.TextColored(ACC, U("\203\232\228\229\240\251"))
             imgui.Spacing()
             local shown = 0
             for i, r in ipairs(LD.rows) do
@@ -3162,11 +3170,11 @@ local function setupGui()
                     imgui.TextColored(GRAY, EU(r.fr))
                     imgui.SameLine(w * 0.30) imgui.Text(EU(r.nick))
                     imgui.SameLine(w * 0.58) imgui.TextColored(r.online and GREEN or GRAY, U(ldHM(r.min)))
-                    imgui.SameLine(w * 0.70) imgui.TextColored(done and GREEN or RED, U(done and "�羶簿簾禱穩疇穩簾" or "�疇 璽羶簿簾禱穩疇穩簾"))
+                    imgui.SameLine(w * 0.70) imgui.TextColored(done and GREEN or RED, U(done and "\194\251\239\238\235\237\229\237\238" or "\205\229 \226\251\239\238\235\237\229\237\238"))
                     imgui.Indent(fs * 1.5)
                     local armed = LD.arm and LD.arm.nick == r.nick and os.clock() - LD.arm.t < 5
                     if armed then imgui.PushStyleColor(imgui.Col.Button, RED) end
-                    local clicked = imgui.Button(U(armed and "�簾繩穩簾?" or "�穩藩簷羹") .. "##ldoff" .. i, V2(fs * 5, 0))
+                    local clicked = imgui.Button(U(armed and "\210\238\247\237\238?" or "\209\237\255\242\252") .. "##ldoff" .. i, V2(fs * 5, 0))
                     if armed then imgui.PopStyleColor() end
                     if clicked then
                         if armed then
@@ -3181,12 +3189,12 @@ local function setupGui()
                     imgui.Spacing()
                 end
             end
-            if shown == 0 then hint("�癡瓣疇簸簾璽 穩疇簷. ��疆穫癡簷疇 竄�獺穩簾璽癡簷羹 璽簽繡罈.") end
+            if shown == 0 then hint("\203\232\228\229\240\238\226 \237\229\242. \205\224\230\236\232\242\229 \171\206\225\237\238\226\232\242\252 \226\241\184\187.") end
             imgui.Spacing() imgui.Separator() imgui.Spacing()
         end
 
         if ldFmt ~= "forum" or ldScope == "lead" then
-            imgui.TextColored(ACC, U("�禱疇瓣藩羅癡疇"))
+            imgui.TextColored(ACC, U("\209\235\229\228\255\249\232\229"))
             imgui.Spacing()
             local shownA = 0
             for i, a in ipairs(AD.list) do
@@ -3199,17 +3207,17 @@ local function setupGui()
                     imgui.SameLine(w * 0.64)
                     if r and r.value then
                         local done = r.value >= AD.norm
-                        imgui.TextColored(done and GREEN or RED, U(nrHM(r.value) .. "  " .. (done and "�羶簿簾禱穩疇穩簾" or "�疇 璽羶簿簾禱穩疇穩簾")))
+                        imgui.TextColored(done and GREEN or RED, U(nrHM(r.value) .. "  " .. (done and "\194\251\239\238\235\237\229\237\238" or "\205\229 \226\251\239\238\235\237\229\237\238")))
                     else
-                        imgui.TextColored(GRAY, U(r and "穩疇簷 瓣�穩穩羶繭" or "穩疇 簿簸簾璽疇簸疇穩"))
+                        imgui.TextColored(GRAY, U(r and "\237\229\242 \228\224\237\237\251\245" or "\237\229 \239\240\238\226\229\240\229\237"))
                     end
                     imgui.Indent(fs * 1.5)
-                    if imgui.Button(U("�簸簾璽疇簸癡簷羹") .. "##adck" .. i, V2(fs * 6, 0)) then
+                    if imgui.Button(U("\207\240\238\226\229\240\232\242\252") .. "##adck" .. i, V2(fs * 6, 0)) then
                         local one = { a }
                         post(function() AD.run(one) end)
                     end
                     imgui.SameLine()
-                    if imgui.Button(U("�獺簸�簷羹") .. "##addel" .. i, V2(fs * 5, 0)) then
+                    if imgui.Button(U("\211\225\240\224\242\252") .. "##addel" .. i, V2(fs * 5, 0)) then
                         local nk = a.nick
                         post(function() AD.remove(nk) end)
                     end
@@ -3217,19 +3225,19 @@ local function setupGui()
                     imgui.Spacing()
                 end
             end
-            if shownA == 0 then hint("�禱疇瓣藩羅癡繭 穩疇簷. �簾獺�璽羹簷疇 穩禱癡簽簷 璽 穩�簽簷簸簾矇礙�繭 璽羶繪疇.") end
+            if shownA == 0 then hint("\209\235\229\228\255\249\232\245 \237\229\242. \196\238\225\224\226\252\242\229 \237\235\232\241\242 \226 \237\224\241\242\240\238\233\234\224\245 \226\251\248\229.") end
             imgui.Spacing() imgui.Separator() imgui.Spacing()
         end
 
-        if primary("�礙簾簿癡簸簾璽�簷羹 穩簾簸穫籀##ldcopy", V2(fs * 11, fs * 2)) then
+        if primary("\209\234\238\239\232\240\238\226\224\242\252 \237\238\240\236\243##ldcopy", V2(fs * 11, fs * 2)) then
             imgui.SetClipboardText(nrOut(LD.build(ldScope, ldFmt)))
-            LD.status = "�簾簸穫� 簽礙簾簿癡簸簾璽�穩� 璽 獺籀繫疇簸."
+            LD.status = "\205\238\240\236\224 \241\234\238\239\232\240\238\226\224\237\224 \226 \225\243\244\229\240."
         end
         imgui.SameLine()
-        if imgui.Button(U("�簾繭簸�穩癡簷羹 璽 繫�矇禱") .. "##ldsave", V2(fs * 11, fs * 2)) then
+        if imgui.Button(U("\209\238\245\240\224\237\232\242\252 \226 \244\224\233\235") .. "##ldsave", V2(fs * 11, fs * 2)) then
             post(function() LD.cmdNorm(ldScope .. " " .. ldFmt) end)
         end
-        hint("竄�穩藩簷羹罈 (/offleader): 穩�疆穫癡簷疇, 癟�簷疇穫 竄�簾繩穩簾?罈 璽 簷疇繩疇穩癡疇 5 簽疇礙籀穩瓣. �簷璽疇簷 /getoffstats 簽簾繭簸�穩藩疇簷簽藩 璽 config/FilippHelper_getoffstats_raw.txt.")
+        hint("\171\209\237\255\242\252\187 (/offleader): \237\224\230\236\232\242\229, \231\224\242\229\236 \171\210\238\247\237\238?\187 \226 \242\229\247\229\237\232\229 5 \241\229\234\243\237\228. \206\242\226\229\242 /getoffstats \241\238\245\240\224\237\255\229\242\241\255 \226 config/FilippHelper_getoffstats_raw.txt.")
     end }
 
     local function drawBody()
@@ -3247,31 +3255,35 @@ local function setupGui()
             if not page then return end
             local active = G.page == index
             if active then
-                imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.72, cfg.accent[2] * 0.72, cfg.accent[3] * 0.72, 1))
+                imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.66, cfg.accent[2] * 0.66, cfg.accent[3] * 0.66, 1))
+                imgui.PushStyleColor(imgui.Col.ButtonHovered, imgui.ImVec4(cfg.accent[1] * 0.9, cfg.accent[2] * 0.9, cfg.accent[3] * 0.9, 1))
+                imgui.PushStyleColor(imgui.Col.ButtonActive, imgui.ImVec4(cfg.accent[1] * 0.78, cfg.accent[2] * 0.78, cfg.accent[3] * 0.78, 1))
             end
-            local clicked = imgui.Button(U(page[1]) .. "##nav" .. index, V2(width, fs * 2.25))
-            if active then imgui.PopStyleColor() end
+            local clicked = imgui.Button(U(page[1]) .. "##nav" .. index, V2(width, fs * 2.45))
+            if active then imgui.PopStyleColor(3) end
             if clicked then G.page = index G.navOpen = false end
         end
 
         local function drawSidebar()
-            local sideW = math.min(math.max(fs * 12, sw * 0.19), fs * 16)
+            local sideW = math.min(math.max(fs * 13, sw * 0.205), fs * 17)
             imgui.BeginChild("##sidebar", V2(sideW, 0), true)
             bigText("FilippHelper", ACC)
             hint("ADMIN PANEL  /  v" .. VERSION)
             imgui.Separator()
             for _, group in ipairs(groups) do
                 imgui.Spacing()
-                imgui.TextColored(GRAY, U(group[1]))
+                imgui.TextColored(ACC, U(group[1]))
                 for _, index in ipairs(group[2]) do
                     drawNavButton(index, -1)
                 end
+                imgui.Spacing()
+                imgui.Separator()
             end
             imgui.Spacing()
             imgui.Separator()
             drawNavButton(8, -1)
             imgui.Spacing()
-            hint("BYFILIPP  �  INFERNO HELPER")
+            hint("BYFILIPP  /  INFERNO HELPER")
             imgui.EndChild()
         end
 
@@ -3288,6 +3300,8 @@ local function setupGui()
                     count = count + 1
                     if count % 2 == 1 then imgui.SameLine() end
                 end
+                imgui.Spacing()
+                imgui.Separator()
             end
             imgui.Separator()
             drawNavButton(8, -1)
@@ -3296,7 +3310,7 @@ local function setupGui()
 
         local function drawWorkspace()
             imgui.BeginChild("##workspace", V2(0, 0), true)
-            imgui.BeginChild("##workspaceHead", V2(0, fs * 3.8), false)
+            imgui.BeginChild("##workspaceHead", V2(0, fs * 4.2), true)
             bigText("FilippHelper", ACC)
             imgui.SameLine()
             hint("v" .. VERSION)
@@ -3341,16 +3355,16 @@ local function setupGui()
         local ar, ag, ab = cfg.accent[1], cfg.accent[2], cfg.accent[3]
         local br, bg_, bb = cfg.bg[1], cfg.bg[2], cfg.bg[3]
         local function lift(v, d) return math.max(0, math.min(1, v + d)) end
-        st.WindowPadding = V2(10, 10)
-        st.FramePadding = V2(9, 7)
-        st.ItemSpacing = V2(8, 7)
-        st.WindowRounding, st.ChildRounding = 12, 10
-        st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 8, 7, 8
-        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 0
+        st.WindowPadding = V2(14, 14)
+        st.FramePadding = V2(11, 8)
+        st.ItemSpacing = V2(9, 8)
+        st.WindowRounding, st.ChildRounding = 14, 12
+        st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 10, 8, 9
+        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 1
         set("WindowBg", br, bg_, bb, cfg.lite and 1 or cfg.alpha)
-        set("ChildBg", lift(br, 0.025), lift(bg_, 0.03), lift(bb, 0.04))
+        set("ChildBg", lift(br, 0.04), lift(bg_, 0.045), lift(bb, 0.055))
         set("PopupBg", lift(br, 0.06), lift(bg_, 0.07), lift(bb, 0.09), 0.98)
-        set("Border", lift(br, 0.15), lift(bg_, 0.16), lift(bb, 0.19))
+        set("Border", ar * 0.22, ag * 0.22, ab * 0.22, 0.72)
         set("Text", 0.93, 0.94, 0.96)
         set("TextDisabled", 0.56, 0.59, 0.64)
         set("FrameBg", lift(br, 0.08), lift(bg_, 0.09), lift(bb, 0.12))
@@ -3358,16 +3372,16 @@ local function setupGui()
         set("FrameBgActive", lift(br, 0.16), lift(bg_, 0.18), lift(bb, 0.22))
         set("TitleBg", lift(br, 0.02), lift(bg_, 0.02), lift(bb, 0.03))
         set("TitleBgActive", lift(br, 0.05), lift(bg_, 0.06), lift(bb, 0.08))
-        set("Button", lift(br, 0.10), lift(bg_, 0.11), lift(bb, 0.15))
-        set("ButtonHovered", ar * 0.85, ag * 0.85, ab * 0.85)
-        set("ButtonActive", ar * 0.70, ag * 0.70, ab * 0.70)
+        set("Button", lift(br, 0.12), lift(bg_, 0.13), lift(bb, 0.17))
+        set("ButtonHovered", ar * 0.82, ag * 0.82, ab * 0.82, 0.95)
+        set("ButtonActive", ar * 0.66, ag * 0.66, ab * 0.66, 1)
         set("Header", ar * 0.60, ag * 0.60, ab * 0.60, 0.42)
         set("HeaderHovered", ar, ag, ab, 0.58)
         set("HeaderActive", ar, ag, ab, 0.76)
         set("CheckMark", ar, ag, ab)
         set("SliderGrab", ar, ag, ab)
         set("SliderGrabActive", ar * 0.8, ag * 0.8, ab * 0.8)
-        set("Separator", lift(br, 0.18), lift(bg_, 0.19), lift(bb, 0.23))
+        set("Separator", ar * 0.24, ag * 0.24, ab * 0.24, 0.68)
     end
 
     imgui.OnInitialize(function()
@@ -3406,12 +3420,12 @@ local function onServerMessageImpl(color, text)
     text = fromGame(text)
     pcall(chkCollect, text)
     if AD.expect then pcall(AD.chat, text) end
-    if not text:find("�疇簿簾簸簷", 1, true) then return end
+    if not text:find("\208\229\239\238\240\242", 1, true) then return end
 
     local clean = text:gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
-    local name, id, body = clean:match("�疇簿簾簸簷 簾簷 ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
+    local name, id, body = clean:match("\208\229\239\238\240\242 \238\242 ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
     if not name then return end
-    body = body:gsub("%s*|%s*�疆疇%s*%d+%s*簸疇簿簾簸簷[^|]*$", "")
+    body = body:gsub("%s*|%s*\211\230\229%s*%d+%s*\240\229\239\238\240\242[^|]*$", "")
 
     table.insert(reports, 1, { name = name, id = id, text = body })
     if #reports > MAX_REPORTS then table.remove(reports) end
@@ -3443,7 +3457,7 @@ local function registerCommands(reg)
         if guiState and guiState.ready() then guiState.page = LD.pageIdx guiState.show[0] = true else LD.cmdNorm("all") end
     end)
     reg("admnorm", function()
-        if guiState and guiState.ready() then guiState.page = AD.pageIdx guiState.show[0] = true else fmsg("�礙穩簾 穩疇瓣簾簽簷籀簿穩簾.") end
+        if guiState and guiState.ready() then guiState.page = AD.pageIdx guiState.show[0] = true else fmsg("\206\234\237\238 \237\229\228\238\241\242\243\239\237\238.") end
     end)
     reg("admcheck", function(p)
         p = trim(p or "")
@@ -3453,7 +3467,7 @@ local function registerCommands(reg)
         end
         AD.run({ { nick = p, role = "" } })
     end)
-    reg("fstop", function() bindStop = true bmsg("�癡穩瓣 簾簽簷�穩簾璽禱疇穩.") end)
+    reg("fstop", function() bindStop = true bmsg("\193\232\237\228 \238\241\242\224\237\238\226\235\229\237.") end)
     reg("fh", function()
         if guiState and guiState.ready() then guiState.toggle() else uiMenu() end
     end)
@@ -3462,13 +3476,13 @@ local function registerCommands(reg)
     reg("gw", function(p) gwStart(p, false) end)
     reg("gwlast", function(p) gwStart(p, true) end)
     reg("gwstop", function()
-        if gw.active then gw.active = false gw.last = false fmsg("��癟瓣�繩� 簾簷穫疇穩疇穩�.")
-        else fmsg("�疇矇繩�簽 穩疇簷 �礙簷癡璽穩簾矇 簸�癟瓣�繩癡.") end
+        if gw.active then gw.active = false gw.last = false fmsg("\208\224\231\228\224\247\224 \238\242\236\229\237\229\237\224.")
+        else fmsg("\209\229\233\247\224\241 \237\229\242 \224\234\242\232\226\237\238\233 \240\224\231\228\224\247\232.") end
     end)
     reg("rr", function(p)
         local id, text = p:match("^(%d+)%s+(.+)$")
         if not id then id, text = watchedId, p end
-        if not id or not replyTo(id, text) then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /rr [ID] 簷疇礙簽簷") end
+        if not id or not replyTo(id, text) then fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /rr [ID] \242\229\234\241\242") end
     end)
 end
 
@@ -3495,7 +3509,7 @@ function main()
             local ok, err = pcall(fn, type(arg) == "string" and fromGame(arg) or "")
             if not ok then
                 print("[FH] command /" .. name .. " error: " .. tostring(err))
-                fmsg("{FF3333}�繪癡獺礙� 璽 礙簾穫�穩瓣疇 /" .. name .. ", 簿簾瓣簸簾獺穩簾簽簷癡 璽 moonloader.log")
+                fmsg("{FF3333}\206\248\232\225\234\224 \226 \234\238\236\224\237\228\229 /" .. name .. ", \239\238\228\240\238\225\237\238\241\242\232 \226 moonloader.log")
             end
         end)
     end
@@ -3507,8 +3521,8 @@ function main()
     local okB, errB = pcall(setupBinder, builtin, guardedReg)
     if not okB then print("[FH] binder setup error: " .. tostring(errB)) end
 
-    fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- 癟�瓊簸籀疆疇穩")
-    fmsg("{A9A9A9}�疇穩臘: {FFFF00}/fh {A9A9A9}| 礙簾穫�穩瓣羶: {FFFF00}/fcmd {A9A9A9}| 簿簾瓣瓣疇簸疆礙�: {FFFF00}@ByFilipp123")
+    fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- \231\224\227\240\243\230\229\237")
+    fmsg("{A9A9A9}\204\229\237\254: {FFFF00}/fh {A9A9A9}| \234\238\236\224\237\228\251: {FFFF00}/fcmd {A9A9A9}| \239\238\228\228\229\240\230\234\224: {FFFF00}@ByFilipp123")
 
     while true do
         wait(100)
