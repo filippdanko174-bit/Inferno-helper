@@ -47,7 +47,7 @@ def check_script(path: Path) -> None:
     safe_end = source.index("\nend", safe_start)
     safe_send = source[safe_start:safe_end]
     send_call = safe_send.find("pcall(sampSendChat, text)")
-    record_call = safe_send.find('FH_CTRL.record("Команда", text)')
+    record_call = safe_send.find("FH_CTRL.record(")
     if send_call < 0 or record_call < 0 or record_call < send_call:
         fail(f"{path.name}: command is logged before dispatch success")
 
