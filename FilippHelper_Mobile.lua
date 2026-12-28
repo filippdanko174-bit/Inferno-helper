@@ -2900,6 +2900,13 @@ local function setupGui()
         action(2, "Правила лидерам", function() INFO.rules() end)
         action(3, "Информация игрокам", function() INFO.inf() end)
         imgui.Spacing()
+        imgui.TextColored(ACC, U("Последние действия"))
+        for i = 1, math.min(3, #FH_CTRL.data.activity) do
+            local event = FH_CTRL.data.activity[i]
+            imgui.TextColored(GRAY, toUi(event.time .. "  " .. event.kind))
+            imgui.TextWrapped(toUi(event.text))
+        end
+        imgui.Spacing()
     end }
 
     pages[13] = { "Проверка", function()
