@@ -475,7 +475,7 @@ local function loadCfg()
             elseif k == "aikey" then cfg.aiKey = v
             elseif k == "aimodel" then cfg.aiModel = v
             elseif k == "aiprompt" then cfg.aiPrompt = v
-            elseif k == "alpha" then cfg.alpha = math.max(0.5, clamp01(v, cfg.alpha))
+            elseif k == "alpha" then cfg.alpha = math.max(0.15, clamp01(v, cfg.alpha))
             elseif k == "accent" or k == "bg" then
                 local r, g, b = v:match("^([%d%.]+),([%d%.]+),([%d%.]+)$")
                 if r then cfg[k] = { clamp01(r, cfg[k][1]), clamp01(g, cfg[k][2]), clamp01(b, cfg[k][3]) } end
@@ -2975,7 +2975,7 @@ local function setupGui()
     local function applyColors()
         cfg.accent = { accBuf[0], accBuf[1], accBuf[2] }
         cfg.bg = { bgBuf[0], bgBuf[1], bgBuf[2] }
-        cfg.alpha = math.max(0.5, math.min(1, alphaBuf[0]))
+        cfg.alpha = math.max(0.15, math.min(1, alphaBuf[0]))
         ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
         applyStyle()
         post(saveCfg)
@@ -2994,7 +2994,7 @@ local function setupGui()
         if imgui.ColorEdit3("##bg", bgBuf) then applyColors() end
         imgui.PopItemWidth()
         imgui.Text(U("\207\240\238\231\240\224\247\237\238\241\242\252 \244\238\237\224")) imgui.PushItemWidth(fs * 16)
-        if imgui.SliderFloat("##alpha", alphaBuf, 0.5, 1.0) then applyColors() end
+        if imgui.SliderFloat("##alpha", alphaBuf, 0.15, 1.0) then applyColors() end
         imgui.PopItemWidth()
         imgui.Spacing() imgui.Text(U("\195\238\242\238\226\251\229 \246\226\229\242\224 \224\234\246\229\237\242\224:"))
         for i, p in ipairs(PRESETS) do
@@ -3390,17 +3390,18 @@ local function setupGui()
         st.WindowRounding, st.ChildRounding = 12, 10
         st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 8, 7, 7
         st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 1
-        set("WindowBg", br, bg_, bb, cfg.lite and 1 or cfg.alpha)
-        set("ChildBg", lift(br, 0.025), lift(bg_, 0.030), lift(bb, 0.040))
-        set("PopupBg", lift(br, 0.06), lift(bg_, 0.07), lift(bb, 0.09), 0.98)
+        local bgAlpha = cfg.lite and 1 or cfg.alpha
+        set("WindowBg", br, bg_, bb, bgAlpha)
+        set("ChildBg", lift(br, 0.025), lift(bg_, 0.030), lift(bb, 0.040), bgAlpha * 0.78)
+        set("PopupBg", lift(br, 0.06), lift(bg_, 0.07), lift(bb, 0.09), bgAlpha * 0.98)
         set("Border", 0.22, 0.25, 0.30, 0.82)
         set("Text", 0.93, 0.94, 0.96)
         set("TextDisabled", 0.56, 0.59, 0.64)
-        set("FrameBg", lift(br, 0.08), lift(bg_, 0.09), lift(bb, 0.12))
-        set("FrameBgHovered", lift(br, 0.13), lift(bg_, 0.14), lift(bb, 0.18))
-        set("FrameBgActive", lift(br, 0.16), lift(bg_, 0.18), lift(bb, 0.22))
-        set("TitleBg", lift(br, 0.02), lift(bg_, 0.02), lift(bb, 0.03))
-        set("TitleBgActive", lift(br, 0.05), lift(bg_, 0.06), lift(bb, 0.08))
+        set("FrameBg", lift(br, 0.08), lift(bg_, 0.09), lift(bb, 0.12), bgAlpha * 0.92)
+        set("FrameBgHovered", lift(br, 0.13), lift(bg_, 0.14), lift(bb, 0.18), bgAlpha * 0.96)
+        set("FrameBgActive", lift(br, 0.16), lift(bg_, 0.18), lift(bb, 0.22), bgAlpha)
+        set("TitleBg", lift(br, 0.02), lift(bg_, 0.02), lift(bb, 0.03), bgAlpha * 0.90)
+        set("TitleBgActive", lift(br, 0.05), lift(bg_, 0.06), lift(bb, 0.08), bgAlpha * 0.96)
         set("Button", lift(br, 0.075), lift(bg_, 0.085), lift(bb, 0.105))
         set("ButtonHovered", ar * 0.72, ag * 0.72, ab * 0.72, 0.96)
         set("ButtonActive", ar * 0.84, ag * 0.84, ab * 0.84, 1)
