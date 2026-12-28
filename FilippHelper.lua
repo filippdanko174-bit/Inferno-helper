@@ -2833,7 +2833,7 @@ local function setupGui()
         imgui.BeginChild("##dashHero", V2(0, fs * 5.0), true)
         hint(fromUi("СОСТОЯНИЕ СЕССИИ"))
         bigText(fromUi(active and "ПРОВЕРКА АКТИВНА" or "ПОМОЩНИК ГОТОВ"), active and GREEN or ACC)
-        hint(fromUi("Автоматизация: ") .. (cfg.automp and fromUi("авто /mp включено") or fromUi("авто /mp выключено")) .. fromUi("   •   Последний ID: ") .. tostring(watchedId or "-"))
+        hint(fromUi("Автоматизация: ") .. (cfg.automp and fromUi("авто /mp включено") or fromUi("авто /mp выключено")) .. fromUi("   |   Последний ID: ") .. tostring(watchedId or "-"))
         imgui.EndChild()
 
         imgui.Spacing()
@@ -3606,9 +3606,9 @@ local function setupGui()
             hint("ADMIN CONTROL  /  v" .. VERSION)
             imgui.Spacing()
             if CHK and CHK.active then
-                imgui.TextColored(GREEN, U(fromUi("● ПРОВЕРКА АКТИВНА")))
+                imgui.TextColored(GREEN, U(fromUi("[ON] ПРОВЕРКА АКТИВНА")))
             else
-                imgui.TextColored(GRAY, U(fromUi("● СИСТЕМА ГОТОВА")))
+                imgui.TextColored(GRAY, U(fromUi("[OK] СИСТЕМА ГОТОВА")))
             end
             imgui.Separator()
             imgui.PushItemWidth(-1)
@@ -3659,9 +3659,9 @@ local function setupGui()
             hint("CONTROL CENTER  /  v" .. VERSION)
             imgui.TextColored(GRAY, U(fromUi("РАЗДЕЛ  /  ") .. page[1]))
             if CHK and CHK.active then
-                imgui.TextColored(GREEN, U(fromUi("● ПРОВЕРКА АКТИВНА")))
+                imgui.TextColored(GREEN, U(fromUi("[ON] ПРОВЕРКА АКТИВНА")))
             else
-                imgui.TextColored(GRAY, U(fromUi("● СИСТЕМА ГОТОВА")))
+                imgui.TextColored(GRAY, U(fromUi("[OK] СИСТЕМА ГОТОВА")))
             end
             imgui.EndChild()
 
