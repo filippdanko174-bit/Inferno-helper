@@ -1280,6 +1280,7 @@ end
 
 local function saveNotes()
     local ok = pcall(function()
+        FH_CTRL.backupFile(notesPath())
         local f = assert(io.open(notesPath(), "wb"))
         for _, n in ipairs(notes) do
             f:write("[", n.title, "]\r\n")
