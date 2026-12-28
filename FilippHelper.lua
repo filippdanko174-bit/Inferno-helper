@@ -3451,7 +3451,7 @@ local function setupGui()
         imgui.BeginChild("##fhnotifications", V2(0, fs * 23), true)
         for i = 1, math.min(#FH_CTRL.data.notifications, 80) do
             local e = FH_CTRL.data.notifications[i]
-            imgui.TextColored(ACC, toUi(e.time .. "  •  " .. e.kind))
+            imgui.TextColored(ACC, toUi(e.time .. "  |  " .. e.kind))
             imgui.TextWrapped(toUi(e.text))
             imgui.Separator()
         end
