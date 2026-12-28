@@ -40,7 +40,7 @@ local function safeSend(text)
         print("[FH] sampSendChat error: " .. tostring(err))
         return false
     end
-    if FH_CTRL and FH_CTRL.record then FH_CTRL.record("Команда", text) end
+    if FH_CTRL and FH_CTRL.record then FH_CTRL.record("\202\238\236\224\237\228\224", text) end
     return true
 end
 
@@ -134,7 +134,7 @@ end
 
 function FH_CTRL.record(kind, message)
     local stamp = os.date("%Y-%m-%d %H:%M:%S")
-    local eventKind, eventText = FH_CTRL.cleanText(kind or "Событие"), FH_CTRL.cleanText(message or "")
+    local eventKind, eventText = FH_CTRL.cleanText(kind or "\209\238\225\251\242\232\229"), FH_CTRL.cleanText(message or "")
     local prev = FH_CTRL.data.activity[1]
     if FH_CTRL.prefs.smart and prev and prev.kind == eventKind and prev.text == eventText
        and os.time() - (FH_CTRL.data.lastEventAt or 0) <= 5 then
@@ -188,7 +188,7 @@ end
 FH_CTRL.loadHistory()
 
 local function fmsg(text)
-    FH_CTRL.record("Помощник", text)
+    FH_CTRL.record("\207\238\236\238\249\237\232\234", text)
     sampAddChatMessage("{66CCFF}[FH] {FFFFFF}" .. text, -1)
 end
 
@@ -202,7 +202,7 @@ local BIND_RESERVED = {}
 for n in ("a o aad pm re rep report me do b s w g c pay mp setstat ban kick jail mute warn q quit save rcon login register"):gmatch("%S+") do BIND_RESERVED[n] = true end
 
 local function bmsg(text)
-    FH_CTRL.record("Биндер", text)
+    FH_CTRL.record("\193\232\237\228\229\240", text)
     sampAddChatMessage("{66CCFF}[Binder] {FFFFFF}" .. text, -1)
 end
 
@@ -253,7 +253,7 @@ local function bindTags(line, arg, param)
 end
 
 local function runBind(name, arg)
-    if not FH_CTRL.prefs.binder then bmsg("Модуль биндера отключён в центре модулей.") return false end
+    if not FH_CTRL.prefs.binder then bmsg("\204\238\228\243\235\252\032\225\232\237\228\229\240\224\032\238\242\234\235\254\247\184\237\032\226\032\246\229\237\242\240\229\032\236\238\228\243\235\229\233\046") return false end
     local b = binds[name]
     if not b then return end
     if bindRunning then bmsg("\196\238\230\228\232\242\229\241\252 \238\234\238\237\247\224\237\232\255 \239\240\229\228\251\228\243\249\229\227\238 \225\232\237\228\224 (\232\235\232 /fstop).") return end
@@ -712,7 +712,7 @@ local function replyTo(id, text)
     if text == "" then return false end
     if not safeSend(string.format("/pm %s %s", id, text)) then return false end
     FH_CTRL.data.replies = FH_CTRL.data.replies + 1
-    FH_CTRL.record("Ответ на репорт", "ID " .. tostring(id))
+    FH_CTRL.record("\206\242\226\229\242\032\237\224\032\240\229\239\238\240\242", "ID " .. tostring(id))
     return true
 end
 
@@ -3094,7 +3094,7 @@ local function setupGui()
                     if binds[name] and binds[name].lines[idx] then
                         binds[name].lines[idx] = value
                         saveBinds()
-                        FH_CTRL.record("Биндер", "Изменена строка /" .. name)
+                        FH_CTRL.record("\193\232\237\228\229\240", "\200\231\236\229\237\229\237\224\032\241\242\240\238\234\224\032\047" .. name)
                     end
                 end) end
             end
@@ -3500,7 +3500,7 @@ local function setupGui()
         if imgui.Button(U("\206\247\232\241\242\232\242\252\032\230\243\240\237\224\235"), V2(fs * 12, fs * 2)) then
             FH_CTRL.data.activity = {}
             pcall(os.remove, FH_CTRL.dataDir() .. "/FilippHelper_activity.log")
-            FH_CTRL.record("Система", "Журнал очищен")
+            FH_CTRL.record("\209\232\241\242\229\236\224", "\198\243\240\237\224\235\032\238\247\232\249\229\237")
         end
     end }
 
@@ -3820,7 +3820,7 @@ local function onServerMessageImpl(color, text)
 
     table.insert(reports, 1, { name = name, id = id, text = body })
     FH_CTRL.data.reports = FH_CTRL.data.reports + 1
-    FH_CTRL.record("Новый репорт", name .. "[" .. id .. "]: " .. body)
+    FH_CTRL.record("\205\238\226\251\233\032\240\229\239\238\240\242", name .. "[" .. id .. "]: " .. body)
     if #reports > MAX_REPORTS then table.remove(reports) end
 
     if gw.active and not GW_IGNORE_NAMES[name] and not clean:find(GW_TAG, 1, true)
