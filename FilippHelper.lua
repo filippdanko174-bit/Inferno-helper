@@ -119,9 +119,18 @@ function FH_CTRL.append(fileName, line)
         if f then f:write(line, "\r\n") f:close() end
     end)
 end
+function FH_CTRL.cleanText(value)
+    local text = tostring(value or "")
+    text = text:gsub("{%x%x%x%x%x%x}", "")
+    text = text:gsub("{%x%x%x%x%x%x%x%x}", "")
+    text = text:gsub("[%c]", " ")
+    text = text:gsub("%s+", " ")
+    return (text:match("^%s*(.-)%s*$") or "")
+end
+
 function FH_CTRL.record(kind, message)
     local stamp = os.date("%Y-%m-%d %H:%M:%S")
-    local eventKind, eventText = tostring(kind or "Событие"), tostring(message or "")
+    local eventKind, eventText = FH_CTRL.cleanText(kind or "Событие"), FH_CTRL.cleanText(message or "")
     local prev = FH_CTRL.data.activity[1]
     if FH_CTRL.prefs.smart and prev and prev.kind == eventKind and prev.text == eventText
        and os.time() - (FH_CTRL.data.lastEventAt or 0) <= 5 then
@@ -151,7 +160,7 @@ function FH_CTRL.loadHistory()
                 for line in f:lines() do
                     local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
                     if t then
-                        rows[#rows + 1] = { time = t, kind = k, text = v }
+                        rows[#rows + 1] = { time = t, kind = FH_CTRL.cleanText(k), text = FH_CTRL.cleanText(v) }
                         if #rows > FH_CTRL.max then table.remove(rows, 1) end
                     end
                 end
