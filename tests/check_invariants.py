@@ -61,6 +61,22 @@ def check_script(path: Path) -> None:
     if "refreshDiagnostics()" not in page17:
         fail(f"{path.name}: diagnostics refresh action missing")
 
+    page15_start = source.index("pages[15] =")
+    page16_start = source.index("pages[16] =", page15_start)
+    page15 = source[page15_start:page16_start]
+    if "getBuf(logSearch)" not in page15 or "B.search" in page15:
+        fail(f"{path.name}: activity search is not isolated from command search")
+
+    page17_start = source.index("pages[17] =")
+    page17_end = source.index("pages[18] =", page17_start)
+    page17 = source[page17_start:page17_end]
+    if "pcall(require" in page17:
+        fail(f"{path.name}: diagnostics performs dependency checks while rendering")
+
+    profile_page = source[source.index("pages[18] ="):]
+    if 'name .. ".control"' not in profile_page or "FH_CTRL.backupFile(settingsPath)" not in profile_page:
+        fail(f"{path.name}: profiles do not preserve and back up module preferences")
+
     print(f"[OK] {path.name}: pages, history, notifications, profiles, send flow and diagnostics")
 
 for name in SCRIPTS:
