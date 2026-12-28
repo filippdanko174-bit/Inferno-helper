@@ -12,7 +12,7 @@ def fail(message: str) -> None:
 
 def check_script(path: Path) -> None:
     source = path.read_text(encoding="utf-8")
-    page_ids = [int(value) for value in re.findall(r"pages\\[(\\d+)\\]\\s*=", source)]
+    page_ids = [int(value) for value in re.findall(r"pages\[(\d+)\]\s*=", source)]
     if set(page_ids) != EXPECTED_PAGES:
         fail(f"{path.name}: expected pages 1..18, got {sorted(set(page_ids))}")
     if len(page_ids) != len(set(page_ids)):
