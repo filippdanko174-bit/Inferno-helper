@@ -3031,6 +3031,11 @@ local function setupGui()
         local b = binds[sel.bind]
         if b then
             imgui.TextColored(YEL, U("/" .. sel.bind .. "  (\239\224\243\231\224 " .. b.delay .. " \236\241)"))
+            local category = "\207\238\235\252\231\238\226\224\242\229\235\252\241\234\232\229"
+            if sel.bind:match("^ban") or sel.bind:match("^kick") or sel.bind:match("^mute") or sel.bind:match("^jail") or sel.bind:match("^warn") then category = "\204\238\228\229\240\224\246\232\255"
+            elseif sel.bind:match("^info") or sel.bind:match("^rule") or sel.bind:match("^help") then category = "\209\239\240\224\226\234\224"
+            elseif sel.bind:match("^gw") or sel.bind:match("^ev") or sel.bind:match("^event") then category = "\209\238\225\251\242\232\255" end
+            imgui.TextColored(GRAY, U("\202\224\242\229\227\238\240\232\255\058\032" .. category))
             for i, l in ipairs(b.lines) do
                 if imgui.Selectable(toUi(i .. ". " .. l) .. "##bindline" .. i, sel.bindLine == i) then
                     sel.bindLine = i
