@@ -96,7 +96,7 @@ local function saveBinds()
         end
         f:close()
     end)
-    if not ok then bmsg("Не удалось сохранить биндер в файл!") end
+    if not ok then bmsg("ГЌГҐ ГіГ¤Г Г«Г®Г±Гј Г±Г®ГµГ°Г Г­ГЁГІГј ГЎГЁГ­Г¤ГҐГ° Гў ГґГ Г©Г«!") end
 end
 
 local bindStop = false
@@ -119,7 +119,7 @@ end
 local function runBind(name, arg)
     local b = binds[name]
     if not b then return end
-    if bindRunning then bmsg("Дождитесь окончания предыдущего бинда (или /fstop).") return end
+    if bindRunning then bmsg("Г„Г®Г¦Г¤ГЁГІГҐГ±Гј Г®ГЄГ®Г­Г·Г Г­ГЁГї ГЇГ°ГҐГ¤Г»Г¤ГіГ№ГҐГЈГ® ГЎГЁГ­Г¤Г  (ГЁГ«ГЁ /fstop).") return end
     arg = arg or ""
     local param = tostring((arg ~= "") and arg or (watchedId or ""))
     local src, delay = b.lines, b.delay
@@ -178,31 +178,31 @@ local function loadBinds()
 end
 
 local function bindHelp()
-    sampShowDialog(4109, "FH | Биндер",
-        "{66CCFF}[ СВОЙ БИНДЕР ]\n\n{33CC33}/fbind {FFFFFF}- отдельное окно биндера (создание и правка без команд).\n\n" ..
-        "{FFFFFF}Создаёт свои команды: набрали {FFFF00}/имя{FFFFFF} -- отправились все строки бинда по очереди.\n\n" ..
-        "{66CCFF}/bnd add имя текст {FFFFFF}- создать бинд / добавить строку.\n" ..
-        "{FFFFFF}  Несколько строк сразу разделяйте {FFFF00}&{FFFFFF} (или {FFFF00};;{FFFFFF}), например:\n" ..
-        "{FFFF00}  /bnd add hi /aad Привет! & {wait(2000)} /aad Как дела?\n" ..
-        "{66CCFF}/bnd rm имя N {FFFFFF}- удалить строку N.\n" ..
-        "{66CCFF}/bnd del имя {FFFFFF}- удалить бинд целиком.\n" ..
-        "{66CCFF}/bnd delay имя мс {FFFFFF}- пауза между строками (300-10000, по умолчанию 1100).\n" ..
-        "{66CCFF}/bnd show имя {FFFFFF}- показать строки бинда.\n" ..
-        "{66CCFF}/bnd list {FFFFFF}- список всех биндов.\n\n" ..
-        "{9933FF}Подстановки в тексте: {FFFF00}{id}{FFFFFF} - ID из команды (/имя 12) или ID из /re,\n" ..
-        "{FFFF00}{arg}{FFFFFF} - всё после команды, {FFFF00}{myid}{FFFFFF} и {FFFF00}{mynick}{FFFFFF} - ваш ID и ник,\n" ..
-        "{FFFF00}{wait(мс)}{FFFFFF} - пауза перед строкой, {FFFF00}/fstop{FFFFFF} - остановить бинд.\n" ..
-        "{9933FF}Имя: латиница, цифры и _ (до 20 символов). Лимит: " .. BIND_MAX .. " биндов по " .. BIND_LINES .. " строк.",
-        "Закрыть", "", 0)
+    sampShowDialog(4109, "FH | ГЃГЁГ­Г¤ГҐГ°",
+        "{66CCFF}[ Г‘Г‚ГЋГ‰ ГЃГ€ГЌГ„Г…Гђ ]\n\n{33CC33}/fbind {FFFFFF}- Г®ГІГ¤ГҐГ«ГјГ­Г®ГҐ Г®ГЄГ­Г® ГЎГЁГ­Г¤ГҐГ°Г  (Г±Г®Г§Г¤Г Г­ГЁГҐ ГЁ ГЇГ°Г ГўГЄГ  ГЎГҐГ§ ГЄГ®Г¬Г Г­Г¤).\n\n" ..
+        "{FFFFFF}Г‘Г®Г§Г¤Г ВёГІ Г±ГўГ®ГЁ ГЄГ®Г¬Г Г­Г¤Г»: Г­Г ГЎГ°Г Г«ГЁ {FFFF00}/ГЁГ¬Гї{FFFFFF} -- Г®ГІГЇГ°Г ГўГЁГ«ГЁГ±Гј ГўГ±ГҐ Г±ГІГ°Г®ГЄГЁ ГЎГЁГ­Г¤Г  ГЇГ® Г®Г·ГҐГ°ГҐГ¤ГЁ.\n\n" ..
+        "{66CCFF}/bnd add ГЁГ¬Гї ГІГҐГЄГ±ГІ {FFFFFF}- Г±Г®Г§Г¤Г ГІГј ГЎГЁГ­Г¤ / Г¤Г®ГЎГ ГўГЁГІГј Г±ГІГ°Г®ГЄГі.\n" ..
+        "{FFFFFF}  ГЌГҐГ±ГЄГ®Г«ГјГЄГ® Г±ГІГ°Г®ГЄ Г±Г°Г Г§Гі Г°Г Г§Г¤ГҐГ«ГїГ©ГІГҐ {FFFF00}&{FFFFFF} (ГЁГ«ГЁ {FFFF00};;{FFFFFF}), Г­Г ГЇГ°ГЁГ¬ГҐГ°:\n" ..
+        "{FFFF00}  /bnd add hi /aad ГЏГ°ГЁГўГҐГІ! & {wait(2000)} /aad ГЉГ ГЄ Г¤ГҐГ«Г ?\n" ..
+        "{66CCFF}/bnd rm ГЁГ¬Гї N {FFFFFF}- ГіГ¤Г Г«ГЁГІГј Г±ГІГ°Г®ГЄГі N.\n" ..
+        "{66CCFF}/bnd del ГЁГ¬Гї {FFFFFF}- ГіГ¤Г Г«ГЁГІГј ГЎГЁГ­Г¤ Г¶ГҐГ«ГЁГЄГ®Г¬.\n" ..
+        "{66CCFF}/bnd delay ГЁГ¬Гї Г¬Г± {FFFFFF}- ГЇГ ГіГ§Г  Г¬ГҐГ¦Г¤Гі Г±ГІГ°Г®ГЄГ Г¬ГЁ (300-10000, ГЇГ® ГіГ¬Г®Г«Г·Г Г­ГЁГѕ 1100).\n" ..
+        "{66CCFF}/bnd show ГЁГ¬Гї {FFFFFF}- ГЇГ®ГЄГ Г§Г ГІГј Г±ГІГ°Г®ГЄГЁ ГЎГЁГ­Г¤Г .\n" ..
+        "{66CCFF}/bnd list {FFFFFF}- Г±ГЇГЁГ±Г®ГЄ ГўГ±ГҐГµ ГЎГЁГ­Г¤Г®Гў.\n\n" ..
+        "{9933FF}ГЏГ®Г¤Г±ГІГ Г­Г®ГўГЄГЁ Гў ГІГҐГЄГ±ГІГҐ: {FFFF00}{id}{FFFFFF} - ID ГЁГ§ ГЄГ®Г¬Г Г­Г¤Г» (/ГЁГ¬Гї 12) ГЁГ«ГЁ ID ГЁГ§ /re,\n" ..
+        "{FFFF00}{arg}{FFFFFF} - ГўГ±Вё ГЇГ®Г±Г«ГҐ ГЄГ®Г¬Г Г­Г¤Г», {FFFF00}{myid}{FFFFFF} ГЁ {FFFF00}{mynick}{FFFFFF} - ГўГ Гё ID ГЁ Г­ГЁГЄ,\n" ..
+        "{FFFF00}{wait(Г¬Г±)}{FFFFFF} - ГЇГ ГіГ§Г  ГЇГҐГ°ГҐГ¤ Г±ГІГ°Г®ГЄГ®Г©, {FFFF00}/fstop{FFFFFF} - Г®Г±ГІГ Г­Г®ГўГЁГІГј ГЎГЁГ­Г¤.\n" ..
+        "{9933FF}Г€Г¬Гї: Г«Г ГІГЁГ­ГЁГ¶Г , Г¶ГЁГґГ°Г» ГЁ _ (Г¤Г® 20 Г±ГЁГ¬ГўГ®Г«Г®Гў). Г‹ГЁГ¬ГЁГІ: " .. BIND_MAX .. " ГЎГЁГ­Г¤Г®Гў ГЇГ® " .. BIND_LINES .. " Г±ГІГ°Г®ГЄ.",
+        "Г‡Г ГЄГ°Г»ГІГј", "", 0)
 end
 
 local function bindAdd(name, text)
-    if not name:match("^[%w_]+$") or #name > 20 then return false, "Имя: латиница, цифры и _ (до 20 символов)." end
+    if not name:match("^[%w_]+$") or #name > 20 then return false, "Г€Г¬Гї: Г«Г ГІГЁГ­ГЁГ¶Г , Г¶ГЁГґГ°Г» ГЁ _ (Г¤Г® 20 Г±ГЁГ¬ГўГ®Г«Г®Гў)." end
     name = name:lower()
-    if bindBuiltin[name] or BIND_RESERVED[name] then return false, "Имя /" .. name .. " занято командой хелпера." end
+    if bindBuiltin[name] or BIND_RESERVED[name] then return false, "Г€Г¬Гї /" .. name .. " Г§Г Г­ГїГІГ® ГЄГ®Г¬Г Г­Г¤Г®Г© ГµГҐГ«ГЇГҐГ°Г ." end
     local b = binds[name]
     if not b then
-        if #sortedBindNames() >= BIND_MAX then return false, "Достигнут лимит биндов: " .. BIND_MAX end
+        if #sortedBindNames() >= BIND_MAX then return false, "Г„Г®Г±ГІГЁГЈГ­ГіГІ Г«ГЁГ¬ГЁГІ ГЎГЁГ­Г¤Г®Гў: " .. BIND_MAX end
         b = { delay = SEND_GAP, lines = {} }
     end
     local added = 0
@@ -214,10 +214,10 @@ local function bindAdd(name, text)
             added = added + 1
         end
     end
-    if added == 0 then return false, "Ничего не добавлено (пустой текст или лимит строк " .. BIND_LINES .. ")." end
+    if added == 0 then return false, "ГЌГЁГ·ГҐГЈГ® Г­ГҐ Г¤Г®ГЎГ ГўГ«ГҐГ­Г® (ГЇГіГ±ГІГ®Г© ГІГҐГЄГ±ГІ ГЁГ«ГЁ Г«ГЁГ¬ГЁГІ Г±ГІГ°Г®ГЄ " .. BIND_LINES .. ")." end
     if not binds[name] then binds[name] = b registerBind(name) end
     saveBinds()
-    return true, string.format("Бинд /%s: добавлено строк %d (всего %d).", name, added, #b.lines), name
+    return true, string.format("ГЃГЁГ­Г¤ /%s: Г¤Г®ГЎГ ГўГ«ГҐГ­Г® Г±ГІГ°Г®ГЄ %d (ГўГ±ГҐГЈГ® %d).", name, added, #b.lines), name
 end
 
 local function bindDelete(name)
@@ -237,30 +237,30 @@ end
 
 local function uiMain()
     ui.names = sortedBindNames()
-    local t = { "{33CC33}[+] Создать новый бинд" }
+    local t = { "{33CC33}[+] Г‘Г®Г§Г¤Г ГІГј Г­Г®ГўГ»Г© ГЎГЁГ­Г¤" }
     for _, n in ipairs(ui.names) do
-        t[#t + 1] = string.format("{FFFFFF}/%s {A9A9A9}- строк: %d, пауза %d мс", n, #binds[n].lines, binds[n].delay)
+        t[#t + 1] = string.format("{FFFFFF}/%s {A9A9A9}- Г±ГІГ°Г®ГЄ: %d, ГЇГ ГіГ§Г  %d Г¬Г±", n, #binds[n].lines, binds[n].delay)
     end
-    uiShow(D_MAIN, "FH | Биндер", table.concat(t, "\n"), "Выбрать", "Закрыть", 2)
+    uiShow(D_MAIN, "FH | ГЃГЁГ­Г¤ГҐГ°", table.concat(t, "\n"), "Г‚Г»ГЎГ°Г ГІГј", "Г‡Г ГЄГ°Г»ГІГј", 2)
 end
 
 local function uiBind()
     if not binds[ui.sel] then return uiMain() end
-    uiShow(D_BIND, "Бинд /" .. ui.sel,
-        "Запустить\nПоказать строки\nДобавить строки\nУдалить строку\nИзменить паузу\n{FF3333}Удалить бинд\nНазад",
-        "Выбрать", "Закрыть", 2)
+    uiShow(D_BIND, "ГЃГЁГ­Г¤ /" .. ui.sel,
+        "Г‡Г ГЇГіГ±ГІГЁГІГј\nГЏГ®ГЄГ Г§Г ГІГј Г±ГІГ°Г®ГЄГЁ\nГ„Г®ГЎГ ГўГЁГІГј Г±ГІГ°Г®ГЄГЁ\nГ“Г¤Г Г«ГЁГІГј Г±ГІГ°Г®ГЄГі\nГ€Г§Г¬ГҐГ­ГЁГІГј ГЇГ ГіГ§Гі\n{FF3333}Г“Г¤Г Г«ГЁГІГј ГЎГЁГ­Г¤\nГЌГ Г§Г Г¤",
+        "Г‚Г»ГЎГ°Г ГІГј", "Г‡Г ГЄГ°Г»ГІГј", 2)
 end
 
 local function uiAddPrompt()
-    uiShow(D_ADD, "Бинд /" .. ui.sel .. " | Добавить строки",
-        "Введите текст строки (команда или сообщение).\nНесколько строк сразу разделяйте {FFFF00};;\n{A9A9A9}Подстановки: {id} - ID, {arg} - текст после команды.",
-        "Добавить", "Назад", 1)
+    uiShow(D_ADD, "ГЃГЁГ­Г¤ /" .. ui.sel .. " | Г„Г®ГЎГ ГўГЁГІГј Г±ГІГ°Г®ГЄГЁ",
+        "Г‚ГўГҐГ¤ГЁГІГҐ ГІГҐГЄГ±ГІ Г±ГІГ°Г®ГЄГЁ (ГЄГ®Г¬Г Г­Г¤Г  ГЁГ«ГЁ Г±Г®Г®ГЎГ№ГҐГ­ГЁГҐ).\nГЌГҐГ±ГЄГ®Г«ГјГЄГ® Г±ГІГ°Г®ГЄ Г±Г°Г Г§Гі Г°Г Г§Г¤ГҐГ«ГїГ©ГІГҐ {FFFF00};;\n{A9A9A9}ГЏГ®Г¤Г±ГІГ Г­Г®ГўГЄГЁ: {id} - ID, {arg} - ГІГҐГЄГ±ГІ ГЇГ®Г±Г«ГҐ ГЄГ®Г¬Г Г­Г¤Г».",
+        "Г„Г®ГЎГ ГўГЁГІГј", "ГЌГ Г§Г Г¤", 1)
 end
 
 uiHandlers[D_MAIN] = function(button, list)
     if button == 0 then return end
     if list == 0 then
-        uiShow(D_NAME, "Новый бинд", "Введите имя команды (латиница, цифры, _):", "Далее", "Назад", 1)
+        uiShow(D_NAME, "ГЌГ®ГўГ»Г© ГЎГЁГ­Г¤", "Г‚ГўГҐГ¤ГЁГІГҐ ГЁГ¬Гї ГЄГ®Г¬Г Г­Г¤Г» (Г«Г ГІГЁГ­ГЁГ¶Г , Г¶ГЁГґГ°Г», _):", "Г„Г Г«ГҐГҐ", "ГЌГ Г§Г Г¤", 1)
     else
         ui.sel = ui.names[list]
         uiBind()
@@ -271,12 +271,12 @@ uiHandlers[D_NAME] = function(button, _, input)
     if button == 0 then return uiMain() end
     local name = trim(input):lower()
     if not name:match("^[%w_]+$") or #name > 20 then
-        bmsg("Имя: латиница, цифры и _ (до 20 символов).")
-        return uiShow(D_NAME, "Новый бинд", "{FF3333}Неверное имя!\n{FFFFFF}Латиница, цифры, _ (до 20 символов):", "Далее", "Назад", 1)
+        bmsg("Г€Г¬Гї: Г«Г ГІГЁГ­ГЁГ¶Г , Г¶ГЁГґГ°Г» ГЁ _ (Г¤Г® 20 Г±ГЁГ¬ГўГ®Г«Г®Гў).")
+        return uiShow(D_NAME, "ГЌГ®ГўГ»Г© ГЎГЁГ­Г¤", "{FF3333}ГЌГҐГўГҐГ°Г­Г®ГҐ ГЁГ¬Гї!\n{FFFFFF}Г‹Г ГІГЁГ­ГЁГ¶Г , Г¶ГЁГґГ°Г», _ (Г¤Г® 20 Г±ГЁГ¬ГўГ®Г«Г®Гў):", "Г„Г Г«ГҐГҐ", "ГЌГ Г§Г Г¤", 1)
     end
     if bindBuiltin[name] or BIND_RESERVED[name] then
-        bmsg("Имя /" .. name .. " занято командой хелпера.")
-        return uiShow(D_NAME, "Новый бинд", "{FF3333}Имя занято командой хелпера!\n{FFFFFF}Введите другое:", "Далее", "Назад", 1)
+        bmsg("Г€Г¬Гї /" .. name .. " Г§Г Г­ГїГІГ® ГЄГ®Г¬Г Г­Г¤Г®Г© ГµГҐГ«ГЇГҐГ°Г .")
+        return uiShow(D_NAME, "ГЌГ®ГўГ»Г© ГЎГЁГ­Г¤", "{FF3333}Г€Г¬Гї Г§Г Г­ГїГІГ® ГЄГ®Г¬Г Г­Г¤Г®Г© ГµГҐГ«ГЇГҐГ°Г !\n{FFFFFF}Г‚ГўГҐГ¤ГЁГІГҐ Г¤Г°ГіГЈГ®ГҐ:", "Г„Г Г«ГҐГҐ", "ГЌГ Г§Г Г¤", 1)
     end
     ui.sel = name
     uiAddPrompt()
@@ -298,17 +298,17 @@ uiHandlers[D_BIND] = function(button, list)
     elseif list == 1 then
         local t = {}
         for i, l in ipairs(b.lines) do t[i] = string.format("{FFFF00}%d. {FFFFFF}%s", i, l) end
-        uiShow(D_SHOW, "Бинд /" .. ui.sel .. " | Строки", table.concat(t, "\n"), "Назад", "", 0)
+        uiShow(D_SHOW, "ГЃГЁГ­Г¤ /" .. ui.sel .. " | Г‘ГІГ°Г®ГЄГЁ", table.concat(t, "\n"), "ГЌГ Г§Г Г¤", "", 0)
     elseif list == 2 then uiAddPrompt()
     elseif list == 3 then
         local t = {}
         for i, l in ipairs(b.lines) do t[i] = i .. ". " .. l end
-        uiShow(D_LINES, "Бинд /" .. ui.sel .. " | Какую строку удалить?", table.concat(t, "\n"), "Удалить", "Назад", 2)
+        uiShow(D_LINES, "ГЃГЁГ­Г¤ /" .. ui.sel .. " | ГЉГ ГЄГіГѕ Г±ГІГ°Г®ГЄГі ГіГ¤Г Г«ГЁГІГј?", table.concat(t, "\n"), "Г“Г¤Г Г«ГЁГІГј", "ГЌГ Г§Г Г¤", 2)
     elseif list == 4 then
-        uiShow(D_DELAY, "Бинд /" .. ui.sel .. " | Пауза",
-            string.format("Пауза между строками в мс (300-10000).\nСейчас: %d", b.delay), "Готово", "Назад", 1)
+        uiShow(D_DELAY, "ГЃГЁГ­Г¤ /" .. ui.sel .. " | ГЏГ ГіГ§Г ",
+            string.format("ГЏГ ГіГ§Г  Г¬ГҐГ¦Г¤Гі Г±ГІГ°Г®ГЄГ Г¬ГЁ Гў Г¬Г± (300-10000).\nГ‘ГҐГ©Г·Г Г±: %d", b.delay), "ГѓГ®ГІГ®ГўГ®", "ГЌГ Г§Г Г¤", 1)
     elseif list == 5 then
-        uiShow(D_CONF, "Удаление бинда", "Удалить бинд /" .. ui.sel .. " целиком?", "Да", "Нет", 0)
+        uiShow(D_CONF, "Г“Г¤Г Г«ГҐГ­ГЁГҐ ГЎГЁГ­Г¤Г ", "Г“Г¤Г Г«ГЁГІГј ГЎГЁГ­Г¤ /" .. ui.sel .. " Г¶ГҐГ«ГЁГЄГ®Г¬?", "Г„Г ", "ГЌГҐГІ", 0)
     else uiMain() end
 end
 
@@ -320,11 +320,11 @@ uiHandlers[D_LINES] = function(button, list)
         table.remove(b.lines, list + 1)
         if #b.lines == 0 then
             bindDelete(ui.sel)
-            bmsg("Строк не осталось, бинд удалён.")
+            bmsg("Г‘ГІГ°Г®ГЄ Г­ГҐ Г®Г±ГІГ Г«Г®Г±Гј, ГЎГЁГ­Г¤ ГіГ¤Г Г«ВёГ­.")
             return uiMain()
         end
         saveBinds()
-        bmsg("Строка удалена.")
+        bmsg("Г‘ГІГ°Г®ГЄГ  ГіГ¤Г Г«ГҐГ­Г .")
     end
     uiBind()
 end
@@ -335,8 +335,8 @@ uiHandlers[D_DELAY] = function(button, _, input)
         if ms and ms >= 300 and ms <= 10000 then
             binds[ui.sel].delay = math.floor(ms)
             saveBinds()
-            bmsg(string.format("Пауза бинда /%s: %d мс.", ui.sel, ms))
-        else bmsg("Нужно число от 300 до 10000.") end
+            bmsg(string.format("ГЏГ ГіГ§Г  ГЎГЁГ­Г¤Г  /%s: %d Г¬Г±.", ui.sel, ms))
+        else bmsg("ГЌГіГ¦Г­Г® Г·ГЁГ±Г«Г® Г®ГІ 300 Г¤Г® 10000.") end
     end
     uiBind()
 end
@@ -344,7 +344,7 @@ end
 uiHandlers[D_CONF] = function(button)
     if button == 1 and binds[ui.sel] then
         bindDelete(ui.sel)
-        bmsg("Бинд /" .. ui.sel .. " удалён.")
+        bmsg("ГЃГЁГ­Г¤ /" .. ui.sel .. " ГіГ¤Г Г«ВёГ­.")
         return uiMain()
     end
     uiBind()
@@ -374,49 +374,49 @@ local function setupBinder(builtin, reg)
         local sub, rest = (param or ""):match("^(%S+)%s*(.*)$")
         if sub == "add" then
             local name, text = rest:match("^(%S+)%s+(.+)$")
-            if not name then bmsg("Использование: /bnd add имя текст") return end
+            if not name then bmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /bnd add ГЁГ¬Гї ГІГҐГЄГ±ГІ") return end
             local _, msg = bindAdd(name, text)
             bmsg(msg)
         elseif sub == "del" then
             local name = trim(rest):lower()
-            if not binds[name] then bmsg("Бинд не найден: " .. name) return end
+            if not binds[name] then bmsg("ГЃГЁГ­Г¤ Г­ГҐ Г­Г Г©Г¤ГҐГ­: " .. name) return end
             binds[name] = nil
             pcall(sampUnregisterChatCommand, name)
             saveBinds()
-            bmsg("Бинд /" .. name .. " удалён.")
+            bmsg("ГЃГЁГ­Г¤ /" .. name .. " ГіГ¤Г Г«ВёГ­.")
         elseif sub == "rm" then
             local name, n = rest:match("^(%S+)%s+(%d+)$")
             name = name and name:lower()
             local b = name and binds[name]
             n = tonumber(n)
-            if not b or not b.lines[n] then bmsg("Использование: /bnd rm имя N (номер строки из /bnd show)") return end
+            if not b or not b.lines[n] then bmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /bnd rm ГЁГ¬Гї N (Г­Г®Г¬ГҐГ° Г±ГІГ°Г®ГЄГЁ ГЁГ§ /bnd show)") return end
             table.remove(b.lines, n)
             if #b.lines == 0 then
                 binds[name] = nil
                 pcall(sampUnregisterChatCommand, name)
-                bmsg("Строк не осталось, бинд /" .. name .. " удалён.")
-            else bmsg("Строка " .. n .. " удалена.") end
+                bmsg("Г‘ГІГ°Г®ГЄ Г­ГҐ Г®Г±ГІГ Г«Г®Г±Гј, ГЎГЁГ­Г¤ /" .. name .. " ГіГ¤Г Г«ВёГ­.")
+            else bmsg("Г‘ГІГ°Г®ГЄГ  " .. n .. " ГіГ¤Г Г«ГҐГ­Г .") end
             saveBinds()
         elseif sub == "delay" then
             local name, ms = rest:match("^(%S+)%s+(%d+)$")
             name = name and name:lower()
             ms = tonumber(ms)
             if not name or not binds[name] or not ms or ms < 300 or ms > 10000 then
-                bmsg("Использование: /bnd delay имя мс (300-10000)") return
+                bmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /bnd delay ГЁГ¬Гї Г¬Г± (300-10000)") return
             end
             binds[name].delay = ms
             saveBinds()
-            bmsg(string.format("Пауза бинда /%s: %d мс.", name, ms))
+            bmsg(string.format("ГЏГ ГіГ§Г  ГЎГЁГ­Г¤Г  /%s: %d Г¬Г±.", name, ms))
         elseif sub == "show" then
             local name = trim(rest):lower()
             local b = binds[name]
-            if not b then bmsg("Бинд не найден: " .. name) return end
-            bmsg(string.format("/%s (пауза %d мс):", name, b.delay))
+            if not b then bmsg("ГЃГЁГ­Г¤ Г­ГҐ Г­Г Г©Г¤ГҐГ­: " .. name) return end
+            bmsg(string.format("/%s (ГЇГ ГіГ§Г  %d Г¬Г±):", name, b.delay))
             for i, l in ipairs(b.lines) do sampAddChatMessage(string.format("{FFFF00}%d. {FFFFFF}%s", i, l), -1) end
         elseif sub == "list" then
             local names = sortedBindNames()
-            if #names == 0 then bmsg("Биндов пока нет. Справка: /binder") return end
-            bmsg("Ваши бинды: /" .. table.concat(names, ", /"))
+            if #names == 0 then bmsg("ГЃГЁГ­Г¤Г®Гў ГЇГ®ГЄГ  Г­ГҐГІ. Г‘ГЇГ°Г ГўГЄГ : /binder") return end
+            bmsg("Г‚Г ГёГЁ ГЎГЁГ­Г¤Г»: /" .. table.concat(names, ", /"))
         else
             bindHelp()
         end
@@ -436,7 +436,7 @@ local cfg = {
     aiUrl = "https://api.openai.com/v1/chat/completions",
     aiKey = "",
     aiModel = "gpt-4o-mini",
-    aiPrompt = "Ты помощник администратора SA-MP сервера. Ответь игроку на репорт вежливо и по делу одним коротким сообщением (до 100 символов), без markdown. Если данных мало - попроси уточнить ID нарушителя. Не выдумывай правила и не обещай наказаний.",
+    aiPrompt = "Г’Г» ГЇГ®Г¬Г®Г№Г­ГЁГЄ Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г ГІГ®Г°Г  SA-MP Г±ГҐГ°ГўГҐГ°Г . ГЋГІГўГҐГІГј ГЁГЈГ°Г®ГЄГі Г­Г  Г°ГҐГЇГ®Г°ГІ ГўГҐГ¦Г«ГЁГўГ® ГЁ ГЇГ® Г¤ГҐГ«Гі Г®Г¤Г­ГЁГ¬ ГЄГ®Г°Г®ГІГЄГЁГ¬ Г±Г®Г®ГЎГ№ГҐГ­ГЁГҐГ¬ (Г¤Г® 100 Г±ГЁГ¬ГўГ®Г«Г®Гў), ГЎГҐГ§ markdown. Г…Г±Г«ГЁ Г¤Г Г­Г­Г»Гµ Г¬Г Г«Г® - ГЇГ®ГЇГ°Г®Г±ГЁ ГіГІГ®Г·Г­ГЁГІГј ID Г­Г Г°ГіГёГЁГІГҐГ«Гї. ГЌГҐ ГўГ»Г¤ГіГ¬Г»ГўГ Г© ГЇГ°Г ГўГЁГ«Г  ГЁ Г­ГҐ Г®ГЎГҐГ№Г Г© Г­Г ГЄГ Г§Г Г­ГЁГ©.",
 }
 
 local function configDir()
@@ -495,13 +495,13 @@ end
 local templates = {}
 local TPL_MAX, TPL_LEN = 30, 120
 local DEFAULT_TEMPLATES = {
-    "Здравствуйте! Ваша жалоба принята, разбираемся.",
-    "Передано на рассмотрение старшей администрации.",
-    "Уточните, пожалуйста: ID нарушителя и что произошло.",
-    "Нарушений не обнаружено.",
-    "Игрок наказан, спасибо за обращение!",
-    "С таким вопросом обратитесь на форум проекта.",
-    "Приятной игры на нашем сервере!",
+    "Г‡Г¤Г°Г ГўГ±ГІГўГіГ©ГІГҐ! Г‚Г ГёГ  Г¦Г Г«Г®ГЎГ  ГЇГ°ГЁГ­ГїГІГ , Г°Г Г§ГЎГЁГ°Г ГҐГ¬Г±Гї.",
+    "ГЏГҐГ°ГҐГ¤Г Г­Г® Г­Г  Г°Г Г±Г±Г¬Г®ГІГ°ГҐГ­ГЁГҐ Г±ГІГ Г°ГёГҐГ© Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г Г¶ГЁГЁ.",
+    "Г“ГІГ®Г·Г­ГЁГІГҐ, ГЇГ®Г¦Г Г«ГіГ©Г±ГІГ : ID Г­Г Г°ГіГёГЁГІГҐГ«Гї ГЁ Г·ГІГ® ГЇГ°Г®ГЁГ§Г®ГёГ«Г®.",
+    "ГЌГ Г°ГіГёГҐГ­ГЁГ© Г­ГҐ Г®ГЎГ­Г Г°ГіГ¦ГҐГ­Г®.",
+    "Г€ГЈГ°Г®ГЄ Г­Г ГЄГ Г§Г Г­, Г±ГЇГ Г±ГЁГЎГ® Г§Г  Г®ГЎГ°Г Г№ГҐГ­ГЁГҐ!",
+    "Г‘ ГІГ ГЄГЁГ¬ ГўГ®ГЇГ°Г®Г±Г®Г¬ Г®ГЎГ°Г ГІГЁГІГҐГ±Гј Г­Г  ГґГ®Г°ГіГ¬ ГЇГ°Г®ГҐГЄГІГ .",
+    "ГЏГ°ГЁГїГІГ­Г®Г© ГЁГЈГ°Г» Г­Г  Г­Г ГёГҐГ¬ Г±ГҐГ°ГўГҐГ°ГҐ!",
 }
 
 local function saveTemplates()
@@ -531,11 +531,11 @@ end
 
 local function tplAdd(text)
     text = trim((text or ""):gsub("%c", " "))
-    if text == "" then return false, "Пустой шаблон." end
-    if #templates >= TPL_MAX then return false, "Лимит шаблонов: " .. TPL_MAX end
+    if text == "" then return false, "ГЏГіГ±ГІГ®Г© ГёГ ГЎГ«Г®Г­." end
+    if #templates >= TPL_MAX then return false, "Г‹ГЁГ¬ГЁГІ ГёГ ГЎГ«Г®Г­Г®Гў: " .. TPL_MAX end
     templates[#templates + 1] = text:sub(1, TPL_LEN)
     saveTemplates()
-    return true, "Шаблон добавлен (всего " .. #templates .. ")."
+    return true, "ГГ ГЎГ«Г®Г­ Г¤Г®ГЎГ ГўГ«ГҐГ­ (ГўГ±ГҐГЈГ® " .. #templates .. ")."
 end
 
 local autoMp = { armed = false, t0 = 0 }
@@ -707,8 +707,8 @@ function AI.http(url, key, body, method)
         while true do
             local st = h:status()
             if st == "completed" then break end
-            if st == "failed" or st == "canceled" then return nil, "запрос не выполнен" end
-            if os.clock() - t0 > 40 then pcall(function() h:cancel() end) return nil, "таймаут ответа (40 с)" end
+            if st == "failed" or st == "canceled" then return nil, "Г§Г ГЇГ°Г®Г± Г­ГҐ ГўГ»ГЇГ®Г«Г­ГҐГ­" end
+            if os.clock() - t0 > 40 then pcall(function() h:cancel() end) return nil, "ГІГ Г©Г¬Г ГіГІ Г®ГІГўГҐГІГ  (40 Г±)" end
             wait(100)
         end
         return h:get()
@@ -758,12 +758,12 @@ function AI.http(url, key, body, method)
             pcall(os.remove, tmp)
         end
     end
-    return nil, "нет способа отправить запрос (нужны effil+requests, ssl.https или curl). Команда /aidiag покажет, что есть"
+    return nil, "Г­ГҐГІ Г±ГЇГ®Г±Г®ГЎГ  Г®ГІГЇГ°Г ГўГЁГІГј Г§Г ГЇГ°Г®Г± (Г­ГіГ¦Г­Г» effil+requests, ssl.https ГЁГ«ГЁ curl). ГЉГ®Г¬Г Г­Г¤Г  /aidiag ГЇГ®ГЄГ Г¦ГҐГІ, Г·ГІГ® ГҐГ±ГІГј"
 end
 
 function AI.ask(system, user, cb)
-    if AI.busy then cb(false, "предыдущий запрос ещё идёт") return end
-    if not AI.ready() then cb(false, "не заполнены адрес API и ключ (/fh - Настройки или /aiset)") return end
+    if AI.busy then cb(false, "ГЇГ°ГҐГ¤Г»Г¤ГіГ№ГЁГ© Г§Г ГЇГ°Г®Г± ГҐГ№Вё ГЁГ¤ВёГІ") return end
+    if not AI.ready() then cb(false, "Г­ГҐ Г§Г ГЇГ®Г«Г­ГҐГ­Г» Г Г¤Г°ГҐГ± API ГЁ ГЄГ«ГѕГ· (/fh - ГЌГ Г±ГІГ°Г®Г©ГЄГЁ ГЁГ«ГЁ /aiset)") return end
     AI.busy = true
     lua_thread.create(function()
         local ok, a, b = pcall(function()
@@ -779,13 +779,13 @@ function AI.ask(system, user, cb)
             if url:match("/v1$") then url = url .. "/chat/completions" end
             local code, text = AI.http(url, trim(cfg.aiKey), body)
             if not code then return false, text end
-            if code == 0 then return false, "нет связи: " .. tostring(text):sub(1, 80) end
+            if code == 0 then return false, "Г­ГҐГІ Г±ГўГїГ§ГЁ: " .. tostring(text):sub(1, 80) end
             local okJ, data = pcall(dec, text)
-            if not okJ or type(data) ~= "table" then return false, "ответ не JSON (код " .. tostring(code) .. ")" end
+            if not okJ or type(data) ~= "table" then return false, "Г®ГІГўГҐГІ Г­ГҐ JSON (ГЄГ®Г¤ " .. tostring(code) .. ")" end
             if type(data.error) == "table" and data.error.message then return false, "API: " .. tostring(data.error.message):sub(1, 100) end
             local msg = data.choices and data.choices[1] and data.choices[1].message
             local content = msg and msg.content
-            if type(content) ~= "string" or content == "" then return false, "пустой ответ (код " .. tostring(code) .. ")" end
+            if type(content) ~= "string" or content == "" then return false, "ГЇГіГ±ГІГ®Г© Г®ГІГўГҐГІ (ГЄГ®Г¤ " .. tostring(code) .. ")" end
             return true, aiClean(fromUi(content))
         end)
         AI.busy = false
@@ -800,24 +800,24 @@ function AI.diag()
     for _, n in ipairs(names) do
         if pcall(require, n) then have[#have + 1] = n else miss[#miss + 1] = n end
     end
-    fmsg("Есть: " .. (#have > 0 and table.concat(have, ", ") or "ничего"))
-    fmsg("Нет: " .. table.concat(miss, ", "))
-    fmsg("encodeJson: " .. (encodeJson and "да" or "нет (мини-JSON)") .. ", io.popen: " .. (io.popen and "да" or "нет"))
+    fmsg("Г…Г±ГІГј: " .. (#have > 0 and table.concat(have, ", ") or "Г­ГЁГ·ГҐГЈГ®"))
+    fmsg("ГЌГҐГІ: " .. table.concat(miss, ", "))
+    fmsg("encodeJson: " .. (encodeJson and "Г¤Г " or "Г­ГҐГІ (Г¬ГЁГ­ГЁ-JSON)") .. ", io.popen: " .. (io.popen and "Г¤Г " or "Г­ГҐГІ"))
 end
 
 function AI.suggest(r, cb)
-    AI.status = "ИИ думает..."
-    AI.ask(cfg.aiPrompt, "Репорт от игрока " .. r.name .. ": " .. r.text, function(ok, text)
-        AI.status = ok and "Ответ готов, проверьте и отправьте." or ("Ошибка: " .. tostring(text))
+    AI.status = "Г€Г€ Г¤ГіГ¬Г ГҐГІ..."
+    AI.ask(cfg.aiPrompt, "ГђГҐГЇГ®Г°ГІ Г®ГІ ГЁГЈГ°Г®ГЄГ  " .. r.name .. ": " .. r.text, function(ok, text)
+        AI.status = ok and "ГЋГІГўГҐГІ ГЈГ®ГІГ®Гў, ГЇГ°Г®ГўГҐГ°ГјГІГҐ ГЁ Г®ГІГЇГ°Г ГўГјГІГҐ." or ("ГЋГёГЁГЎГЄГ : " .. tostring(text))
         if ok then AI.result = { id = r.id, text = text } end
         cb(ok, text)
     end)
 end
 
 function AI.test()
-    AI.status = "Проверяю связь..."
-    AI.ask(cfg.aiPrompt, "Привет! Ответь одним коротким предложением.", function(ok, text)
-        AI.status = ok and ("Работает: " .. text) or ("Ошибка: " .. tostring(text))
+    AI.status = "ГЏГ°Г®ГўГҐГ°ГїГѕ Г±ГўГїГ§Гј..."
+    AI.ask(cfg.aiPrompt, "ГЏГ°ГЁГўГҐГІ! ГЋГІГўГҐГІГј Г®Г¤Г­ГЁГ¬ ГЄГ®Г°Г®ГІГЄГЁГ¬ ГЇГ°ГҐГ¤Г«Г®Г¦ГҐГ­ГЁГҐГ¬.", function(ok, text)
+        AI.status = ok and ("ГђГ ГЎГ®ГІГ ГҐГІ: " .. text) or ("ГЋГёГЁГЎГЄГ : " .. tostring(text))
     end)
 end
 
@@ -827,10 +827,10 @@ function AI.cmdAsk(p)
     for _, x in ipairs(reports) do
         if not id or x.id == id then r = x break end
     end
-    if not r then fmsg("Репорт не найден. Список: /reports") return end
-    fmsg("Спрашиваю ИИ про репорт от " .. r.name .. "...")
+    if not r then fmsg("ГђГҐГЇГ®Г°ГІ Г­ГҐ Г­Г Г©Г¤ГҐГ­. Г‘ГЇГЁГ±Г®ГЄ: /reports") return end
+    fmsg("Г‘ГЇГ°Г ГёГЁГўГ Гѕ Г€Г€ ГЇГ°Г® Г°ГҐГЇГ®Г°ГІ Г®ГІ " .. r.name .. "...")
     AI.suggest(r, function(ok, text)
-        fmsg("ИИ: " .. tostring(text))
+        fmsg("Г€Г€: " .. tostring(text))
         if ok then
             sampSetChatInputText("/rr " .. r.id .. " " .. text)
             sampSetChatInputEnabled(true)
@@ -844,25 +844,25 @@ function AI.cmdSet(p)
     local f = k and AI_FIELDS[lower1251(k)]
     v = trim(v or "")
     if not f or v == "" then
-        fmsg("/aiset url|key|model|prompt значение. Сейчас: ключ " .. (trim(cfg.aiKey) ~= "" and "задан" or "не задан") ..
-            ", модель " .. cfg.aiModel .. ". Проверка: /ai ID")
+        fmsg("/aiset url|key|model|prompt Г§Г­Г Г·ГҐГ­ГЁГҐ. Г‘ГҐГ©Г·Г Г±: ГЄГ«ГѕГ· " .. (trim(cfg.aiKey) ~= "" and "Г§Г Г¤Г Г­" or "Г­ГҐ Г§Г Г¤Г Г­") ..
+            ", Г¬Г®Г¤ГҐГ«Гј " .. cfg.aiModel .. ". ГЏГ°Г®ГўГҐГ°ГЄГ : /ai ID")
         return
     end
     cfg[f] = v:gsub("[\r\n]+", " ")
     saveCfg()
-    fmsg("ИИ: " .. k .. " сохранено.")
+    fmsg("Г€Г€: " .. k .. " Г±Г®ГµГ°Г Г­ГҐГ­Г®.")
 end
 
 local function uiReports()
     if #reports == 0 then
-        fmsg("Репортов пока нет.")
+        fmsg("ГђГҐГЇГ®Г°ГІГ®Гў ГЇГ®ГЄГ  Г­ГҐГІ.")
         return
     end
     local t = {}
     for i, r in ipairs(reports) do
         t[i] = string.format("{FFFF00}[%s] {FFFFFF}%s: {A9A9A9}%s", r.id, r.name, r.text)
     end
-    uiShow(D_RLIST, "FH | Последние репорты", table.concat(t, "\n"), "Ответить", "Закрыть", 2)
+    uiShow(D_RLIST, "FH | ГЏГ®Г±Г«ГҐГ¤Г­ГЁГҐ Г°ГҐГЇГ®Г°ГІГ»", table.concat(t, "\n"), "ГЋГІГўГҐГІГЁГІГј", "Г‡Г ГЄГ°Г»ГІГј", 2)
 end
 
 local D_RTPL = 4147
@@ -871,9 +871,9 @@ local function findReport(id)
 end
 
 local function uiTemplatesFor(r)
-    local t = { "{33CC33}Написать свой ответ" }
+    local t = { "{33CC33}ГЌГ ГЇГЁГ±Г ГІГј Г±ГўГ®Г© Г®ГІГўГҐГІ" }
     for _, x in ipairs(templates) do t[#t + 1] = "{FFFFFF}" .. x end
-    uiShow(D_RTPL, "Ответ: " .. r.name .. "[" .. r.id .. "]", table.concat(t, "\n"), "Отправить", "Назад", 2)
+    uiShow(D_RTPL, "ГЋГІГўГҐГІ: " .. r.name .. "[" .. r.id .. "]", table.concat(t, "\n"), "ГЋГІГЇГ°Г ГўГЁГІГј", "ГЌГ Г§Г Г¤", 2)
 end
 
 uiHandlers[D_RLIST] = function(button, list)
@@ -888,8 +888,8 @@ uiHandlers[D_RTPL] = function(button, list)
     local r = ui.replyId and findReport(ui.replyId)
     if button == 0 or not r then return uiReports() end
     if list == 0 then
-        uiShow(D_RREPLY, "Ответ игроку " .. r.name .. "[" .. r.id .. "]",
-            "Жалоба: " .. r.text .. "\n\nВведите ответ (уйдёт через /pm):", "Отправить", "Назад", 1)
+        uiShow(D_RREPLY, "ГЋГІГўГҐГІ ГЁГЈГ°Г®ГЄГі " .. r.name .. "[" .. r.id .. "]",
+            "Г†Г Г«Г®ГЎГ : " .. r.text .. "\n\nГ‚ГўГҐГ¤ГЁГІГҐ Г®ГІГўГҐГІ (ГіГ©Г¤ВёГІ Г·ГҐГ°ГҐГ§ /pm):", "ГЋГІГЇГ°Г ГўГЁГІГј", "ГЌГ Г§Г Г¤", 1)
     elseif templates[list] then
         replyTo(r.id, templates[list])
     end
@@ -901,19 +901,19 @@ uiHandlers[D_RREPLY] = function(button, _, input)
 end
 
 local gw = { active = false, last = false, word = "", prize = "", stat = nil, amount = nil, t0 = 0 }
-local GW_TAG = "[Раздача]"
+local GW_TAG = "[ГђГ Г§Г¤Г Г·Г ]"
 local GW_IGNORE_NAMES = { Admin = true, Utka_News = true }
 
 local PRIZE_TYPES = {
-    { 7,  "bank", "банк", "деньги", "money", "руб" },
-    { 1,  "lvl", "лвл", "уровень", "level" },
-    { 3,  "mat", "мат" },
-    { 6,  "exp", "опыт" },
-    { 2,  "закон" },
-    { 5,  "sim", "сим", "номер" },
-    { 12, "box", "бокс" },
-    { 13, "kung", "кунг" },
-    { 14, "kick", "кик" },
+    { 7,  "bank", "ГЎГ Г­ГЄ", "Г¤ГҐГ­ГјГЈГЁ", "money", "Г°ГіГЎ" },
+    { 1,  "lvl", "Г«ГўГ«", "ГіГ°Г®ГўГҐГ­Гј", "level" },
+    { 3,  "mat", "Г¬Г ГІ" },
+    { 6,  "exp", "Г®ГЇГ»ГІ" },
+    { 2,  "Г§Г ГЄГ®Г­" },
+    { 5,  "sim", "Г±ГЁГ¬", "Г­Г®Г¬ГҐГ°" },
+    { 12, "box", "ГЎГ®ГЄГ±" },
+    { 13, "kung", "ГЄГіГ­ГЈ" },
+    { 14, "kick", "ГЄГЁГЄ" },
 }
 
 local function parsePrize(spec)
@@ -941,16 +941,16 @@ local function gwFinish(name, id)
     local isLast = gw.last
     gw.last = false
     local sec = math.max(1, math.floor(os.clock() - gw.t0 + 0.5))
-    local lines = { string.format("/aad %s Победитель - %s! Время: %d сек.", GW_TAG, name, sec) }
+    local lines = { string.format("/aad %s ГЏГ®ГЎГҐГ¤ГЁГІГҐГ«Гј - %s! Г‚Г°ГҐГ¬Гї: %d Г±ГҐГЄ.", GW_TAG, name, sec) }
     if gw.stat then
-        lines[#lines + 1] = string.format("/pm %s Поздравляю, вы первый! Приз сейчас будет выдан.", id)
+        lines[#lines + 1] = string.format("/pm %s ГЏГ®Г§Г¤Г°Г ГўГ«ГїГѕ, ГўГ» ГЇГҐГ°ГўГ»Г©! ГЏГ°ГЁГ§ Г±ГҐГ©Г·Г Г± ГЎГіГ¤ГҐГІ ГўГ»Г¤Г Г­.", id)
         lines[#lines + 1] = string.format("/setstat %s %d %s", id, gw.stat, gw.amount)
-        lines[#lines + 1] = string.format("/pm %s Приз выдан, приятной игры!", id)
+        lines[#lines + 1] = string.format("/pm %s ГЏГ°ГЁГ§ ГўГ»Г¤Г Г­, ГЇГ°ГЁГїГІГ­Г®Г© ГЁГЈГ°Г»!", id)
     else
-        fmsg(string.format("{FFFF00}Выдайте приз вручную: %s [%s] -> %s", name, id, gw.prize))
-        lines[#lines + 1] = string.format("/pm %s Поздравляю, вы первый! Приз выдам в ближайшее время.", id)
+        fmsg(string.format("{FFFF00}Г‚Г»Г¤Г Г©ГІГҐ ГЇГ°ГЁГ§ ГўГ°ГіГ·Г­ГіГѕ: %s [%s] -> %s", name, id, gw.prize))
+        lines[#lines + 1] = string.format("/pm %s ГЏГ®Г§Г¤Г°Г ГўГ«ГїГѕ, ГўГ» ГЇГҐГ°ГўГ»Г©! ГЏГ°ГЁГ§ ГўГ»Г¤Г Г¬ Гў ГЎГ«ГЁГ¦Г Г©ГёГҐГҐ ГўГ°ГҐГ¬Гї.", id)
     end
-    if isLast then lines[#lines + 1] = "/aad " .. GW_TAG .. " Раздача завершена, спасибо всем за участие!" end
+    if isLast then lines[#lines + 1] = "/aad " .. GW_TAG .. " ГђГ Г§Г¤Г Г·Г  Г§Г ГўГҐГ°ГёГҐГ­Г , Г±ГЇГ Г±ГЁГЎГ® ГўГ±ГҐГ¬ Г§Г  ГіГ·Г Г±ГІГЁГҐ!" end
     sendSeq(lines, SEND_GAP, nil, SEND_GAP)
 end
 
@@ -965,22 +965,22 @@ end
 local function gwStart(param, isLast)
     local word, prize = gwParse(param)
     if not word then
-        fmsg("Использование: /" .. (isLast and "gwlast" or "gw") .. " слово | приз   (например: /gw котик | банк 500000)")
+        fmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /" .. (isLast and "gwlast" or "gw") .. " Г±Г«Г®ГўГ® | ГЇГ°ГЁГ§   (Г­Г ГЇГ°ГЁГ¬ГҐГ°: /gw ГЄГ®ГІГЁГЄ | ГЎГ Г­ГЄ 500000)")
         return
     end
     gw.word, gw.prize, gw.last = lower1251(word), prize, isLast
     gw.stat, gw.amount = parsePrize(prize)
     gw.t0 = os.clock()
     gw.active = true
-    local head = isLast and "ФИНАЛ! " or ""
+    local head = isLast and "Г”Г€ГЌГЂГ‹! " or ""
     sendSeq({
-        string.format("/aad %s %sПриз: %s", GW_TAG, head, prize),
-        string.format("/aad %s Кто первым отправит в /rep слово «%s» - тот победил!", GW_TAG, word),
+        string.format("/aad %s %sГЏГ°ГЁГ§: %s", GW_TAG, head, prize),
+        string.format("/aad %s ГЉГІГ® ГЇГҐГ°ГўГ»Г¬ Г®ГІГЇГ°Г ГўГЁГІ Гў /rep Г±Г«Г®ГўГ® В«%sВ» - ГІГ®ГІ ГЇГ®ГЎГҐГ¤ГЁГ«!", GW_TAG, word),
     }, SEND_GAP)
     if gw.stat then
-        fmsg(string.format("Раздача запущена. Слово: {FFFF00}%s{FFFFFF}. Приз выдастся сам (стата %d, кол-во %s).", word, gw.stat, gw.amount))
+        fmsg(string.format("ГђГ Г§Г¤Г Г·Г  Г§Г ГЇГіГ№ГҐГ­Г . Г‘Г«Г®ГўГ®: {FFFF00}%s{FFFFFF}. ГЏГ°ГЁГ§ ГўГ»Г¤Г Г±ГІГ±Гї Г±Г Г¬ (Г±ГІГ ГІГ  %d, ГЄГ®Г«-ГўГ® %s).", word, gw.stat, gw.amount))
     else
-        fmsg(string.format("Раздача запущена. Слово: {FFFF00}%s{FFFFFF}. Тип приза не распознан - выдавать придётся вручную.", word))
+        fmsg(string.format("ГђГ Г§Г¤Г Г·Г  Г§Г ГЇГіГ№ГҐГ­Г . Г‘Г«Г®ГўГ®: {FFFF00}%s{FFFFFF}. Г’ГЁГЇ ГЇГ°ГЁГ§Г  Г­ГҐ Г°Г Г±ГЇГ®Г§Г­Г Г­ - ГўГ»Г¤Г ГўГ ГІГј ГЇГ°ГЁГ¤ВёГІГ±Гї ГўГ°ГіГ·Г­ГіГѕ.", word))
     end
 end
 
@@ -1008,7 +1008,7 @@ end
 local function uiClaims()
     local t = {}
     for i, c in ipairs(CLAIMS) do t[i] = string.format("{FFFF00}z %s {A9A9A9}(/z %s)", c[2], c[1]) end
-    uiShow(D_Z, "FH | Занять", table.concat(t, "\n"), "Занять", "Закрыть", 2)
+    uiShow(D_Z, "FH | Г‡Г Г­ГїГІГј", table.concat(t, "\n"), "Г‡Г Г­ГїГІГј", "Г‡Г ГЄГ°Г»ГІГј", 2)
 end
 
 uiHandlers[D_Z] = function(button, list)
@@ -1021,22 +1021,22 @@ local D_EV, D_FR, D_FRACT, D_NOTES, D_NOTE, D_NOTEADD = 4140, 4141, 4142, 4144, 
 local D_EVPRIZE = 4149
 
 local EVENTS = {
-    { "svet", "Светофор", "Бежим к финишу на «Зелёный» и замираем на «Красный».", "Кто двинулся на красный - вылетает. Побеждает первый на финише." },
-    { "poliv", "Поливалка", "Нужно удержаться на крыше, пока вас поливают из БТР.", "Оружие и толчки запрещены. Побеждает последний оставшийся." },
-    { "derbi", "Дерби", "Садимся в машины и таранитесь на арене.", "Побеждает тот, чья машина осталась на ходу последней." },
-    { "pryat", "Прятки", "Прячьтесь от ведущего где угодно на локации.", "По команде можно пользоваться масками и анимациями." },
-    { "parkur", "Паркур", "Кто быстрее всех доберётся до вершины паркур-зоны?", "Без оружия, помех другим и багов." },
-    { "rulet", "Русская рулетка", "Встаём в строй и по очереди пытаем удачу.", "Строй не нарушать, оружие и анимации не использовать." },
-    { "kovsh", "Гонки от Ковша", "Игроки на квадроциклах уворачиваются от Гелика с ковшом.", "Баги, ремонт машин и сторонний софт запрещены. Выживает последний." },
-    { "myaso", "Мясорубка", "Бегаем по локации и уходим от бензопилы ведущего.", "Без оружия, брони и масок. Побеждает последний выживший." },
-    { "dogon", "Догонялки", "Ведущий гонится за игроками.", "Кого ударили кулаком - тот выбыл. Анимации и баги запрещены." },
-    { "car", "Царь горы", "Заберитесь на вершину горы из объектов и держитесь.", "Только кулаки, без оружия и масок. Побеждает тот, кто остался наверху." },
-    { "parash", "Прыжки с парашютом", "Все получают парашюты и приземляются на метку ведущего.", "Промазал или разбился - выбыл. Важна точность." },
-    { "digl", "Король Дигла", "Каждому выдаётся Deagle.", "Нужно убрать всех соперников. Побеждает последний живой." },
-    { "sultan", "Увернись от Султана", "Игроки в строю, ведущий едет на машине.", "Кого задели - тот выбыл. Нужно вовремя подпрыгнуть." },
-    { "paint", "Пейнтбол", "Каждый сам за себя, считаются убийства.", "Побеждает тот, у кого в конце больше фрагментов." },
-    { "krug", "Круг Смерти", "Игроки встают кругом, ведущий выдаёт Deagle с одним патроном.", "Задача - выстрелить в оппонента." },
-    { "infern", "Догони Инфернус", "Найдите на карте ЧЁРНЫЙ INFERNUS ведущего и передайте ему 1 рубль: /pay {id} 1.", "Читы и помехи запрещены. Побеждает первый, кто передал." },
+    { "svet", "Г‘ГўГҐГІГ®ГґГ®Г°", "ГЃГҐГ¦ГЁГ¬ ГЄ ГґГЁГ­ГЁГёГі Г­Г  В«Г‡ГҐГ«ВёГ­Г»Г©В» ГЁ Г§Г Г¬ГЁГ°Г ГҐГ¬ Г­Г  В«ГЉГ°Г Г±Г­Г»Г©В».", "ГЉГІГ® Г¤ГўГЁГ­ГіГ«Г±Гї Г­Г  ГЄГ°Г Г±Г­Г»Г© - ГўГ»Г«ГҐГІГ ГҐГІ. ГЏГ®ГЎГҐГ¦Г¤Г ГҐГІ ГЇГҐГ°ГўГ»Г© Г­Г  ГґГЁГ­ГЁГёГҐ." },
+    { "poliv", "ГЏГ®Г«ГЁГўГ Г«ГЄГ ", "ГЌГіГ¦Г­Г® ГіГ¤ГҐГ°Г¦Г ГІГјГ±Гї Г­Г  ГЄГ°Г»ГёГҐ, ГЇГ®ГЄГ  ГўГ Г± ГЇГ®Г«ГЁГўГ ГѕГІ ГЁГ§ ГЃГ’Гђ.", "ГЋГ°ГіГ¦ГЁГҐ ГЁ ГІГ®Г«Г·ГЄГЁ Г§Г ГЇГ°ГҐГ№ГҐГ­Г». ГЏГ®ГЎГҐГ¦Г¤Г ГҐГІ ГЇГ®Г±Г«ГҐГ¤Г­ГЁГ© Г®Г±ГІГ ГўГёГЁГ©Г±Гї." },
+    { "derbi", "Г„ГҐГ°ГЎГЁ", "Г‘Г Г¤ГЁГ¬Г±Гї Гў Г¬Г ГёГЁГ­Г» ГЁ ГІГ Г°Г Г­ГЁГІГҐГ±Гј Г­Г  Г Г°ГҐГ­ГҐ.", "ГЏГ®ГЎГҐГ¦Г¤Г ГҐГІ ГІГ®ГІ, Г·ГјГї Г¬Г ГёГЁГ­Г  Г®Г±ГІГ Г«Г Г±Гј Г­Г  ГµГ®Г¤Гі ГЇГ®Г±Г«ГҐГ¤Г­ГҐГ©." },
+    { "pryat", "ГЏГ°ГїГІГЄГЁ", "ГЏГ°ГїГ·ГјГІГҐГ±Гј Г®ГІ ГўГҐГ¤ГіГ№ГҐГЈГ® ГЈГ¤ГҐ ГіГЈГ®Г¤Г­Г® Г­Г  Г«Г®ГЄГ Г¶ГЁГЁ.", "ГЏГ® ГЄГ®Г¬Г Г­Г¤ГҐ Г¬Г®Г¦Г­Г® ГЇГ®Г«ГјГ§Г®ГўГ ГІГјГ±Гї Г¬Г Г±ГЄГ Г¬ГЁ ГЁ Г Г­ГЁГ¬Г Г¶ГЁГїГ¬ГЁ." },
+    { "parkur", "ГЏГ Г°ГЄГіГ°", "ГЉГІГ® ГЎГ»Г±ГІГ°ГҐГҐ ГўГ±ГҐГµ Г¤Г®ГЎГҐГ°ВёГІГ±Гї Г¤Г® ГўГҐГ°ГёГЁГ­Г» ГЇГ Г°ГЄГіГ°-Г§Г®Г­Г»?", "ГЃГҐГ§ Г®Г°ГіГ¦ГЁГї, ГЇГ®Г¬ГҐГµ Г¤Г°ГіГЈГЁГ¬ ГЁ ГЎГ ГЈГ®Гў." },
+    { "rulet", "ГђГіГ±Г±ГЄГ Гї Г°ГіГ«ГҐГІГЄГ ", "Г‚Г±ГІГ ВёГ¬ Гў Г±ГІГ°Г®Г© ГЁ ГЇГ® Г®Г·ГҐГ°ГҐГ¤ГЁ ГЇГ»ГІГ ГҐГ¬ ГіГ¤Г Г·Гі.", "Г‘ГІГ°Г®Г© Г­ГҐ Г­Г Г°ГіГёГ ГІГј, Г®Г°ГіГ¦ГЁГҐ ГЁ Г Г­ГЁГ¬Г Г¶ГЁГЁ Г­ГҐ ГЁГ±ГЇГ®Г«ГјГ§Г®ГўГ ГІГј." },
+    { "kovsh", "ГѓГ®Г­ГЄГЁ Г®ГІ ГЉГ®ГўГёГ ", "Г€ГЈГ°Г®ГЄГЁ Г­Г  ГЄГўГ Г¤Г°Г®Г¶ГЁГЄГ«Г Гµ ГіГўГ®Г°Г Г·ГЁГўГ ГѕГІГ±Гї Г®ГІ ГѓГҐГ«ГЁГЄГ  Г± ГЄГ®ГўГёГ®Г¬.", "ГЃГ ГЈГЁ, Г°ГҐГ¬Г®Г­ГІ Г¬Г ГёГЁГ­ ГЁ Г±ГІГ®Г°Г®Г­Г­ГЁГ© Г±Г®ГґГІ Г§Г ГЇГ°ГҐГ№ГҐГ­Г». Г‚Г»Г¦ГЁГўГ ГҐГІ ГЇГ®Г±Г«ГҐГ¤Г­ГЁГ©." },
+    { "myaso", "ГЊГїГ±Г®Г°ГіГЎГЄГ ", "ГЃГҐГЈГ ГҐГ¬ ГЇГ® Г«Г®ГЄГ Г¶ГЁГЁ ГЁ ГіГµГ®Г¤ГЁГ¬ Г®ГІ ГЎГҐГ­Г§Г®ГЇГЁГ«Г» ГўГҐГ¤ГіГ№ГҐГЈГ®.", "ГЃГҐГ§ Г®Г°ГіГ¦ГЁГї, ГЎГ°Г®Г­ГЁ ГЁ Г¬Г Г±Г®ГЄ. ГЏГ®ГЎГҐГ¦Г¤Г ГҐГІ ГЇГ®Г±Г«ГҐГ¤Г­ГЁГ© ГўГ»Г¦ГЁГўГёГЁГ©." },
+    { "dogon", "Г„Г®ГЈГ®Г­ГїГ«ГЄГЁ", "Г‚ГҐГ¤ГіГ№ГЁГ© ГЈГ®Г­ГЁГІГ±Гї Г§Г  ГЁГЈГ°Г®ГЄГ Г¬ГЁ.", "ГЉГ®ГЈГ® ГіГ¤Г Г°ГЁГ«ГЁ ГЄГіГ«Г ГЄГ®Г¬ - ГІГ®ГІ ГўГ»ГЎГ»Г«. ГЂГ­ГЁГ¬Г Г¶ГЁГЁ ГЁ ГЎГ ГЈГЁ Г§Г ГЇГ°ГҐГ№ГҐГ­Г»." },
+    { "car", "Г–Г Г°Гј ГЈГ®Г°Г»", "Г‡Г ГЎГҐГ°ГЁГІГҐГ±Гј Г­Г  ГўГҐГ°ГёГЁГ­Гі ГЈГ®Г°Г» ГЁГ§ Г®ГЎГєГҐГЄГІГ®Гў ГЁ Г¤ГҐГ°Г¦ГЁГІГҐГ±Гј.", "Г’Г®Г«ГјГЄГ® ГЄГіГ«Г ГЄГЁ, ГЎГҐГ§ Г®Г°ГіГ¦ГЁГї ГЁ Г¬Г Г±Г®ГЄ. ГЏГ®ГЎГҐГ¦Г¤Г ГҐГІ ГІГ®ГІ, ГЄГІГ® Г®Г±ГІГ Г«Г±Гї Г­Г ГўГҐГ°ГµГі." },
+    { "parash", "ГЏГ°Г»Г¦ГЄГЁ Г± ГЇГ Г°Г ГёГѕГІГ®Г¬", "Г‚Г±ГҐ ГЇГ®Г«ГіГ·Г ГѕГІ ГЇГ Г°Г ГёГѕГІГ» ГЁ ГЇГ°ГЁГ§ГҐГ¬Г«ГїГѕГІГ±Гї Г­Г  Г¬ГҐГІГЄГі ГўГҐГ¤ГіГ№ГҐГЈГ®.", "ГЏГ°Г®Г¬Г Г§Г Г« ГЁГ«ГЁ Г°Г Г§ГЎГЁГ«Г±Гї - ГўГ»ГЎГ»Г«. Г‚Г Г¦Г­Г  ГІГ®Г·Г­Г®Г±ГІГј." },
+    { "digl", "ГЉГ®Г°Г®Г«Гј Г„ГЁГЈГ«Г ", "ГЉГ Г¦Г¤Г®Г¬Гі ГўГ»Г¤Г ВёГІГ±Гї Deagle.", "ГЌГіГ¦Г­Г® ГіГЎГ°Г ГІГј ГўГ±ГҐГµ Г±Г®ГЇГҐГ°Г­ГЁГЄГ®Гў. ГЏГ®ГЎГҐГ¦Г¤Г ГҐГІ ГЇГ®Г±Г«ГҐГ¤Г­ГЁГ© Г¦ГЁГўГ®Г©." },
+    { "sultan", "Г“ГўГҐГ°Г­ГЁГ±Гј Г®ГІ Г‘ГіГ«ГІГ Г­Г ", "Г€ГЈГ°Г®ГЄГЁ Гў Г±ГІГ°Г®Гѕ, ГўГҐГ¤ГіГ№ГЁГ© ГҐГ¤ГҐГІ Г­Г  Г¬Г ГёГЁГ­ГҐ.", "ГЉГ®ГЈГ® Г§Г Г¤ГҐГ«ГЁ - ГІГ®ГІ ГўГ»ГЎГ»Г«. ГЌГіГ¦Г­Г® ГўГ®ГўГ°ГҐГ¬Гї ГЇГ®Г¤ГЇГ°Г»ГЈГ­ГіГІГј." },
+    { "paint", "ГЏГҐГ©Г­ГІГЎГ®Г«", "ГЉГ Г¦Г¤Г»Г© Г±Г Г¬ Г§Г  Г±ГҐГЎГї, Г±Г·ГЁГІГ ГѕГІГ±Гї ГіГЎГЁГ©Г±ГІГўГ .", "ГЏГ®ГЎГҐГ¦Г¤Г ГҐГІ ГІГ®ГІ, Гі ГЄГ®ГЈГ® Гў ГЄГ®Г­Г¶ГҐ ГЎГ®Г«ГјГёГҐ ГґГ°Г ГЈГ¬ГҐГ­ГІГ®Гў." },
+    { "krug", "ГЉГ°ГіГЈ Г‘Г¬ГҐГ°ГІГЁ", "Г€ГЈГ°Г®ГЄГЁ ГўГ±ГІГ ГѕГІ ГЄГ°ГіГЈГ®Г¬, ГўГҐГ¤ГіГ№ГЁГ© ГўГ»Г¤Г ВёГІ Deagle Г± Г®Г¤Г­ГЁГ¬ ГЇГ ГІГ°Г®Г­Г®Г¬.", "Г‡Г Г¤Г Г·Г  - ГўГ»Г±ГІГ°ГҐГ«ГЁГІГј Гў Г®ГЇГЇГ®Г­ГҐГ­ГІГ ." },
+    { "infern", "Г„Г®ГЈГ®Г­ГЁ Г€Г­ГґГҐГ°Г­ГіГ±", "ГЌГ Г©Г¤ГЁГІГҐ Г­Г  ГЄГ Г°ГІГҐ Г—ВЁГђГЌГ›Г‰ INFERNUS ГўГҐГ¤ГіГ№ГҐГЈГ® ГЁ ГЇГҐГ°ГҐГ¤Г Г©ГІГҐ ГҐГ¬Гі 1 Г°ГіГЎГ«Гј: /pay {id} 1.", "Г—ГЁГІГ» ГЁ ГЇГ®Г¬ГҐГµГЁ Г§Г ГЇГ°ГҐГ№ГҐГ­Г». ГЏГ®ГЎГҐГ¦Г¤Г ГҐГІ ГЇГҐГ°ГўГ»Г©, ГЄГІГ® ГЇГҐГ°ГҐГ¤Г Г«." },
 }
 
 local function eventByKey(key)
@@ -1052,25 +1052,25 @@ local function announceEvent(e, arg)
     if needId then
         local a, b = arg:match("^(%d+)%s*(.*)$")
         if a then id, prize = a, b else id, prize = watchedId, arg end
-        if not id then fmsg("Нужен ID ведущего: /ev " .. e[1] .. " ID [приз]") return end
+        if not id then fmsg("ГЌГіГ¦ГҐГ­ ID ГўГҐГ¤ГіГ№ГҐГЈГ®: /ev " .. e[1] .. " ID [ГЇГ°ГЁГ§]") return end
     end
     prize = trim(prize or "")
     local lines = {
-        string.format("/aad [МП] Внимание, игроки! Скоро стартует мероприятие «%s».", e[2]),
+        string.format("/aad [ГЊГЏ] Г‚Г­ГЁГ¬Г Г­ГЁГҐ, ГЁГЈГ°Г®ГЄГЁ! Г‘ГЄГ®Г°Г® Г±ГІГ Г°ГІГіГҐГІ Г¬ГҐГ°Г®ГЇГ°ГЁГїГІГЁГҐ В«%sВ».", e[2]),
     }
     for k = 3, #e do
-        lines[#lines + 1] = "/aad [МП] " .. e[k]:gsub("{id}", id or "")
+        lines[#lines + 1] = "/aad [ГЊГЏ] " .. e[k]:gsub("{id}", id or "")
     end
-    if prize ~= "" then lines[#lines + 1] = "/aad [МП] Приз победителю: " .. prize .. "." end
-    lines[#lines + 1] = "/aad [МП] Участие свободное для всех. Ждите открытия телепорта."
-    lines[#lines + 1] = "/aad [МП] Нарушители правил МП будут удалены без права на приз."
+    if prize ~= "" then lines[#lines + 1] = "/aad [ГЊГЏ] ГЏГ°ГЁГ§ ГЇГ®ГЎГҐГ¤ГЁГІГҐГ«Гѕ: " .. prize .. "." end
+    lines[#lines + 1] = "/aad [ГЊГЏ] Г“Г·Г Г±ГІГЁГҐ Г±ГўГ®ГЎГ®Г¤Г­Г®ГҐ Г¤Г«Гї ГўГ±ГҐГµ. Г†Г¤ГЁГІГҐ Г®ГІГЄГ°Г»ГІГЁГї ГІГҐГ«ГҐГЇГ®Г°ГІГ ."
+    lines[#lines + 1] = "/aad [ГЊГЏ] ГЌГ Г°ГіГёГЁГІГҐГ«ГЁ ГЇГ°Г ГўГЁГ« ГЊГЏ ГЎГіГ¤ГіГІ ГіГ¤Г Г«ГҐГ­Г» ГЎГҐГ§ ГЇГ°Г ГўГ  Г­Г  ГЇГ°ГЁГ§."
     sendSeq(lines, SEND_GAP, cfg.automp and function() armAutoMp() end or nil)
 end
 
 local function uiEvents()
     local t = {}
     for i, e in ipairs(EVENTS) do t[i] = string.format("{FFFFFF}%s {A9A9A9}(/ev %s)", e[2], e[1]) end
-    uiShow(D_EV, "FH | Мероприятия", table.concat(t, "\n"), "Объявить", "Закрыть", 2)
+    uiShow(D_EV, "FH | ГЊГҐГ°Г®ГЇГ°ГЁГїГІГЁГї", table.concat(t, "\n"), "ГЋГЎГєГїГўГЁГІГј", "Г‡Г ГЄГ°Г»ГІГј", 2)
 end
 
 uiHandlers[D_EV] = function(button, list)
@@ -1078,10 +1078,10 @@ uiHandlers[D_EV] = function(button, list)
     local e = EVENTS[list + 1]
     if not e then return end
     ui.evPick = e
-    uiShow(D_EVPRIZE, "FH | Приз для МП «" .. e[2] .. "»",
-        "{FFFFFF}Введите приз (можно оставить пустым).\n" ..
-        (e[1] == "infern" and "{FFCC00}Для этого МП: ID ведущего, затем приз. Пример: 55 5кк\n" or "{A9A9A9}Пример: 5кк"),
-        "Объявить", "Назад", 1)
+    uiShow(D_EVPRIZE, "FH | ГЏГ°ГЁГ§ Г¤Г«Гї ГЊГЏ В«" .. e[2] .. "В»",
+        "{FFFFFF}Г‚ГўГҐГ¤ГЁГІГҐ ГЇГ°ГЁГ§ (Г¬Г®Г¦Г­Г® Г®Г±ГІГ ГўГЁГІГј ГЇГіГ±ГІГ»Г¬).\n" ..
+        (e[1] == "infern" and "{FFCC00}Г„Г«Гї ГЅГІГ®ГЈГ® ГЊГЏ: ID ГўГҐГ¤ГіГ№ГҐГЈГ®, Г§Г ГІГҐГ¬ ГЇГ°ГЁГ§. ГЏГ°ГЁГ¬ГҐГ°: 55 5ГЄГЄ\n" or "{A9A9A9}ГЏГ°ГЁГ¬ГҐГ°: 5ГЄГЄ"),
+        "ГЋГЎГєГїГўГЁГІГј", "ГЌГ Г§Г Г¤", 1)
 end
 
 uiHandlers[D_EVPRIZE] = function(button, _, input)
@@ -1092,15 +1092,15 @@ uiHandlers[D_EVPRIZE] = function(button, _, input)
 end
 
 local FRACTIONS = {
-    { "rus", "Русская мафия", 14, "mafia" }, { "jap", "Японская мафия", 6, "mafia" }, { "ita", "Итальянская мафия", 5, "mafia" },
-    { "fun", "Похоронное бюро", 23, "mafia" }, { "out", "Outlaws MC", 28, "mafia" },
+    { "rus", "ГђГіГ±Г±ГЄГ Гї Г¬Г ГґГЁГї", 14, "mafia" }, { "jap", "ГџГЇГ®Г­Г±ГЄГ Гї Г¬Г ГґГЁГї", 6, "mafia" }, { "ita", "Г€ГІГ Г«ГјГїГ­Г±ГЄГ Гї Г¬Г ГґГЁГї", 5, "mafia" },
+    { "fun", "ГЏГ®ГµГ®Г°Г®Г­Г­Г®ГҐ ГЎГѕГ°Г®", 23, "mafia" }, { "out", "Outlaws MC", 28, "mafia" },
     { "rif", "Rifa Gang", 18, "gang" }, { "bal", "Ballas Gang", 12, "gang" }, { "azt", "Aztec Gang", 17, "gang" },
     { "gro", "Grove Street", 15, "gang" }, { "vag", "LS Vagos", 13, "gang" },
-    { "arm", "Армия ЛС", 3, "gov" }, { "hos", "Больница ЛС", 4, "gov" }, { "mer", "Мэрия", 7, "gov" },
-    { "rad", "Радиоцентр", 16, "gov" }, { "swt", "S.W.A.T", 25, "gov" }, { "gov", "Правительство", 26, "gov" },
-    { "lsp", "LSPD", 1, "gov" }, { "fbi", "FBI", 2, "gov" }, { "rcp", "RCPD", 27, "gov" }, { "sud", "Верховный суд", 29, "gov" },
+    { "arm", "ГЂГ°Г¬ГЁГї Г‹Г‘", 3, "gov" }, { "hos", "ГЃГ®Г«ГјГ­ГЁГ¶Г  Г‹Г‘", 4, "gov" }, { "mer", "ГЊГЅГ°ГЁГї", 7, "gov" },
+    { "rad", "ГђГ Г¤ГЁГ®Г¶ГҐГ­ГІГ°", 16, "gov" }, { "swt", "S.W.A.T", 25, "gov" }, { "gov", "ГЏГ°Г ГўГЁГІГҐГ«ГјГ±ГІГўГ®", 26, "gov" },
+    { "lsp", "LSPD", 1, "gov" }, { "fbi", "FBI", 2, "gov" }, { "rcp", "RCPD", 27, "gov" }, { "sud", "Г‚ГҐГ°ГµГ®ГўГ­Г»Г© Г±ГіГ¤", 29, "gov" },
 }
-local RULES_BY_KIND = { mafia = "правил бизваров", gang = "правил каптов", gov = "общих правил лидеров" }
+local RULES_BY_KIND = { mafia = "ГЇГ°Г ГўГЁГ« ГЎГЁГ§ГўГ Г°Г®Гў", gang = "ГЇГ°Г ГўГЁГ« ГЄГ ГЇГІГ®Гў", gov = "Г®ГЎГ№ГЁГµ ГЇГ°Г ГўГЁГ« Г«ГЁГ¤ГҐГ°Г®Гў" }
 
 local function fractionByKey(key)
     key = lower1251(key or "")
@@ -1109,16 +1109,16 @@ end
 
 local function recruit(f)
     sendSeq({
-        "/o [Набор] Внимание! Открыт набор в «" .. f[2] .. "».",
-        "/o [Набор] Подайте заявку через /rep +.",
+        "/o [ГЌГ ГЎГ®Г°] Г‚Г­ГЁГ¬Г Г­ГЁГҐ! ГЋГІГЄГ°Г»ГІ Г­Г ГЎГ®Г° Гў В«" .. f[2] .. "В».",
+        "/o [ГЌГ ГЎГ®Г°] ГЏГ®Г¤Г Г©ГІГҐ Г§Г ГїГўГЄГі Г·ГҐГ°ГҐГ§ /rep +.",
     }, 2500)
 end
 
 local function tryoutAad(f)
     sendSeq({
-        "/aad [Отбор] Внимание! Проходит отбор на пост лидера: " .. f[2] .. ".",
-        "/aad [Отбор] Требования: возраст 13+, связь ВК, знание " .. RULES_BY_KIND[f[4]] .. ".",
-        "/aad [Отбор] Ждите открытия телепорта.",
+        "/aad [ГЋГІГЎГ®Г°] Г‚Г­ГЁГ¬Г Г­ГЁГҐ! ГЏГ°Г®ГµГ®Г¤ГЁГІ Г®ГІГЎГ®Г° Г­Г  ГЇГ®Г±ГІ Г«ГЁГ¤ГҐГ°Г : " .. f[2] .. ".",
+        "/aad [ГЋГІГЎГ®Г°] Г’Г°ГҐГЎГ®ГўГ Г­ГЁГї: ГўГ®Г§Г°Г Г±ГІ 13+, Г±ГўГїГ§Гј Г‚ГЉ, Г§Г­Г Г­ГЁГҐ " .. RULES_BY_KIND[f[4]] .. ".",
+        "/aad [ГЋГІГЎГ®Г°] Г†Г¤ГЁГІГҐ Г®ГІГЄГ°Г»ГІГЁГї ГІГҐГ«ГҐГЇГ®Г°ГІГ .",
     }, SEND_GAP, function()
         if cfg.automp then armAutoMp() else sampSetChatInputText("/mp ") sampSetChatInputEnabled(true) end
     end)
@@ -1126,9 +1126,9 @@ end
 
 local function tryoutO(f)
     sendSeq({
-        "/o [Отбор] Идёт отбор на пост лидера: " .. f[2] .. ".",
-        "/o [Отбор] Нужно: 13+, связь ВК, знание " .. RULES_BY_KIND[f[4]] .. ".",
-        "/o [Отбор] Желающие - пишите /gomp.",
+        "/o [ГЋГІГЎГ®Г°] Г€Г¤ВёГІ Г®ГІГЎГ®Г° Г­Г  ГЇГ®Г±ГІ Г«ГЁГ¤ГҐГ°Г : " .. f[2] .. ".",
+        "/o [ГЋГІГЎГ®Г°] ГЌГіГ¦Г­Г®: 13+, Г±ГўГїГ§Гј Г‚ГЉ, Г§Г­Г Г­ГЁГҐ " .. RULES_BY_KIND[f[4]] .. ".",
+        "/o [ГЋГІГЎГ®Г°] Г†ГҐГ«Г ГѕГ№ГЁГҐ - ГЇГЁГёГЁГІГҐ /gomp.",
     }, 2500, function()
         if cfg.automp then armAutoMp() else sampSetChatInputText("/mp ") sampSetChatInputEnabled(true) end
     end)
@@ -1139,7 +1139,7 @@ local function tempLeader(f) safeSend("/templeader " .. f[3]) end
 local function uiFractions()
     local t = {}
     for i, f in ipairs(FRACTIONS) do t[i] = string.format("{FFFFFF}%s {A9A9A9}(%s)", f[2], f[1]) end
-    uiShow(D_FR, "FH | Фракции", table.concat(t, "\n"), "Выбрать", "Закрыть", 2)
+    uiShow(D_FR, "FH | Г”Г°Г ГЄГ¶ГЁГЁ", table.concat(t, "\n"), "Г‚Г»ГЎГ°Г ГІГј", "Г‡Г ГЄГ°Г»ГІГј", 2)
 end
 
 uiHandlers[D_FR] = function(button, list)
@@ -1148,8 +1148,8 @@ uiHandlers[D_FR] = function(button, list)
     if not f then return uiFractions() end
     ui.fr = list + 1
     uiShow(D_FRACT, f[2],
-        "Набор (в общий чат /o)\nОтбор на лидера (/aad)\nОтбор на лидера (общий чат /o)\nВзять временную лидерку себе\nНазад",
-        "Выбрать", "Закрыть", 2)
+        "ГЌГ ГЎГ®Г° (Гў Г®ГЎГ№ГЁГ© Г·Г ГІ /o)\nГЋГІГЎГ®Г° Г­Г  Г«ГЁГ¤ГҐГ°Г  (/aad)\nГЋГІГЎГ®Г° Г­Г  Г«ГЁГ¤ГҐГ°Г  (Г®ГЎГ№ГЁГ© Г·Г ГІ /o)\nГ‚Г§ГїГІГј ГўГ°ГҐГ¬ГҐГ­Г­ГіГѕ Г«ГЁГ¤ГҐГ°ГЄГі Г±ГҐГЎГҐ\nГЌГ Г§Г Г¤",
+        "Г‚Г»ГЎГ°Г ГІГј", "Г‡Г ГЄГ°Г»ГІГј", 2)
 end
 
 uiHandlers[D_FRACT] = function(button, list)
@@ -1185,7 +1185,7 @@ local function saveNotes()
         end
         f:close()
     end)
-    if not ok then fmsg("Не удалось сохранить заметки в файл!") end
+    if not ok then fmsg("ГЌГҐ ГіГ¤Г Г«Г®Г±Гј Г±Г®ГµГ°Г Г­ГЁГІГј Г§Г Г¬ГҐГІГЄГЁ Гў ГґГ Г©Г«!") end
 end
 
 local function loadNotes()
@@ -1214,10 +1214,10 @@ end
 
 local function noteAdd(title, text)
     title = trim(title:gsub("[%[%]]", ""))
-    if title == "" or #title > 40 then return false, "Название: до 40 символов." end
+    if title == "" or #title > 40 then return false, "ГЌГ Г§ГўГ Г­ГЁГҐ: Г¤Г® 40 Г±ГЁГ¬ГўГ®Г«Г®Гў." end
     local n = findNote(title)
     if not n then
-        if #notes >= NOTE_MAX then return false, "Лимит заметок: " .. NOTE_MAX end
+        if #notes >= NOTE_MAX then return false, "Г‹ГЁГ¬ГЁГІ Г§Г Г¬ГҐГІГ®ГЄ: " .. NOTE_MAX end
         n = { title = title, lines = {} }
         notes[#notes + 1] = n
     end
@@ -1228,36 +1228,36 @@ local function noteAdd(title, text)
     end
     if added == 0 then
         if #n.lines == 0 then table.remove(notes) end
-        return false, "Пустой текст, ничего не добавлено."
+        return false, "ГЏГіГ±ГІГ®Г© ГІГҐГЄГ±ГІ, Г­ГЁГ·ГҐГЈГ® Г­ГҐ Г¤Г®ГЎГ ГўГ«ГҐГ­Г®."
     end
     saveNotes()
-    return true, string.format("Заметка «%s»: добавлено строк %d (всего %d).", n.title, added, #n.lines)
+    return true, string.format("Г‡Г Г¬ГҐГІГЄГ  В«%sВ»: Г¤Г®ГЎГ ГўГ«ГҐГ­Г® Г±ГІГ°Г®ГЄ %d (ГўГ±ГҐГЈГ® %d).", n.title, added, #n.lines)
 end
 
 local function uiNotes()
-    local t = { "{33CC33}[+] Новая заметка" }
-    for _, n in ipairs(notes) do t[#t + 1] = string.format("{FFFFFF}%s {A9A9A9}- строк: %d", n.title, #n.lines) end
-    uiShow(D_NOTES, "FH | Шпаргалки", table.concat(t, "\n"), "Открыть", "Закрыть", 2)
+    local t = { "{33CC33}[+] ГЌГ®ГўГ Гї Г§Г Г¬ГҐГІГЄГ " }
+    for _, n in ipairs(notes) do t[#t + 1] = string.format("{FFFFFF}%s {A9A9A9}- Г±ГІГ°Г®ГЄ: %d", n.title, #n.lines) end
+    uiShow(D_NOTES, "FH | ГГЇГ Г°ГЈГ Г«ГЄГЁ", table.concat(t, "\n"), "ГЋГІГЄГ°Г»ГІГј", "Г‡Г ГЄГ°Г»ГІГј", 2)
 end
 
 uiHandlers[D_NOTES] = function(button, list)
     if button == 0 then return end
     if list == 0 then
-        uiShow(D_NOTEADD, "Новая заметка",
-            "Формат: название | текст\nНесколько строк разделяйте {FFFF00};;\n{A9A9A9}Пример: Нормы | Будни - 1 час ;; Выходные - 1.5 часа",
-            "Сохранить", "Назад", 1)
+        uiShow(D_NOTEADD, "ГЌГ®ГўГ Гї Г§Г Г¬ГҐГІГЄГ ",
+            "Г”Г®Г°Г¬Г ГІ: Г­Г Г§ГўГ Г­ГЁГҐ | ГІГҐГЄГ±ГІ\nГЌГҐГ±ГЄГ®Г«ГјГЄГ® Г±ГІГ°Г®ГЄ Г°Г Г§Г¤ГҐГ«ГїГ©ГІГҐ {FFFF00};;\n{A9A9A9}ГЏГ°ГЁГ¬ГҐГ°: ГЌГ®Г°Г¬Г» | ГЃГіГ¤Г­ГЁ - 1 Г·Г Г± ;; Г‚Г»ГµГ®Г¤Г­Г»ГҐ - 1.5 Г·Г Г±Г ",
+            "Г‘Г®ГµГ°Г Г­ГЁГІГј", "ГЌГ Г§Г Г¤", 1)
     else
         local n = notes[list]
         if not n then return uiNotes() end
         ui.note = list
-        uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "Назад", "Удалить", 0)
+        uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "ГЌГ Г§Г Г¤", "Г“Г¤Г Г«ГЁГІГј", 0)
     end
 end
 
 uiHandlers[D_NOTEADD] = function(button, _, input)
     if button == 0 then return uiNotes() end
     local title, text = input:match("^(.-)%s*|%s*(.+)$")
-    if not title then fmsg("Формат: название | текст") return uiNotes() end
+    if not title then fmsg("Г”Г®Г°Г¬Г ГІ: Г­Г Г§ГўГ Г­ГЁГҐ | ГІГҐГЄГ±ГІ") return uiNotes() end
     local _, msg = noteAdd(title, text)
     fmsg(msg)
     uiNotes()
@@ -1265,7 +1265,7 @@ end
 
 uiHandlers[D_NOTE] = function(button)
     if button == 0 and ui.note and notes[ui.note] then
-        fmsg("Заметка «" .. notes[ui.note].title .. "» удалена.")
+        fmsg("Г‡Г Г¬ГҐГІГЄГ  В«" .. notes[ui.note].title .. "В» ГіГ¤Г Г«ГҐГ­Г .")
         table.remove(notes, ui.note)
         saveNotes()
     end
@@ -1289,28 +1289,28 @@ local function regAlias(reg, a)
         if mode == "optargs" then safeSend(p == "" and ("/" .. full) or ("/" .. full .. " " .. p)) return end
         if mode == "idin" or mode == "idopt" then
             local id = p:match("^(%d+)") or watchedId
-            if not id then fmsg("Укажите ID: /" .. short .. " ID") return end
+            if not id then fmsg("Г“ГЄГ Г¦ГЁГІГҐ ID: /" .. short .. " ID") return end
             if mode == "idin" then
                 sampSetChatInputText(string.format("/%s %s ", full, id)) sampSetChatInputEnabled(true)
             else safeSend(string.format("/%s %s", full, id)) end
             return
         end
-        if p == "" then fmsg("Укажите параметры: /" .. short .. " ...") return end
+        if p == "" then fmsg("Г“ГЄГ Г¦ГЁГІГҐ ГЇГ Г°Г Г¬ГҐГІГ°Г»: /" .. short .. " ...") return end
         safeSend("/" .. full .. " " .. p)
     end)
 end
 
 local function cmdAr(id)
-    if not id then fmsg("Использование: /ar ID") return end
+    if not id then fmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /ar ID") return end
     local text
     local name = "ID " .. id
     for _, r in ipairs(reports) do
         if r.id == id then text = r.text name = r.name .. "[" .. id .. "]" break end
     end
     sendSeq({
-        string.format("/pm %s Здравствуйте, ваша жалоба принята, передаю её администрации.", id),
-        "/a Коллеги, отвечаем на репорт!",
-        string.format("/a %s | Жалоба: %s", name, text or "текст не найден, смотрите /report"),
+        string.format("/pm %s Г‡Г¤Г°Г ГўГ±ГІГўГіГ©ГІГҐ, ГўГ ГёГ  Г¦Г Г«Г®ГЎГ  ГЇГ°ГЁГ­ГїГІГ , ГЇГҐГ°ГҐГ¤Г Гѕ ГҐВё Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г Г¶ГЁГЁ.", id),
+        "/a ГЉГ®Г«Г«ГҐГЈГЁ, Г®ГІГўГҐГ·Г ГҐГ¬ Г­Г  Г°ГҐГЇГ®Г°ГІ!",
+        string.format("/a %s | Г†Г Г«Г®ГЎГ : %s", name, text or "ГІГҐГЄГ±ГІ Г­ГҐ Г­Г Г©Г¤ГҐГ­, Г±Г¬Г®ГІГ°ГЁГІГҐ /report"),
     }, SEND_GAP)
 end
 
@@ -1318,27 +1318,27 @@ local D_RULES = 4150
 
 local D_CHK, D_CHKRES = 4151, 4152
 local ROLES = {
-    { "io", "ИО", "И.О. Основателя" }, { "zo", "ЗО", "Заместитель Основателя" }, { "po", "ПО", "Помощник Основателя" },
-    { "ks", "КС", "Куратор сервера" }, { "zks", "ЗКС", "Заместитель Куратора сервера" },
-    { "ga", "ГА", "Главный администратор" }, { "zga", "ЗГА", "Заместитель Главного администратора" },
-    { "gsg", "ГС госс", "Главный следящий за госс. структурами" }, { "gsgh", "ГС гетто", "Главный следящий за гетто" },
-    { "gsm", "ГС мафии", "Главный следящий за мафиями" },
-    { "zgsg", "ЗГС госс", "Заместитель Главного следящего за госс. структурами" },
-    { "zgsgh", "ЗГС гетто", "Заместитель Главного следящего за гетто" },
-    { "zgsm", "ЗГС мафии", "Заместитель Главного следящего за мафиями" },
-    { "pgsg", "ПГС госс", "Помощник Главного следящего за госс. структурами" },
-    { "pgsgh", "ПГС гетто", "Помощник Главного следящего за гетто" },
-    { "pgsm", "ПГС мафии", "Помощник Главного следящего за мафиями" },
+    { "io", "Г€ГЋ", "Г€.ГЋ. ГЋГ±Г­Г®ГўГ ГІГҐГ«Гї" }, { "zo", "Г‡ГЋ", "Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј ГЋГ±Г­Г®ГўГ ГІГҐГ«Гї" }, { "po", "ГЏГЋ", "ГЏГ®Г¬Г®Г№Г­ГЁГЄ ГЋГ±Г­Г®ГўГ ГІГҐГ«Гї" },
+    { "ks", "ГЉГ‘", "ГЉГіГ°Г ГІГ®Г° Г±ГҐГ°ГўГҐГ°Г " }, { "zks", "Г‡ГЉГ‘", "Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј ГЉГіГ°Г ГІГ®Г°Г  Г±ГҐГ°ГўГҐГ°Г " },
+    { "ga", "ГѓГЂ", "ГѓГ«Г ГўГ­Г»Г© Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г ГІГ®Г°" }, { "zga", "Г‡ГѓГЂ", "Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј ГѓГ«Г ГўГ­Г®ГЈГ® Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г ГІГ®Г°Г " },
+    { "gsg", "ГѓГ‘ ГЈГ®Г±Г±", "ГѓГ«Г ГўГ­Г»Г© Г±Г«ГҐГ¤ГїГ№ГЁГ© Г§Г  ГЈГ®Г±Г±. Г±ГІГ°ГіГЄГІГіГ°Г Г¬ГЁ" }, { "gsgh", "ГѓГ‘ ГЈГҐГІГІГ®", "ГѓГ«Г ГўГ­Г»Г© Г±Г«ГҐГ¤ГїГ№ГЁГ© Г§Г  ГЈГҐГІГІГ®" },
+    { "gsm", "ГѓГ‘ Г¬Г ГґГЁГЁ", "ГѓГ«Г ГўГ­Г»Г© Г±Г«ГҐГ¤ГїГ№ГЁГ© Г§Г  Г¬Г ГґГЁГїГ¬ГЁ" },
+    { "zgsg", "Г‡ГѓГ‘ ГЈГ®Г±Г±", "Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј ГѓГ«Г ГўГ­Г®ГЈГ® Г±Г«ГҐГ¤ГїГ№ГҐГЈГ® Г§Г  ГЈГ®Г±Г±. Г±ГІГ°ГіГЄГІГіГ°Г Г¬ГЁ" },
+    { "zgsgh", "Г‡ГѓГ‘ ГЈГҐГІГІГ®", "Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј ГѓГ«Г ГўГ­Г®ГЈГ® Г±Г«ГҐГ¤ГїГ№ГҐГЈГ® Г§Г  ГЈГҐГІГІГ®" },
+    { "zgsm", "Г‡ГѓГ‘ Г¬Г ГґГЁГЁ", "Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј ГѓГ«Г ГўГ­Г®ГЈГ® Г±Г«ГҐГ¤ГїГ№ГҐГЈГ® Г§Г  Г¬Г ГґГЁГїГ¬ГЁ" },
+    { "pgsg", "ГЏГѓГ‘ ГЈГ®Г±Г±", "ГЏГ®Г¬Г®Г№Г­ГЁГЄ ГѓГ«Г ГўГ­Г®ГЈГ® Г±Г«ГҐГ¤ГїГ№ГҐГЈГ® Г§Г  ГЈГ®Г±Г±. Г±ГІГ°ГіГЄГІГіГ°Г Г¬ГЁ" },
+    { "pgsgh", "ГЏГѓГ‘ ГЈГҐГІГІГ®", "ГЏГ®Г¬Г®Г№Г­ГЁГЄ ГѓГ«Г ГўГ­Г®ГЈГ® Г±Г«ГҐГ¤ГїГ№ГҐГЈГ® Г§Г  ГЈГҐГІГІГ®" },
+    { "pgsm", "ГЏГѓГ‘ Г¬Г ГґГЁГЁ", "ГЏГ®Г¬Г®Г№Г­ГЁГЄ ГѓГ«Г ГўГ­Г®ГЈГ® Г±Г«ГҐГ¤ГїГ№ГҐГЈГ® Г§Г  Г¬Г ГґГЁГїГ¬ГЁ" },
 }
 
 local CHK_PRESETS = {
-    { "Руководство", { "io", "zo", "po", "ks", "zks" } },
-    { "Следящие", { "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
-    { "ГА и ЗГА", { "ga", "zga" } },
-    { "Главные следящие", { "gsg", "gsgh", "gsm" } },
-    { "ЗГС", { "zgsg", "zgsgh", "zgsm" } },
-    { "ПГС", { "pgsg", "pgsgh", "pgsm" } },
-    { "Все", { "io", "zo", "po", "ks", "zks", "ga", "zga", "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
+    { "ГђГіГЄГ®ГўГ®Г¤Г±ГІГўГ®", { "io", "zo", "po", "ks", "zks" } },
+    { "Г‘Г«ГҐГ¤ГїГ№ГЁГҐ", { "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
+    { "ГѓГЂ ГЁ Г‡ГѓГЂ", { "ga", "zga" } },
+    { "ГѓГ«Г ГўГ­Г»ГҐ Г±Г«ГҐГ¤ГїГ№ГЁГҐ", { "gsg", "gsgh", "gsm" } },
+    { "Г‡ГѓГ‘", { "zgsg", "zgsgh", "zgsm" } },
+    { "ГЏГѓГ‘", { "pgsg", "pgsgh", "pgsm" } },
+    { "Г‚Г±ГҐ", { "io", "zo", "po", "ks", "zks", "ga", "zga", "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
 }
 
 local CHK = { active = false, list = {}, seen = {}, word = "1", t0 = 0, total = 0, secs = 0, thread = nil, token = 0 }
@@ -1355,19 +1355,19 @@ local function chkLines(sel, word, secs)
     word = trim(word or "")
     if word == "" then word = "1" end
     secs = tonumber(secs) or 0
-    local answer = (word == "1") and "цифру 1" or ("слово «" .. word .. "»")
-    local tail = secs > 0 and (" Время: " .. math.floor(secs) .. " сек.") or ""
-    local lines = { "/a Проверка активности администрации!" }
+    local answer = (word == "1") and "Г¶ГЁГґГ°Гі 1" or ("Г±Г«Г®ГўГ® В«" .. word .. "В»")
+    local tail = secs > 0 and (" Г‚Г°ГҐГ¬Гї: " .. math.floor(secs) .. " Г±ГҐГЄ.") or ""
+    local lines = { "/a ГЏГ°Г®ГўГҐГ°ГЄГ  Г ГЄГІГЁГўГ­Г®Г±ГІГЁ Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г Г¶ГЁГЁ!" }
     if sel and #sel > 0 then
 
         local function clen(x)
-            if #"я" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
+            if #"Гї" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
             return #x
         end
         local cur, first = {}, true
         local function flush(last)
             if #cur == 0 then return end
-            lines[#lines + 1] = "/a " .. (first and "Отзываются: " or "") .. table.concat(cur, ", ") .. (last and "." or ",")
+            lines[#lines + 1] = "/a " .. (first and "ГЋГІГ§Г»ГўГ ГѕГІГ±Гї: " or "") .. table.concat(cur, ", ") .. (last and "." or ",")
             first, cur = false, {}
         end
         local used = 0
@@ -1377,37 +1377,37 @@ local function chkLines(sel, word, secs)
             cur[#cur + 1] = name
         end
         flush(true)
-        lines[#lines + 1] = "/a Поставьте свой тег и напишите в /a " .. answer .. "." .. tail
+        lines[#lines + 1] = "/a ГЏГ®Г±ГІГ ГўГјГІГҐ Г±ГўГ®Г© ГІГҐГЈ ГЁ Г­Г ГЇГЁГёГЁГІГҐ Гў /a " .. answer .. "." .. tail
     else
-        lines[#lines + 1] = "/a Главные и заместители главных следящих - поставьте свой тег."
-        lines[#lines + 1] = "/a Подтвердите присутствие: напишите в /a " .. answer .. "." .. tail
+        lines[#lines + 1] = "/a ГѓГ«Г ГўГ­Г»ГҐ ГЁ Г§Г Г¬ГҐГ±ГІГЁГІГҐГ«ГЁ ГЈГ«Г ГўГ­Г»Гµ Г±Г«ГҐГ¤ГїГ№ГЁГµ - ГЇГ®Г±ГІГ ГўГјГІГҐ Г±ГўГ®Г© ГІГҐГЈ."
+        lines[#lines + 1] = "/a ГЏГ®Г¤ГІГўГҐГ°Г¤ГЁГІГҐ ГЇГ°ГЁГ±ГіГІГ±ГІГўГЁГҐ: Г­Г ГЇГЁГёГЁГІГҐ Гў /a " .. answer .. "." .. tail
     end
     return lines, word, secs
 end
 
 local function chkResultText()
-    local t = { string.format("{FFFFFF}Отметились: {33CC33}%d", #CHK.list) }
-    t[#t + 1] = "{A9A9A9}Ответ: " .. CHK.word .. (CHK.active and "   (проверка идёт)" or "   (проверка закончена)")
+    local t = { string.format("{FFFFFF}ГЋГІГ¬ГҐГІГЁГ«ГЁГ±Гј: {33CC33}%d", #CHK.list) }
+    t[#t + 1] = "{A9A9A9}ГЋГІГўГҐГІ: " .. CHK.word .. (CHK.active and "   (ГЇГ°Г®ГўГҐГ°ГЄГ  ГЁГ¤ВёГІ)" or "   (ГЇГ°Г®ГўГҐГ°ГЄГ  Г§Г ГЄГ®Г­Г·ГҐГ­Г )")
     t[#t + 1] = ""
-    if #CHK.list == 0 then t[#t + 1] = "{A9A9A9}Пока никто не ответил." end
+    if #CHK.list == 0 then t[#t + 1] = "{A9A9A9}ГЏГ®ГЄГ  Г­ГЁГЄГІГ® Г­ГҐ Г®ГІГўГҐГІГЁГ«." end
     for i, e in ipairs(CHK.list) do
-        t[#t + 1] = string.format("{FFFFFF}%d. %s{A9A9A9}%s  - через %d сек.", i, e.name, e.id and ("[" .. e.id .. "]") or "", e.sec)
+        t[#t + 1] = string.format("{FFFFFF}%d. %s{A9A9A9}%s  - Г·ГҐГ°ГҐГ§ %d Г±ГҐГЄ.", i, e.name, e.id and ("[" .. e.id .. "]") or "", e.sec)
     end
     return table.concat(t, "\n")
 end
 
 local function chkShow()
-    uiShow(D_CHKRES, "FH | Итог проверки активности", chkResultText(), "Закрыть", "", 0)
+    uiShow(D_CHKRES, "FH | Г€ГІГ®ГЈ ГЇГ°Г®ГўГҐГ°ГЄГЁ Г ГЄГІГЁГўГ­Г®Г±ГІГЁ", chkResultText(), "Г‡Г ГЄГ°Г»ГІГј", "", 0)
 end
 uiHandlers[D_CHKRES] = function() end
 
 local function chkEnd(announce)
-    if not CHK.active then fmsg("Проверка не запущена.") return end
+    if not CHK.active then fmsg("ГЏГ°Г®ГўГҐГ°ГЄГ  Г­ГҐ Г§Г ГЇГіГ№ГҐГ­Г .") return end
     CHK.active = false
     CHK.token = CHK.token + 1
     if CHK.thread then pcall(function() CHK.thread:terminate() end) CHK.thread = nil end
-    fmsg(string.format("Проверка закончена. Отметились: %d (список: /chkres).", #CHK.list))
-    if announce then safeSend(string.format("/a Проверка активности завершена. Отметились: %d.", #CHK.list)) end
+    fmsg(string.format("ГЏГ°Г®ГўГҐГ°ГЄГ  Г§Г ГЄГ®Г­Г·ГҐГ­Г . ГЋГІГ¬ГҐГІГЁГ«ГЁГ±Гј: %d (Г±ГЇГЁГ±Г®ГЄ: /chkres).", #CHK.list))
+    if announce then safeSend(string.format("/a ГЏГ°Г®ГўГҐГ°ГЄГ  Г ГЄГІГЁГўГ­Г®Г±ГІГЁ Г§Г ГўГҐГ°ГёГҐГ­Г . ГЋГІГ¬ГҐГІГЁГ«ГЁГ±Гј: %d.", #CHK.list)) end
 end
 
 local function chkCollect(text)
@@ -1464,17 +1464,17 @@ local function sayA1Args(p)
     if #bad > 0 then
         local keys = {}
         for _, r in ipairs(ROLES) do keys[#keys + 1] = r[1] end
-        fmsg("Не знаю: " .. table.concat(bad, ", ") .. ". Ключи: " .. table.concat(keys, " ") .. " | t=60 w=слово")
+        fmsg("ГЌГҐ Г§Г­Г Гѕ: " .. table.concat(bad, ", ") .. ". ГЉГ«ГѕГ·ГЁ: " .. table.concat(keys, " ") .. " | t=60 w=Г±Г«Г®ГўГ®")
         return
     end
     sayA1(sel, opts)
 end
 
 local function uiChk()
-    local t = { "{33CC33}Общая проверка (без должностей)" }
-    for _, p in ipairs(CHK_PRESETS) do t[#t + 1] = "{66CCFF}Набор: {FFFFFF}" .. p[1] end
+    local t = { "{33CC33}ГЋГЎГ№Г Гї ГЇГ°Г®ГўГҐГ°ГЄГ  (ГЎГҐГ§ Г¤Г®Г«Г¦Г­Г®Г±ГІГҐГ©)" }
+    for _, p in ipairs(CHK_PRESETS) do t[#t + 1] = "{66CCFF}ГЌГ ГЎГ®Г°: {FFFFFF}" .. p[1] end
     for _, r in ipairs(ROLES) do t[#t + 1] = "{FFFFFF}" .. r[2] end
-    uiShow(D_CHK, "FH | Проверка активности", table.concat(t, "\n"), "Проверить", "Закрыть", 2)
+    uiShow(D_CHK, "FH | ГЏГ°Г®ГўГҐГ°ГЄГ  Г ГЄГІГЁГўГ­Г®Г±ГІГЁ", table.concat(t, "\n"), "ГЏГ°Г®ГўГҐГ°ГЁГІГј", "Г‡Г ГЄГ°Г»ГІГј", 2)
 end
 
 uiHandlers[D_CHK] = function(button, list)
@@ -1488,116 +1488,116 @@ end
 
 local function sayRules()
     sendSeq({
-        "Норма онлайна лидера: в будни 1 час, в выходные 1 час 30 минут.",
-        "Не отыграли норму - получаете выговор.",
-        "3/3 выговоров - снятие с поста лидера и ЧСЛ.",
-        "Час пик в будни: с 17:00 до 20:00.",
-        "Час пик в выходные: с 16:00 до 19:00.",
-        "Отсутствие в час пик тоже карается выговором.",
-        "Вопросы - к следящим вашей структуры.",
+        "ГЌГ®Г°Г¬Г  Г®Г­Г«Г Г©Г­Г  Г«ГЁГ¤ГҐГ°Г : Гў ГЎГіГ¤Г­ГЁ 1 Г·Г Г±, Гў ГўГ»ГµГ®Г¤Г­Г»ГҐ 1 Г·Г Г± 30 Г¬ГЁГ­ГіГІ.",
+        "ГЌГҐ Г®ГІГ»ГЈГ°Г Г«ГЁ Г­Г®Г°Г¬Гі - ГЇГ®Г«ГіГ·Г ГҐГІГҐ ГўГ»ГЈГ®ГўГ®Г°.",
+        "3/3 ГўГ»ГЈГ®ГўГ®Г°Г®Гў - Г±Г­ГїГІГЁГҐ Г± ГЇГ®Г±ГІГ  Г«ГЁГ¤ГҐГ°Г  ГЁ Г—Г‘Г‹.",
+        "Г—Г Г± ГЇГЁГЄ Гў ГЎГіГ¤Г­ГЁ: Г± 17:00 Г¤Г® 20:00.",
+        "Г—Г Г± ГЇГЁГЄ Гў ГўГ»ГµГ®Г¤Г­Г»ГҐ: Г± 16:00 Г¤Г® 19:00.",
+        "ГЋГІГ±ГіГІГ±ГІГўГЁГҐ Гў Г·Г Г± ГЇГЁГЄ ГІГ®Г¦ГҐ ГЄГ Г°Г ГҐГІГ±Гї ГўГ»ГЈГ®ГўГ®Г°Г®Г¬.",
+        "Г‚Г®ГЇГ°Г®Г±Г» - ГЄ Г±Г«ГҐГ¤ГїГ№ГЁГ¬ ГўГ ГёГҐГ© Г±ГІГ°ГіГЄГІГіГ°Г».",
     }, 3500)
 end
 
 local function sayInfo()
     sendSeq({
-        "/aad [INFO] Уважаемые игроки, администрация всегда на связи!",
-        "/aad [INFO] Нашли баг или нарушение - пишите в /rep.",
-        "/aad [INFO] Формулируйте вопрос или жалобу коротко и понятно.",
-        "/aad [INFO] За флуд, оффтоп и оскорбления в репорте выдаётся наказание.",
-        "/aad [INFO] Приятной игры!",
+        "/aad [INFO] Г“ГўГ Г¦Г ГҐГ¬Г»ГҐ ГЁГЈГ°Г®ГЄГЁ, Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г Г¶ГЁГї ГўГ±ГҐГЈГ¤Г  Г­Г  Г±ГўГїГ§ГЁ!",
+        "/aad [INFO] ГЌГ ГёГ«ГЁ ГЎГ ГЈ ГЁГ«ГЁ Г­Г Г°ГіГёГҐГ­ГЁГҐ - ГЇГЁГёГЁГІГҐ Гў /rep.",
+        "/aad [INFO] Г”Г®Г°Г¬ГіГ«ГЁГ°ГіГ©ГІГҐ ГўГ®ГЇГ°Г®Г± ГЁГ«ГЁ Г¦Г Г«Г®ГЎГі ГЄГ®Г°Г®ГІГЄГ® ГЁ ГЇГ®Г­ГїГІГ­Г®.",
+        "/aad [INFO] Г‡Г  ГґГ«ГіГ¤, Г®ГґГґГІГ®ГЇ ГЁ Г®Г±ГЄГ®Г°ГЎГ«ГҐГ­ГЁГї Гў Г°ГҐГЇГ®Г°ГІГҐ ГўГ»Г¤Г ВёГІГ±Гї Г­Г ГЄГ Г§Г Г­ГЁГҐ.",
+        "/aad [INFO] ГЏГ°ГЁГїГІГ­Г®Г© ГЁГЈГ°Г»!",
     }, SEND_GAP)
 end
 
 local function sayTimeInfo()
     sendSeq({
-        "/aad [INFO] Игроки, напоминаем об акции за онлайн!",
-        "/aad [INFO] Отыграйте час на сервере и получите приз.",
-        "/aad [INFO] Награду можно получать до 5 раз в день.",
-        "/aad [INFO] Проверить время и забрать приз: /rep time",
-        "/aad [INFO] С уважением, администрация проекта.",
+        "/aad [INFO] Г€ГЈГ°Г®ГЄГЁ, Г­Г ГЇГ®Г¬ГЁГ­Г ГҐГ¬ Г®ГЎ Г ГЄГ¶ГЁГЁ Г§Г  Г®Г­Г«Г Г©Г­!",
+        "/aad [INFO] ГЋГІГ»ГЈГ°Г Г©ГІГҐ Г·Г Г± Г­Г  Г±ГҐГ°ГўГҐГ°ГҐ ГЁ ГЇГ®Г«ГіГ·ГЁГІГҐ ГЇГ°ГЁГ§.",
+        "/aad [INFO] ГЌГ ГЈГ°Г Г¤Гі Г¬Г®Г¦Г­Г® ГЇГ®Г«ГіГ·Г ГІГј Г¤Г® 5 Г°Г Г§ Гў Г¤ГҐГ­Гј.",
+        "/aad [INFO] ГЏГ°Г®ГўГҐГ°ГЁГІГј ГўГ°ГҐГ¬Гї ГЁ Г§Г ГЎГ°Г ГІГј ГЇГ°ГЁГ§: /rep time",
+        "/aad [INFO] Г‘ ГіГўГ Г¦ГҐГ­ГЁГҐГ¬, Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г Г¶ГЁГї ГЇГ°Г®ГҐГЄГІГ .",
     }, SEND_GAP)
 end
 
 local function sayGwIntro(prize)
     prize = trim(prize or "")
     local lines = {
-        "/aad [Раздача] Внимание, игроки! Сейчас пройдёт быстрая раздача призов.",
-        "/aad [Раздача] Приготовьтесь писать кодовое слово в чат!",
+        "/aad [ГђГ Г§Г¤Г Г·Г ] Г‚Г­ГЁГ¬Г Г­ГЁГҐ, ГЁГЈГ°Г®ГЄГЁ! Г‘ГҐГ©Г·Г Г± ГЇГ°Г®Г©Г¤ВёГІ ГЎГ»Г±ГІГ°Г Гї Г°Г Г§Г¤Г Г·Г  ГЇГ°ГЁГ§Г®Гў.",
+        "/aad [ГђГ Г§Г¤Г Г·Г ] ГЏГ°ГЁГЈГ®ГІГ®ГўГјГІГҐГ±Гј ГЇГЁГ±Г ГІГј ГЄГ®Г¤Г®ГўГ®ГҐ Г±Г«Г®ГўГ® Гў Г·Г ГІ!",
     }
-    if prize ~= "" then lines[#lines + 1] = "/aad [Раздача] Приз: " .. prize .. "." end
+    if prize ~= "" then lines[#lines + 1] = "/aad [ГђГ Г§Г¤Г Г·Г ] ГЏГ°ГЁГ§: " .. prize .. "." end
     sendSeq(lines, SEND_GAP)
 end
 
 local RULES_TEXT = {
     capt = {
-        "FH | Правила каптов",
-        "{66CCFF}Разрешено\n" ..
-        "{FFFFFF}- слайды, полуслайды, +C, сбив переката\n" ..
-        "- крыши, на которые попадают в 2 прыжка или по лестнице\n" ..
-        "- слив вне квадрата после 5 минут капта\n" ..
-        "- капт куском или обрезом, машины для баррикад\n\n" ..
-        "{FF6666}Нельзя (1/3, спавн, джейл или варн)\n" ..
-        "{FFFFFF}- убийство или запрет входа в квадрат до 5 минут\n" ..
-        "- крыши выше 2 прыжков\n" ..
-        "- заходить в интерьер в бою, СК в интерьере банды\n" ..
-        "- обстрел респавна соперника\n" ..
-        "- маска, броня, аптечки, наркотики в бою\n" ..
-        "- чужой скин, если клист банды не совпадает со скином фракции\n\n" ..
-        "{FF6666}Тяжёлые нарушения\n" ..
-        "{FFFFFF}- ДНК, джетпак, дом на колёсах в квадрате: 1/3\n" ..
-        "- антифраг (суицид, релог, подстав под госников): 1/3\n" ..
-        "- отказ дать опру следящим или скрытие читов: варн и минус квадрат\n" ..
-        "- багоюз Double Kill, стрельба по колёсам: 2/3\n" ..
-        "- провокация на слив или СК у респавна: джейл 10 минут\n\n" ..
-        "{FFCC00}Лидерам банд\n" ..
-        "{FFFFFF}- в капте 1-3 ранги фракции или помеха третьей банды: 1/3 лидеру\n" ..
-        "- капт респы любой банды: выговор, отмена капта, минус 3 квадрата\n" ..
-        "- игнор капта или неприезд состава на забив: 1/3 лидеру",
+        "FH | ГЏГ°Г ГўГЁГ«Г  ГЄГ ГЇГІГ®Гў",
+        "{66CCFF}ГђГ Г§Г°ГҐГёГҐГ­Г®\n" ..
+        "{FFFFFF}- Г±Г«Г Г©Г¤Г», ГЇГ®Г«ГіГ±Г«Г Г©Г¤Г», +C, Г±ГЎГЁГў ГЇГҐГ°ГҐГЄГ ГІГ \n" ..
+        "- ГЄГ°Г»ГёГЁ, Г­Г  ГЄГ®ГІГ®Г°Г»ГҐ ГЇГ®ГЇГ Г¤Г ГѕГІ Гў 2 ГЇГ°Г»Г¦ГЄГ  ГЁГ«ГЁ ГЇГ® Г«ГҐГ±ГІГ­ГЁГ¶ГҐ\n" ..
+        "- Г±Г«ГЁГў ГўГ­ГҐ ГЄГўГ Г¤Г°Г ГІГ  ГЇГ®Г±Г«ГҐ 5 Г¬ГЁГ­ГіГІ ГЄГ ГЇГІГ \n" ..
+        "- ГЄГ ГЇГІ ГЄГіГ±ГЄГ®Г¬ ГЁГ«ГЁ Г®ГЎГ°ГҐГ§Г®Г¬, Г¬Г ГёГЁГ­Г» Г¤Г«Гї ГЎГ Г°Г°ГЁГЄГ Г¤\n\n" ..
+        "{FF6666}ГЌГҐГ«ГјГ§Гї (1/3, Г±ГЇГ ГўГ­, Г¤Г¦ГҐГ©Г« ГЁГ«ГЁ ГўГ Г°Г­)\n" ..
+        "{FFFFFF}- ГіГЎГЁГ©Г±ГІГўГ® ГЁГ«ГЁ Г§Г ГЇГ°ГҐГІ ГўГµГ®Г¤Г  Гў ГЄГўГ Г¤Г°Г ГІ Г¤Г® 5 Г¬ГЁГ­ГіГІ\n" ..
+        "- ГЄГ°Г»ГёГЁ ГўГ»ГёГҐ 2 ГЇГ°Г»Г¦ГЄГ®Гў\n" ..
+        "- Г§Г ГµГ®Г¤ГЁГІГј Гў ГЁГ­ГІГҐГ°ГјГҐГ° Гў ГЎГ®Гѕ, Г‘ГЉ Гў ГЁГ­ГІГҐГ°ГјГҐГ°ГҐ ГЎГ Г­Г¤Г»\n" ..
+        "- Г®ГЎГ±ГІГ°ГҐГ« Г°ГҐГ±ГЇГ ГўГ­Г  Г±Г®ГЇГҐГ°Г­ГЁГЄГ \n" ..
+        "- Г¬Г Г±ГЄГ , ГЎГ°Г®Г­Гї, Г ГЇГІГҐГ·ГЄГЁ, Г­Г Г°ГЄГ®ГІГЁГЄГЁ Гў ГЎГ®Гѕ\n" ..
+        "- Г·ГіГ¦Г®Г© Г±ГЄГЁГ­, ГҐГ±Г«ГЁ ГЄГ«ГЁГ±ГІ ГЎГ Г­Г¤Г» Г­ГҐ Г±Г®ГўГЇГ Г¤Г ГҐГІ Г±Г® Г±ГЄГЁГ­Г®Г¬ ГґГ°Г ГЄГ¶ГЁГЁ\n\n" ..
+        "{FF6666}Г’ГїГ¦ВёГ«Г»ГҐ Г­Г Г°ГіГёГҐГ­ГЁГї\n" ..
+        "{FFFFFF}- Г„ГЌГЉ, Г¤Г¦ГҐГІГЇГ ГЄ, Г¤Г®Г¬ Г­Г  ГЄГ®Г«ВёГ±Г Гµ Гў ГЄГўГ Г¤Г°Г ГІГҐ: 1/3\n" ..
+        "- Г Г­ГІГЁГґГ°Г ГЈ (Г±ГіГЁГ¶ГЁГ¤, Г°ГҐГ«Г®ГЈ, ГЇГ®Г¤Г±ГІГ Гў ГЇГ®Г¤ ГЈГ®Г±Г­ГЁГЄГ®Гў): 1/3\n" ..
+        "- Г®ГІГЄГ Г§ Г¤Г ГІГј Г®ГЇГ°Гі Г±Г«ГҐГ¤ГїГ№ГЁГ¬ ГЁГ«ГЁ Г±ГЄГ°Г»ГІГЁГҐ Г·ГЁГІГ®Гў: ГўГ Г°Г­ ГЁ Г¬ГЁГ­ГіГ± ГЄГўГ Г¤Г°Г ГІ\n" ..
+        "- ГЎГ ГЈГ®ГѕГ§ Double Kill, Г±ГІГ°ГҐГ«ГјГЎГ  ГЇГ® ГЄГ®Г«ВёГ±Г Г¬: 2/3\n" ..
+        "- ГЇГ°Г®ГўГ®ГЄГ Г¶ГЁГї Г­Г  Г±Г«ГЁГў ГЁГ«ГЁ Г‘ГЉ Гі Г°ГҐГ±ГЇГ ГўГ­Г : Г¤Г¦ГҐГ©Г« 10 Г¬ГЁГ­ГіГІ\n\n" ..
+        "{FFCC00}Г‹ГЁГ¤ГҐГ°Г Г¬ ГЎГ Г­Г¤\n" ..
+        "{FFFFFF}- Гў ГЄГ ГЇГІГҐ 1-3 Г°Г Г­ГЈГЁ ГґГ°Г ГЄГ¶ГЁГЁ ГЁГ«ГЁ ГЇГ®Г¬ГҐГµГ  ГІГ°ГҐГІГјГҐГ© ГЎГ Г­Г¤Г»: 1/3 Г«ГЁГ¤ГҐГ°Гі\n" ..
+        "- ГЄГ ГЇГІ Г°ГҐГ±ГЇГ» Г«ГѕГЎГ®Г© ГЎГ Г­Г¤Г»: ГўГ»ГЈГ®ГўГ®Г°, Г®ГІГ¬ГҐГ­Г  ГЄГ ГЇГІГ , Г¬ГЁГ­ГіГ± 3 ГЄГўГ Г¤Г°Г ГІГ \n" ..
+        "- ГЁГЈГ­Г®Г° ГЄГ ГЇГІГ  ГЁГ«ГЁ Г­ГҐГЇГ°ГЁГҐГ§Г¤ Г±Г®Г±ГІГ ГўГ  Г­Г  Г§Г ГЎГЁГў: 1/3 Г«ГЁГ¤ГҐГ°Гі",
     },
     biz = {
-        "FH | Правила бизваров",
-        "{66CCFF}Общее\n" ..
-        "{FFFFFF}- забивать стрелу могут только лидер или заместитель, за 30+ минут через ВК\n" ..
-        "- время стрел: с 12:00 до 22:00 по Москве, минимум 2 на 2\n" ..
-        "- длительность 10 минут, нужна опра от лидера и зама, если нет следящих\n" ..
-        "- 3/3 у мафии: фракция теряет 1 бизнес\n\n" ..
-        "{FF6666}Нельзя (1/3)\n" ..
-        "{FFFFFF}- крыши и горы, стрельба по машине при въезде врага\n" ..
-        "- тянуть время вне квадрата, кататься в квадрате на машине дольше 10 секунд (1/3 и спавн)\n" ..
-        "- чужой скин, помощь посторонних (мафии сразу 3/3)\n" ..
-        "- АФК больше 30 секунд, вертолёт или личный транспорт, не впускать врага в квадрат\n" ..
-        "- выход из квадрата, маска, броня, оружие кроме Desert Eagle, M4, Shotgun, Rifle\n" ..
-        "- SK, DB, TK, слив или стрельба вне квадрата, игнор стрелы и следящих\n" ..
-        "- антифраг: прыжок с моста или горы, суицид\n\n" ..
-        "{FF6666}Тяжёлые нарушения\n" ..
-        "{FFFFFF}- баги, сбив анимаций в бою: 2/3\n" ..
-        "- стрельба с пассажирского сиденья: 1/3 и джейл 10 минут\n" ..
-        "- стрела вне 12:00-22:00: остановка стрелы и выговор лидеру",
+        "FH | ГЏГ°Г ГўГЁГ«Г  ГЎГЁГ§ГўГ Г°Г®Гў",
+        "{66CCFF}ГЋГЎГ№ГҐГҐ\n" ..
+        "{FFFFFF}- Г§Г ГЎГЁГўГ ГІГј Г±ГІГ°ГҐГ«Гі Г¬Г®ГЈГіГІ ГІГ®Г«ГјГЄГ® Г«ГЁГ¤ГҐГ° ГЁГ«ГЁ Г§Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј, Г§Г  30+ Г¬ГЁГ­ГіГІ Г·ГҐГ°ГҐГ§ Г‚ГЉ\n" ..
+        "- ГўГ°ГҐГ¬Гї Г±ГІГ°ГҐГ«: Г± 12:00 Г¤Г® 22:00 ГЇГ® ГЊГ®Г±ГЄГўГҐ, Г¬ГЁГ­ГЁГ¬ГіГ¬ 2 Г­Г  2\n" ..
+        "- Г¤Г«ГЁГІГҐГ«ГјГ­Г®Г±ГІГј 10 Г¬ГЁГ­ГіГІ, Г­ГіГ¦Г­Г  Г®ГЇГ°Г  Г®ГІ Г«ГЁГ¤ГҐГ°Г  ГЁ Г§Г Г¬Г , ГҐГ±Г«ГЁ Г­ГҐГІ Г±Г«ГҐГ¤ГїГ№ГЁГµ\n" ..
+        "- 3/3 Гі Г¬Г ГґГЁГЁ: ГґГ°Г ГЄГ¶ГЁГї ГІГҐГ°ГїГҐГІ 1 ГЎГЁГ§Г­ГҐГ±\n\n" ..
+        "{FF6666}ГЌГҐГ«ГјГ§Гї (1/3)\n" ..
+        "{FFFFFF}- ГЄГ°Г»ГёГЁ ГЁ ГЈГ®Г°Г», Г±ГІГ°ГҐГ«ГјГЎГ  ГЇГ® Г¬Г ГёГЁГ­ГҐ ГЇГ°ГЁ ГўГєГҐГ§Г¤ГҐ ГўГ°Г ГЈГ \n" ..
+        "- ГІГїГ­ГіГІГј ГўГ°ГҐГ¬Гї ГўГ­ГҐ ГЄГўГ Г¤Г°Г ГІГ , ГЄГ ГІГ ГІГјГ±Гї Гў ГЄГўГ Г¤Г°Г ГІГҐ Г­Г  Г¬Г ГёГЁГ­ГҐ Г¤Г®Г«ГјГёГҐ 10 Г±ГҐГЄГіГ­Г¤ (1/3 ГЁ Г±ГЇГ ГўГ­)\n" ..
+        "- Г·ГіГ¦Г®Г© Г±ГЄГЁГ­, ГЇГ®Г¬Г®Г№Гј ГЇГ®Г±ГІГ®Г°Г®Г­Г­ГЁГµ (Г¬Г ГґГЁГЁ Г±Г°Г Г§Гі 3/3)\n" ..
+        "- ГЂГ”ГЉ ГЎГ®Г«ГјГёГҐ 30 Г±ГҐГЄГіГ­Г¤, ГўГҐГ°ГІГ®Г«ВёГІ ГЁГ«ГЁ Г«ГЁГ·Г­Г»Г© ГІГ°Г Г­Г±ГЇГ®Г°ГІ, Г­ГҐ ГўГЇГіГ±ГЄГ ГІГј ГўГ°Г ГЈГ  Гў ГЄГўГ Г¤Г°Г ГІ\n" ..
+        "- ГўГ»ГµГ®Г¤ ГЁГ§ ГЄГўГ Г¤Г°Г ГІГ , Г¬Г Г±ГЄГ , ГЎГ°Г®Г­Гї, Г®Г°ГіГ¦ГЁГҐ ГЄГ°Г®Г¬ГҐ Desert Eagle, M4, Shotgun, Rifle\n" ..
+        "- SK, DB, TK, Г±Г«ГЁГў ГЁГ«ГЁ Г±ГІГ°ГҐГ«ГјГЎГ  ГўГ­ГҐ ГЄГўГ Г¤Г°Г ГІГ , ГЁГЈГ­Г®Г° Г±ГІГ°ГҐГ«Г» ГЁ Г±Г«ГҐГ¤ГїГ№ГЁГµ\n" ..
+        "- Г Г­ГІГЁГґГ°Г ГЈ: ГЇГ°Г»Г¦Г®ГЄ Г± Г¬Г®Г±ГІГ  ГЁГ«ГЁ ГЈГ®Г°Г», Г±ГіГЁГ¶ГЁГ¤\n\n" ..
+        "{FF6666}Г’ГїГ¦ВёГ«Г»ГҐ Г­Г Г°ГіГёГҐГ­ГЁГї\n" ..
+        "{FFFFFF}- ГЎГ ГЈГЁ, Г±ГЎГЁГў Г Г­ГЁГ¬Г Г¶ГЁГ© Гў ГЎГ®Гѕ: 2/3\n" ..
+        "- Г±ГІГ°ГҐГ«ГјГЎГ  Г± ГЇГ Г±Г±Г Г¦ГЁГ°Г±ГЄГ®ГЈГ® Г±ГЁГ¤ГҐГ­ГјГї: 1/3 ГЁ Г¤Г¦ГҐГ©Г« 10 Г¬ГЁГ­ГіГІ\n" ..
+        "- Г±ГІГ°ГҐГ«Г  ГўГ­ГҐ 12:00-22:00: Г®Г±ГІГ Г­Г®ГўГЄГ  Г±ГІГ°ГҐГ«Г» ГЁ ГўГ»ГЈГ®ГўГ®Г° Г«ГЁГ¤ГҐГ°Гі",
     },
 }
 
 local function showRules(kind)
     local r = RULES_TEXT[kind]
-    if r then uiShow(D_RULES, r[1], r[2], "Закрыть", "", 0) end
+    if r then uiShow(D_RULES, r[1], r[2], "Г‡Г ГЄГ°Г»ГІГј", "", 0) end
 end
 uiHandlers[D_RULES] = function() end
 
 local VOPROS = {
-    { "Что такое ЧП?", "ЧП - час пик, обязательное время онлайна лидеров." },
-    { "Какая норма онлайна у лидера в будни?", "В будни норма - 1 час." },
-    { "Какая норма онлайна у лидера в выходные?", "В выходные норма - 1 час 30 минут." },
-    { "Что обязан делать лидер фракции?", "Следить за фракцией, форумом и составом." },
-    { "Что такое блат?", "Блат - выдача высокой должности без отчётов и обзвона." },
-    { "Со скольки до скольки ЧП в будни?", "В будни ЧП с 17:00 до 20:00." },
-    { "Со скольки до скольки ЧП в выходные?", "В выходные ЧП с 16:00 до 19:00." },
+    { "Г—ГІГ® ГІГ ГЄГ®ГҐ Г—ГЏ?", "Г—ГЏ - Г·Г Г± ГЇГЁГЄ, Г®ГЎГїГ§Г ГІГҐГ«ГјГ­Г®ГҐ ГўГ°ГҐГ¬Гї Г®Г­Г«Г Г©Г­Г  Г«ГЁГ¤ГҐГ°Г®Гў." },
+    { "ГЉГ ГЄГ Гї Г­Г®Г°Г¬Г  Г®Г­Г«Г Г©Г­Г  Гі Г«ГЁГ¤ГҐГ°Г  Гў ГЎГіГ¤Г­ГЁ?", "Г‚ ГЎГіГ¤Г­ГЁ Г­Г®Г°Г¬Г  - 1 Г·Г Г±." },
+    { "ГЉГ ГЄГ Гї Г­Г®Г°Г¬Г  Г®Г­Г«Г Г©Г­Г  Гі Г«ГЁГ¤ГҐГ°Г  Гў ГўГ»ГµГ®Г¤Г­Г»ГҐ?", "Г‚ ГўГ»ГµГ®Г¤Г­Г»ГҐ Г­Г®Г°Г¬Г  - 1 Г·Г Г± 30 Г¬ГЁГ­ГіГІ." },
+    { "Г—ГІГ® Г®ГЎГїГ§Г Г­ Г¤ГҐГ«Г ГІГј Г«ГЁГ¤ГҐГ° ГґГ°Г ГЄГ¶ГЁГЁ?", "Г‘Г«ГҐГ¤ГЁГІГј Г§Г  ГґГ°Г ГЄГ¶ГЁГҐГ©, ГґГ®Г°ГіГ¬Г®Г¬ ГЁ Г±Г®Г±ГІГ ГўГ®Г¬." },
+    { "Г—ГІГ® ГІГ ГЄГ®ГҐ ГЎГ«Г ГІ?", "ГЃГ«Г ГІ - ГўГ»Г¤Г Г·Г  ГўГ»Г±Г®ГЄГ®Г© Г¤Г®Г«Г¦Г­Г®Г±ГІГЁ ГЎГҐГ§ Г®ГІГ·ВёГІГ®Гў ГЁ Г®ГЎГ§ГўГ®Г­Г ." },
+    { "Г‘Г® Г±ГЄГ®Г«ГјГЄГЁ Г¤Г® Г±ГЄГ®Г«ГјГЄГЁ Г—ГЏ Гў ГЎГіГ¤Г­ГЁ?", "Г‚ ГЎГіГ¤Г­ГЁ Г—ГЏ Г± 17:00 Г¤Г® 20:00." },
+    { "Г‘Г® Г±ГЄГ®Г«ГјГЄГЁ Г¤Г® Г±ГЄГ®Г«ГјГЄГЁ Г—ГЏ Гў ГўГ»ГµГ®Г¤Г­Г»ГҐ?", "Г‚ ГўГ»ГµГ®Г¤Г­Г»ГҐ Г—ГЏ Г± 16:00 Г¤Г® 19:00." },
 }
 
 local function askVopros(p)
     local n = tonumber((p or ""):match("^%d+"))
     local v = n and VOPROS[n]
-    if not v then fmsg("Использование: /vopros 1-" .. #VOPROS .. " (вопрос лидеру в чат, ответ покажу вам).") return end
+    if not v then fmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /vopros 1-" .. #VOPROS .. " (ГўГ®ГЇГ°Г®Г± Г«ГЁГ¤ГҐГ°Гі Гў Г·Г ГІ, Г®ГІГўГҐГІ ГЇГ®ГЄГ Г¦Гі ГўГ Г¬).") return end
     safeSend(v[1])
-    fmsg("Ответ: " .. v[2])
+    fmsg("ГЋГІГўГҐГІ: " .. v[2])
 end
 
 local INFO = {
@@ -1607,10 +1607,10 @@ local INFO = {
 local vrThread
 
 local function dvTimer(spawn)
-    if vrThread then fmsg("Таймер уже идёт (остановить: /vrstop).") return end
+    if vrThread then fmsg("Г’Г Г©Г¬ГҐГ° ГіГ¦ГҐ ГЁГ¤ВёГІ (Г®Г±ГІГ Г­Г®ГўГЁГІГј: /vrstop).") return end
     vrThread = lua_thread.create(function()
         pcall(function()
-            safeSend("/a Через 15 секунд админ-транспорт будет удалён" .. (spawn and " и весь транспорт сервера возвращён на места!" or "!"))
+            safeSend("/a Г—ГҐГ°ГҐГ§ 15 Г±ГҐГЄГіГ­Г¤ Г Г¤Г¬ГЁГ­-ГІГ°Г Г­Г±ГЇГ®Г°ГІ ГЎГіГ¤ГҐГІ ГіГ¤Г Г«ВёГ­" .. (spawn and " ГЁ ГўГҐГ±Гј ГІГ°Г Г­Г±ГЇГ®Г°ГІ Г±ГҐГ°ГўГҐГ°Г  ГўГ®Г§ГўГ°Г Г№ВёГ­ Г­Г  Г¬ГҐГ±ГІГ !" or "!"))
             wait(15000)
             safeSend("/dvall")
             if spawn then wait(1500) safeSend("/spawncars") end
@@ -1622,12 +1622,12 @@ local function registerExtra(reg)
     reg("ev", function(p)
         local key, arg = p:match("^(%S+)%s*(.*)$")
         local e = key and eventByKey(key)
-        if e then announceEvent(e, arg) elseif key then fmsg("Нет такого МП: " .. key .. ". Список: /ev") else uiEvents() end
+        if e then announceEvent(e, arg) elseif key then fmsg("ГЌГҐГІ ГІГ ГЄГ®ГЈГ® ГЊГЏ: " .. key .. ". Г‘ГЇГЁГ±Г®ГЄ: /ev") else uiEvents() end
     end)
     local function byKey(cmd, fn)
         reg(cmd, function(p)
             local f = fractionByKey(trim(p))
-            if f then fn(f) else fmsg("Укажите фракцию: /" .. cmd .. " ключ (список ключей: /fr)") end
+            if f then fn(f) else fmsg("Г“ГЄГ Г¦ГЁГІГҐ ГґГ°Г ГЄГ¶ГЁГѕ: /" .. cmd .. " ГЄГ«ГѕГ· (Г±ГЇГЁГ±Г®ГЄ ГЄГ«ГѕГ·ГҐГ©: /fr)") end
         end)
     end
     byKey("nab", recruit) byKey("otb", tryoutAad) byKey("otbo", tryoutO) byKey("tlead", tempLeader)
@@ -1637,16 +1637,16 @@ local function registerExtra(reg)
         local sub, rest = p:match("^(%S+)%s*(.*)$")
         if sub == "add" then
             local title, text = rest:match("^(.-)%s*|%s*(.+)$")
-            if not title then fmsg("Использование: /note add название | текст") return end
+            if not title then fmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /note add Г­Г Г§ГўГ Г­ГЁГҐ | ГІГҐГЄГ±ГІ") return end
             local _, msg = noteAdd(title, text) fmsg(msg)
         elseif sub == "del" then
             local n, i = findNote(rest)
-            if not n then fmsg("Заметка не найдена.") return end
-            table.remove(notes, i) saveNotes() fmsg("Заметка удалена.")
+            if not n then fmsg("Г‡Г Г¬ГҐГІГЄГ  Г­ГҐ Г­Г Г©Г¤ГҐГ­Г .") return end
+            table.remove(notes, i) saveNotes() fmsg("Г‡Г Г¬ГҐГІГЄГ  ГіГ¤Г Г«ГҐГ­Г .")
         elseif sub == "show" then
             local n = findNote(rest)
-            if not n then fmsg("Заметка не найдена.") return end
-            uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "Назад", "Закрыть", 0)
+            if not n then fmsg("Г‡Г Г¬ГҐГІГЄГ  Г­ГҐ Г­Г Г©Г¤ГҐГ­Г .") return end
+            uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "ГЌГ Г§Г Г¤", "Г‡Г ГЄГ°Г»ГІГј", 0)
         else uiNotes() end
     end)
     reg("notes", uiNotes)
@@ -1655,10 +1655,10 @@ local function registerExtra(reg)
 
     reg("poll", function(p)
         local who = trim(p)
-        if who == "" then fmsg("Использование: /poll должность и ник (например: /poll ГА Ivan_Ivanov)") return end
+        if who == "" then fmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /poll Г¤Г®Г«Г¦Г­Г®Г±ГІГј ГЁ Г­ГЁГЄ (Г­Г ГЇГ°ГЁГ¬ГҐГ°: /poll ГѓГЂ Ivan_Ivanov)") return end
         sendSeq({
-            "/aad [Опрос] Игроки, уделите минуту!",
-            "/aad [Опрос] Оцените работу: " .. who .. ". Отправьте в /rep цифру от 1 до 5.",
+            "/aad [ГЋГЇГ°Г®Г±] Г€ГЈГ°Г®ГЄГЁ, ГіГ¤ГҐГ«ГЁГІГҐ Г¬ГЁГ­ГіГІГі!",
+            "/aad [ГЋГЇГ°Г®Г±] ГЋГ¶ГҐГ­ГЁГІГҐ Г°Г ГЎГ®ГІГі: " .. who .. ". ГЋГІГЇГ°Г ГўГјГІГҐ Гў /rep Г¶ГЁГґГ°Гі Г®ГІ 1 Г¤Г® 5.",
         }, SEND_GAP)
     end)
 
@@ -1694,8 +1694,8 @@ local function registerExtra(reg)
         if vrThread then
             pcall(function() vrThread:terminate() end)
             vrThread = nil
-            fmsg("Таймер респавна остановлен.")
-        else fmsg("Таймер не запущен.") end
+            fmsg("Г’Г Г©Г¬ГҐГ° Г°ГҐГ±ГЇГ ГўГ­Г  Г®Г±ГІГ Г­Г®ГўГ«ГҐГ­.")
+        else fmsg("Г’Г Г©Г¬ГҐГ° Г­ГҐ Г§Г ГЇГіГ№ГҐГ­.") end
     end)
 
     reg("tpl", function(p)
@@ -1704,10 +1704,10 @@ local function registerExtra(reg)
             local _, msg = tplAdd(rest) fmsg(msg)
         elseif sub == "del" then
             local n = tonumber(rest)
-            if n and templates[n] then table.remove(templates, n) saveTemplates() fmsg("Шаблон удалён.")
-            else fmsg("Использование: /tpl del N") end
+            if n and templates[n] then table.remove(templates, n) saveTemplates() fmsg("ГГ ГЎГ«Г®Г­ ГіГ¤Г Г«ВёГ­.")
+            else fmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /tpl del N") end
         else
-            fmsg("Шаблоны ответов (отправить: /rt [ID] N; добавить: /tpl add текст; удалить: /tpl del N):")
+            fmsg("ГГ ГЎГ«Г®Г­Г» Г®ГІГўГҐГІГ®Гў (Г®ГІГЇГ°Г ГўГЁГІГј: /rt [ID] N; Г¤Г®ГЎГ ГўГЁГІГј: /tpl add ГІГҐГЄГ±ГІ; ГіГ¤Г Г«ГЁГІГј: /tpl del N):")
             for i, t in ipairs(templates) do sampAddChatMessage(string.format("{FFFF00}%d. {FFFFFF}%s", i, t), -1) end
         end
     end)
@@ -1715,7 +1715,7 @@ local function registerExtra(reg)
         local id, n = p:match("^(%d+)%s+(%d+)$")
         if not id then n = p:match("^(%d+)$") id = watchedId end
         n = tonumber(n)
-        if not id or not n or not templates[n] then fmsg("Использование: /rt [ID] номер_шаблона (список: /tpl)") return end
+        if not id or not n or not templates[n] then fmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /rt [ID] Г­Г®Г¬ГҐГ°_ГёГ ГЎГ«Г®Г­Г  (Г±ГЇГЁГ±Г®ГЄ: /tpl)") return end
         replyTo(id, templates[n])
     end)
     reg("mpa", function() armAutoMp(true) end)
@@ -1723,73 +1723,73 @@ local function registerExtra(reg)
         local k, v = p:match("^(%S+)%s+(%S+)$")
         if k == "automp" and (v == "on" or v == "off") then
             cfg.automp = (v == "on") saveCfg()
-            fmsg("Авто-/mp после анонса МП: " .. (cfg.automp and "включено" or "выключено"))
-        else fmsg("Использование: /fhset automp on|off (сейчас: " .. (cfg.automp and "on" or "off") .. ")") end
+            fmsg("ГЂГўГІГ®-/mp ГЇГ®Г±Г«ГҐ Г Г­Г®Г­Г±Г  ГЊГЏ: " .. (cfg.automp and "ГўГЄГ«ГѕГ·ГҐГ­Г®" or "ГўГ»ГЄГ«ГѕГ·ГҐГ­Г®"))
+        else fmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /fhset automp on|off (Г±ГҐГ©Г·Г Г±: " .. (cfg.automp and "on" or "off") .. ")") end
     end)
     loadNotes()
 end
 
 local D_CMDS, D_CMDPAGE = 4130, 4131
 local CMD_PAGES = {
-    { "Раздачи",
-      "{66CCFF}/gw слово | приз {FFFFFF}- запустить раздачу\n" ..
-      "{66CCFF}/gwlast слово | приз {FFFFFF}- финальный раунд, сам закроет раздачу\n" ..
-      "{66CCFF}/gwstop {FFFFFF}- отменить раздачу\n\n" ..
-      "{A9A9A9}Приз: тип и число. Примеры: {FFFF00}банк 500000{A9A9A9}, {FFFF00}лвл 3{A9A9A9}, {FFFF00}#9 15{A9A9A9} (номер статы).\n" ..
-      "Типы: банк, лвл, мат, опыт, закон, сим, бокс, кунг, кик." },
-    { "Репорты",
-      "{66CCFF}/reports {FFFFFF}- последние 15 репортов, выбрали - ответили\n" ..
-      "{66CCFF}/rr [ID] текст {FFFFFF}- ответ игроку через /pm\n\n" ..
-      "{A9A9A9}Если ID не указан, берётся игрок из последней команды /re." },
-    { "Биндер",
-      "{66CCFF}/fbind {FFFFFF}- окно биндера\n" ..
-      "{66CCFF}/bnd add имя текст {FFFFFF}- создать бинд / добавить строку (несколько через ;;)\n" ..
-      "{66CCFF}/bnd rm имя N {FFFFFF}- удалить строку\n" ..
-      "{66CCFF}/bnd del имя {FFFFFF}- удалить бинд\n" ..
-      "{66CCFF}/bnd delay имя мс {FFFFFF}- пауза между строками\n" ..
-      "{66CCFF}/bnd show имя, /bnd list {FFFFFF}- просмотр\n\n" ..
-      "{A9A9A9}В тексте: {FFFF00}{id}{A9A9A9} - ID игрока, {FFFF00}{arg}{A9A9A9} - текст после команды.\n" ..
-      "Строка с / уходит как команда, остальное - в обычный чат." },
-    { "Мероприятия",
-      "{66CCFF}/ev {FFFFFF}- список МП, выбрали - объявление ушло в /aad\n" ..
-      "{66CCFF}/ev ключ {FFFFFF}- сразу объявить (например /ev svet). Для «infern»: /ev infern ID. Приз: /ev svet 5кк или /ev infern ID 5кк\n\n" ..
-      "{A9A9A9}Ключи: svet poliv derbi pryat parkur rulet kovsh myaso dogon car parash digl sultan paint krug infern" },
-    { "Фракции",
-      "{66CCFF}/fr {FFFFFF}- окно фракций: набор, отбор, временная лидерка\n" ..
-      "{66CCFF}/nab ключ {FFFFFF}- набор в /o\n" ..
-      "{66CCFF}/otb ключ {FFFFFF}- отбор на лидера в /aad (потом откроется ввод /mp)\n" ..
-      "{66CCFF}/otbo ключ {FFFFFF}- отбор на лидера в /o\n" ..
-      "{66CCFF}/tlead ключ {FFFFFF}- взять временную лидерку (/templeader)\n\n" ..
-      "{A9A9A9}Ключи: rus jap ita fun out rif bal azt gro vag arm hos mer rad swt gov lsp fbi rcp sud" },
-    { "Наказания",
-      "{FFFFFF}Вставляют команду с ID в строку ввода: {66CCFF}/jj /mut /ww {A9A9A9}(jail, mute, warn)\n" ..
-      "{FFFFFF}С параметрами: {66CCFF}/bb /uw /uj /unm /ub /ib /ip /bip /ofl /mkl /gzc /bp\n" ..
-      "{FFFFFF}По ID или из /re: {66CCFF}/gs /inv {A9A9A9}(getstats, checkinv)\n" ..
-      "{FFFFFF}Без параметров: {66CCFF}/fuel /gh /wh\n\n" ..
-      "{A9A9A9}Расшифровка: bb-ban, uw-unwarn, uj-unjail, unm-unmute, ub-unban, ib-iban, ip-pgetip,\nbip-banip, ofl-offleader, mkl-makeleader, gzc-gzcolor, bp-setbizprod, wh-warehouse." },
-    { "Прочее",
-      "{66CCFF}/ar ID {FFFFFF}- ответ на репорт: /pm игроку + текст жалобы в /a\n" ..
-      "{66CCFF}/poll должность ник {FFFFFF}- опрос игроков об оценке работы админа\n" ..
-      "{66CCFF}/vr {FFFFFF}- через 15 сек удалить и вернуть весь транспорт, {66CCFF}/vrstop {FFFFFF}- отмена\n" ..
-      "{66CCFF}/notes {FFFFFF}- шпаргалки; {66CCFF}/note add название | текст{FFFFFF}, {66CCFF}/note del название" },
-    { "Общее",
-      "{66CCFF}/fh {FFFFFF}- главное меню\n" ..
-      "{66CCFF}/fcmd {FFFFFF}- это окно со списком команд\n" ..
-      "{66CCFF}/binder {FFFFFF}- справка по биндеру\n\n" ..
-      "{A9A9A9}Свои сокращения создавайте в биндере, например:\n{FFFF00}/bnd add jl /jail {id} {arg}" },
+    { "ГђГ Г§Г¤Г Г·ГЁ",
+      "{66CCFF}/gw Г±Г«Г®ГўГ® | ГЇГ°ГЁГ§ {FFFFFF}- Г§Г ГЇГіГ±ГІГЁГІГј Г°Г Г§Г¤Г Г·Гі\n" ..
+      "{66CCFF}/gwlast Г±Г«Г®ГўГ® | ГЇГ°ГЁГ§ {FFFFFF}- ГґГЁГ­Г Г«ГјГ­Г»Г© Г°Г ГіГ­Г¤, Г±Г Г¬ Г§Г ГЄГ°Г®ГҐГІ Г°Г Г§Г¤Г Г·Гі\n" ..
+      "{66CCFF}/gwstop {FFFFFF}- Г®ГІГ¬ГҐГ­ГЁГІГј Г°Г Г§Г¤Г Г·Гі\n\n" ..
+      "{A9A9A9}ГЏГ°ГЁГ§: ГІГЁГЇ ГЁ Г·ГЁГ±Г«Г®. ГЏГ°ГЁГ¬ГҐГ°Г»: {FFFF00}ГЎГ Г­ГЄ 500000{A9A9A9}, {FFFF00}Г«ГўГ« 3{A9A9A9}, {FFFF00}#9 15{A9A9A9} (Г­Г®Г¬ГҐГ° Г±ГІГ ГІГ»).\n" ..
+      "Г’ГЁГЇГ»: ГЎГ Г­ГЄ, Г«ГўГ«, Г¬Г ГІ, Г®ГЇГ»ГІ, Г§Г ГЄГ®Г­, Г±ГЁГ¬, ГЎГ®ГЄГ±, ГЄГіГ­ГЈ, ГЄГЁГЄ." },
+    { "ГђГҐГЇГ®Г°ГІГ»",
+      "{66CCFF}/reports {FFFFFF}- ГЇГ®Г±Г«ГҐГ¤Г­ГЁГҐ 15 Г°ГҐГЇГ®Г°ГІГ®Гў, ГўГ»ГЎГ°Г Г«ГЁ - Г®ГІГўГҐГІГЁГ«ГЁ\n" ..
+      "{66CCFF}/rr [ID] ГІГҐГЄГ±ГІ {FFFFFF}- Г®ГІГўГҐГІ ГЁГЈГ°Г®ГЄГі Г·ГҐГ°ГҐГ§ /pm\n\n" ..
+      "{A9A9A9}Г…Г±Г«ГЁ ID Г­ГҐ ГіГЄГ Г§Г Г­, ГЎГҐГ°ВёГІГ±Гї ГЁГЈГ°Г®ГЄ ГЁГ§ ГЇГ®Г±Г«ГҐГ¤Г­ГҐГ© ГЄГ®Г¬Г Г­Г¤Г» /re." },
+    { "ГЃГЁГ­Г¤ГҐГ°",
+      "{66CCFF}/fbind {FFFFFF}- Г®ГЄГ­Г® ГЎГЁГ­Г¤ГҐГ°Г \n" ..
+      "{66CCFF}/bnd add ГЁГ¬Гї ГІГҐГЄГ±ГІ {FFFFFF}- Г±Г®Г§Г¤Г ГІГј ГЎГЁГ­Г¤ / Г¤Г®ГЎГ ГўГЁГІГј Г±ГІГ°Г®ГЄГі (Г­ГҐГ±ГЄГ®Г«ГјГЄГ® Г·ГҐГ°ГҐГ§ ;;)\n" ..
+      "{66CCFF}/bnd rm ГЁГ¬Гї N {FFFFFF}- ГіГ¤Г Г«ГЁГІГј Г±ГІГ°Г®ГЄГі\n" ..
+      "{66CCFF}/bnd del ГЁГ¬Гї {FFFFFF}- ГіГ¤Г Г«ГЁГІГј ГЎГЁГ­Г¤\n" ..
+      "{66CCFF}/bnd delay ГЁГ¬Гї Г¬Г± {FFFFFF}- ГЇГ ГіГ§Г  Г¬ГҐГ¦Г¤Гі Г±ГІГ°Г®ГЄГ Г¬ГЁ\n" ..
+      "{66CCFF}/bnd show ГЁГ¬Гї, /bnd list {FFFFFF}- ГЇГ°Г®Г±Г¬Г®ГІГ°\n\n" ..
+      "{A9A9A9}Г‚ ГІГҐГЄГ±ГІГҐ: {FFFF00}{id}{A9A9A9} - ID ГЁГЈГ°Г®ГЄГ , {FFFF00}{arg}{A9A9A9} - ГІГҐГЄГ±ГІ ГЇГ®Г±Г«ГҐ ГЄГ®Г¬Г Г­Г¤Г».\n" ..
+      "Г‘ГІГ°Г®ГЄГ  Г± / ГіГµГ®Г¤ГЁГІ ГЄГ ГЄ ГЄГ®Г¬Г Г­Г¤Г , Г®Г±ГІГ Г«ГјГ­Г®ГҐ - Гў Г®ГЎГ»Г·Г­Г»Г© Г·Г ГІ." },
+    { "ГЊГҐГ°Г®ГЇГ°ГЁГїГІГЁГї",
+      "{66CCFF}/ev {FFFFFF}- Г±ГЇГЁГ±Г®ГЄ ГЊГЏ, ГўГ»ГЎГ°Г Г«ГЁ - Г®ГЎГєГїГўГ«ГҐГ­ГЁГҐ ГіГёГ«Г® Гў /aad\n" ..
+      "{66CCFF}/ev ГЄГ«ГѕГ· {FFFFFF}- Г±Г°Г Г§Гі Г®ГЎГєГїГўГЁГІГј (Г­Г ГЇГ°ГЁГ¬ГҐГ° /ev svet). Г„Г«Гї В«infernВ»: /ev infern ID. ГЏГ°ГЁГ§: /ev svet 5ГЄГЄ ГЁГ«ГЁ /ev infern ID 5ГЄГЄ\n\n" ..
+      "{A9A9A9}ГЉГ«ГѕГ·ГЁ: svet poliv derbi pryat parkur rulet kovsh myaso dogon car parash digl sultan paint krug infern" },
+    { "Г”Г°Г ГЄГ¶ГЁГЁ",
+      "{66CCFF}/fr {FFFFFF}- Г®ГЄГ­Г® ГґГ°Г ГЄГ¶ГЁГ©: Г­Г ГЎГ®Г°, Г®ГІГЎГ®Г°, ГўГ°ГҐГ¬ГҐГ­Г­Г Гї Г«ГЁГ¤ГҐГ°ГЄГ \n" ..
+      "{66CCFF}/nab ГЄГ«ГѕГ· {FFFFFF}- Г­Г ГЎГ®Г° Гў /o\n" ..
+      "{66CCFF}/otb ГЄГ«ГѕГ· {FFFFFF}- Г®ГІГЎГ®Г° Г­Г  Г«ГЁГ¤ГҐГ°Г  Гў /aad (ГЇГ®ГІГ®Г¬ Г®ГІГЄГ°Г®ГҐГІГ±Гї ГўГўГ®Г¤ /mp)\n" ..
+      "{66CCFF}/otbo ГЄГ«ГѕГ· {FFFFFF}- Г®ГІГЎГ®Г° Г­Г  Г«ГЁГ¤ГҐГ°Г  Гў /o\n" ..
+      "{66CCFF}/tlead ГЄГ«ГѕГ· {FFFFFF}- ГўГ§ГїГІГј ГўГ°ГҐГ¬ГҐГ­Г­ГіГѕ Г«ГЁГ¤ГҐГ°ГЄГі (/templeader)\n\n" ..
+      "{A9A9A9}ГЉГ«ГѕГ·ГЁ: rus jap ita fun out rif bal azt gro vag arm hos mer rad swt gov lsp fbi rcp sud" },
+    { "ГЌГ ГЄГ Г§Г Г­ГЁГї",
+      "{FFFFFF}Г‚Г±ГІГ ГўГ«ГїГѕГІ ГЄГ®Г¬Г Г­Г¤Гі Г± ID Гў Г±ГІГ°Г®ГЄГі ГўГўГ®Г¤Г : {66CCFF}/jj /mut /ww {A9A9A9}(jail, mute, warn)\n" ..
+      "{FFFFFF}Г‘ ГЇГ Г°Г Г¬ГҐГІГ°Г Г¬ГЁ: {66CCFF}/bb /uw /uj /unm /ub /ib /ip /bip /ofl /mkl /gzc /bp\n" ..
+      "{FFFFFF}ГЏГ® ID ГЁГ«ГЁ ГЁГ§ /re: {66CCFF}/gs /inv {A9A9A9}(getstats, checkinv)\n" ..
+      "{FFFFFF}ГЃГҐГ§ ГЇГ Г°Г Г¬ГҐГІГ°Г®Гў: {66CCFF}/fuel /gh /wh\n\n" ..
+      "{A9A9A9}ГђГ Г±ГёГЁГґГ°Г®ГўГЄГ : bb-ban, uw-unwarn, uj-unjail, unm-unmute, ub-unban, ib-iban, ip-pgetip,\nbip-banip, ofl-offleader, mkl-makeleader, gzc-gzcolor, bp-setbizprod, wh-warehouse." },
+    { "ГЏГ°Г®Г·ГҐГҐ",
+      "{66CCFF}/ar ID {FFFFFF}- Г®ГІГўГҐГІ Г­Г  Г°ГҐГЇГ®Г°ГІ: /pm ГЁГЈГ°Г®ГЄГі + ГІГҐГЄГ±ГІ Г¦Г Г«Г®ГЎГ» Гў /a\n" ..
+      "{66CCFF}/poll Г¤Г®Г«Г¦Г­Г®Г±ГІГј Г­ГЁГЄ {FFFFFF}- Г®ГЇГ°Г®Г± ГЁГЈГ°Г®ГЄГ®Гў Г®ГЎ Г®Г¶ГҐГ­ГЄГҐ Г°Г ГЎГ®ГІГ» Г Г¤Г¬ГЁГ­Г \n" ..
+      "{66CCFF}/vr {FFFFFF}- Г·ГҐГ°ГҐГ§ 15 Г±ГҐГЄ ГіГ¤Г Г«ГЁГІГј ГЁ ГўГҐГ°Г­ГіГІГј ГўГҐГ±Гј ГІГ°Г Г­Г±ГЇГ®Г°ГІ, {66CCFF}/vrstop {FFFFFF}- Г®ГІГ¬ГҐГ­Г \n" ..
+      "{66CCFF}/notes {FFFFFF}- ГёГЇГ Г°ГЈГ Г«ГЄГЁ; {66CCFF}/note add Г­Г Г§ГўГ Г­ГЁГҐ | ГІГҐГЄГ±ГІ{FFFFFF}, {66CCFF}/note del Г­Г Г§ГўГ Г­ГЁГҐ" },
+    { "ГЋГЎГ№ГҐГҐ",
+      "{66CCFF}/fh {FFFFFF}- ГЈГ«Г ГўГ­Г®ГҐ Г¬ГҐГ­Гѕ\n" ..
+      "{66CCFF}/fcmd {FFFFFF}- ГЅГІГ® Г®ГЄГ­Г® Г±Г® Г±ГЇГЁГ±ГЄГ®Г¬ ГЄГ®Г¬Г Г­Г¤\n" ..
+      "{66CCFF}/binder {FFFFFF}- Г±ГЇГ°Г ГўГЄГ  ГЇГ® ГЎГЁГ­Г¤ГҐГ°Гі\n\n" ..
+      "{A9A9A9}Г‘ГўГ®ГЁ Г±Г®ГЄГ°Г Г№ГҐГ­ГЁГї Г±Г®Г§Г¤Г ГўГ Г©ГІГҐ Гў ГЎГЁГ­Г¤ГҐГ°ГҐ, Г­Г ГЇГ°ГЁГ¬ГҐГ°:\n{FFFF00}/bnd add jl /jail {id} {arg}" },
 }
 
 local function uiCommands()
     local t = {}
     for i, p in ipairs(CMD_PAGES) do t[i] = "{FFFFFF}" .. p[1] end
-    uiShow(D_CMDS, "FH | Команды", table.concat(t, "\n"), "Открыть", "Закрыть", 2)
+    uiShow(D_CMDS, "FH | ГЉГ®Г¬Г Г­Г¤Г»", table.concat(t, "\n"), "ГЋГІГЄГ°Г»ГІГј", "Г‡Г ГЄГ°Г»ГІГј", 2)
 end
 
 uiHandlers[D_CMDS] = function(button, list)
     if button == 0 then return end
     local p = CMD_PAGES[list + 1]
     if not p then return uiCommands() end
-    uiShow(D_CMDPAGE, "FH | " .. p[1], p[2], "Назад", "Закрыть", 0)
+    uiShow(D_CMDPAGE, "FH | " .. p[1], p[2], "ГЌГ Г§Г Г¤", "Г‡Г ГЄГ°Г»ГІГј", 0)
 end
 
 uiHandlers[D_CMDPAGE] = function(button)
@@ -1807,66 +1807,89 @@ end
 local function infoDo(kind, arg) local f = INFO[kind] if f then f(arg) end end
 
 local MENU_ROWS = {
-    { "#", "Раздачи" },
-    { "/gw слово | приз", "запустить раздачу (банк 500000, лвл 3, #9 15)" },
-    { "/gwlast слово | приз", "финальный раунд, сам закроет раздачу" },
-    { "/gwstop", "отменить раздачу" },
-    { "#", "Репорты" },
-    { "/reports", "последние 15 репортов, быстрый ответ" },
-    { "/rr [ID] текст", "ответить игроку через /pm" },
-    { "/ai [ID]  /aiset  /aidiag", "ИИ-подсказка ответа на репорт; настройка API (/aiset url|key|model|prompt); /aidiag - что доступно для запросов" },
-    { "/ar ID", "ответ + текст жалобы в /a" },
-    { "/tpl  /rt [ID] N", "шаблоны ответов: список, отправка" },
-    { "#", "Мероприятия и опросы" },
-    { "/ev [ключ] [ID] [приз]", "анонс МП в /aad с призом (список: /ev)" },
-    { "/poll должность ник", "опрос об оценке работы админа" },
-    { "#", "Фракции" },
-    { "/fr", "окно: набор, отбор, лидерка" },
-    { "/nab /otb /otbo /tlead ключ", "набор /o, отбор /aad, отбор /o, лидерка" },
-    { "#", "Объявления и памятки" },
-    { "/a1  /chk [ио зо gsg t=60 w=слово]", "проверка активности по должностям, таймер и слово ответа" },
-    { "/chkres  /chkend", "кто отметился; закончить и объявить итог в /a" },
-    { "/pravila", "нормы онлайна и час пик лидерам в чат" },
-    { "/inf  /timeinfo", "инфо для игроков и акция за онлайн в /aad" },
-    { "/razdintro [приз]", "вступление перед раздачей в /aad" },
-    { "/captlist  /bizwarlist", "памятки по правилам каптов и бизваров" },
-    { "/vopros 1-7", "вопрос лидеру в чат, ответ покажет вам" },
-    { "#", "Наказания" },
-    { "/jj /mut /ww [ID]", "jail, mute, warn - вставят команду в ввод" },
+    { "#", "ГђГ Г§Г¤Г Г·ГЁ" },
+    { "/gw Г±Г«Г®ГўГ® | ГЇГ°ГЁГ§", "Г§Г ГЇГіГ±ГІГЁГІГј Г°Г Г§Г¤Г Г·Гі (ГЎГ Г­ГЄ 500000, Г«ГўГ« 3, #9 15)" },
+    { "/gwlast Г±Г«Г®ГўГ® | ГЇГ°ГЁГ§", "ГґГЁГ­Г Г«ГјГ­Г»Г© Г°Г ГіГ­Г¤, Г±Г Г¬ Г§Г ГЄГ°Г®ГҐГІ Г°Г Г§Г¤Г Г·Гі" },
+    { "/gwstop", "Г®ГІГ¬ГҐГ­ГЁГІГј Г°Г Г§Г¤Г Г·Гі" },
+    { "#", "ГђГҐГЇГ®Г°ГІГ»" },
+    { "/reports", "ГЇГ®Г±Г«ГҐГ¤Г­ГЁГҐ 15 Г°ГҐГЇГ®Г°ГІГ®Гў, ГЎГ»Г±ГІГ°Г»Г© Г®ГІГўГҐГІ" },
+    { "/rr [ID] ГІГҐГЄГ±ГІ", "Г®ГІГўГҐГІГЁГІГј ГЁГЈГ°Г®ГЄГі Г·ГҐГ°ГҐГ§ /pm" },
+    { "/ai [ID]  /aiset  /aidiag", "Г€Г€-ГЇГ®Г¤Г±ГЄГ Г§ГЄГ  Г®ГІГўГҐГІГ  Г­Г  Г°ГҐГЇГ®Г°ГІ; Г­Г Г±ГІГ°Г®Г©ГЄГ  API (/aiset url|key|model|prompt); /aidiag - Г·ГІГ® Г¤Г®Г±ГІГіГЇГ­Г® Г¤Г«Гї Г§Г ГЇГ°Г®Г±Г®Гў" },
+    { "/ar ID", "Г®ГІГўГҐГІ + ГІГҐГЄГ±ГІ Г¦Г Г«Г®ГЎГ» Гў /a" },
+    { "/tpl  /rt [ID] N", "ГёГ ГЎГ«Г®Г­Г» Г®ГІГўГҐГІГ®Гў: Г±ГЇГЁГ±Г®ГЄ, Г®ГІГЇГ°Г ГўГЄГ " },
+    { "#", "ГЊГҐГ°Г®ГЇГ°ГЁГїГІГЁГї ГЁ Г®ГЇГ°Г®Г±Г»" },
+    { "/ev [ГЄГ«ГѕГ·] [ID] [ГЇГ°ГЁГ§]", "Г Г­Г®Г­Г± ГЊГЏ Гў /aad Г± ГЇГ°ГЁГ§Г®Г¬ (Г±ГЇГЁГ±Г®ГЄ: /ev)" },
+    { "/poll Г¤Г®Г«Г¦Г­Г®Г±ГІГј Г­ГЁГЄ", "Г®ГЇГ°Г®Г± Г®ГЎ Г®Г¶ГҐГ­ГЄГҐ Г°Г ГЎГ®ГІГ» Г Г¤Г¬ГЁГ­Г " },
+    { "#", "Г”Г°Г ГЄГ¶ГЁГЁ" },
+    { "/fr", "Г®ГЄГ­Г®: Г­Г ГЎГ®Г°, Г®ГІГЎГ®Г°, Г«ГЁГ¤ГҐГ°ГЄГ " },
+    { "/nab /otb /otbo /tlead ГЄГ«ГѕГ·", "Г­Г ГЎГ®Г° /o, Г®ГІГЎГ®Г° /aad, Г®ГІГЎГ®Г° /o, Г«ГЁГ¤ГҐГ°ГЄГ " },
+    { "#", "ГЋГЎГєГїГўГ«ГҐГ­ГЁГї ГЁ ГЇГ Г¬ГїГІГЄГЁ" },
+    { "/a1  /chk [ГЁГ® Г§Г® gsg t=60 w=Г±Г«Г®ГўГ®]", "ГЇГ°Г®ГўГҐГ°ГЄГ  Г ГЄГІГЁГўГ­Г®Г±ГІГЁ ГЇГ® Г¤Г®Г«Г¦Г­Г®Г±ГІГїГ¬, ГІГ Г©Г¬ГҐГ° ГЁ Г±Г«Г®ГўГ® Г®ГІГўГҐГІГ " },
+    { "/chkres  /chkend", "ГЄГІГ® Г®ГІГ¬ГҐГІГЁГ«Г±Гї; Г§Г ГЄГ®Г­Г·ГЁГІГј ГЁ Г®ГЎГєГїГўГЁГІГј ГЁГІГ®ГЈ Гў /a" },
+    { "/pravila", "Г­Г®Г°Г¬Г» Г®Г­Г«Г Г©Г­Г  ГЁ Г·Г Г± ГЇГЁГЄ Г«ГЁГ¤ГҐГ°Г Г¬ Гў Г·Г ГІ" },
+    { "/inf  /timeinfo", "ГЁГ­ГґГ® Г¤Г«Гї ГЁГЈГ°Г®ГЄГ®Гў ГЁ Г ГЄГ¶ГЁГї Г§Г  Г®Г­Г«Г Г©Г­ Гў /aad" },
+    { "/razdintro [ГЇГ°ГЁГ§]", "ГўГ±ГІГіГЇГ«ГҐГ­ГЁГҐ ГЇГҐГ°ГҐГ¤ Г°Г Г§Г¤Г Г·ГҐГ© Гў /aad" },
+    { "/captlist  /bizwarlist", "ГЇГ Г¬ГїГІГЄГЁ ГЇГ® ГЇГ°Г ГўГЁГ«Г Г¬ ГЄГ ГЇГІГ®Гў ГЁ ГЎГЁГ§ГўГ Г°Г®Гў" },
+    { "/vopros 1-7", "ГўГ®ГЇГ°Г®Г± Г«ГЁГ¤ГҐГ°Гі Гў Г·Г ГІ, Г®ГІГўГҐГІ ГЇГ®ГЄГ Г¦ГҐГІ ГўГ Г¬" },
+    { "#", "ГЌГ ГЄГ Г§Г Г­ГЁГї" },
+    { "/jj /mut /ww [ID]", "jail, mute, warn - ГўГ±ГІГ ГўГїГІ ГЄГ®Г¬Г Г­Г¤Гі Гў ГўГўГ®Г¤" },
     { "/bb /uw /uj /unm /ub", "ban, unwarn, unjail, unmute, unban" },
     { "/ib /ip /bip /ofl /mkl", "iban, pgetip, banip, offleader, makeleader" },
-    { "/admnorm /admcheck [ник]", "норма админов: окно (нлист из ВК), проверка через /getoffstats" },
-    { "/lds /ldrefresh /ldnorm [ghetto|mafia|gov|all]", "лидеры: окно, обновить из /aleaders и /leaders, норма в файл (list - простой список, иначе BBCode)" },
-    { "/gs /inv [ID]", "getstats, checkinv (ID или из /re)" },
+    { "/admnorm /admcheck [Г­ГЁГЄ]", "Г­Г®Г°Г¬Г  Г Г¤Г¬ГЁГ­Г®Гў: Г®ГЄГ­Г® (Г­Г«ГЁГ±ГІ ГЁГ§ Г‚ГЉ), ГЇГ°Г®ГўГҐГ°ГЄГ  Г·ГҐГ°ГҐГ§ /getoffstats" },
+    { "/lds /ldrefresh /ldnorm [ghetto|mafia|gov|all]", "Г«ГЁГ¤ГҐГ°Г»: Г®ГЄГ­Г®, Г®ГЎГ­Г®ГўГЁГІГј ГЁГ§ /aleaders ГЁ /leaders, Г­Г®Г°Г¬Г  Гў ГґГ Г©Г« (list - ГЇГ°Г®Г±ГІГ®Г© Г±ГЇГЁГ±Г®ГЄ, ГЁГ­Г Г·ГҐ BBCode)" },
+    { "/gs /inv [ID]", "getstats, checkinv (ID ГЁГ«ГЁ ГЁГ§ /re)" },
     { "/fuel /fc /gh /wh /gzc /bp", "fuelcars, ghetto, warehouse, gzcolor, setbizprod" },
-    { "/spc /dva /dvs", "spawncars; удаление админ-каров (таймер 15 с в /a); то же + spawncars" },
-    { "/vr  /vrstop", "то же, что /dvs; отмена таймера" },
-    { "#", "Прочее" },
-    { "/z [ключ]", "занять задачу: 3 раза «z ...» в /a (список: /z)" },
-    { "/vr  /vrstop", "респавн транспорта через 15 сек / отмена" },
-    { "/mpa  /fhset automp on|off", "ввести /mp и нажать 1-ю строку / авто-режим" },
-    { "/fbind  /bnd", "свой биндер: окно и команды (справка /binder)" },
-    { "/notes", "шпаргалки (свои заметки)" },
+    { "/spc /dva /dvs", "spawncars; ГіГ¤Г Г«ГҐГ­ГЁГҐ Г Г¤Г¬ГЁГ­-ГЄГ Г°Г®Гў (ГІГ Г©Г¬ГҐГ° 15 Г± Гў /a); ГІГ® Г¦ГҐ + spawncars" },
+    { "/vr  /vrstop", "ГІГ® Г¦ГҐ, Г·ГІГ® /dvs; Г®ГІГ¬ГҐГ­Г  ГІГ Г©Г¬ГҐГ°Г " },
+    { "#", "ГЏГ°Г®Г·ГҐГҐ" },
+    { "/z [ГЄГ«ГѕГ·]", "Г§Г Г­ГїГІГј Г§Г Г¤Г Г·Гі: 3 Г°Г Г§Г  В«z ...В» Гў /a (Г±ГЇГЁГ±Г®ГЄ: /z)" },
+    { "/vr  /vrstop", "Г°ГҐГ±ГЇГ ГўГ­ ГІГ°Г Г­Г±ГЇГ®Г°ГІГ  Г·ГҐГ°ГҐГ§ 15 Г±ГҐГЄ / Г®ГІГ¬ГҐГ­Г " },
+    { "/mpa  /fhset automp on|off", "ГўГўГҐГ±ГІГЁ /mp ГЁ Г­Г Г¦Г ГІГј 1-Гѕ Г±ГІГ°Г®ГЄГі / Г ГўГІГ®-Г°ГҐГ¦ГЁГ¬" },
+    { "/fbind  /bnd", "Г±ГўГ®Г© ГЎГЁГ­Г¤ГҐГ°: Г®ГЄГ­Г® ГЁ ГЄГ®Г¬Г Г­Г¤Г» (Г±ГЇГ°Г ГўГЄГ  /binder)" },
+    { "/notes", "ГёГЇГ Г°ГЈГ Г«ГЄГЁ (Г±ГўГ®ГЁ Г§Г Г¬ГҐГІГЄГЁ)" },
 }
 
 local function uiMenu()
-    local t = { "{A9A9A9}Команда\t{A9A9A9}Что делает" }
+    local t = { "{A9A9A9}ГЉГ®Г¬Г Г­Г¤Г \t{A9A9A9}Г—ГІГ® Г¤ГҐГ«Г ГҐГІ" }
     for _, r in ipairs(MENU_ROWS) do
         if r[1] == "#" then t[#t + 1] = "{66CCFF}" .. r[2] .. "\t"
         else t[#t + 1] = "{FFFF00}" .. r[1] .. "\t{FFFFFF}" .. r[2] end
     end
-    uiShow(D_MENU, "FH " .. VERSION .. " | Команды", table.concat(t, "\n"), "Закрыть", "", 5)
+    uiShow(D_MENU, "FH " .. VERSION .. " | ГЉГ®Г¬Г Г­Г¤Г»", table.concat(t, "\n"), "Г‡Г ГЄГ°Г»ГІГј", "", 5)
 end
 
 uiHandlers[D_MENU] = function() end
 
+-- РћРіСЂР°РЅРёС‡РµРЅРЅР°СЏ FIFO-РѕС‡РµСЂРµРґСЊ GUI-РґРµР№СЃС‚РІРёР№: РЅРµ РІС‹РїРѕР»РЅСЏРµРј РІРµСЃСЊ РЅР°РєРѕРїРёРІС€РёР№СЃСЏ
+-- РїР°РєРµС‚ Р·Р° РѕРґРёРЅ РєР°РґСЂ Рё РЅРµ РёСЃРїРѕР»СЊР·СѓРµРј table.remove(1) РЅР° РєР°Р¶РґРѕРј СЌР»РµРјРµРЅС‚Рµ.
 local postedActions = {}
-local function post(fn) postedActions[#postedActions + 1] = fn end
+local postedHead, postedTail = 1, 0
+local POSTED_MAX, POSTED_PER_TICK = 256, 16
+
+local function post(fn)
+    if type(fn) ~= "function" then return false end
+    if postedTail - postedHead + 1 >= POSTED_MAX then
+        print("[FH] gui action queue is full; action skipped")
+        return false
+    end
+    postedTail = postedTail + 1
+    postedActions[postedTail] = fn
+    return true
+end
+
 local function runPosted()
-    while #postedActions > 0 do
-        local fn = table.remove(postedActions, 1)
+    local processed = 0
+    while postedHead <= postedTail and processed < POSTED_PER_TICK do
+        local fn = postedActions[postedHead]
+        postedActions[postedHead] = nil
+        postedHead = postedHead + 1
+        processed = processed + 1
         local ok, err = pcall(fn)
         if not ok then print("[FH] gui action error: " .. tostring(err)) end
+    end
+    if postedHead > postedTail then
+        postedActions = {}
+        postedHead, postedTail = 1, 0
     end
 end
 
@@ -1887,7 +1910,7 @@ local function ldCat(fr)
     for _, g in ipairs(LD_GHETTO) do
         if low:find(g.key, 1, true) then return "ghetto" end
     end
-    if fr:find("афия", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
+    if fr:find("Г ГґГЁГї", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
     return "gov"
 end
 
@@ -1900,7 +1923,7 @@ local function ldParse(text)
     text = fromGame(tostring(text or "")):gsub("{%x%x%x%x%x%x}", ""):gsub("\r", "")
     for line in (text .. "\n"):gmatch("(.-)\n") do
         line = trim(line:gsub("\t", " "))
-        local fr, nick, rest = line:match("^Лидер%s+(.-):%s*([%w_%.%[%]]+)(.*)$")
+        local fr, nick, rest = line:match("^Г‹ГЁГ¤ГҐГ°%s+(.-):%s*([%w_%.%[%]]+)(.*)$")
         if not fr then
             fr, nick, rest = line:match("^(.-):%s*([%a][%w%.%[%]]*_[%w_%.%[%]]+)(.*)$")
         end
@@ -1923,7 +1946,7 @@ function LD.capture(id, style, title, text)
     local body = fromGame(tostring(text or ""))
     if #list == 0 then
         local ttl = fromGame(tostring(title or ""))
-        if not (ttl:find("идер", 1, true) or body:find("идер", 1, true)) then return false end
+        if not (ttl:find("ГЁГ¤ГҐГ°", 1, true) or body:find("ГЁГ¤ГҐГ°", 1, true)) then return false end
         LD.rawMiss[LD.expect] = body
     else
         LD.raw[LD.expect] = body
@@ -1964,7 +1987,7 @@ function LD.saveRaw()
         local f = assert(io.open(ldDir() .. "/FilippHelper_leaders_raw.txt", "wb"))
         for _, k in ipairs { "all", "online" } do
             f:write("=== ", k == "all" and "/aleaders" or "/leaders", " ===\r\n")
-            f:write(((LD.raw[k] or LD.rawMiss[k] or "(диалог не пришёл)"):gsub("\r?\n", "\r\n")), "\r\n")
+            f:write(((LD.raw[k] or LD.rawMiss[k] or "(Г¤ГЁГ Г«Г®ГЈ Г­ГҐ ГЇГ°ГЁГёВёГ«)"):gsub("\r?\n", "\r\n")), "\r\n")
         end
         f:close()
     end)
@@ -1973,7 +1996,7 @@ end
 function LD.refresh()
     if LD.busy then return end
     LD.busy = true
-    LD.status = "Запрашиваю /aleaders..."
+    LD.status = "Г‡Г ГЇГ°Г ГёГЁГўГ Гѕ /aleaders..."
     LD.raw, LD.rawMiss = {}, {}
     lua_thread.create(function()
         local ok, err = pcall(function()
@@ -1986,7 +2009,7 @@ function LD.refresh()
                 return LD.got
             end
             ask("/aleaders", "all")
-            LD.status = "Запрашиваю /leaders..."
+            LD.status = "Г‡Г ГЇГ°Г ГёГЁГўГ Гѕ /leaders..."
             wait(2000)
             ask("/leaders", "online")
             LD.merge()
@@ -1995,29 +2018,29 @@ function LD.refresh()
         LD.busy, LD.expect = false, nil
         if not ok then
             print("[FH] leaders error: " .. tostring(err))
-            LD.status = "Ошибка, смотрите moonloader.log"
+            LD.status = "ГЋГёГЁГЎГЄГ , Г±Г¬Г®ГІГ°ГЁГІГҐ moonloader.log"
             return
         end
         if #LD.rows == 0 then
-            LD.status = "Лидеры не найдены (формат диалога не распознан)."
-            fmsg("{FF6666}Не удалось разобрать диалоги. Сырой текст сохранён: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
+            LD.status = "Г‹ГЁГ¤ГҐГ°Г» Г­ГҐ Г­Г Г©Г¤ГҐГ­Г» (ГґГ®Г°Г¬Г ГІ Г¤ГЁГ Г«Г®ГЈГ  Г­ГҐ Г°Г Г±ГЇГ®Г§Г­Г Г­)."
+            fmsg("{FF6666}ГЌГҐ ГіГ¤Г Г«Г®Г±Гј Г°Г Г§Г®ГЎГ°Г ГІГј Г¤ГЁГ Г«Г®ГЈГЁ. Г‘Г»Г°Г®Г© ГІГҐГЄГ±ГІ Г±Г®ГµГ°Г Г­ВёГ­: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
         else
-            LD.status = string.format("Лидеров: %d (в сети: %d)", #LD.rows, #LD.online)
-            fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}Окно: {FFFF00}/lds")
+            LD.status = string.format("Г‹ГЁГ¤ГҐГ°Г®Гў: %d (Гў Г±ГҐГІГЁ: %d)", #LD.rows, #LD.online)
+            fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}ГЋГЄГ­Г®: {FFFF00}/lds")
         end
     end)
 end
 
 function LD.report(scope)
-    local out = { "[CENTER][SIZE=4][B][COLOR=#FFD700]ОНЛАЙН СТРУКТУР НА " .. os.date("%d.%m") .. "[/COLOR][/B][/SIZE][/CENTER]", "" }
+    local out = { "[CENTER][SIZE=4][B][COLOR=#FFD700]ГЋГЌГ‹ГЂГ‰ГЌ Г‘Г’ГђГ“ГЉГ’Г“Гђ ГЌГЂ " .. os.date("%d.%m") .. "[/COLOR][/B][/SIZE][/CENTER]", "" }
     local function block(name, color, items, cat)
         out[#out + 1] = string.format("[COLOR=#%s][B]%s:[/B][/COLOR]", color, name)
         if #items == 0 then
-            out[#out + 1] = "[COLOR=#C9D1D9]Лидер: отсутствует[/COLOR]"
+            out[#out + 1] = "[COLOR=#C9D1D9]Г‹ГЁГ¤ГҐГ°: Г®ГІГ±ГіГІГ±ГІГўГіГҐГІ[/COLOR]"
         else
             for _, r in ipairs(items) do
-                out[#out + 1] = string.format("[COLOR=#C9D1D9]Лидер: %s | Онлайн: %s | %s[/COLOR]", r.nick, ldHM(r.min),
-                    r.min >= LD.norm[cat] and "Выполнено" or "Не выполнено")
+                out[#out + 1] = string.format("[COLOR=#C9D1D9]Г‹ГЁГ¤ГҐГ°: %s | ГЋГ­Г«Г Г©Г­: %s | %s[/COLOR]", r.nick, ldHM(r.min),
+                    r.min >= LD.norm[cat] and "Г‚Г»ГЇГ®Г«Г­ГҐГ­Г®" or "ГЌГҐ ГўГ»ГЇГ®Г«Г­ГҐГ­Г®")
             end
         end
         out[#out + 1] = ""
@@ -2051,7 +2074,7 @@ function LD.plain(scope)
     local out = {}
     local function add(name, items)
         if #items == 0 then
-            out[#out + 1] = name .. ": отсутствует"
+            out[#out + 1] = name .. ": Г®ГІГ±ГіГІГ±ГІГўГіГҐГІ"
         else
             for _, r in ipairs(items) do out[#out + 1] = string.format("%s: %s | %s", name, r.nick, ldHM(r.min)) end
         end
@@ -2126,22 +2149,22 @@ function LD.cmdNorm(p)
         if w == "list" or w == "struct" or w == "forum" then fmt = w
         elseif ({ ghetto = true, mafia = true, gov = true, all = true, lead = true })[w] then scope = w end
     end
-    if #LD.rows == 0 and not (fmt == "struct" and #AD.list > 0) then fmsg("Список лидеров пуст. Сначала /ldrefresh.") return end
+    if #LD.rows == 0 and not (fmt == "struct" and #AD.list > 0) then fmsg("Г‘ГЇГЁГ±Г®ГЄ Г«ГЁГ¤ГҐГ°Г®Гў ГЇГіГ±ГІ. Г‘Г­Г Г·Г Г«Г  /ldrefresh.") return end
     local text = LD.build(scope, fmt)
     if scope == "lead" then text = nrOut(text) end
     local path = LD.saveReport(text)
-    if path then fmsg("{66FF66}Норма сохранена в файл: {FFFFFF}" .. path)
-    else fmsg("{FF6666}Не удалось сохранить файл нормы.") end
+    if path then fmsg("{66FF66}ГЌГ®Г°Г¬Г  Г±Г®ГµГ°Г Г­ГҐГ­Г  Гў ГґГ Г©Г«: {FFFFFF}" .. path)
+    else fmsg("{FF6666}ГЌГҐ ГіГ¤Г Г«Г®Г±Гј Г±Г®ГµГ°Г Г­ГЁГІГј ГґГ Г©Г« Г­Г®Г°Г¬Г».") end
 end
 
-local IS_UTF8 = ("я"):byte(1) == 209
+local IS_UTF8 = ("Гї"):byte(1) == 209
 local function lowAny(s)
     s = tostring(s or ""):lower()
     if IS_UTF8 then return lower1251(s) end
     return (s:gsub("[\192-\223]", function(c) return string.char(c:byte() + 32) end))
 end
 
-AD = { list = {}, res = {}, expect = nil, cap = nil, busy = false, status = "", norm = 120, key = "онлайн", pageIdx = 14 }
+AD = { list = {}, res = {}, expect = nil, cap = nil, busy = false, status = "", norm = 120, key = "Г®Г­Г«Г Г©Г­", pageIdx = 14 }
 
 function AD.parse(text)
     local out = {}
@@ -2231,7 +2254,7 @@ function AD.dialog(id, style, title, text)
     local body = fromGame(tostring(text or ""))
     local ttl = fromGame(tostring(title or ""))
     local nl = AD.expect:lower()
-    if not (body:lower():find(nl, 1, true) or ttl:lower():find(nl, 1, true) or lowAny(ttl):find("стат", 1, true)) then return false end
+    if not (body:lower():find(nl, 1, true) or ttl:lower():find(nl, 1, true) or lowAny(ttl):find("Г±ГІГ ГІ", 1, true)) then return false end
     body = body:gsub("{%x%x%x%x%x%x}", ""):gsub("\r", "")
     for line in (body .. "\n"):gmatch("(.-)\n") do
         line = trim(line:gsub("\t", " "))
@@ -2262,7 +2285,7 @@ function AD.extract(lines)
         local s, e = lowAny(ln):find(key, 1, true)
         if s then
             local tail = ln:sub(e + 1)
-            local h, m = tail:match("(%d+)%s*ч%D-(%d+)%s*м")
+            local h, m = tail:match("(%d+)%s*Г·%D-(%d+)%s*Г¬")
             if not h then h, m = tail:match("(%d+):(%d+)") end
             if h then return tonumber(h) * 60 + tonumber(m), ln end
             local n = tail:match("(%d+)")
@@ -2286,7 +2309,7 @@ function AD.saveRaw()
             local r = AD.res[a.nick:lower()]
             if r then
                 f:write("=== ", a.nick, " ===\r\n")
-                if #r.lines == 0 then f:write("(ответа не было)\r\n") end
+                if #r.lines == 0 then f:write("(Г®ГІГўГҐГІГ  Г­ГҐ ГЎГ»Г«Г®)\r\n") end
                 for _, ln in ipairs(r.lines) do f:write(ln, "\r\n") end
             end
         end
@@ -2296,14 +2319,14 @@ end
 
 function AD.run(nicks)
     if AD.busy then return end
-    if #nicks == 0 then AD.status = "Список админов пуст." return end
+    if #nicks == 0 then AD.status = "Г‘ГЇГЁГ±Г®ГЄ Г Г¤Г¬ГЁГ­Г®Гў ГЇГіГ±ГІ." return end
     local queue = {}
     for i, a in ipairs(nicks) do queue[i] = a end
     AD.busy = true
     lua_thread.create(function()
         local ok, err = pcall(function()
             for i, a in ipairs(queue) do
-                AD.status = string.format("Проверка %d/%d: %s", i, #queue, a.nick)
+                AD.status = string.format("ГЏГ°Г®ГўГҐГ°ГЄГ  %d/%d: %s", i, #queue, a.nick)
                 local cap = { lines = {}, last = nil, dialog = false }
                 AD.cap, AD.expect = cap, a.nick
                 safeSend("/getoffstats " .. a.nick)
@@ -2321,27 +2344,27 @@ function AD.run(nicks)
         AD.busy, AD.expect, AD.cap = false, nil, nil
         if not ok then
             print("[FH] AD.run error: " .. tostring(err))
-            AD.status = "Ошибка, смотрите moonloader.log"
+            AD.status = "ГЋГёГЁГЎГЄГ , Г±Г¬Г®ГІГ°ГЁГІГҐ moonloader.log"
         else
             local got = 0
             for _, a in ipairs(queue) do
                 local r = AD.res[a.nick:lower()]
                 if r and r.value then got = got + 1 end
             end
-            AD.status = string.format("Проверено: %d, норма найдена у %d", #queue, got)
+            AD.status = string.format("ГЏГ°Г®ГўГҐГ°ГҐГ­Г®: %d, Г­Г®Г°Г¬Г  Г­Г Г©Г¤ГҐГ­Г  Гі %d", #queue, got)
             pcall(AD.saveRaw)
-            fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}Окно: {FFFF00}/admnorm")
+            fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}ГЋГЄГ­Г®: {FFFF00}/admnorm")
         end
     end)
 end
 
 function AD.report()
-    local lines = { "Норма админов (" .. AD.key .. " >= " .. AD.norm .. ")" }
+    local lines = { "ГЌГ®Г°Г¬Г  Г Г¤Г¬ГЁГ­Г®Гў (" .. AD.key .. " >= " .. AD.norm .. ")" }
     for _, a in ipairs(AD.list) do
         local r = AD.res[a.nick:lower()]
         local st
-        if r and r.value then st = r.value .. " | " .. (r.value >= AD.norm and "Выполнено" or "Не выполнено")
-        else st = "нет данных" end
+        if r and r.value then st = r.value .. " | " .. (r.value >= AD.norm and "Г‚Г»ГЇГ®Г«Г­ГҐГ­Г®" or "ГЌГҐ ГўГ»ГЇГ®Г«Г­ГҐГ­Г®")
+        else st = "Г­ГҐГІ Г¤Г Г­Г­Г»Гµ" end
         lines[#lines + 1] = a.nick .. " | " .. a.role .. " | " .. st
     end
     return table.concat(lines, "\n")
@@ -2360,15 +2383,15 @@ end
 local NR_TAG = { ghetto = "#ghetto", mafia = "#mafia", gov = "#goss" }
 
 local function nrHM(min)
-    return string.format("%dч %dмин", math.floor(min / 60), min % 60)
+    return string.format("%dГ· %dГ¬ГЁГ­", math.floor(min / 60), min % 60)
 end
 
 function AD.cat(role)
     local low = lowAny(role)
-    if low:find("куратор", 1, true) then return nil end
-    if low:find("goss", 1, true) or low:find("gov", 1, true) or low:find("госс", 1, true) then return "gov" end
-    if low:find("mafia", 1, true) or low:find("мафи", 1, true) then return "mafia" end
-    if low:find("ghetto", 1, true) or low:find("гетто", 1, true) then return "ghetto" end
+    if low:find("ГЄГіГ°Г ГІГ®Г°", 1, true) then return nil end
+    if low:find("goss", 1, true) or low:find("gov", 1, true) or low:find("ГЈГ®Г±Г±", 1, true) then return "gov" end
+    if low:find("mafia", 1, true) or low:find("Г¬Г ГґГЁ", 1, true) then return "mafia" end
+    if low:find("ghetto", 1, true) or low:find("ГЈГҐГІГІГ®", 1, true) then return "ghetto" end
     return nil
 end
 
@@ -2378,18 +2401,18 @@ function LD.struct(scope)
         if scope == "all" or scope == cat then
             out[#out + 1] = NR_TAG[cat]
             out[#out + 1] = ""
-            out[#out + 1] = "Следящие :"
+            out[#out + 1] = "Г‘Г«ГҐГ¤ГїГ№ГЁГҐ :"
             local n = 0
             for _, a in ipairs(AD.list) do
                 if AD.cat(a.role) == cat then
                     n = n + 1
                     local r = AD.res[a.nick:lower()]
-                    out[#out + 1] = string.format("%d. %s | %s | %s", n, a.nick, a.role, (r and r.value) and nrHM(r.value) or "нет данных")
+                    out[#out + 1] = string.format("%d. %s | %s | %s", n, a.nick, a.role, (r and r.value) and nrHM(r.value) or "Г­ГҐГІ Г¤Г Г­Г­Г»Гµ")
                 end
             end
-            if n == 0 then out[#out + 1] = "отсутствуют" end
+            if n == 0 then out[#out + 1] = "Г®ГІГ±ГіГІГ±ГІГўГіГѕГІ" end
             out[#out + 1] = ""
-            out[#out + 1] = "Лидеры :"
+            out[#out + 1] = "Г‹ГЁГ¤ГҐГ°Г» :"
             local m = 0
             for _, r in ipairs(LD.rows) do
                 if r.cat == cat then
@@ -2397,7 +2420,7 @@ function LD.struct(scope)
                     out[#out + 1] = string.format("%s | %s | %s", r.nick, r.fr, nrHM(r.min or 0))
                 end
             end
-            if m == 0 then out[#out + 1] = "отсутствуют" end
+            if m == 0 then out[#out + 1] = "Г®ГІГ±ГіГІГ±ГІГўГіГѕГІ" end
             out[#out + 1] = ""
         end
     end
@@ -2422,44 +2445,44 @@ end
 
 function AD.rank(role)
     local low = " " .. lowAny(role) .. " "
-    if low:find("куратор", 1, true) and (low:find("сервер", 1, true) or low:find(" кс ", 1, true)) or (low:find(" кс ", 1, true) and low:find("зам", 1, true)) then
-        if low:find("зам", 1, true) then return "R", 2, "Заместитель Куратора Сервера" end
-        return "R", 1, "Куратор Сервер"
+    if low:find("ГЄГіГ°Г ГІГ®Г°", 1, true) and (low:find("Г±ГҐГ°ГўГҐГ°", 1, true) or low:find(" ГЄГ± ", 1, true)) or (low:find(" ГЄГ± ", 1, true) and low:find("Г§Г Г¬", 1, true)) then
+        if low:find("Г§Г Г¬", 1, true) then return "R", 2, "Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј ГЉГіГ°Г ГІГ®Г°Г  Г‘ГҐГ°ГўГҐГ°Г " end
+        return "R", 1, "ГЉГіГ°Г ГІГ®Г° Г‘ГҐГ°ГўГҐГ°"
     end
-    if low:find(" зга ", 1, true) or (low:find("главн", 1, true) and low:find("администратор", 1, true) and low:find("зам", 1, true)) then
-        return "L", 2, "Заместитель Главного Администратора"
+    if low:find(" Г§ГЈГ  ", 1, true) or (low:find("ГЈГ«Г ГўГ­", 1, true) and low:find("Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г ГІГ®Г°", 1, true) and low:find("Г§Г Г¬", 1, true)) then
+        return "L", 2, "Г‡Г Г¬ГҐГ±ГІГЁГІГҐГ«Гј ГѓГ«Г ГўГ­Г®ГЈГ® ГЂГ¤Г¬ГЁГ­ГЁГ±ГІГ°Г ГІГ®Г°Г "
     end
-    if low:find(" га ", 1, true) or (low:find("главн", 1, true) and low:find("администратор", 1, true)) then
-        return "L", 1, "Главный Администратор"
+    if low:find(" ГЈГ  ", 1, true) or (low:find("ГЈГ«Г ГўГ­", 1, true) and low:find("Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г ГІГ®Г°", 1, true)) then
+        return "L", 1, "ГѓГ«Г ГўГ­Г»Г© ГЂГ¤Г¬ГЁГ­ГЁГ±ГІГ°Г ГІГ®Г°"
     end
-    if low:find(" gs ", 1, true) or low:find(" гс ", 1, true) then
+    if low:find(" gs ", 1, true) or low:find(" ГЈГ± ", 1, true) then
         local c = AD.cat(role)
-        if c == "ghetto" then return "G", 1, "Главный Следящий за Нелегальными Группировками" end
-        if c == "gov" then return "G", 2, "Главный Следящий за Государственными Структурами" end
-        if c == "mafia" then return "G", 3, "Главный Следящий за Преступными Группировками" end
+        if c == "ghetto" then return "G", 1, "ГѓГ«Г ГўГ­Г»Г© Г‘Г«ГҐГ¤ГїГ№ГЁГ© Г§Г  ГЌГҐГ«ГҐГЈГ Г«ГјГ­Г»Г¬ГЁ ГѓГ°ГіГЇГЇГЁГ°Г®ГўГЄГ Г¬ГЁ" end
+        if c == "gov" then return "G", 2, "ГѓГ«Г ГўГ­Г»Г© Г‘Г«ГҐГ¤ГїГ№ГЁГ© Г§Г  ГѓГ®Г±ГіГ¤Г Г°Г±ГІГўГҐГ­Г­Г»Г¬ГЁ Г‘ГІГ°ГіГЄГІГіГ°Г Г¬ГЁ" end
+        if c == "mafia" then return "G", 3, "ГѓГ«Г ГўГ­Г»Г© Г‘Г«ГҐГ¤ГїГ№ГЁГ© Г§Г  ГЏГ°ГҐГ±ГІГіГЇГ­Г»Г¬ГЁ ГѓГ°ГіГЇГЇГЁГ°Г®ГўГЄГ Г¬ГЁ" end
     end
     return nil
 end
 
 function LD.lead()
     local date = os.date("%d.%m")
-    local out = { "норма " .. date, "" }
-    for _, g in ipairs { { "R", "КРАСНАЯ АДМИНИСТРАЦИЯ" }, { "L", "ВЕДУЩАЯ АДМИНИСТРАЦИЯ" }, { "G", "ГЛАВНЫЕ СЛЕДЯЩИЕ" } } do
+    local out = { "Г­Г®Г°Г¬Г  " .. date, "" }
+    for _, g in ipairs { { "R", "ГЉГђГЂГ‘ГЌГЂГџ ГЂГ„ГЊГ€ГЌГ€Г‘Г’ГђГЂГ–Г€Гџ" }, { "L", "Г‚Г…Г„Г“Г™ГЂГџ ГЂГ„ГЊГ€ГЌГ€Г‘Г’ГђГЂГ–Г€Гџ" }, { "G", "ГѓГ‹ГЂГ‚ГЌГ›Г… Г‘Г‹Г…Г„ГџГ™Г€Г…" } } do
         local items = {}
         for i, a in ipairs(AD.list) do
             local k, ord, ttl = AD.rank(a.role)
             if k == g[1] then
                 local r = AD.res[a.nick:lower()]
-                local t = (r and r.value) and string.format("%dч %dм", math.floor(r.value / 60), r.value % 60) or "нет данных"
-                items[#items + 1] = { ord = ord, i = i, line = string.format("<<%s>> %s — %s — %s", k, ttl, a.nick, t) }
+                local t = (r and r.value) and string.format("%dГ· %dГ¬", math.floor(r.value / 60), r.value % 60) or "Г­ГҐГІ Г¤Г Г­Г­Г»Гµ"
+                items[#items + 1] = { ord = ord, i = i, line = string.format("<<%s>> %s В— %s В— %s", k, ttl, a.nick, t) }
             end
         end
         table.sort(items, function(x, y) if x.ord ~= y.ord then return x.ord < y.ord end return x.i < y.i end)
         out[#out + 1] = "<<P>> " .. g[2] .. ":"
         out[#out + 1] = ""
-        if #items == 0 then out[#out + 1] = "отсутствуют" out[#out + 1] = "" end
+        if #items == 0 then out[#out + 1] = "Г®ГІГ±ГіГІГ±ГІГўГіГѕГІ" out[#out + 1] = "" end
         for _, it in ipairs(items) do out[#out + 1] = it.line out[#out + 1] = "" end
-        out[#out + 1] = "#норма " .. date
+        out[#out + 1] = "#Г­Г®Г°Г¬Г  " .. date
         out[#out + 1] = ""
     end
     return table.concat(out, "\n")
@@ -2564,9 +2587,9 @@ local function setupGui()
 
     local pages = {}
 
-    pages[1] = { "Команды", function()
-        title("Все команды")
-        imgui.Text(U("Поиск")) imgui.SameLine()
+    pages[1] = { "ГЉГ®Г¬Г Г­Г¤Г»", function()
+        title("Г‚Г±ГҐ ГЄГ®Г¬Г Г­Г¤Г»")
+        imgui.Text(U("ГЏГ®ГЁГ±ГЄ")) imgui.SameLine()
         imgui.PushItemWidth(fs * 16) imgui.InputText("##cmdsearch", B.search, 40) imgui.PopItemWidth()
         local q = lower1251(trim(getBuf(B.search)))
         local head
@@ -2581,36 +2604,36 @@ local function setupGui()
         end
     end }
 
-    pages[2] = { "Раздачи", function()
-        title("Раздача призов")
-        imgui.Text(U("Кодовое слово")) imgui.PushItemWidth(-1) imgui.InputText("##gwword", B.gwWord, 64) imgui.PopItemWidth()
-        imgui.Text(U("Приз")) imgui.PushItemWidth(-1) imgui.InputText("##gwprize", B.gwPrize, 96) imgui.PopItemWidth()
-        hint("Формат приза: тип и число. Например: банк 500000, лвл 3, #9 15 (номер статы).")
+    pages[2] = { "ГђГ Г§Г¤Г Г·ГЁ", function()
+        title("ГђГ Г§Г¤Г Г·Г  ГЇГ°ГЁГ§Г®Гў")
+        imgui.Text(U("ГЉГ®Г¤Г®ГўГ®ГҐ Г±Г«Г®ГўГ®")) imgui.PushItemWidth(-1) imgui.InputText("##gwword", B.gwWord, 64) imgui.PopItemWidth()
+        imgui.Text(U("ГЏГ°ГЁГ§")) imgui.PushItemWidth(-1) imgui.InputText("##gwprize", B.gwPrize, 96) imgui.PopItemWidth()
+        hint("Г”Г®Г°Г¬Г ГІ ГЇГ°ГЁГ§Г : ГІГЁГЇ ГЁ Г·ГЁГ±Г«Г®. ГЌГ ГЇГ°ГЁГ¬ГҐГ°: ГЎГ Г­ГЄ 500000, Г«ГўГ« 3, #9 15 (Г­Г®Г¬ГҐГ° Г±ГІГ ГІГ»).")
         imgui.Spacing()
         local function start(isLast)
             local w, p = getBuf(B.gwWord), getBuf(B.gwPrize)
             post(function() gwStart(w .. " | " .. p, isLast) end)
         end
-        if imgui.Button(U("Старт"), V2(fs * 7, fs * 2)) then start(false) end
+        if imgui.Button(U("Г‘ГІГ Г°ГІ"), V2(fs * 7, fs * 2)) then start(false) end
         imgui.SameLine()
-        if imgui.Button(U("Финальный раунд"), V2(fs * 10, fs * 2)) then start(true) end
+        if imgui.Button(U("Г”ГЁГ­Г Г«ГјГ­Г»Г© Г°Г ГіГ­Г¤"), V2(fs * 10, fs * 2)) then start(true) end
         imgui.SameLine()
-        if imgui.Button(U("Стоп"), V2(fs * 6, fs * 2)) then post(function() gw.active = false gw.last = false fmsg("Раздача отменена.") end) end
+        if imgui.Button(U("Г‘ГІГ®ГЇ"), V2(fs * 6, fs * 2)) then post(function() gw.active = false gw.last = false fmsg("ГђГ Г§Г¤Г Г·Г  Г®ГІГ¬ГҐГ­ГҐГ­Г .") end) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
         if gw.active then
-            imgui.TextColored(GREEN, U("Идёт раздача"))
-            imgui.Text(U("Слово: " .. gw.word))
-            imgui.Text(U("Приз: " .. gw.prize))
-            if not gw.stat then imgui.TextColored(RED, U("Тип приза не распознан - выдавать вручную.")) end
+            imgui.TextColored(GREEN, U("Г€Г¤ВёГІ Г°Г Г§Г¤Г Г·Г "))
+            imgui.Text(U("Г‘Г«Г®ГўГ®: " .. gw.word))
+            imgui.Text(U("ГЏГ°ГЁГ§: " .. gw.prize))
+            if not gw.stat then imgui.TextColored(RED, U("Г’ГЁГЇ ГЇГ°ГЁГ§Г  Г­ГҐ Г°Г Г±ГЇГ®Г§Г­Г Г­ - ГўГ»Г¤Г ГўГ ГІГј ГўГ°ГіГ·Г­ГіГѕ.")) end
         else
-            imgui.TextColored(GRAY, U("Раздача не запущена."))
+            imgui.TextColored(GRAY, U("ГђГ Г§Г¤Г Г·Г  Г­ГҐ Г§Г ГЇГіГ№ГҐГ­Г ."))
         end
     end }
 
-    pages[3] = { "Репорты", function()
-        title("Последние репорты")
+    pages[3] = { "ГђГҐГЇГ®Г°ГІГ»", function()
+        title("ГЏГ®Г±Г«ГҐГ¤Г­ГЁГҐ Г°ГҐГЇГ®Г°ГІГ»")
         if #reports == 0 then
-            hint("Репортов пока нет.")
+            hint("ГђГҐГЇГ®Г°ГІГ®Гў ГЇГ®ГЄГ  Г­ГҐГІ.")
         else
             imgui.BeginChild("##replist", V2(0, fs * 9), true)
             for i, r in ipairs(reports) do
@@ -2625,25 +2648,25 @@ local function setupGui()
             end
             if r then
                 imgui.Spacing()
-                imgui.PushItemWidth(-1) imgui.InputTextWithHint("##reply", U("Ответ игроку (уйдёт через /pm)"), B.reply, 512) imgui.PopItemWidth()
-                if imgui.Button(U("Ответить"), V2(fs * 8, fs * 2)) then
+                imgui.PushItemWidth(-1) imgui.InputTextWithHint("##reply", U("ГЋГІГўГҐГІ ГЁГЈГ°Г®ГЄГі (ГіГ©Г¤ВёГІ Г·ГҐГ°ГҐГ§ /pm)"), B.reply, 512) imgui.PopItemWidth()
+                if imgui.Button(U("ГЋГІГўГҐГІГЁГІГј"), V2(fs * 8, fs * 2)) then
                     local text, id = getBuf(B.reply), r.id
                     post(function() if replyTo(id, text) then clearBuf(B.reply) end end)
                 end
                 imgui.SameLine()
-                if imgui.Button(U("Принять в /a"), V2(fs * 9, fs * 2)) then
+                if imgui.Button(U("ГЏГ°ГЁГ­ГїГІГј Гў /a"), V2(fs * 9, fs * 2)) then
                     local id = r.id
                     post(function() cmdAr(id) end)
                 end
                 imgui.SameLine()
-                if primary("ИИ ответ##aibtn", V2(fs * 8, fs * 2)) then
+                if primary("Г€Г€ Г®ГІГўГҐГІ##aibtn", V2(fs * 8, fs * 2)) then
                     local rr = r
                     post(function() AI.suggest(rr, function() end) end)
                 end
                 if AI.status ~= "" then imgui.TextColored(GRAY, toUi(AI.status)) end
-            else hint("Выберите репорт из списка.") end
+            else hint("Г‚Г»ГЎГҐГ°ГЁГІГҐ Г°ГҐГЇГ®Г°ГІ ГЁГ§ Г±ГЇГЁГ±ГЄГ .") end
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Шаблоны ответов (нажмите - текст попадёт в поле ответа)"))
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("ГГ ГЎГ«Г®Г­Г» Г®ГІГўГҐГІГ®Гў (Г­Г Г¦Г¬ГЁГІГҐ - ГІГҐГЄГ±ГІ ГЇГ®ГЇГ Г¤ВёГІ Гў ГЇГ®Г«ГҐ Г®ГІГўГҐГІГ )"))
         for i, t in ipairs(templates) do
             if imgui.SmallButton(U("x") .. "##td" .. i) then
                 local idx = i
@@ -2652,9 +2675,9 @@ local function setupGui()
             imgui.SameLine()
             if imgui.Selectable(toUi(t) .. "##tp" .. i, false) then ffi.copy(B.reply, toUi(t):sub(1, 500)) end
         end
-        imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##tplnew", U("новый шаблон"), B.tpl, 160) imgui.PopItemWidth()
+        imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##tplnew", U("Г­Г®ГўГ»Г© ГёГ ГЎГ«Г®Г­"), B.tpl, 160) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Добавить шаблон"), V2(fs * 8, 0)) then
+        if imgui.Button(U("Г„Г®ГЎГ ГўГЁГІГј ГёГ ГЎГ«Г®Г­"), V2(fs * 8, 0)) then
             local text = getBuf(B.tpl)
             post(function()
                 local ok, msg = tplAdd(text)
@@ -2664,11 +2687,11 @@ local function setupGui()
         end
     end }
 
-    pages[4] = { "Мероприятия", function()
-        title("Анонсы МП в /aad")
-        imgui.Text(U("ID ведущего (для «Догони Инфернус»)")) imgui.SameLine()
+    pages[4] = { "ГЊГҐГ°Г®ГЇГ°ГЁГїГІГЁГї", function()
+        title("ГЂГ­Г®Г­Г±Г» ГЊГЏ Гў /aad")
+        imgui.Text(U("ID ГўГҐГ¤ГіГ№ГҐГЈГ® (Г¤Г«Гї В«Г„Г®ГЈГ®Г­ГЁ Г€Г­ГґГҐГ°Г­ГіГ±В»)")) imgui.SameLine()
         imgui.PushItemWidth(fs * 5) imgui.InputText("##evid", B.evId, 12) imgui.PopItemWidth()
-        imgui.Text(U("Приз (необязательно)")) imgui.SameLine()
+        imgui.Text(U("ГЏГ°ГЁГ§ (Г­ГҐГ®ГЎГїГ§Г ГІГҐГ«ГјГ­Г®)")) imgui.SameLine()
         imgui.PushItemWidth(fs * 14) imgui.InputText("##evprize", B.evPrize, 90) imgui.PopItemWidth()
         imgui.Spacing()
         for i, e in ipairs(EVENTS) do
@@ -2680,19 +2703,19 @@ local function setupGui()
         end
     end }
 
-    pages[10] = { "Транспорт", function()
-        title("Транспорт сервера")
+    pages[10] = { "Г’Г°Г Г­Г±ГЇГ®Г°ГІ", function()
+        title("Г’Г°Г Г­Г±ГЇГ®Г°ГІ Г±ГҐГ°ГўГҐГ°Г ")
         local bw = V2(fs * 14, fs * 2)
-        if imgui.Button(U("Заспавнить кары сервера") .. "##cs", bw) then post(function() carsDo("spawn") end) end
+        if imgui.Button(U("Г‡Г Г±ГЇГ ГўГ­ГЁГІГј ГЄГ Г°Г» Г±ГҐГ°ГўГҐГ°Г ") .. "##cs", bw) then post(function() carsDo("spawn") end) end
         imgui.SameLine()
-        if imgui.Button(U("Удалить админ-кары") .. "##cd", bw) then post(function() carsDo("dv") end) end
-        if imgui.Button(U("Удалить + заспавнить") .. "##cds", bw) then post(function() carsDo("dvs") end) end
+        if imgui.Button(U("Г“Г¤Г Г«ГЁГІГј Г Г¤Г¬ГЁГ­-ГЄГ Г°Г»") .. "##cd", bw) then post(function() carsDo("dv") end) end
+        if imgui.Button(U("Г“Г¤Г Г«ГЁГІГј + Г§Г Г±ГЇГ ГўГ­ГЁГІГј") .. "##cds", bw) then post(function() carsDo("dvs") end) end
         imgui.SameLine()
-        if imgui.Button(U("Заправить кары") .. "##cf", bw) then post(function() carsDo("fuel") end) end
+        if imgui.Button(U("Г‡Г ГЇГ°Г ГўГЁГІГј ГЄГ Г°Г»") .. "##cf", bw) then post(function() carsDo("fuel") end) end
         imgui.Spacing()
         imgui.Spacing()
-        hint("Удаление админ-каров: сначала предупреждение в /a, через 15 секунд /dvall.")
-        if imgui.Button(U("Отменить удаление") .. "##cvs", bw) then post(function() pcall(sampProcessChatInput, "/vrstop") end) end
+        hint("Г“Г¤Г Г«ГҐГ­ГЁГҐ Г Г¤Г¬ГЁГ­-ГЄГ Г°Г®Гў: Г±Г­Г Г·Г Г«Г  ГЇГ°ГҐГ¤ГіГЇГ°ГҐГ¦Г¤ГҐГ­ГЁГҐ Гў /a, Г·ГҐГ°ГҐГ§ 15 Г±ГҐГЄГіГ­Г¤ /dvall.")
+        if imgui.Button(U("ГЋГІГ¬ГҐГ­ГЁГІГј ГіГ¤Г Г«ГҐГ­ГЁГҐ") .. "##cvs", bw) then post(function() pcall(sampProcessChatInput, "/vrstop") end) end
     end }
 
     local function selNames()
@@ -2701,8 +2724,8 @@ local function setupGui()
         return names
     end
 
-    pages[12] = { "Главная", function()
-        title("Главная", "Быстрые действия и состояние")
+    pages[12] = { "ГѓГ«Г ГўГ­Г Гї", function()
+        title("ГѓГ«Г ГўГ­Г Гї", "ГЃГ»Г±ГІГ°Г»ГҐ Г¤ГҐГ©Г±ГІГўГЁГї ГЁ Г±Г®Г±ГІГ®ГїГ­ГЁГҐ")
         local active = CHK and CHK.active
         local function tile(id, label, value, color)
             imgui.BeginChild("##tile" .. id, V2(fs * 8.6, fs * 4.2), true)
@@ -2710,10 +2733,10 @@ local function setupGui()
             bigText(value, color)
             imgui.EndChild()
         end
-        tile(1, "Репортов в списке", tostring(#reports), ACC) imgui.SameLine()
-        tile(2, "Авто-/mp", cfg.automp and "вкл" or "выкл", cfg.automp and GREEN or GRAY) imgui.SameLine()
-        tile(3, "Проверка активности", active and ("идёт: " .. #CHK.list) or "нет", active and GREEN or GRAY) imgui.SameLine()
-        tile(4, "ID из /re", tostring(watchedId or "-"), YEL)
+        tile(1, "ГђГҐГЇГ®Г°ГІГ®Гў Гў Г±ГЇГЁГ±ГЄГҐ", tostring(#reports), ACC) imgui.SameLine()
+        tile(2, "ГЂГўГІГ®-/mp", cfg.automp and "ГўГЄГ«" or "ГўГ»ГЄГ«", cfg.automp and GREEN or GRAY) imgui.SameLine()
+        tile(3, "ГЏГ°Г®ГўГҐГ°ГЄГ  Г ГЄГІГЁГўГ­Г®Г±ГІГЁ", active and ("ГЁГ¤ВёГІ: " .. #CHK.list) or "Г­ГҐГІ", active and GREEN or GRAY) imgui.SameLine()
+        tile(4, "ID ГЁГ§ /re", tostring(watchedId or "-"), YEL)
         imgui.Spacing()
         local bw = V2(fs * 12.5, fs * 2.4)
         local function btn(label, id, fn, same, prim)
@@ -2722,25 +2745,25 @@ local function setupGui()
             if clicked then post(fn) end
             if same then imgui.SameLine() end
         end
-        imgui.TextColored(ACC, U("ПРОВЕРКИ И РЕПОРТЫ"))
-        btn("Проверка активности", 1, function() INFO.a1(selNames()) end, true, true)
-        btn("Список репортов", 2, function() G.page = 3 end, true)
-        btn("Раздача призов", 3, function() G.page = 2 end, false)
-        imgui.Spacing() imgui.TextColored(ACC, U("ТРАНСПОРТ"))
-        btn("Заправить кары", 4, function() carsDo("fuel") end, true)
-        btn("Заспавнить кары", 5, function() carsDo("spawn") end, true)
-        btn("Удалить адм-кары (15 с)", 6, function() carsDo("dv") end, false)
-        imgui.Spacing() imgui.TextColored(ACC, U("МЕРОПРИЯТИЯ И ОБЪЯВЛЕНИЯ"))
-        btn("Нажать /mp", 7, function() armAutoMp(true) end, true)
-        btn("Правила лидерам", 8, function() INFO.rules() end, true)
-        btn("Инфо игрокам", 9, function() INFO.inf() end, false)
+        imgui.TextColored(ACC, U("ГЏГђГЋГ‚Г…ГђГЉГ€ Г€ ГђГ…ГЏГЋГђГ’Г›"))
+        btn("ГЏГ°Г®ГўГҐГ°ГЄГ  Г ГЄГІГЁГўГ­Г®Г±ГІГЁ", 1, function() INFO.a1(selNames()) end, true, true)
+        btn("Г‘ГЇГЁГ±Г®ГЄ Г°ГҐГЇГ®Г°ГІГ®Гў", 2, function() G.page = 3 end, true)
+        btn("ГђГ Г§Г¤Г Г·Г  ГЇГ°ГЁГ§Г®Гў", 3, function() G.page = 2 end, false)
+        imgui.Spacing() imgui.TextColored(ACC, U("Г’ГђГЂГЌГ‘ГЏГЋГђГ’"))
+        btn("Г‡Г ГЇГ°Г ГўГЁГІГј ГЄГ Г°Г»", 4, function() carsDo("fuel") end, true)
+        btn("Г‡Г Г±ГЇГ ГўГ­ГЁГІГј ГЄГ Г°Г»", 5, function() carsDo("spawn") end, true)
+        btn("Г“Г¤Г Г«ГЁГІГј Г Г¤Г¬-ГЄГ Г°Г» (15 Г±)", 6, function() carsDo("dv") end, false)
+        imgui.Spacing() imgui.TextColored(ACC, U("ГЊГ…ГђГЋГЏГђГ€ГџГ’Г€Гџ Г€ ГЋГЃГљГџГ‚Г‹Г…ГЌГ€Гџ"))
+        btn("ГЌГ Г¦Г ГІГј /mp", 7, function() armAutoMp(true) end, true)
+        btn("ГЏГ°Г ГўГЁГ«Г  Г«ГЁГ¤ГҐГ°Г Г¬", 8, function() INFO.rules() end, true)
+        btn("Г€Г­ГґГ® ГЁГЈГ°Г®ГЄГ Г¬", 9, function() INFO.inf() end, false)
         imgui.Spacing()
-        hint("Остальное - в меню слева. Все команды и поиск по ним: страница «Команды».")
+        hint("ГЋГ±ГІГ Г«ГјГ­Г®ГҐ - Гў Г¬ГҐГ­Гѕ Г±Г«ГҐГўГ . Г‚Г±ГҐ ГЄГ®Г¬Г Г­Г¤Г» ГЁ ГЇГ®ГЁГ±ГЄ ГЇГ® Г­ГЁГ¬: Г±ГІГ°Г Г­ГЁГ¶Г  В«ГЉГ®Г¬Г Г­Г¤Г»В».")
     end }
 
-    pages[13] = { "Проверка", function()
-        title("Проверка активности")
-        hint("Выберите должности или набор. Если никого не выбрать - общая проверка.")
+    pages[13] = { "ГЏГ°Г®ГўГҐГ°ГЄГ ", function()
+        title("ГЏГ°Г®ГўГҐГ°ГЄГ  Г ГЄГІГЁГўГ­Г®Г±ГІГЁ")
+        hint("Г‚Г»ГЎГҐГ°ГЁГІГҐ Г¤Г®Г«Г¦Г­Г®Г±ГІГЁ ГЁГ«ГЁ Г­Г ГЎГ®Г°. Г…Г±Г«ГЁ Г­ГЁГЄГ®ГЈГ® Г­ГҐ ГўГ»ГЎГ°Г ГІГј - Г®ГЎГ№Г Гї ГЇГ°Г®ГўГҐГ°ГЄГ .")
         for i, p in ipairs(CHK_PRESETS) do
             if imgui.Button(U(p[1]) .. "##pre" .. i, V2(fs * 9, fs * 1.8)) then
                 sel.roles = {}
@@ -2750,91 +2773,91 @@ local function setupGui()
             end
             imgui.SameLine()
         end
-        if imgui.Button(U("Сбросить") .. "##prer", V2(fs * 7, fs * 1.8)) then sel.roles = {} end
+        if imgui.Button(U("Г‘ГЎГ°Г®Г±ГЁГІГј") .. "##prer", V2(fs * 7, fs * 1.8)) then sel.roles = {} end
         imgui.Spacing()
         local function roleBtn(i)
             if imgui.Selectable(U(ROLES[i][2]) .. "##crole" .. i, sel.roles[i] == true, 0, V2(fs * 6, fs * 1.4)) then sel.roles[i] = not sel.roles[i] end
         end
-        imgui.TextColored(ACC, U("Руководящие"))
+        imgui.TextColored(ACC, U("ГђГіГЄГ®ГўГ®Г¤ГїГ№ГЁГҐ"))
         for i = 1, 7 do
             roleBtn(i)
             if i ~= 4 and i < 7 then imgui.SameLine() end
         end
-        imgui.Spacing() imgui.TextColored(ACC, U("Следящие (ГС, ЗГС, ПГС по структурам)"))
+        imgui.Spacing() imgui.TextColored(ACC, U("Г‘Г«ГҐГ¤ГїГ№ГЁГҐ (ГѓГ‘, Г‡ГѓГ‘, ГЏГѓГ‘ ГЇГ® Г±ГІГ°ГіГЄГІГіГ°Г Г¬)"))
         for i = 8, #ROLES do
             roleBtn(i)
             if (i - 7) % 3 ~= 0 and i < #ROLES then imgui.SameLine() end
         end
         imgui.Spacing()
-        imgui.Text(U("Ответ")) imgui.SameLine()
+        imgui.Text(U("ГЋГІГўГҐГІ")) imgui.SameLine()
         imgui.PushItemWidth(fs * 6) imgui.InputText("##chkword", B.chkWord, 20) imgui.PopItemWidth()
-        imgui.SameLine() imgui.Text(U("Секунд")) imgui.SameLine()
+        imgui.SameLine() imgui.Text(U("Г‘ГҐГЄГіГ­Г¤")) imgui.SameLine()
         imgui.PushItemWidth(fs * 4) imgui.InputText("##chksecs", B.chkSecs, 6) imgui.PopItemWidth()
-        imgui.SameLine() hint("(0 - без таймера)")
+        imgui.SameLine() hint("(0 - ГЎГҐГ§ ГІГ Г©Г¬ГҐГ°Г )")
         local word = trim(getBuf(B.chkWord))
         local secs = tonumber(getBuf(B.chkSecs)) or 0
         imgui.Spacing()
-        imgui.TextColored(YEL, U("Что уйдёт в /a:"))
+        imgui.TextColored(YEL, U("Г—ГІГ® ГіГ©Г¤ВёГІ Гў /a:"))
         local lines = chkLines(selNames(), word, secs)
         for _, l in ipairs(lines) do imgui.TextWrapped(U(l)) end
         imgui.Spacing()
         local bw = V2(fs * 11, fs * 2.2)
-        if primary("Начать проверку##chkgo", bw) then
+        if primary("ГЌГ Г·Г ГІГј ГЇГ°Г®ГўГҐГ°ГЄГі##chkgo", bw) then
             local names = selNames()
             post(function() sayA1(names, { word = word, seconds = secs }) end)
         end
         imgui.SameLine()
-        if imgui.Button(U("Завершить и объявить") .. "##chkfin", bw) then post(function() chkEnd(true) end) end
+        if imgui.Button(U("Г‡Г ГўГҐГ°ГёГЁГІГј ГЁ Г®ГЎГєГїГўГЁГІГј") .. "##chkfin", bw) then post(function() chkEnd(true) end) end
         imgui.SameLine()
-        if imgui.Button(U("Итог окном") .. "##chkres", bw) then post(chkShow) end
+        if imgui.Button(U("Г€ГІГ®ГЈ Г®ГЄГ­Г®Г¬") .. "##chkres", bw) then post(chkShow) end
         imgui.Spacing()
-        if CHK.active then imgui.TextColored(GREEN, U("Идёт проверка. Отметились: " .. #CHK.list))
-        else imgui.TextColored(GRAY, U("Проверка не идёт. Последний результат: " .. #CHK.list)) end
+        if CHK.active then imgui.TextColored(GREEN, U("Г€Г¤ВёГІ ГЇГ°Г®ГўГҐГ°ГЄГ . ГЋГІГ¬ГҐГІГЁГ«ГЁГ±Гј: " .. #CHK.list))
+        else imgui.TextColored(GRAY, U("ГЏГ°Г®ГўГҐГ°ГЄГ  Г­ГҐ ГЁГ¤ВёГІ. ГЏГ®Г±Г«ГҐГ¤Г­ГЁГ© Г°ГҐГ§ГіГ«ГјГІГ ГІ: " .. #CHK.list)) end
         imgui.BeginChild("##chkans", V2(0, fs * 7), true)
-        if #CHK.list == 0 then hint("Пока никто не ответил.") end
+        if #CHK.list == 0 then hint("ГЏГ®ГЄГ  Г­ГЁГЄГІГ® Г­ГҐ Г®ГІГўГҐГІГЁГ«.") end
         for i, e in ipairs(CHK.list) do
             imgui.Text(U(i .. ". " .. e.name .. (e.id and ("[" .. e.id .. "]") or "")))
-            imgui.SameLine(fs * 16) imgui.TextColored(GRAY, U("через " .. e.sec .. " сек."))
+            imgui.SameLine(fs * 16) imgui.TextColored(GRAY, U("Г·ГҐГ°ГҐГ§ " .. e.sec .. " Г±ГҐГЄ."))
         end
         imgui.EndChild()
     end }
 
-    pages[11] = { "Памятки", function()
-        title("Объявления и памятки")
+    pages[11] = { "ГЏГ Г¬ГїГІГЄГЁ", function()
+        title("ГЋГЎГєГїГўГ«ГҐГ­ГЁГї ГЁ ГЇГ Г¬ГїГІГЄГЁ")
         local bw = V2(fs * 14, fs * 2)
-        imgui.TextColored(YEL, U("Проверка активности: выберите должности"))
+        imgui.TextColored(YEL, U("ГЏГ°Г®ГўГҐГ°ГЄГ  Г ГЄГІГЁГўГ­Г®Г±ГІГЁ: ГўГ»ГЎГҐГ°ГЁГІГҐ Г¤Г®Г«Г¦Г­Г®Г±ГІГЁ"))
         for i, r in ipairs(ROLES) do
             if imgui.Selectable(U(r[2]) .. "##role" .. i, sel.roles[i] == true, 0, V2(fs * 6, fs * 1.4)) then sel.roles[i] = not sel.roles[i] end
             if i % 5 ~= 0 and i < #ROLES then imgui.SameLine() end
         end
-        if imgui.Button(U("Проверить выбранных") .. "##i1", bw) then
+        if imgui.Button(U("ГЏГ°Г®ГўГҐГ°ГЁГІГј ГўГ»ГЎГ°Г Г­Г­Г»Гµ") .. "##i1", bw) then
             local names = {}
             for i, r in ipairs(ROLES) do if sel.roles[i] then names[#names + 1] = r[3] end end
             post(function() infoDo("a1", names) end)
         end
         imgui.Spacing()
         imgui.SameLine()
-        if imgui.Button(U("Правила лидерам") .. "##i2", bw) then post(function() infoDo("rules") end) end
-        if imgui.Button(U("Инфо игрокам") .. "##i3", bw) then post(function() infoDo("inf") end) end
+        if imgui.Button(U("ГЏГ°Г ГўГЁГ«Г  Г«ГЁГ¤ГҐГ°Г Г¬") .. "##i2", bw) then post(function() infoDo("rules") end) end
+        if imgui.Button(U("Г€Г­ГґГ® ГЁГЈГ°Г®ГЄГ Г¬") .. "##i3", bw) then post(function() infoDo("inf") end) end
         imgui.SameLine()
-        if imgui.Button(U("Акция за онлайн") .. "##i4", bw) then post(function() infoDo("time") end) end
-        if imgui.Button(U("Вступление к раздаче") .. "##i5", bw) then post(function() infoDo("intro", getBuf(B.gwPrize)) end) end
+        if imgui.Button(U("ГЂГЄГ¶ГЁГї Г§Г  Г®Г­Г«Г Г©Г­") .. "##i4", bw) then post(function() infoDo("time") end) end
+        if imgui.Button(U("Г‚Г±ГІГіГЇГ«ГҐГ­ГЁГҐ ГЄ Г°Г Г§Г¤Г Г·ГҐ") .. "##i5", bw) then post(function() infoDo("intro", getBuf(B.gwPrize)) end) end
         imgui.SameLine()
-        hint("Приз берётся из поля раздач.")
+        hint("ГЏГ°ГЁГ§ ГЎГҐГ°ВёГІГ±Гї ГЁГ§ ГЇГ®Г«Гї Г°Г Г§Г¤Г Г·.")
         imgui.Spacing()
-        if imgui.Button(U("Правила каптов") .. "##i6", bw) then post(function() infoDo("capt") end) end
+        if imgui.Button(U("ГЏГ°Г ГўГЁГ«Г  ГЄГ ГЇГІГ®Гў") .. "##i6", bw) then post(function() infoDo("capt") end) end
         imgui.SameLine()
-        if imgui.Button(U("Правила бизваров") .. "##i7", bw) then post(function() infoDo("biz") end) end
+        if imgui.Button(U("ГЏГ°Г ГўГЁГ«Г  ГЎГЁГ§ГўГ Г°Г®Гў") .. "##i7", bw) then post(function() infoDo("biz") end) end
         imgui.Spacing()
-        hint("Вопрос лидеру в чат (ответ в чате только вам):")
+        hint("Г‚Г®ГЇГ°Г®Г± Г«ГЁГ¤ГҐГ°Гі Гў Г·Г ГІ (Г®ГІГўГҐГІ Гў Г·Г ГІГҐ ГІГ®Г«ГјГЄГ® ГўГ Г¬):")
         for i, v in ipairs(VOPROS) do
             if imgui.Button(tostring(i) .. "##q" .. i, V2(fs * 3, fs * 2)) then post(function() infoDo("q", tostring(i)) end) end
             if i < #VOPROS then imgui.SameLine() end
         end
     end }
 
-    pages[5] = { "Фракции", function()
-        title("Наборы, отборы, лидерки")
+    pages[5] = { "Г”Г°Г ГЄГ¶ГЁГЁ", function()
+        title("ГЌГ ГЎГ®Г°Г», Г®ГІГЎГ®Г°Г», Г«ГЁГ¤ГҐГ°ГЄГЁ")
         imgui.BeginChild("##frlist", V2(0, fs * 11), true)
         for i, f in ipairs(FRACTIONS) do
             if imgui.Selectable(U(f[2]) .. "##f" .. i, sel.fraction == i) then sel.fraction = i end
@@ -2842,18 +2865,18 @@ local function setupGui()
         imgui.EndChild()
         local f = FRACTIONS[sel.fraction]
         imgui.Spacing()
-        if not f then hint("Выберите фракцию.") return end
+        if not f then hint("Г‚Г»ГЎГҐГ°ГЁГІГҐ ГґГ°Г ГЄГ¶ГЁГѕ.") return end
         imgui.TextColored(YEL, U(f[2]))
-        if imgui.Button(U("Набор (/o)"), V2(fs * 9, fs * 2)) then post(function() recruit(f) end) end
+        if imgui.Button(U("ГЌГ ГЎГ®Г° (/o)"), V2(fs * 9, fs * 2)) then post(function() recruit(f) end) end
         imgui.SameLine()
-        if imgui.Button(U("Отбор (/aad)"), V2(fs * 9, fs * 2)) then post(function() tryoutAad(f) end) end
+        if imgui.Button(U("ГЋГІГЎГ®Г° (/aad)"), V2(fs * 9, fs * 2)) then post(function() tryoutAad(f) end) end
         imgui.SameLine()
-        if imgui.Button(U("Отбор (/o)"), V2(fs * 9, fs * 2)) then post(function() tryoutO(f) end) end
-        if imgui.Button(U("Взять лидерку"), V2(fs * 9, fs * 2)) then post(function() tempLeader(f) end) end
+        if imgui.Button(U("ГЋГІГЎГ®Г° (/o)"), V2(fs * 9, fs * 2)) then post(function() tryoutO(f) end) end
+        if imgui.Button(U("Г‚Г§ГїГІГј Г«ГЁГ¤ГҐГ°ГЄГі"), V2(fs * 9, fs * 2)) then post(function() tempLeader(f) end) end
     end }
 
-    pages[6] = { "Биндер", function()
-        title("Свои бинды")
+    pages[6] = { "ГЃГЁГ­Г¤ГҐГ°", function()
+        title("Г‘ГўГ®ГЁ ГЎГЁГ­Г¤Г»")
         local names = sortedBindNames()
         imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
         for _, n in ipairs(names) do
@@ -2864,21 +2887,21 @@ local function setupGui()
         imgui.BeginChild("##bindinfo", V2(0, fs * 10), true)
         local b = binds[sel.bind]
         if b then
-            imgui.TextColored(YEL, U("/" .. sel.bind .. "  (пауза " .. b.delay .. " мс)"))
+            imgui.TextColored(YEL, U("/" .. sel.bind .. "  (ГЇГ ГіГ§Г  " .. b.delay .. " Г¬Г±)"))
             for i, l in ipairs(b.lines) do imgui.TextWrapped(toUi(i .. ". " .. l)) end
-        else hint("Выберите бинд слева или создайте новый ниже.") end
+        else hint("Г‚Г»ГЎГҐГ°ГЁГІГҐ ГЎГЁГ­Г¤ Г±Г«ГҐГўГ  ГЁГ«ГЁ Г±Г®Г§Г¤Г Г©ГІГҐ Г­Г®ГўГ»Г© Г­ГЁГ¦ГҐ.") end
         imgui.EndChild()
         if b then
             local name = sel.bind
-            if imgui.Button(U("Запустить"), V2(fs * 8, fs * 2)) then post(function() runBind(name, "") end) end
+            if imgui.Button(U("Г‡Г ГЇГіГ±ГІГЁГІГј"), V2(fs * 8, fs * 2)) then post(function() runBind(name, "") end) end
             imgui.SameLine()
-            if imgui.Button(U("Удалить бинд"), V2(fs * 9, fs * 2)) then post(function() bindDelete(name) sel.bind = "" end) end
+            if imgui.Button(U("Г“Г¤Г Г«ГЁГІГј ГЎГЁГ­Г¤"), V2(fs * 9, fs * 2)) then post(function() bindDelete(name) sel.bind = "" end) end
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Новый бинд / добавить строку"))
-        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U("имя"), B.bindName, 24) imgui.PopItemWidth()
-        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U("текст; несколько строк через ;;"), B.bindText, 256) imgui.PopItemWidth()
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("ГЌГ®ГўГ»Г© ГЎГЁГ­Г¤ / Г¤Г®ГЎГ ГўГЁГІГј Г±ГІГ°Г®ГЄГі"))
+        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U("ГЁГ¬Гї"), B.bindName, 24) imgui.PopItemWidth()
+        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U("ГІГҐГЄГ±ГІ; Г­ГҐГ±ГЄГ®Г«ГјГЄГ® Г±ГІГ°Г®ГЄ Г·ГҐГ°ГҐГ§ ;;"), B.bindText, 256) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Добавить"), V2(fs * 6, 0)) then
+        if imgui.Button(U("Г„Г®ГЎГ ГўГЁГІГј"), V2(fs * 6, 0)) then
             local name, text = trim(getBuf(B.bindName)):lower(), getBuf(B.bindText)
             post(function()
                 local ok, msg, n2 = bindAdd(name, text)
@@ -2888,8 +2911,8 @@ local function setupGui()
         end
     end }
 
-    pages[7] = { "Шпаргалки", function()
-        title("Свои заметки")
+    pages[7] = { "ГГЇГ Г°ГЈГ Г«ГЄГЁ", function()
+        title("Г‘ГўГ®ГЁ Г§Г Г¬ГҐГІГЄГЁ")
         imgui.BeginChild("##notelist", V2(fs * 12, fs * 10), true)
         for i, n in ipairs(notes) do
             if imgui.Selectable(toUi(n.title) .. "##n" .. i, sel.note == i) then sel.note = i end
@@ -2899,17 +2922,17 @@ local function setupGui()
         imgui.BeginChild("##noteinfo", V2(0, fs * 10), true)
         local n = notes[sel.note]
         if n then for _, l in ipairs(n.lines) do imgui.TextWrapped(toUi(l)) end
-        else hint("Выберите заметку слева или создайте новую ниже.") end
+        else hint("Г‚Г»ГЎГҐГ°ГЁГІГҐ Г§Г Г¬ГҐГІГЄГі Г±Г«ГҐГўГ  ГЁГ«ГЁ Г±Г®Г§Г¤Г Г©ГІГҐ Г­Г®ГўГіГѕ Г­ГЁГ¦ГҐ.") end
         imgui.EndChild()
-        if n and imgui.Button(U("Удалить заметку"), V2(fs * 10, fs * 2)) then
+        if n and imgui.Button(U("Г“Г¤Г Г«ГЁГІГј Г§Г Г¬ГҐГІГЄГі"), V2(fs * 10, fs * 2)) then
             local idx = sel.note
             post(function() table.remove(notes, idx) saveNotes() sel.note = 0 end)
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Новая заметка / добавить строку"))
-        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##ntitle", U("название"), B.noteTitle, 48) imgui.PopItemWidth()
-        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##ntext", U("текст; несколько строк через ;;"), B.noteText, 256) imgui.PopItemWidth()
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("ГЌГ®ГўГ Гї Г§Г Г¬ГҐГІГЄГ  / Г¤Г®ГЎГ ГўГЁГІГј Г±ГІГ°Г®ГЄГі"))
+        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##ntitle", U("Г­Г Г§ГўГ Г­ГЁГҐ"), B.noteTitle, 48) imgui.PopItemWidth()
+        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##ntext", U("ГІГҐГЄГ±ГІ; Г­ГҐГ±ГЄГ®Г«ГјГЄГ® Г±ГІГ°Г®ГЄ Г·ГҐГ°ГҐГ§ ;;"), B.noteText, 256) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Сохранить"), V2(fs * 6, 0)) then
+        if imgui.Button(U("Г‘Г®ГµГ°Г Г­ГЁГІГј"), V2(fs * 6, 0)) then
             local t, x = getBuf(B.noteTitle), getBuf(B.noteText)
             post(function()
                 local ok, msg = noteAdd(t, x)
@@ -2928,22 +2951,22 @@ local function setupGui()
         post(saveCfg)
     end
     local PRESETS = {
-        { "Синяя", 0.26, 0.62, 0.96 }, { "Красная", 0.92, 0.30, 0.30 }, { "Зелёная", 0.30, 0.78, 0.45 },
-        { "Фиолетовая", 0.62, 0.40, 0.95 }, { "Оранжевая", 0.98, 0.58, 0.20 },
+        { "Г‘ГЁГ­ГїГї", 0.26, 0.62, 0.96 }, { "ГЉГ°Г Г±Г­Г Гї", 0.92, 0.30, 0.30 }, { "Г‡ГҐГ«ВёГ­Г Гї", 0.30, 0.78, 0.45 },
+        { "Г”ГЁГ®Г«ГҐГІГ®ГўГ Гї", 0.62, 0.40, 0.95 }, { "ГЋГ°Г Г­Г¦ГҐГўГ Гї", 0.98, 0.58, 0.20 },
     }
 
-    pages[8] = { "Настройки", function()
-        title("Оформление окна")
-        imgui.Text(U("Цвет акцента")) imgui.PushItemWidth(fs * 16)
+    pages[8] = { "ГЌГ Г±ГІГ°Г®Г©ГЄГЁ", function()
+        title("ГЋГґГ®Г°Г¬Г«ГҐГ­ГЁГҐ Г®ГЄГ­Г ")
+        imgui.Text(U("Г–ГўГҐГІ Г ГЄГ¶ГҐГ­ГІГ ")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##acc", accBuf) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Text(U("Цвет фона")) imgui.PushItemWidth(fs * 16)
+        imgui.Text(U("Г–ГўГҐГІ ГґГ®Г­Г ")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##bg", bgBuf) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Text(U("Прозрачность фона")) imgui.PushItemWidth(fs * 16)
+        imgui.Text(U("ГЏГ°Г®Г§Г°Г Г·Г­Г®Г±ГІГј ГґГ®Г­Г ")) imgui.PushItemWidth(fs * 16)
         if imgui.SliderFloat("##alpha", alphaBuf, 0.5, 1.0) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Spacing() imgui.Text(U("Готовые цвета акцента:"))
+        imgui.Spacing() imgui.Text(U("ГѓГ®ГІГ®ГўГ»ГҐ Г¶ГўГҐГІГ  Г ГЄГ¶ГҐГ­ГІГ :"))
         for i, p in ipairs(PRESETS) do
             if imgui.Button(U(p[1]) .. "##pr" .. i, V2(fs * 8, fs * 1.8)) then
                 accBuf[0], accBuf[1], accBuf[2] = p[2], p[3], p[4]
@@ -2951,69 +2974,69 @@ local function setupGui()
             end
             if i < #PRESETS then imgui.SameLine() end
         end
-        if imgui.Button(U("Сбросить цвета"), V2(fs * 10, fs * 1.8)) then
+        if imgui.Button(U("Г‘ГЎГ°Г®Г±ГЁГІГј Г¶ГўГҐГІГ "), V2(fs * 10, fs * 1.8)) then
             accBuf[0], accBuf[1], accBuf[2] = 0.26, 0.62, 0.96
             bgBuf[0], bgBuf[1], bgBuf[2] = 0.07, 0.08, 0.10
             alphaBuf[0] = 0.97
             applyColors()
         end
         imgui.Spacing()
-        if imgui.Checkbox(U("Стиль Liquid Glass (стекло)"), glassBuf) then
+        if imgui.Checkbox(U("Г‘ГІГЁГ«Гј Liquid Glass (Г±ГІГҐГЄГ«Г®)"), glassBuf) then
             cfg.glass = glassBuf[0] and true or false
             applyStyle()
             post(saveCfg)
         end
-        hint("Полупрозрачные панели и цветные блики. Прозрачность регулируется ползунком выше.")
-        if imgui.Checkbox(U("Лёгкий режим (если окно лагает)"), liteBuf) then
+        hint("ГЏГ®Г«ГіГЇГ°Г®Г§Г°Г Г·Г­Г»ГҐ ГЇГ Г­ГҐГ«ГЁ ГЁ Г¶ГўГҐГІГ­Г»ГҐ ГЎГ«ГЁГЄГЁ. ГЏГ°Г®Г§Г°Г Г·Г­Г®Г±ГІГј Г°ГҐГЈГіГ«ГЁГ°ГіГҐГІГ±Гї ГЇГ®Г«Г§ГіГ­ГЄГ®Г¬ ГўГ»ГёГҐ.")
+        if imgui.Checkbox(U("Г‹ВёГЈГЄГЁГ© Г°ГҐГ¦ГЁГ¬ (ГҐГ±Г«ГЁ Г®ГЄГ­Г® Г«Г ГЈГ ГҐГІ)"), liteBuf) then
             cfg.lite = liteBuf[0] and true or false
             applyStyle()
             post(saveCfg)
         end
-        hint("Убирает блики и прозрачность окна - заметно меньше нагрузка на телефоне.")
-        if imgui.Checkbox(U("Анимация открытия окна"), introBuf) then
+        hint("Г“ГЎГЁГ°Г ГҐГІ ГЎГ«ГЁГЄГЁ ГЁ ГЇГ°Г®Г§Г°Г Г·Г­Г®Г±ГІГј Г®ГЄГ­Г  - Г§Г Г¬ГҐГІГ­Г® Г¬ГҐГ­ГјГёГҐ Г­Г ГЈГ°ГіГ§ГЄГ  Г­Г  ГІГҐГ«ГҐГґГ®Г­ГҐ.")
+        if imgui.Checkbox(U("ГЂГ­ГЁГ¬Г Г¶ГЁГї Г®ГІГЄГ°Г»ГІГЁГї Г®ГЄГ­Г "), introBuf) then
             cfg.intro = introBuf[0] and true or false
             post(saveCfg)
         end
-        if imgui.Checkbox(U("Метка «крутой разраб скрипта» у Filipp_Evans в чате"), tagBuf) then
+        if imgui.Checkbox(U("ГЊГҐГІГЄГ  В«ГЄГ°ГіГІГ®Г© Г°Г Г§Г°Г ГЎ Г±ГЄГ°ГЁГЇГІГ В» Гі Filipp_Evans Гў Г·Г ГІГҐ"), tagBuf) then
             cfg.devtag = tagBuf[0] and true or false
             post(saveCfg)
         end
-        hint("Метка видна только вам (меняется только ваш чат).")
+        hint("ГЊГҐГІГЄГ  ГўГЁГ¤Г­Г  ГІГ®Г«ГјГЄГ® ГўГ Г¬ (Г¬ГҐГ­ГїГҐГІГ±Гї ГІГ®Г«ГјГЄГ® ГўГ Гё Г·Г ГІ).")
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("Мероприятия")
-        if imgui.Checkbox(U("После анонса МП вводить /mp и нажимать 1-ю строку"), autoBuf) then
+        title("ГЊГҐГ°Г®ГЇГ°ГЁГїГІГЁГї")
+        if imgui.Checkbox(U("ГЏГ®Г±Г«ГҐ Г Г­Г®Г­Г±Г  ГЊГЏ ГўГўГ®Г¤ГЁГІГј /mp ГЁ Г­Г Г¦ГЁГ¬Г ГІГј 1-Гѕ Г±ГІГ°Г®ГЄГі"), autoBuf) then
             cfg.automp = autoBuf[0] and true or false
             post(saveCfg)
         end
-        hint("То же вручную: /mpa. Переключатель командой: /fhset automp on|off.")
+        hint("Г’Г® Г¦ГҐ ГўГ°ГіГ·Г­ГіГѕ: /mpa. ГЏГҐГ°ГҐГЄГ«ГѕГ·Г ГІГҐГ«Гј ГЄГ®Г¬Г Г­Г¤Г®Г©: /fhset automp on|off.")
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("ИИ-ответы на репорты")
-        hint("Любой сервис с OpenAI-совместимым API (chat/completions). Нужны библиотеки effil и requests.")
-        hint("Ключ хранится в moonloader/config/FilippHelper_settings.txt - не выкладывайте этот файл.")
+        title("Г€Г€-Г®ГІГўГҐГІГ» Г­Г  Г°ГҐГЇГ®Г°ГІГ»")
+        hint("Г‹ГѕГЎГ®Г© Г±ГҐГ°ГўГЁГ± Г± OpenAI-Г±Г®ГўГ¬ГҐГ±ГІГЁГ¬Г»Г¬ API (chat/completions). ГЌГіГ¦Г­Г» ГЎГЁГЎГ«ГЁГ®ГІГҐГЄГЁ effil ГЁ requests.")
+        hint("ГЉГ«ГѕГ· ГµГ°Г Г­ГЁГІГ±Гї Гў moonloader/config/FilippHelper_settings.txt - Г­ГҐ ГўГ»ГЄГ«Г Г¤Г»ГўГ Г©ГІГҐ ГЅГІГ®ГІ ГґГ Г©Г«.")
         local pw = (imgui.InputTextFlags and imgui.InputTextFlags.Password) or 0
-        imgui.Text(U("Адрес API")) imgui.PushItemWidth(-1) imgui.InputText("##aiurl", B.aiUrl, 200) imgui.PopItemWidth()
-        imgui.Text(U("Ключ API")) imgui.PushItemWidth(-1) imgui.InputText("##aikey", B.aiKey, 200, pw) imgui.PopItemWidth()
-        imgui.Text(U("Модель")) imgui.PushItemWidth(-1) imgui.InputText("##aimodel", B.aiModel, 60) imgui.PopItemWidth()
-        imgui.Text(U("Инструкция для ИИ (правила вашего сервера, стиль ответа)"))
+        imgui.Text(U("ГЂГ¤Г°ГҐГ± API")) imgui.PushItemWidth(-1) imgui.InputText("##aiurl", B.aiUrl, 200) imgui.PopItemWidth()
+        imgui.Text(U("ГЉГ«ГѕГ· API")) imgui.PushItemWidth(-1) imgui.InputText("##aikey", B.aiKey, 200, pw) imgui.PopItemWidth()
+        imgui.Text(U("ГЊГ®Г¤ГҐГ«Гј")) imgui.PushItemWidth(-1) imgui.InputText("##aimodel", B.aiModel, 60) imgui.PopItemWidth()
+        imgui.Text(U("Г€Г­Г±ГІГ°ГіГЄГ¶ГЁГї Г¤Г«Гї Г€Г€ (ГЇГ°Г ГўГЁГ«Г  ГўГ ГёГҐГЈГ® Г±ГҐГ°ГўГҐГ°Г , Г±ГІГЁГ«Гј Г®ГІГўГҐГІГ )"))
         imgui.PushItemWidth(-1) imgui.InputText("##aiprompt", B.aiPrompt, 690) imgui.PopItemWidth()
-        if imgui.Button(U("Сохранить") .. "##aisave", V2(fs * 9, fs * 2)) then post(function() saveAi() fmsg("Настройки ИИ сохранены.") end) end
+        if imgui.Button(U("Г‘Г®ГµГ°Г Г­ГЁГІГј") .. "##aisave", V2(fs * 9, fs * 2)) then post(function() saveAi() fmsg("ГЌГ Г±ГІГ°Г®Г©ГЄГЁ Г€Г€ Г±Г®ГµГ°Г Г­ГҐГ­Г».") end) end
         imgui.SameLine()
-        if imgui.Button(U("Сохранить и проверить") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
+        if imgui.Button(U("Г‘Г®ГµГ°Г Г­ГЁГІГј ГЁ ГЇГ°Г®ГўГҐГ°ГЁГІГј") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
         if AI.status ~= "" then imgui.TextWrapped(toUi(AI.status)) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("О скрипте")
-        imgui.Text(U("FilippHelper - крутой помощник администратора: репорты, раздачи, проверки,"))
-        imgui.Text(U("биндер, норма лидеров и следящих. Версия " .. VERSION .. "."))
+        title("ГЋ Г±ГЄГ°ГЁГЇГІГҐ")
+        imgui.Text(U("FilippHelper - ГЄГ°ГіГІГ®Г© ГЇГ®Г¬Г®Г№Г­ГЁГЄ Г Г¤Г¬ГЁГ­ГЁГ±ГІГ°Г ГІГ®Г°Г : Г°ГҐГЇГ®Г°ГІГ», Г°Г Г§Г¤Г Г·ГЁ, ГЇГ°Г®ГўГҐГ°ГЄГЁ,"))
+        imgui.Text(U("ГЎГЁГ­Г¤ГҐГ°, Г­Г®Г°Г¬Г  Г«ГЁГ¤ГҐГ°Г®Гў ГЁ Г±Г«ГҐГ¤ГїГ№ГЁГµ. Г‚ГҐГ°Г±ГЁГї " .. VERSION .. "."))
         imgui.Spacing()
-        imgui.TextColored(GRAY, U("Разработчики:"))
-        imgui.Text(U("Filipp_Evans - Босс вайбкода"))
-        imgui.Text(U("Bruno_Heller - Начинающий вайбкодер"))
-        imgui.Text(U("Claude - Босс кода"))
+        imgui.TextColored(GRAY, U("ГђГ Г§Г°Г ГЎГ®ГІГ·ГЁГЄГЁ:"))
+        imgui.Text(U("Filipp_Evans - ГЃГ®Г±Г± ГўГ Г©ГЎГЄГ®Г¤Г "))
+        imgui.Text(U("Bruno_Heller - ГЌГ Г·ГЁГ­Г ГѕГ№ГЁГ© ГўГ Г©ГЎГЄГ®Г¤ГҐГ°"))
+        imgui.Text(U("Claude - ГЃГ®Г±Г± ГЄГ®Г¤Г "))
     end }
 
-    pages[9] = { "Занять", function()
-        title("Занять задачу")
-        hint("Нажмите кнопку - в /a три раза подряд уйдёт «z ...».")
+    pages[9] = { "Г‡Г Г­ГїГІГј", function()
+        title("Г‡Г Г­ГїГІГј Г§Г Г¤Г Г·Гі")
+        hint("ГЌГ Г¦Г¬ГЁГІГҐ ГЄГ­Г®ГЇГЄГі - Гў /a ГІГ°ГЁ Г°Г Г§Г  ГЇГ®Г¤Г°ГїГ¤ ГіГ©Г¤ВёГІ В«z ...В».")
         imgui.Spacing()
         for i, c in ipairs(CLAIMS) do
             if imgui.Button(toUi("z " .. c[2]) .. "##z" .. i, V2(fs * 11, fs * 2)) then
@@ -3023,10 +3046,10 @@ local function setupGui()
             if i % 3 ~= 0 then imgui.SameLine() end
         end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        imgui.Text(U("Свой текст (после «z »)"))
+        imgui.Text(U("Г‘ГўГ®Г© ГІГҐГЄГ±ГІ (ГЇГ®Г±Г«ГҐ В«z В»)"))
         imgui.PushItemWidth(-fs * 7) imgui.InputText("##claimtext", B.claim, 64) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Занять") .. "##claimgo", V2(fs * 6, 0)) then
+        if imgui.Button(U("Г‡Г Г­ГїГІГј") .. "##claimgo", V2(fs * 6, 0)) then
             local txt = getBuf(B.claim)
             post(function() claim(txt) end)
         end
@@ -3043,17 +3066,17 @@ local function setupGui()
 
     local ldBuf = { ghetto = imgui.new.int(LD.norm.ghetto), mafia = imgui.new.int(LD.norm.mafia), gov = imgui.new.int(LD.norm.gov) }
     local ldScope, ldFmt = "all", "struct"
-    local LD_SCOPES = { { "all", "Все" }, { "ghetto", "Гетто" }, { "mafia", "Мафии" }, { "gov", "Госс (ТД)" }, { "lead", "Ведущие" } }
+    local LD_SCOPES = { { "all", "Г‚Г±ГҐ" }, { "ghetto", "ГѓГҐГІГІГ®" }, { "mafia", "ГЊГ ГґГЁГЁ" }, { "gov", "ГѓГ®Г±Г± (Г’Г„)" }, { "lead", "Г‚ГҐГ¤ГіГ№ГЁГҐ" } }
     local adNorm = imgui.new.int(AD.norm)
     local adKey = buf(40)
     ffi.copy(adKey, cutUtf8(toUi(AD.key), 39))
     local adPaste = buf(8192)
 
     local function nrSettings()
-        hint("Норма лидеров, минут онлайн:")
+        hint("ГЌГ®Г°Г¬Г  Г«ГЁГ¤ГҐГ°Г®Гў, Г¬ГЁГ­ГіГІ Г®Г­Г«Г Г©Г­:")
         for i, k in ipairs { "ghetto", "mafia", "gov" } do
             if i > 1 then imgui.SameLine() end
-            imgui.Text(U(k == "ghetto" and "Гетто" or (k == "mafia" and "Мафии" or "Госс")))
+            imgui.Text(U(k == "ghetto" and "ГѓГҐГІГІГ®" or (k == "mafia" and "ГЊГ ГґГЁГЁ" or "ГѓГ®Г±Г±")))
             imgui.SameLine() imgui.PushItemWidth(fs * 5)
             if imgui.InputInt("##ldn" .. k, ldBuf[k], 0) then
                 LD.norm[k] = math.max(0, math.min(1440, ldBuf[k][0]))
@@ -3062,14 +3085,14 @@ local function setupGui()
             imgui.PopItemWidth()
         end
         imgui.Spacing()
-        hint("Норма следящих: слово из ответа /getoffstats и минимум:")
+        hint("ГЌГ®Г°Г¬Г  Г±Г«ГҐГ¤ГїГ№ГЁГµ: Г±Г«Г®ГўГ® ГЁГ§ Г®ГІГўГҐГІГ  /getoffstats ГЁ Г¬ГЁГ­ГЁГ¬ГіГ¬:")
         imgui.PushItemWidth(fs * 10)
         if imgui.InputText("##adkey", adKey, 40) then
             AD.key = getBuf(adKey)
             post(function() AD.recalc() AD.saveCfg() end)
         end
         imgui.PopItemWidth()
-        imgui.SameLine() imgui.Text(U("минимум"))
+        imgui.SameLine() imgui.Text(U("Г¬ГЁГ­ГЁГ¬ГіГ¬"))
         imgui.SameLine() imgui.PushItemWidth(fs * 5)
         if imgui.InputInt("##adnorm", adNorm, 0) then
             AD.norm = math.max(0, math.min(100000, adNorm[0]))
@@ -3077,36 +3100,36 @@ local function setupGui()
         end
         imgui.PopItemWidth()
         imgui.Spacing()
-        hint("Вставьте нлист из ВК (берутся только ник и должность):")
+        hint("Г‚Г±ГІГ ГўГјГІГҐ Г­Г«ГЁГ±ГІ ГЁГ§ Г‚ГЉ (ГЎГҐГ°ГіГІГ±Гї ГІГ®Г«ГјГЄГ® Г­ГЁГЄ ГЁ Г¤Г®Г«Г¦Г­Г®Г±ГІГј):")
         imgui.InputTextMultiline("##adpaste", adPaste, 8192, V2(-1, fs * 6))
-        if imgui.Button(U("Добавить из поля") .. "##adaddf", V2(fs * 10, fs * 1.9)) then
+        if imgui.Button(U("Г„Г®ГЎГ ГўГЁГІГј ГЁГ§ ГЇГ®Г«Гї") .. "##adaddf", V2(fs * 10, fs * 1.9)) then
             local text = getBuf(adPaste)
             post(function()
                 local a, u = AD.add(text)
-                AD.status = string.format("Добавлено: %d, обновлено: %d, всего: %d", a, u, #AD.list)
+                AD.status = string.format("Г„Г®ГЎГ ГўГ«ГҐГ­Г®: %d, Г®ГЎГ­Г®ГўГ«ГҐГ­Г®: %d, ГўГ±ГҐГЈГ®: %d", a, u, #AD.list)
                 ffi.fill(adPaste, ffi.sizeof(adPaste), 0)
             end)
         end
         imgui.SameLine()
-        if imgui.Button(U("Добавить из буфера") .. "##adaddc", V2(fs * 11, fs * 1.9)) then
+        if imgui.Button(U("Г„Г®ГЎГ ГўГЁГІГј ГЁГ§ ГЎГіГґГҐГ°Г ") .. "##adaddc", V2(fs * 11, fs * 1.9)) then
             local okc, clip = pcall(function() return ffi.string(imgui.GetClipboardText()) end)
             if okc and clip then
                 clip = fromUi(clip)
                 post(function()
                     local a, u = AD.add(clip)
-                    AD.status = string.format("Добавлено: %d, обновлено: %d, всего: %d", a, u, #AD.list)
+                    AD.status = string.format("Г„Г®ГЎГ ГўГ«ГҐГ­Г®: %d, Г®ГЎГ­Г®ГўГ«ГҐГ­Г®: %d, ГўГ±ГҐГЈГ®: %d", a, u, #AD.list)
                 end)
             else
-                AD.status = "Буфер обмена пуст."
+                AD.status = "ГЃГіГґГҐГ° Г®ГЎГ¬ГҐГ­Г  ГЇГіГ±ГІ."
             end
         end
         imgui.SameLine()
         local armedClr = AD.armClear and os.clock() - AD.armClear < 5
         if armedClr then imgui.PushStyleColor(imgui.Col.Button, RED) end
-        if imgui.Button(U(armedClr and "Точно?" or "Очистить список") .. "##adclr", V2(fs * 9, fs * 1.9)) then
+        if imgui.Button(U(armedClr and "Г’Г®Г·Г­Г®?" or "ГЋГ·ГЁГ±ГІГЁГІГј Г±ГЇГЁГ±Г®ГЄ") .. "##adclr", V2(fs * 9, fs * 1.9)) then
             if armedClr then
                 AD.armClear = nil
-                post(function() AD.list, AD.res = {}, {} AD.save() AD.status = "Список следящих очищен." end)
+                post(function() AD.list, AD.res = {}, {} AD.save() AD.status = "Г‘ГЇГЁГ±Г®ГЄ Г±Г«ГҐГ¤ГїГ№ГЁГµ Г®Г·ГЁГ№ГҐГ­." end)
             else
                 AD.armClear = os.clock()
             end
@@ -3114,12 +3137,12 @@ local function setupGui()
         if armedClr then imgui.PopStyleColor() end
     end
 
-    pages[14] = { "Норма", function()
-        title("Норма", "Лидеры (/aleaders, /leaders) и следящие (нлист, /getoffstats) по структурам")
-        if primary("Обновить всё##nrall", V2(fs * 9, fs * 2)) then post(LD.updateAll) end
+    pages[14] = { "ГЌГ®Г°Г¬Г ", function()
+        title("ГЌГ®Г°Г¬Г ", "Г‹ГЁГ¤ГҐГ°Г» (/aleaders, /leaders) ГЁ Г±Г«ГҐГ¤ГїГ№ГЁГҐ (Г­Г«ГЁГ±ГІ, /getoffstats) ГЇГ® Г±ГІГ°ГіГЄГІГіГ°Г Г¬")
+        if primary("ГЋГЎГ­Г®ГўГЁГІГј ГўГ±Вё##nrall", V2(fs * 9, fs * 2)) then post(LD.updateAll) end
         imgui.SameLine()
         local st = (AD.busy and AD.status) or (LD.busy and LD.status) or (AD.status ~= "" and AD.status) or LD.status
-        imgui.TextColored((AD.busy or LD.busy) and YEL or GRAY, EU(st ~= "" and st or "Нажмите «Обновить всё»."))
+        imgui.TextColored((AD.busy or LD.busy) and YEL or GRAY, EU(st ~= "" and st or "ГЌГ Г¦Г¬ГЁГІГҐ В«ГЋГЎГ­Г®ГўГЁГІГј ГўГ±ВёВ»."))
         imgui.Spacing()
         for i, sc in ipairs(LD_SCOPES) do
             if i > 1 then imgui.SameLine() end
@@ -3129,7 +3152,7 @@ local function setupGui()
             if act then imgui.PopStyleColor() end
         end
         imgui.Spacing()
-        for i, f in ipairs { { "struct", "Структуры" }, { "forum", "Для форума" }, { "list", "Простой список" } } do
+        for i, f in ipairs { { "struct", "Г‘ГІГ°ГіГЄГІГіГ°Г»" }, { "forum", "Г„Г«Гї ГґГ®Г°ГіГ¬Г " }, { "list", "ГЏГ°Г®Г±ГІГ®Г© Г±ГЇГЁГ±Г®ГЄ" } } do
             if i > 1 then imgui.SameLine() end
             local act = ldFmt == f[1]
             if act then imgui.PushStyleColor(imgui.Col.Button, ACC) end
@@ -3137,11 +3160,11 @@ local function setupGui()
             if act then imgui.PopStyleColor() end
         end
         imgui.Spacing()
-        if imgui.CollapsingHeader(U("Настройки нормы и список следящих") .. "##nrset") then nrSettings() end
+        if imgui.CollapsingHeader(U("ГЌГ Г±ГІГ°Г®Г©ГЄГЁ Г­Г®Г°Г¬Г» ГЁ Г±ГЇГЁГ±Г®ГЄ Г±Г«ГҐГ¤ГїГ№ГЁГµ") .. "##nrset") then nrSettings() end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
 
         if ldScope ~= "lead" then
-            imgui.TextColored(ACC, U("Лидеры"))
+            imgui.TextColored(ACC, U("Г‹ГЁГ¤ГҐГ°Г»"))
             imgui.Spacing()
             local shown = 0
             for i, r in ipairs(LD.rows) do
@@ -3152,11 +3175,11 @@ local function setupGui()
                     imgui.TextColored(GRAY, EU(r.fr))
                     imgui.SameLine(w * 0.30) imgui.Text(EU(r.nick))
                     imgui.SameLine(w * 0.58) imgui.TextColored(r.online and GREEN or GRAY, U(ldHM(r.min)))
-                    imgui.SameLine(w * 0.70) imgui.TextColored(done and GREEN or RED, U(done and "Выполнено" or "Не выполнено"))
+                    imgui.SameLine(w * 0.70) imgui.TextColored(done and GREEN or RED, U(done and "Г‚Г»ГЇГ®Г«Г­ГҐГ­Г®" or "ГЌГҐ ГўГ»ГЇГ®Г«Г­ГҐГ­Г®"))
                     imgui.Indent(fs * 1.5)
                     local armed = LD.arm and LD.arm.nick == r.nick and os.clock() - LD.arm.t < 5
                     if armed then imgui.PushStyleColor(imgui.Col.Button, RED) end
-                    local clicked = imgui.Button(U(armed and "Точно?" or "Снять") .. "##ldoff" .. i, V2(fs * 5, 0))
+                    local clicked = imgui.Button(U(armed and "Г’Г®Г·Г­Г®?" or "Г‘Г­ГїГІГј") .. "##ldoff" .. i, V2(fs * 5, 0))
                     if armed then imgui.PopStyleColor() end
                     if clicked then
                         if armed then
@@ -3171,12 +3194,12 @@ local function setupGui()
                     imgui.Spacing()
                 end
             end
-            if shown == 0 then hint("Лидеров нет. Нажмите «Обновить всё».") end
+            if shown == 0 then hint("Г‹ГЁГ¤ГҐГ°Г®Гў Г­ГҐГІ. ГЌГ Г¦Г¬ГЁГІГҐ В«ГЋГЎГ­Г®ГўГЁГІГј ГўГ±ВёВ».") end
             imgui.Spacing() imgui.Separator() imgui.Spacing()
         end
 
         if ldFmt ~= "forum" or ldScope == "lead" then
-            imgui.TextColored(ACC, U("Следящие"))
+            imgui.TextColored(ACC, U("Г‘Г«ГҐГ¤ГїГ№ГЁГҐ"))
             imgui.Spacing()
             local shownA = 0
             for i, a in ipairs(AD.list) do
@@ -3189,17 +3212,17 @@ local function setupGui()
                     imgui.SameLine(w * 0.64)
                     if r and r.value then
                         local done = r.value >= AD.norm
-                        imgui.TextColored(done and GREEN or RED, U(nrHM(r.value) .. "  " .. (done and "Выполнено" or "Не выполнено")))
+                        imgui.TextColored(done and GREEN or RED, U(nrHM(r.value) .. "  " .. (done and "Г‚Г»ГЇГ®Г«Г­ГҐГ­Г®" or "ГЌГҐ ГўГ»ГЇГ®Г«Г­ГҐГ­Г®")))
                     else
-                        imgui.TextColored(GRAY, U(r and "нет данных" or "не проверен"))
+                        imgui.TextColored(GRAY, U(r and "Г­ГҐГІ Г¤Г Г­Г­Г»Гµ" or "Г­ГҐ ГЇГ°Г®ГўГҐГ°ГҐГ­"))
                     end
                     imgui.Indent(fs * 1.5)
-                    if imgui.Button(U("Проверить") .. "##adck" .. i, V2(fs * 6, 0)) then
+                    if imgui.Button(U("ГЏГ°Г®ГўГҐГ°ГЁГІГј") .. "##adck" .. i, V2(fs * 6, 0)) then
                         local one = { a }
                         post(function() AD.run(one) end)
                     end
                     imgui.SameLine()
-                    if imgui.Button(U("Убрать") .. "##addel" .. i, V2(fs * 5, 0)) then
+                    if imgui.Button(U("Г“ГЎГ°Г ГІГј") .. "##addel" .. i, V2(fs * 5, 0)) then
                         local nk = a.nick
                         post(function() AD.remove(nk) end)
                     end
@@ -3207,19 +3230,19 @@ local function setupGui()
                     imgui.Spacing()
                 end
             end
-            if shownA == 0 then hint("Следящих нет. Добавьте нлист в настройках выше.") end
+            if shownA == 0 then hint("Г‘Г«ГҐГ¤ГїГ№ГЁГµ Г­ГҐГІ. Г„Г®ГЎГ ГўГјГІГҐ Г­Г«ГЁГ±ГІ Гў Г­Г Г±ГІГ°Г®Г©ГЄГ Гµ ГўГ»ГёГҐ.") end
             imgui.Spacing() imgui.Separator() imgui.Spacing()
         end
 
-        if primary("Скопировать норму##ldcopy", V2(fs * 11, fs * 2)) then
+        if primary("Г‘ГЄГ®ГЇГЁГ°Г®ГўГ ГІГј Г­Г®Г°Г¬Гі##ldcopy", V2(fs * 11, fs * 2)) then
             imgui.SetClipboardText(nrOut(LD.build(ldScope, ldFmt)))
-            LD.status = "Норма скопирована в буфер."
+            LD.status = "ГЌГ®Г°Г¬Г  Г±ГЄГ®ГЇГЁГ°Г®ГўГ Г­Г  Гў ГЎГіГґГҐГ°."
         end
         imgui.SameLine()
-        if imgui.Button(U("Сохранить в файл") .. "##ldsave", V2(fs * 11, fs * 2)) then
+        if imgui.Button(U("Г‘Г®ГµГ°Г Г­ГЁГІГј Гў ГґГ Г©Г«") .. "##ldsave", V2(fs * 11, fs * 2)) then
             post(function() LD.cmdNorm(ldScope .. " " .. ldFmt) end)
         end
-        hint("«Снять» (/offleader): нажмите, затем «Точно?» в течение 5 секунд. Ответ /getoffstats сохраняется в config/FilippHelper_getoffstats_raw.txt.")
+        hint("В«Г‘Г­ГїГІГјВ» (/offleader): Г­Г Г¦Г¬ГЁГІГҐ, Г§Г ГІГҐГ¬ В«Г’Г®Г·Г­Г®?В» Гў ГІГҐГ·ГҐГ­ГЁГҐ 5 Г±ГҐГЄГіГ­Г¤. ГЋГІГўГҐГІ /getoffstats Г±Г®ГµГ°Г Г­ГїГҐГІГ±Гї Гў config/FilippHelper_getoffstats_raw.txt.")
     end }
 
     local function drawBody()
@@ -3227,14 +3250,14 @@ local function setupGui()
         imgui.BeginChild("##side", V2(fs * 10, 0), true)
         guarded(function()
             bigText("FilippHelper", ACC)
-            imgui.TextColored(GRAY, U("by ByFilipp  ·  v" .. VERSION))
+            imgui.TextColored(GRAY, U("by ByFilipp  В·  v" .. VERSION))
             imgui.Separator() imgui.Spacing()
 
             local groups = {
-                { "ГЛАВНОЕ", { "Главная", "Проверка", "Репорты", "Раздачи", "Мероприятия" } },
-                { "АДМИНИСТРИРОВАНИЕ", { "Фракции", "Транспорт", "Памятки", "Занять" } },
-                { "НОРМА", { "Норма" } },
-                { "ИНСТРУМЕНТЫ", { "Биндер", "Шпаргалки", "Команды" } },
+                { "ГѓГ‹ГЂГ‚ГЌГЋГ…", { "ГѓГ«Г ГўГ­Г Гї", "ГЏГ°Г®ГўГҐГ°ГЄГ ", "ГђГҐГЇГ®Г°ГІГ»", "ГђГ Г§Г¤Г Г·ГЁ", "ГЊГҐГ°Г®ГЇГ°ГЁГїГІГЁГї" } },
+                { "ГЂГ„ГЊГ€ГЌГ€Г‘Г’ГђГ€ГђГЋГ‚ГЂГЌГ€Г…", { "Г”Г°Г ГЄГ¶ГЁГЁ", "Г’Г°Г Г­Г±ГЇГ®Г°ГІ", "ГЏГ Г¬ГїГІГЄГЁ", "Г‡Г Г­ГїГІГј" } },
+                { "ГЌГЋГђГЊГЂ", { "ГЌГ®Г°Г¬Г " } },
+                { "Г€ГЌГ‘Г’ГђГ“ГЊГ…ГЌГ’Г›", { "ГЃГЁГ­Г¤ГҐГ°", "ГГЇГ Г°ГЈГ Г«ГЄГЁ", "ГЉГ®Г¬Г Г­Г¤Г»" } },
             }
             local byName, used = {}, {}
             for i, p in ipairs(pages) do byName[p[1]] = i end
@@ -3255,13 +3278,13 @@ local function setupGui()
                 end
                 if gi == #groups then
                     for i, p in ipairs(pages) do
-                        if not used[i] and p[1] ~= "Настройки" then drawBtn(i) end
+                        if not used[i] and p[1] ~= "ГЌГ Г±ГІГ°Г®Г©ГЄГЁ" then drawBtn(i) end
                     end
                 end
             end
-            local si = byName["Настройки"]
+            local si = byName["ГЌГ Г±ГІГ°Г®Г©ГЄГЁ"]
             if si then imgui.Separator() imgui.Spacing() drawBtn(si) end
-            imgui.Spacing() imgui.TextColored(GRAY, U("Поддержка: @ByFilipp123"))
+            imgui.Spacing() imgui.TextColored(GRAY, U("ГЏГ®Г¤Г¤ГҐГ°Г¦ГЄГ : @ByFilipp123"))
         end)
         imgui.EndChild()
         imgui.SameLine()
@@ -3409,10 +3432,10 @@ local function setupGui()
                 local dl = imgui.GetWindowDrawList()
                 local p, sz = imgui.GetWindowPos(), imgui.GetWindowSize()
                 dl:AddRectFilled(p, V2(p.x + 5, p.y + sz.y), imgui.ColorConvertFloat4ToU32(ACC), 2)
-                bigText("FilippHelper загружен", ACC)
-                imgui.TextColored(GRAY, U("Автор: ByFilipp  ·  при участии Claude"))
-                imgui.TextColored(YEL, U("Меню: /fh   ·   команды: /fcmd"))
-                imgui.TextColored(GRAY, U("Поддержка: @ByFilipp123"))
+                bigText("FilippHelper Г§Г ГЈГ°ГіГ¦ГҐГ­", ACC)
+                imgui.TextColored(GRAY, U("ГЂГўГІГ®Г°: ByFilipp  В·  ГЇГ°ГЁ ГіГ·Г Г±ГІГЁГЁ Claude"))
+                imgui.TextColored(YEL, U("ГЊГҐГ­Гѕ: /fh   В·   ГЄГ®Г¬Г Г­Г¤Г»: /fcmd"))
+                imgui.TextColored(GRAY, U("ГЏГ®Г¤Г¤ГҐГ°Г¦ГЄГ : @ByFilipp123"))
             end)
             if not ok then G.noToast = true print("[FH] toast disabled: " .. tostring(err)) end
         end
@@ -3461,12 +3484,12 @@ local function onServerMessageImpl(color, text)
     text = fromGame(text)
     pcall(chkCollect, text)
     if AD.expect then pcall(AD.chat, text) end
-    if not text:find("Репорт", 1, true) then return end
+    if not text:find("ГђГҐГЇГ®Г°ГІ", 1, true) then return end
 
     local clean = text:gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
-    local name, id, body = clean:match("Репорт от ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
+    local name, id, body = clean:match("ГђГҐГЇГ®Г°ГІ Г®ГІ ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
     if not name then return end
-    body = body:gsub("%s*|%s*Уже%s*%d+%s*репорт[^|]*$", "")
+    body = body:gsub("%s*|%s*Г“Г¦ГҐ%s*%d+%s*Г°ГҐГЇГ®Г°ГІ[^|]*$", "")
 
     table.insert(reports, 1, { name = name, id = id, text = body })
     if #reports > MAX_REPORTS then table.remove(reports) end
@@ -3479,9 +3502,9 @@ end
 
 local DEV_NICK = "Filipp_Evans"
 local function devTagText(color, text)
-    if not text:find(DEV_NICK, 1, true) or text:find(toGame("разраб скрипта"), 1, true) then return nil end
+    if not text:find(DEV_NICK, 1, true) or text:find(toGame("Г°Г Г§Г°Г ГЎ Г±ГЄГ°ГЁГЇГІГ "), 1, true) then return nil end
     local rgb = math.floor((tonumber(color) or 0) % 4294967296 / 256) % 16777216
-    local tag = toGame(" {FFD700}[Крутой разраб скрипта]{" .. string.format("%06X", rgb) .. "}")
+    local tag = toGame(" {FFD700}[ГЉГ°ГіГІГ®Г© Г°Г Г§Г°Г ГЎ Г±ГЄГ°ГЁГЇГІГ ]{" .. string.format("%06X", rgb) .. "}")
     local out, n = text:gsub("(" .. DEV_NICK .. "%[?%d*%]?)", "%1" .. tag:gsub("%%", "%%%%"), 1)
     if n == 0 then return nil end
     return out
@@ -3512,7 +3535,7 @@ local function registerCommands(reg)
         if guiState and guiState.ready() then guiState.page = LD.pageIdx guiState.show[0] = true else LD.cmdNorm("all") end
     end)
     reg("admnorm", function()
-        if guiState and guiState.ready() then guiState.page = AD.pageIdx guiState.show[0] = true else fmsg("Окно недоступно.") end
+        if guiState and guiState.ready() then guiState.page = AD.pageIdx guiState.show[0] = true else fmsg("ГЋГЄГ­Г® Г­ГҐГ¤Г®Г±ГІГіГЇГ­Г®.") end
     end)
     reg("admcheck", function(p)
         p = trim(p or "")
@@ -3522,7 +3545,7 @@ local function registerCommands(reg)
         end
         AD.run({ { nick = p, role = "" } })
     end)
-    reg("fstop", function() bindStop = true bmsg("Бинд остановлен.") end)
+    reg("fstop", function() bindStop = true bmsg("ГЃГЁГ­Г¤ Г®Г±ГІГ Г­Г®ГўГ«ГҐГ­.") end)
     reg("fh", function()
         if guiState and guiState.ready() then guiState.toggle() else uiMenu() end
     end)
@@ -3531,13 +3554,13 @@ local function registerCommands(reg)
     reg("gw", function(p) gwStart(p, false) end)
     reg("gwlast", function(p) gwStart(p, true) end)
     reg("gwstop", function()
-        if gw.active then gw.active = false gw.last = false fmsg("Раздача отменена.")
-        else fmsg("Сейчас нет активной раздачи.") end
+        if gw.active then gw.active = false gw.last = false fmsg("ГђГ Г§Г¤Г Г·Г  Г®ГІГ¬ГҐГ­ГҐГ­Г .")
+        else fmsg("Г‘ГҐГ©Г·Г Г± Г­ГҐГІ Г ГЄГІГЁГўГ­Г®Г© Г°Г Г§Г¤Г Г·ГЁ.") end
     end)
     reg("rr", function(p)
         local id, text = p:match("^(%d+)%s+(.+)$")
         if not id then id, text = watchedId, p end
-        if not id or not replyTo(id, text) then fmsg("Использование: /rr [ID] текст") end
+        if not id or not replyTo(id, text) then fmsg("Г€Г±ГЇГ®Г«ГјГ§Г®ГўГ Г­ГЁГҐ: /rr [ID] ГІГҐГЄГ±ГІ") end
     end)
 end
 
@@ -3564,7 +3587,7 @@ function main()
             local ok, err = pcall(fn, type(arg) == "string" and fromGame(arg) or "")
             if not ok then
                 print("[FH] command /" .. name .. " error: " .. tostring(err))
-                fmsg("{FF3333}Ошибка в команде /" .. name .. ", подробности в moonloader.log")
+                fmsg("{FF3333}ГЋГёГЁГЎГЄГ  Гў ГЄГ®Г¬Г Г­Г¤ГҐ /" .. name .. ", ГЇГ®Г¤Г°Г®ГЎГ­Г®Г±ГІГЁ Гў moonloader.log")
             end
         end)
     end
@@ -3576,9 +3599,9 @@ function main()
     local okB, errB = pcall(setupBinder, builtin, guardedReg)
     if not okB then print("[FH] binder setup error: " .. tostring(errB)) end
 
-    fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- загружен")
-    fmsg("{A9A9A9}Автор: {66CCFF}ByFilipp {A9A9A9}| при участии {66CCFF}Claude {A9A9A9}(Anthropic)")
-    fmsg("{A9A9A9}Меню: {FFFF00}/fh {A9A9A9}| команды: {FFFF00}/fcmd {A9A9A9}| поддержка: {FFFF00}@ByFilipp123")
+    fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- Г§Г ГЈГ°ГіГ¦ГҐГ­")
+    fmsg("{A9A9A9}ГЂГўГІГ®Г°: {66CCFF}ByFilipp {A9A9A9}| ГЇГ°ГЁ ГіГ·Г Г±ГІГЁГЁ {66CCFF}Claude {A9A9A9}(Anthropic)")
+    fmsg("{A9A9A9}ГЊГҐГ­Гѕ: {FFFF00}/fh {A9A9A9}| ГЄГ®Г¬Г Г­Г¤Г»: {FFFF00}/fcmd {A9A9A9}| ГЇГ®Г¤Г¤ГҐГ°Г¦ГЄГ : {FFFF00}@ByFilipp123")
     pcall(function() if guiState and guiState.ready() then guiState.notify() end end)
 
     while true do
