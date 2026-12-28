@@ -2119,13 +2119,36 @@ uiHandlers[D_MENU] = function() end
 -- ОКНО MIMGUI: /fh -- меню слева, страницы справа
 -- Если mimgui/шрифт с кириллицей недоступны, /fh откроет обычное диалоговое окно.
 ----------------------------------------------------------------------
+-- Ограниченная FIFO-очередь GUI-действий: не выполняем весь накопившийся
+-- пакет за один кадр и не используем table.remove(1) на каждом элементе.
 local postedActions = {}
-local function post(fn) postedActions[#postedActions + 1] = fn end
+local postedHead, postedTail = 1, 0
+local POSTED_MAX, POSTED_PER_TICK = 256, 16
+
+local function post(fn)
+    if type(fn) ~= "function" then return false end
+    if postedTail - postedHead + 1 >= POSTED_MAX then
+        print("[FH] gui action queue is full; action skipped")
+        return false
+    end
+    postedTail = postedTail + 1
+    postedActions[postedTail] = fn
+    return true
+end
+
 local function runPosted()
-    while #postedActions > 0 do
-        local fn = table.remove(postedActions, 1)
+    local processed = 0
+    while postedHead <= postedTail and processed < POSTED_PER_TICK do
+        local fn = postedActions[postedHead]
+        postedActions[postedHead] = nil
+        postedHead = postedHead + 1
+        processed = processed + 1
         local ok, err = pcall(fn)
         if not ok then print("[FH] gui action error: " .. tostring(err)) end
+    end
+    if postedHead > postedTail then
+        postedActions = {}
+        postedHead, postedTail = 1, 0
     end
 end
 
