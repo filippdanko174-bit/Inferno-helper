@@ -100,22 +100,6 @@ local function fhLoadHistory()
 end
 fhLoadHistory()
 
-
-    pcall(function()
-        local f = io.open(fhDataDir() .. "/FilippHelper_activity.log", "rb")
-        if not f then return end
-        local rows = {}
-        for line in f:lines() do
-            local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
-            if t then rows[#rows + 1] = { time = t, kind = k, text = v } end
-        end
-        f:close()
-        for i = math.max(1, #rows - FH_MAX_LOG + 1), #rows do
-            table.insert(FH_DATA.activity, 1, rows[i])
-        end
-    end)
-end
-fhLoadHistory()
 local function fmsg(text)
     fhRecord("Помощник", text)
     sampAddChatMessage("{66CCFF}[FH] {FFFFFF}" .. text, -1)
