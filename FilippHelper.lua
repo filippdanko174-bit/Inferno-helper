@@ -2896,6 +2896,13 @@ local function setupGui()
         action(2, "\207\240\224\226\232\235\224 \235\232\228\229\240\224\236", function() INFO.rules() end)
         action(3, "\200\237\244\238\240\236\224\246\232\255 \232\227\240\238\234\224\236", function() INFO.inf() end)
         imgui.Spacing()
+        imgui.TextColored(ACC, U("\207\238\241\235\229\228\237\232\229\032\228\229\233\241\242\226\232\255"))
+        for i = 1, math.min(3, #FH_CTRL.data.activity) do
+            local event = FH_CTRL.data.activity[i]
+            imgui.TextColored(GRAY, toUi(event.time .. "  " .. event.kind))
+            imgui.TextWrapped(toUi(event.text))
+        end
+        imgui.Spacing()
     end }
 
     pages[13] = { "\207\240\238\226\229\240\234\224", function()
