@@ -3567,6 +3567,7 @@ local function setupGui()
         local function drawNavButton(index, width)
             local page = pages[index]
             if not page then return end
+            if not width or width <= 0 then width = imgui.GetContentRegionAvail().x end
             local active = G.page == index
             local header = active
                 and imgui.ImVec4(cfg.accent[1] * 0.55, cfg.accent[2] * 0.55, cfg.accent[3] * 0.55, 0.34)
