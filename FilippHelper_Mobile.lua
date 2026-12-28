@@ -60,6 +60,26 @@ end
 
 
 FH_CTRL = { data = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true } }
+
+function FH_CTRL.loadPrefs()
+    pcall(function()
+        local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_control.txt", "rb")
+        if not f then return end
+        for line in f:lines() do
+            local k, v = line:match("^(%w+)=(%d)$")
+            if k and FH_CTRL.prefs[k] ~= nil then FH_CTRL.prefs[k] = v == "1" end
+        end
+        f:close()
+    end)
+end
+function FH_CTRL.savePrefs()
+    pcall(function()
+        local f = assert(io.open(FH_CTRL.dataDir() .. "/FilippHelper_control.txt", "wb"))
+        for k, v in pairs(FH_CTRL.prefs) do f:write(k, "=", v and "1" or "0", "\r\n") end
+        f:close()
+    end)
+end
+FH_CTRL.loadPrefs()
 function FH_CTRL.dataDir()
     local d = getWorkingDirectory() .. "/config"
     pcall(createDirectory, d)
@@ -105,6 +125,7 @@ function FH_CTRL.loadHistory()
         f:close()
         for i = math.max(1, #rows - FH_CTRL.max + 1), #rows do
             table.insert(FH_CTRL.data.activity, 1, rows[i])
+            table.insert(FH_CTRL.data.notifications, 1, rows[i])
             table.insert(FH_CTRL.data.notifications, 1, rows[i])
         end
     end)
@@ -1443,7 +1464,7 @@ end
 
 local function chkResultText()
     local t = { string.format("{FFFFFF}Отметились: {33CC33}%d", #CHK.list) }
-    t[#t + 1] = "{A9A9A9}Ответ: " .. CHK.word .. (CHK.active and "   (проверка идёт)" or "   (проверка закончена)")
+    t[#t + 1] = "{A9A9A9}Ответ: " .. CHK.word .. ((CHK and CHK.active) and "   (проверка идёт)" or "   (проверка закончена)")
     t[#t + 1] = ""
     if #CHK.list == 0 then t[#t + 1] = "{A9A9A9}Пока никто не ответил." end
     for i, e in ipairs(CHK.list) do
