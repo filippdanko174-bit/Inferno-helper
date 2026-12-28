@@ -122,7 +122,19 @@ function FH_CTRL.loadHistory()
         for i = math.max(1, #rows - FH_CTRL.max + 1), #rows do
             table.insert(FH_CTRL.data.activity, 1, rows[i])
             table.insert(FH_CTRL.data.notifications, 1, rows[i])
-            table.insert(FH_CTRL.data.notifications, 1, rows[i])
+        end
+        local nf = io.open(FH_CTRL.dataDir() .. "/FilippHelper_notifications.log", "rb")
+        if nf then
+            local notices = {}
+            for line in nf:lines() do
+                local t, k, v = line:match("^([^\\t]+)\\t([^\\t]+)\\t(.*)$")
+                if t then notices[#notices + 1] = { time = t, kind = k, text = v } end
+            end
+            nf:close()
+            FH_CTRL.data.notifications = {}
+            for i = math.max(1, #notices - FH_CTRL.max + 1), #notices do
+                table.insert(FH_CTRL.data.notifications, 1, notices[i])
+            end
         end
     end)
 end
