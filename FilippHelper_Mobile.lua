@@ -58,7 +58,90 @@ local function sendSeq(lines, gap, onDone, startDelay)
     end)
 end
 
+
+local FH_DATA = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }
+local FH_MAX_LOG = 120
+local function fhDataDir()
+    local d = getWorkingDirectory() .. "/config"
+    pcall(createDirectory, d)
+    return d
+end
+local function fhAppend(fileName, line)
+    pcall(function()
+        local f = io.open(fhDataDir() .. "/" .. fileName, "ab")
+        if f then f:write(line, "\r\n") f:close() end
+    end)
+end
+local function fhRecord(kind, message)
+    local stamp = os.date("%Y-%m-%d %H:%M:%S")
+    local entry = { time = stamp, kind = tostring(kind or "Событие"), text = tostring(message or "") }
+    table.insert(FH_DATA.activity, 1, entry)
+    if #FH_DATA.activity > FH_MAX_LOG then table.remove(FH_DATA.activity) end
+    table.insert(FH_DATA.notifications, 1, entry)
+    if #FH_DATA.notifications > FH_MAX_LOG then table.remove(FH_DATA.notifications) end
+    FH_DATA.unread = FH_DATA.unread + 1
+    fhAppend("FilippHelper_activity.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
+    fhAppend("FilippHelper_notifications.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
+end
+local function fhLoadHistory()
+    pcall(function()
+        local f = io.open(fhDataDir() .. "/FilippHelper_activity.log", "rb")
+        if not f then return end
+        local rows = {}
+        for line in f:lines() do
+            local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
+            if t then rows[#rows + 1] = { time = t, kind = k, text = v } end
+        end
+        f:close()
+        for i = math.max(1, #rows - FH_MAX_LOG + 1), #rows do
+            table.insert(FH_DATA.activity, 1, rows[i])
+        end
+    end)
+end
+fhLoadHistory()
+
+local FH_DATA = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }
+local FH_MAX_LOG = 120
+local function fhDataDir()
+    local d = getWorkingDirectory() .. "/config"
+    pcall(createDirectory, d)
+    return d
+end
+local function fhAppend(fileName, line)
+    pcall(function()
+        local f = io.open(fhDataDir() .. "/" .. fileName, "ab")
+        if f then f:write(line, "\r\n") f:close() end
+    end)
+end
+local function fhRecord(kind, message)
+    local stamp = os.date("%Y-%m-%d %H:%M:%S")
+    local entry = { time = stamp, kind = tostring(kind or "Событие"), text = tostring(message or "") }
+    table.insert(FH_DATA.activity, 1, entry)
+    if #FH_DATA.activity > FH_MAX_LOG then table.remove(FH_DATA.activity) end
+    table.insert(FH_DATA.notifications, 1, entry)
+    if #FH_DATA.notifications > FH_MAX_LOG then table.remove(FH_DATA.notifications) end
+    FH_DATA.unread = FH_DATA.unread + 1
+    fhAppend("FilippHelper_activity.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
+    fhAppend("FilippHelper_notifications.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
+end
+local function fhLoadHistory()
+    pcall(function()
+        local f = io.open(fhDataDir() .. "/FilippHelper_activity.log", "rb")
+        if not f then return end
+        local rows = {}
+        for line in f:lines() do
+            local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
+            if t then rows[#rows + 1] = { time = t, kind = k, text = v } end
+        end
+        f:close()
+        for i = math.max(1, #rows - FH_MAX_LOG + 1), #rows do
+            table.insert(FH_DATA.activity, 1, rows[i])
+        end
+    end)
+end
+fhLoadHistory()
 local function fmsg(text)
+    fhRecord("Помощник", text)
     sampAddChatMessage("{66CCFF}[FH] {FFFFFF}" .. text, -1)
 end
 
@@ -72,6 +155,7 @@ local BIND_RESERVED = {}
 for n in ("a o aad pm re rep report me do b s w g c pay mp setstat ban kick jail mute warn q quit save rcon login register"):gmatch("%S+") do BIND_RESERVED[n] = true end
 
 local function bmsg(text)
+    fhRecord("Биндер", text)
     sampAddChatMessage("{66CCFF}[Binder] {FFFFFF}" .. text, -1)
 end
 
@@ -576,6 +660,8 @@ local function replyTo(id, text)
     text = trim(text or "")
     if text == "" then return false end
     safeSend(string.format("/pm %s %s", id, text))
+    FH_DATA.replies = FH_DATA.replies + 1
+    fhRecord("Ответ на репорт", "ID " .. tostring(id))
     return true
 end
 
@@ -3462,6 +3548,8 @@ local function onServerMessageImpl(color, text)
     body = body:gsub("%s*|%s*Уже%s*%d+%s*репорт[^|]*$", "")
 
     table.insert(reports, 1, { name = name, id = id, text = body })
+    FH_DATA.reports = FH_DATA.reports + 1
+    fhRecord("Новый репорт", name .. "[" .. id .. "]: " .. body)
     if #reports > MAX_REPORTS then table.remove(reports) end
 
     if gw.active and not GW_IGNORE_NAMES[name] and not clean:find(GW_TAG, 1, true)
