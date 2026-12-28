@@ -3505,11 +3505,12 @@ local function setupGui()
     pages[16] = { "\211\226\229\228\238\236\235\229\237\232\255", function()
         title("\214\229\237\242\240\032\243\226\229\228\238\236\235\229\237\232\233", "\197\228\232\237\224\255\032\235\229\237\242\224\032\241\238\238\225\249\229\237\232\233\032\232\032\241\238\225\251\242\232\233")
         imgui.TextColored(ACC, U("\205\229\239\240\238\247\232\242\224\237\237\251\245\058" .. tostring(FH_CTRL.data.unread)))
-        if imgui.Button(U("\206\242\236\229\242\232\242\252\032\226\241\184\032\239\240\238\247\232\242\224\237\237\251\236"), V2(fs * 15, fs * 2)) then FH_CTRL.data.unread = 0 end
+        if imgui.Button(U("\206\242\236\229\242\232\242\252\032\226\241\184\032\239\240\238\247\232\242\224\237\237\251\236"), V2(fs * 15, fs * 2)) then FH_CTRL.data.unread = 0 FH_CTRL.saveUnread() end
         imgui.SameLine()
         if imgui.Button(U("\206\247\232\241\242\232\242\252"), V2(fs * 8, fs * 2)) then
             FH_CTRL.data.notifications = {}
             FH_CTRL.data.unread = 0
+            FH_CTRL.saveUnread()
             pcall(os.remove, FH_CTRL.dataDir() .. "/FilippHelper_notifications.log")
         end
         imgui.BeginChild("##fhnotifications", V2(0, fs * 23), true)
@@ -3560,7 +3561,7 @@ local function setupGui()
             pcall(createDirectory, FH_CTRL.dataDir() .. "/FilippHelper_backups")
             pcall(createDirectory, dir)
             local copied = 0
-            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log" }) do
+            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log", "FilippHelper_notifications_state.txt" }) do
                 local src = io.open(FH_CTRL.dataDir() .. "/" .. file, "rb")
                 if src then
                     local data = src:read("*a") src:close()
