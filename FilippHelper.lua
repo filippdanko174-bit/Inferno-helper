@@ -75,12 +75,12 @@ function FH_CTRL.savePrefs()
         f:close()
     end)
 end
-FH_CTRL.loadPrefs()
 function FH_CTRL.dataDir()
     local d = getWorkingDirectory() .. "/config"
     pcall(createDirectory, d)
     return d
 end
+FH_CTRL.loadPrefs()
 function FH_CTRL.append(fileName, line)
     pcall(function()
         local f = io.open(FH_CTRL.dataDir() .. "/" .. fileName, "ab")
