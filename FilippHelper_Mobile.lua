@@ -2840,12 +2840,14 @@ local function setupGui()
             imgui.EndChild()
         end
 
-        metric(1, "РЕПОРТЫ В СПИСКЕ", tostring(#reports), ACC)
+        metric(1, "РЕПОРТЫ В СПИСКЕ", tostring(FH_CTRL.data.reports), ACC)
         if twoColumns then imgui.SameLine() end
         metric(2, "АВТО /mp", cfg.automp and "ВКЛЮЧЕНО" or "ВЫКЛЮЧЕНО", cfg.automp and GREEN or GRAY)
         metric(3, "ПРОВЕРКА АКТИВНОСТИ", active and ("ИДЁТ: " .. tostring(checkedCount)) or "НЕ ЗАПУЩЕНА", active and GREEN or GRAY)
         if twoColumns then imgui.SameLine() end
         metric(4, "ПОСЛЕДНИЙ ID /re", tostring(watchedId or "-"), YEL)
+        if twoColumns then imgui.SameLine() end
+        metric(5, "Ответов за сессию", tostring(FH_CTRL.data.replies), GREEN)
 
         imgui.Spacing()
         imgui.TextColored(ACC, U("БЫСТРЫЙ ДОСТУП"))
