@@ -55,30 +55,7 @@ local function sendSeq(lines, gap, onDone, startDelay)
 end
 
 
-local FH_CTRL.data = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }
-
-local FH_PREFS = { notifications = true, smart = true, binder = true, ai = true }
-local function fhLoadPrefs()
-    pcall(function()
-        local f = io.open(getWorkingDirectory() .. "/config/FilippHelper_control.txt", "rb")
-        if not f then return end
-        for line in f:lines() do
-            local k, v = line:match("^(%w+)=(%d)$")
-            if k and FH_PREFS[k] ~= nil then FH_PREFS[k] = v == "1" end
-        end
-        f:close()
-    end)
-end
-local function fhSavePrefs()
-    pcall(function()
-        local f = assert(io.open(getWorkingDirectory() .. "/config/FilippHelper_control.txt", "wb"))
-        for k, v in pairs(FH_PREFS) do f:write(k, "=", v and "1" or "0", "\r\n") end
-        f:close()
-    end)
-end
-fhLoadPrefs()
-
-local FH_CTRL.max = 120
+FH_CTRL = { data = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120 }
 function FH_CTRL.dataDir()
     local d = getWorkingDirectory() .. "/config"
     pcall(createDirectory, d)
@@ -94,7 +71,7 @@ function FH_CTRL.record(kind, message)
     local stamp = os.date("%Y-%m-%d %H:%M:%S")
     local eventKind, eventText = tostring(kind or "Событие"), tostring(message or "")
     local prev = FH_CTRL.data.activity[1]
-    if FH_PREFS.smart and prev and prev.kind == eventKind and prev.text == eventText
+    if FH_CTRL.prefs.smart and prev and prev.kind == eventKind and prev.text == eventText
        and os.time() - (FH_CTRL.data.lastEventAt or 0) <= 5 then
         prev.count = (prev.count or 1) + 1
         FH_CTRL.data.lastEventAt = os.time()
@@ -104,7 +81,7 @@ function FH_CTRL.record(kind, message)
     local entry = { time = stamp, kind = eventKind, text = eventText, count = 1 }
     table.insert(FH_CTRL.data.activity, 1, entry)
     if #FH_CTRL.data.activity > FH_CTRL.max then table.remove(FH_CTRL.data.activity) end
-    if FH_PREFS.notifications then
+    if FH_CTRL.prefs.notifications then
         table.insert(FH_CTRL.data.notifications, 1, entry)
         if #FH_CTRL.data.notifications > FH_CTRL.max then table.remove(FH_CTRL.data.notifications) end
         FH_CTRL.data.unread = FH_CTRL.data.unread + 1
@@ -195,7 +172,7 @@ local function bindTags(line, arg, param)
 end
 
 local function runBind(name, arg)
-    if not FH_PREFS.binder then bmsg("Модуль биндера отключён в центре модулей.") return false end
+    if not FH_CTRL.prefs.binder then bmsg("Модуль биндера отключён в центре модулей.") return false end
     local b = binds[name]
     if not b then return end
     if bindRunning then bmsg("\196\238\230\228\232\242\229\241\252 \238\234\238\237\247\224\237\232\255 \239\240\229\228\251\228\243\249\229\227\238 \225\232\237\228\224 (\232\235\232 /fstop).") return end
@@ -658,7 +635,7 @@ end
 
 local AI = { busy = false, status = "", result = nil }
 
-function AI.ready() return FH_PREFS.ai and trim(cfg.aiKey or "") ~= "" and trim(cfg.aiUrl or "") ~= "" end
+function AI.ready() return FH_CTRL.prefs.ai and trim(cfg.aiKey or "") ~= "" and trim(cfg.aiUrl or "") ~= "" end
 
 local function aiClean(text)
     text = tostring(text or ""):gsub("[\r\n]+", " "):gsub("%s+", " ")
@@ -3406,14 +3383,14 @@ local function setupGui()
         imgui.Spacing()
         imgui.TextColored(ACC, "\207\208\206\194\197\208\202\192\032\209\208\197\196\219")
         imgui.TextColored(ACC, U("\137\135\208\192\194\131\197\133\128\197 \132\134\196\137\131\147\132\128"))
-        local notifyBuf = imgui.new.bool(FH_PREFS.notifications)
-        local smartBuf = imgui.new.bool(FH_PREFS.smart)
-        local binderBuf = imgui.new.bool(FH_PREFS.binder)
-        local aiBuf = imgui.new.bool(FH_PREFS.ai)
-        if imgui.Checkbox(U("\140\229\159\162\160 \163\150\229\228\238\158\157\229\159\154\155"), notifyBuf) then FH_PREFS.notifications = notifyBuf[0] fhSavePrefs() end
-        if imgui.Checkbox(U("\134\149\168\229\228\154\159\173\162\170 \239\238\150\162\238\160\169"), smartBuf) then FH_PREFS.smart = smartBuf[0] fhSavePrefs() end
-        if imgui.Checkbox(U("\193\154\159\228\229\160"), binderBuf) then FH_PREFS.binder = binderBuf[0] fhSavePrefs() end
-        if imgui.Checkbox(U("\128\128-\239\238\158\238\249\159\154\156"), aiBuf) then FH_PREFS.ai = aiBuf[0] fhSavePrefs() end
+        local notifyBuf = imgui.new.bool(FH_CTRL.prefs.notifications)
+        local smartBuf = imgui.new.bool(FH_CTRL.prefs.smart)
+        local binderBuf = imgui.new.bool(FH_CTRL.prefs.binder)
+        local aiBuf = imgui.new.bool(FH_CTRL.prefs.ai)
+        if imgui.Checkbox(U("\140\229\159\162\160 \163\150\229\228\238\158\157\229\159\154\155"), notifyBuf) then FH_CTRL.prefs.notifications = notifyBuf[0] FH_CTRL.savePrefs() end
+        if imgui.Checkbox(U("\134\149\168\229\228\154\159\173\162\170 \239\238\150\162\238\160\169"), smartBuf) then FH_CTRL.prefs.smart = smartBuf[0] FH_CTRL.savePrefs() end
+        if imgui.Checkbox(U("\193\154\159\228\229\160"), binderBuf) then FH_CTRL.prefs.binder = binderBuf[0] FH_CTRL.savePrefs() end
+        if imgui.Checkbox(U("\128\128-\239\238\158\238\249\159\154\156"), aiBuf) then FH_CTRL.prefs.ai = aiBuf[0] FH_CTRL.savePrefs() end
         imgui.Spacing()
         local checks = {
             { "mimgui", pcall(require, "mimgui") },
