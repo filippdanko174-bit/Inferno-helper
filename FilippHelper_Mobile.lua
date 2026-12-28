@@ -60,6 +60,28 @@ end
 
 
 local FH_DATA = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }
+
+local FH_PREFS = { notifications = true, smart = true, binder = true, ai = true }
+local function fhLoadPrefs()
+    pcall(function()
+        local f = io.open(getWorkingDirectory() .. "/config/FilippHelper_control.txt", "rb")
+        if not f then return end
+        for line in f:lines() do
+            local k, v = line:match("^(%w+)=(%d)$")
+            if k and FH_PREFS[k] ~= nil then FH_PREFS[k] = v == "1" end
+        end
+        f:close()
+    end)
+end
+local function fhSavePrefs()
+    pcall(function()
+        local f = assert(io.open(getWorkingDirectory() .. "/config/FilippHelper_control.txt", "wb"))
+        for k, v in pairs(FH_PREFS) do f:write(k, "=", v and "1" or "0", "\r\n") end
+        f:close()
+    end)
+end
+fhLoadPrefs()
+
 local FH_MAX_LOG = 120
 local function fhDataDir()
     local d = getWorkingDirectory() .. "/config"
@@ -74,14 +96,25 @@ local function fhAppend(fileName, line)
 end
 local function fhRecord(kind, message)
     local stamp = os.date("%Y-%m-%d %H:%M:%S")
-    local entry = { time = stamp, kind = tostring(kind or "Событие"), text = tostring(message or "") }
+    local eventKind, eventText = tostring(kind or "Событие"), tostring(message or "")
+    local prev = FH_DATA.activity[1]
+    if FH_PREFS.smart and prev and prev.kind == eventKind and prev.text == eventText
+       and os.time() - (FH_DATA.lastEventAt or 0) <= 5 then
+        prev.count = (prev.count or 1) + 1
+        FH_DATA.lastEventAt = os.time()
+        return
+    end
+    FH_DATA.lastEventAt = os.time()
+    local entry = { time = stamp, kind = eventKind, text = eventText, count = 1 }
     table.insert(FH_DATA.activity, 1, entry)
     if #FH_DATA.activity > FH_MAX_LOG then table.remove(FH_DATA.activity) end
-    table.insert(FH_DATA.notifications, 1, entry)
-    if #FH_DATA.notifications > FH_MAX_LOG then table.remove(FH_DATA.notifications) end
-    FH_DATA.unread = FH_DATA.unread + 1
+    if FH_PREFS.notifications then
+        table.insert(FH_DATA.notifications, 1, entry)
+        if #FH_DATA.notifications > FH_MAX_LOG then table.remove(FH_DATA.notifications) end
+        FH_DATA.unread = FH_DATA.unread + 1
+        fhAppend("FilippHelper_notifications.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
+    end
     fhAppend("FilippHelper_activity.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
-    fhAppend("FilippHelper_notifications.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
 end
 local function fhLoadHistory()
     pcall(function()
@@ -95,6 +128,7 @@ local function fhLoadHistory()
         f:close()
         for i = math.max(1, #rows - FH_MAX_LOG + 1), #rows do
             table.insert(FH_DATA.activity, 1, rows[i])
+            table.insert(FH_DATA.notifications, 1, rows[i])
         end
     end)
 end
@@ -165,6 +199,7 @@ local function bindTags(line, arg, param)
 end
 
 local function runBind(name, arg)
+    if not FH_PREFS.binder then bmsg("Модуль биндера отключён в центре модулей.") return false end
     local b = binds[name]
     if not b then return end
     if bindRunning then bmsg("Дождитесь окончания предыдущего бинда (или /fstop).") return end
@@ -627,7 +662,7 @@ end
 
 local AI = { busy = false, status = "", result = nil }
 
-function AI.ready() return trim(cfg.aiKey or "") ~= "" and trim(cfg.aiUrl or "") ~= "" end
+function AI.ready() return FH_PREFS.ai and trim(cfg.aiKey or "") ~= "" and trim(cfg.aiUrl or "") ~= "" end
 
 local function aiClean(text)
     text = tostring(text or ""):gsub("[\r\n]+", " "):gsub("%s+", " ")
@@ -3374,6 +3409,16 @@ local function setupGui()
         imgui.EndChild()
         imgui.Spacing()
         imgui.TextColored(ACC, "ПРОВЕРКА СРЕДЫ")
+        imgui.TextColored(ACC, "УПРАВЛЕНИЕ МОДУЛЯМИ")
+        local notifyBuf = imgui.new.bool(FH_PREFS.notifications)
+        local smartBuf = imgui.new.bool(FH_PREFS.smart)
+        local binderBuf = imgui.new.bool(FH_PREFS.binder)
+        local aiBuf = imgui.new.bool(FH_PREFS.ai)
+        if imgui.Checkbox("Центр уведомлений", notifyBuf) then FH_PREFS.notifications = notifyBuf[0] fhSavePrefs() end
+        if imgui.Checkbox("Объединять повторы", smartBuf) then FH_PREFS.smart = smartBuf[0] fhSavePrefs() end
+        if imgui.Checkbox("Биндер", binderBuf) then FH_PREFS.binder = binderBuf[0] fhSavePrefs() end
+        if imgui.Checkbox("ИИ-помощник", aiBuf) then FH_PREFS.ai = aiBuf[0] fhSavePrefs() end
+        imgui.Spacing()
         local checks = {
             { "mimgui", pcall(require, "mimgui") },
             { "ffi", pcall(require, "ffi") },
