@@ -37,11 +37,15 @@ local function trim(s) return s:match("^%s*(.-)%s*$") end
 
 local function safeSend(text)
     text = toGame(tostring(text or "")):gsub("%c", " ")
-    if text == "" then return end
+    if text == "" then return false end
     if #text > MAX_CHAT_LEN then text = text:sub(1, MAX_CHAT_LEN) end
-    if FH_CTRL and FH_CTRL.record then FH_CTRL.record("Команда", text) end
     local ok, err = pcall(sampSendChat, text)
-    if not ok then print("[FH] sampSendChat error: " .. tostring(err)) end
+    if not ok then
+        print("[FH] sampSendChat error: " .. tostring(err))
+        return false
+    end
+    if FH_CTRL and FH_CTRL.record then FH_CTRL.record("Команда", text) end
+    return true
 end
 
 local function sendSeq(lines, gap, onDone, startDelay)
@@ -710,7 +714,7 @@ local D_MENU, D_RLIST, D_RREPLY, D_GWSTART = 4120, 4121, 4122, 4123
 local function replyTo(id, text)
     text = trim(text or "")
     if text == "" then return false end
-    safeSend(string.format("/pm %s %s", id, text))
+    if not safeSend(string.format("/pm %s %s", id, text)) then return false end
     FH_CTRL.data.replies = FH_CTRL.data.replies + 1
     FH_CTRL.record("Ответ на репорт", "ID " .. tostring(id))
     return true
