@@ -3035,6 +3035,11 @@ local function setupGui()
         local b = binds[sel.bind]
         if b then
             imgui.TextColored(YEL, U("/" .. sel.bind .. "  (пауза " .. b.delay .. " мс)"))
+            local category = "Пользовательские"
+            if sel.bind:match("^ban") or sel.bind:match("^kick") or sel.bind:match("^mute") or sel.bind:match("^jail") or sel.bind:match("^warn") then category = "Модерация"
+            elseif sel.bind:match("^info") or sel.bind:match("^rule") or sel.bind:match("^help") then category = "Справка"
+            elseif sel.bind:match("^gw") or sel.bind:match("^ev") or sel.bind:match("^event") then category = "События" end
+            imgui.TextColored(GRAY, U("Категория: " .. category))
             for i, l in ipairs(b.lines) do
                 if imgui.Selectable(toUi(i .. ". " .. l) .. "##bindline" .. i, sel.bindLine == i) then
                     sel.bindLine = i
