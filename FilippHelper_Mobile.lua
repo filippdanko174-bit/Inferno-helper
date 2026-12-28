@@ -3496,11 +3496,12 @@ local function setupGui()
     pages[16] = { "Уведомления", function()
         title("Центр уведомлений", "Единая лента сообщений и событий")
         imgui.TextColored(ACC, "Непрочитанных:" .. tostring(FH_CTRL.data.unread))
-        if imgui.Button("Отметить всё прочитанным", V2(fs * 15, fs * 2)) then FH_CTRL.data.unread = 0 end
+        if imgui.Button("Отметить всё прочитанным", V2(fs * 15, fs * 2)) then FH_CTRL.data.unread = 0 FH_CTRL.saveUnread() end
         imgui.SameLine()
         if imgui.Button("Очистить", V2(fs * 8, fs * 2)) then
             FH_CTRL.data.notifications = {}
             FH_CTRL.data.unread = 0
+            FH_CTRL.saveUnread()
             pcall(os.remove, FH_CTRL.dataDir() .. "/FilippHelper_notifications.log")
         end
         imgui.BeginChild("##fhnotifications", V2(0, fs * 23), true)
@@ -3588,7 +3589,7 @@ local function setupGui()
             pcall(createDirectory, FH_CTRL.dataDir() .. "/FilippHelper_backups")
             pcall(createDirectory, dir)
             local copied = 0
-            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log" }) do
+            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log", "FilippHelper_notifications_state.txt" }) do
                 local src = io.open(FH_CTRL.dataDir() .. "/" .. file, "rb")
                 if src then
                     local data = src:read("*a") src:close()
