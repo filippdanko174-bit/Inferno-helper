@@ -96,31 +96,7 @@ local function fhLoadHistory()
 end
 fhLoadHistory()
 
-local FH_DATA = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }
-local FH_MAX_LOG = 120
-local function fhDataDir()
-    local d = getWorkingDirectory() .. "/config"
-    pcall(createDirectory, d)
-    return d
-end
-local function fhAppend(fileName, line)
-    pcall(function()
-        local f = io.open(fhDataDir() .. "/" .. fileName, "ab")
-        if f then f:write(line, "\r\n") f:close() end
-    end)
-end
-local function fhRecord(kind, message)
-    local stamp = os.date("%Y-%m-%d %H:%M:%S")
-    local entry = { time = stamp, kind = tostring(kind or "Событие"), text = tostring(message or "") }
-    table.insert(FH_DATA.activity, 1, entry)
-    if #FH_DATA.activity > FH_MAX_LOG then table.remove(FH_DATA.activity) end
-    table.insert(FH_DATA.notifications, 1, entry)
-    if #FH_DATA.notifications > FH_MAX_LOG then table.remove(FH_DATA.notifications) end
-    FH_DATA.unread = FH_DATA.unread + 1
-    fhAppend("FilippHelper_activity.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
-    fhAppend("FilippHelper_notifications.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
-end
-local function fhLoadHistory()
+
     pcall(function()
         local f = io.open(fhDataDir() .. "/FilippHelper_activity.log", "rb")
         if not f then return end
