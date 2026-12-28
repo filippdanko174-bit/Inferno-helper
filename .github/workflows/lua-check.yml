@@ -5,10 +5,12 @@ on:
     branches: [main, 'maintenance/**', 'fix/**']
     paths:
       - '**.lua'
+      - 'tests/**'
       - '.github/workflows/lua-check.yml'
   pull_request:
     paths:
       - '**.lua'
+      - 'tests/**'
       - '.github/workflows/lua-check.yml'
   workflow_dispatch:
 
@@ -26,6 +28,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes lua5.1
+      - name: Verify repository invariants
+        run: python3 tests/check_invariants.py
       - name: Parse supported PC and Android builds
         run: |
           set -eu
