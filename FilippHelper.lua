@@ -3233,7 +3233,7 @@ local function setupGui()
     end }
 
     local function drawBody()
-        local compact = sw < 900
+        local compact = sw < 900 or sw < sh * 0.9
         local groups = {
             { "\208\192\193\206\215\200\201 \209\210\206\203", { 12, 3, 13, 14 } },
             { "\192\196\204\200\205\200\209\210\208\200\208\206\194\192\205\200\197", { 5, 9, 10 } },
