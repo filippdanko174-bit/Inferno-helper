@@ -81,6 +81,16 @@ function FH_CTRL.dataDir()
     return d
 end
 FH_CTRL.loadPrefs()
+function FH_CTRL.backupFile(path)
+    pcall(function()
+        local src = io.open(path, "rb")
+        if not src then return end
+        local data = src:read("*a")
+        src:close()
+        local dst = io.open(path .. ".bak", "wb")
+        if dst then dst:write(data) dst:close() end
+    end)
+end
 function FH_CTRL.append(fileName, line)
     pcall(function()
         local f = io.open(FH_CTRL.dataDir() .. "/" .. fileName, "ab")
@@ -177,6 +187,7 @@ end
 
 local function saveBinds()
     local ok = pcall(function()
+        FH_CTRL.backupFile(bindPath())
         local f = assert(io.open(bindPath(), "wb"))
         for _, n in ipairs(sortedBindNames()) do
             f:write("[", n, "]\r\n", "#delay ", tostring(binds[n].delay), "\r\n")
@@ -539,6 +550,7 @@ end
 
 local function saveCfg()
     pcall(function()
+        FH_CTRL.backupFile(configDir() .. "/FilippHelper_settings.txt")
         local f = assert(io.open(configDir() .. "/FilippHelper_settings.txt", "wb"))
         f:write("automp=", cfg.automp and "1" or "0", "\r\n")
         f:write(string.format("accent=%.3f,%.3f,%.3f\r\n", cfg.accent[1], cfg.accent[2], cfg.accent[3]))
@@ -589,6 +601,7 @@ local DEFAULT_TEMPLATES = {
 
 local function saveTemplates()
     pcall(function()
+        FH_CTRL.backupFile(configDir() .. "/FilippHelper_templates.txt")
         local f = assert(io.open(configDir() .. "/FilippHelper_templates.txt", "wb"))
         for _, t in ipairs(templates) do f:write("> ", t, "\r\n") end
         f:close()
