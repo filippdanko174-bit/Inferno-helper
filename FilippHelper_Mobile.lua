@@ -2973,10 +2973,15 @@ local function setupGui()
 
     pages[6] = { "Биндер", function()
         title("Свои бинды")
+        imgui.Text("Поиск бинда")
+        imgui.PushItemWidth(-1) imgui.InputText("##bindsearch", bindSearch, 64) imgui.PopItemWidth()
+        local bq = lower1251(trim(getBuf(bindSearch)))
         local names = sortedBindNames()
         imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
         for _, n in ipairs(names) do
-            if imgui.Selectable(U("/" .. n) .. "##b" .. n, sel.bind == n) then sel.bind = n end
+            if bq == "" or lower1251(n):find(bq, 1, true) then
+                if imgui.Selectable(U("/" .. n) .. "##b" .. n, sel.bind == n) then sel.bind = n end
+            end
         end
         imgui.EndChild()
         imgui.SameLine()
@@ -3323,6 +3328,134 @@ local function setupGui()
         hint("«Снять» (/offleader): нажмите, затем «Точно?» в течение 5 секунд. Ответ /getoffstats сохраняется в config/FilippHelper_getoffstats_raw.txt.")
     end }
 
+
+    local bindSearch = buf(64)
+    local profileName = buf(32)
+    pages[15] = { "Журнал действий", function()
+        title("Журнал действий", "История событий помощника, команд и репортов")
+        imgui.Text("Поиск")
+        imgui.SameLine()
+        imgui.PushItemWidth(-1) imgui.InputText("##fhlogsearch", B.search, 48) imgui.PopItemWidth()
+        local q = lower1251(trim(getBuf(B.search)))
+        imgui.BeginChild("##fhactivity", V2(0, fs * 22), true)
+        local shown = 0
+        for _, e in ipairs(FH_DATA.activity) do
+            local line = e.time .. "  [" .. e.kind .. "]  " .. e.text
+            if q == "" or lower1251(line):find(q, 1, true) then
+                imgui.TextColored(ACC, toUi(e.time .. "  [" .. e.kind .. "]"))
+                imgui.TextWrapped(toUi(e.text))
+                imgui.Separator()
+                shown = shown + 1
+                if shown >= 60 then break end
+            end
+        end
+        if shown == 0 then hint("Записей не найдено.") end
+        imgui.EndChild()
+        if imgui.Button("Очистить журнал", V2(fs * 12, fs * 2)) then
+            FH_DATA.activity = {}
+            pcall(os.remove, fhDataDir() .. "/FilippHelper_activity.log")
+            fhRecord("Система", "Журнал очищен")
+        end
+    end }
+    pages[16] = { "Уведомления", function()
+        title("Центр уведомлений", "Единая лента сообщений и событий")
+        imgui.TextColored(ACC, "Непрочитанных:" .. tostring(FH_DATA.unread))
+        if imgui.Button("Отметить всё прочитанным", V2(fs * 15, fs * 2)) then FH_DATA.unread = 0 end
+        imgui.SameLine()
+        if imgui.Button("Очистить", V2(fs * 8, fs * 2)) then
+            FH_DATA.notifications = {}
+            FH_DATA.unread = 0
+            pcall(os.remove, fhDataDir() .. "/FilippHelper_notifications.log")
+        end
+        imgui.BeginChild("##fhnotifications", V2(0, fs * 23), true)
+        for i = 1, math.min(#FH_DATA.notifications, 80) do
+            local e = FH_DATA.notifications[i]
+            imgui.TextColored(ACC, toUi(e.time .. "  •  " .. e.kind))
+            imgui.TextWrapped(toUi(e.text))
+            imgui.Separator()
+        end
+        if #FH_DATA.notifications == 0 then hint("Новых уведомлений пока нет.") end
+        imgui.EndChild()
+    end }
+    pages[17] = { "Модули и диагностика", function()
+        title("Модули и диагностика", "Состояние компонентов и доступных библиотек")
+        imgui.BeginChild("##fhmodules", V2(0, fs * 9), true)
+        imgui.TextColored(ACC, "АВТОМАТИЗАЦИЯ")
+        imgui.Text("Авто /mp:" .. (cfg.automp and "Включено" or "Выключено"))
+        imgui.Text("Проверка активности:" .. (CHK.active and "Активна" or "Не запущена"))
+        imgui.Text("Биндер:" .. tostring(#sortedBindNames()) .. " команд")
+        imgui.Text("ИИ-помощник:" .. (AI.ready() and "Настроен" or "Не настроен"))
+        imgui.Text("Репортов за сессию:" .. tostring(FH_DATA.reports))
+        imgui.Text("Ответов за сессию:" .. tostring(FH_DATA.replies))
+        imgui.EndChild()
+        imgui.Spacing()
+        imgui.TextColored(ACC, "ПРОВЕРКА СРЕДЫ")
+        local checks = {
+            { "mimgui", pcall(require, "mimgui") },
+            { "ffi", pcall(require, "ffi") },
+            { "samp.events", okEv },
+            { "encoding", encOk },
+            { "requests", pcall(require, "requests") },
+            { "effil", pcall(require, "effil") }
+        }
+        for _, c in ipairs(checks) do
+            imgui.TextColored(c[2] and GREEN or RED, (c[2] and "[OK] " or "[--] ") .. c[1])
+        end
+        imgui.Spacing()
+        if imgui.Button("Обновить диагностику", V2(fs * 15, fs * 2)) then
+            fhRecord("Диагностика", "Пользователь запустил повторную проверку")
+        end
+        hint("Диагностика проверяет наличие библиотек. Она не заменяет тестирование в игре.")
+    end }
+    pages[18] = { "Профили и резервные копии", function()
+        title("Профили и резервные копии", "Сохранение настроек и восстановление конфигурации")
+        imgui.Text("Имя профиля")
+        imgui.PushItemWidth(fs * 18) imgui.InputText("##fhprofilename", profileName, 32) imgui.PopItemWidth()
+        local name = trim(getBuf(profileName)):gsub("[^%w_%-]", "")
+        if imgui.Button("Сохранить профиль", V2(fs * 13, fs * 2)) then
+            if name ~= "" then
+                local dir = fhDataDir() .. "/FilippHelper_profiles"
+                pcall(createDirectory, dir)
+                local src = io.open(fhDataDir() .. "/FilippHelper_settings.txt", "rb")
+                if src then
+                    local data = src:read("*a") src:close()
+                    local dst = io.open(dir .. "/" .. name .. ".ini", "wb")
+                    if dst then dst:write(data) dst:close() fhRecord("Профиль", "Сохранён: " .. name) else fmsg("Не удалось записать профиль.") end
+                else fmsg("Файл настроек ещё не создан.") end
+            else fmsg("Укажи имя профиля латиницей.") end
+        end
+        imgui.SameLine()
+        if imgui.Button("Загрузить профиль", V2(fs * 13, fs * 2)) then
+            if name ~= "" then
+                local src = io.open(fhDataDir() .. "/FilippHelper_profiles/" .. name .. ".ini", "rb")
+                if src then
+                    local data = src:read("*a") src:close()
+                    local dst = io.open(fhDataDir() .. "/FilippHelper_settings.txt", "wb")
+                    if dst then dst:write(data) dst:close() fhRecord("Профиль", "Загружен: " .. name) fmsg("Профиль загружен. Перезапусти скрипт для применения.") end
+                else fmsg("Профиль не найден.") end
+            end
+        end
+        imgui.Separator()
+        if imgui.Button("Создать резервную копию", V2(fs * 18, fs * 2.2)) then
+            local stamp = os.date("%Y%m%d_%H%M%S")
+            local dir = fhDataDir() .. "/FilippHelper_backups/" .. stamp
+            pcall(createDirectory, fhDataDir() .. "/FilippHelper_backups")
+            pcall(createDirectory, dir)
+            local copied = 0
+            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt" }) do
+                local src = io.open(fhDataDir() .. "/" .. file, "rb")
+                if src then
+                    local data = src:read("*a") src:close()
+                    local dst = io.open(dir .. "/" .. file, "wb")
+                    if dst then dst:write(data) dst:close() copied = copied + 1 end
+                end
+            end
+            fhRecord("Резервная копия", "Сохранено файлов: " .. copied .. " (" .. stamp .. ")")
+            fmsg("Резервная копия создана. Файлов: " .. tostring(copied))
+        end
+        hint("Профили и копии находятся в папке config рядом с файлами помощника.")
+    end }
+
     local function drawBody()
         local compact = sw < 900 or (sw / math.max(sh, 1)) < 1.15
         local groups = {
@@ -3330,7 +3463,8 @@ local function setupGui()
             { "АДМИНИСТРИРОВАНИЕ", { 5, 9, 10 } },
             { "СОБЫТИЯ", { 2, 4 } },
             { "СПРАВОЧНИК", { 11, 1 } },
-            { "ИНСТРУМЕНТЫ", { 6, 7 } }
+            { "ИНСТРУМЕНТЫ", { 6, 7 } },
+            { "КОНТРОЛЬ", { 15, 16, 17, 18 } }
         }
 
         local function drawNavButton(index, width)
