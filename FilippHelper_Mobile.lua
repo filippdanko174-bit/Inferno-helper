@@ -3453,6 +3453,22 @@ local function setupGui()
 
     local bindSearch = buf(64)
     local profileName = buf(32)
+    local function profileRead(path)
+        local f = io.open(path, "rb")
+        if not f then return nil end
+        local ok, data = pcall(function() return f:read("*a") end)
+        pcall(function() f:close() end)
+        if ok then return data end
+        return nil
+    end
+    local function profileWrite(path, data)
+        local f = io.open(path, "wb")
+        if not f then return false end
+        local ok, result = pcall(function() return f:write(data) end)
+        pcall(function() f:close() end)
+        return ok and result ~= nil
+    end
+
     pages[15] = { "Журнал действий", function()
         title("Журнал действий", "История событий помощника, команд и репортов")
         imgui.Text("Поиск")
@@ -3542,54 +3558,81 @@ local function setupGui()
     end }
     pages[18] = { "Профили и резервные копии", function()
         title("Профили и резервные копии", "Сохранение настроек и восстановление конфигурации")
-        imgui.Text("Имя профиля")
+        imgui.Text(U("Имя профиля"))
         imgui.PushItemWidth(fs * 18) imgui.InputText("##fhprofilename", profileName, 32) imgui.PopItemWidth()
         local name = trim(getBuf(profileName)):gsub("[^%w_%-]", "")
-        if imgui.Button("Сохранить профиль", V2(fs * 13, fs * 2)) then
+        local dir = FH_CTRL.dataDir() .. "/FilippHelper_profiles"
+        local settingsPath = FH_CTRL.dataDir() .. "/FilippHelper_settings.txt"
+        local controlPath = FH_CTRL.dataDir() .. "/FilippHelper_control.txt"
+
+        if imgui.Button(U("Сохранить профиль"), V2(fs * 13, fs * 2)) then
             if name ~= "" then
-                local dir = FH_CTRL.dataDir() .. "/FilippHelper_profiles"
                 pcall(createDirectory, dir)
-                local src = io.open(FH_CTRL.dataDir() .. "/FilippHelper_settings.txt", "rb")
-                if src then
-                    local data = src:read("*a") src:close()
-                    local dst = io.open(dir .. "/" .. name .. ".ini", "wb")
-                    if dst then dst:write(data) dst:close() FH_CTRL.record("Профиль", "Сохранён: " .. name) else fmsg("Не удалось записать профиль.") end
-                else fmsg("Файл настроек ещё не создан.") end
-            else fmsg("Укажи имя профиля латиницей.") end
-        end
-        imgui.SameLine()
-        if imgui.Button("Загрузить профиль", V2(fs * 13, fs * 2)) then
-            if name ~= "" then
-                local src = io.open(FH_CTRL.dataDir() .. "/FilippHelper_profiles/" .. name .. ".ini", "rb")
-                if src then
-                    local data = src:read("*a") src:close()
-                    local dst = io.open(FH_CTRL.dataDir() .. "/FilippHelper_settings.txt", "wb")
-                    if dst then dst:write(data) dst:close() FH_CTRL.record("Профиль", "Загружен: " .. name) fmsg("Профиль загружен. Перезапусти скрипт для применения.") end
-                else fmsg("Профиль не найден.") end
+                FH_CTRL.savePrefs()
+                local settingsData = profileRead(settingsPath)
+                local controlData = profileRead(controlPath)
+                local saved = settingsData and controlData
+                    and profileWrite(dir .. "/" .. name .. ".ini", settingsData)
+                    and profileWrite(dir .. "/" .. name .. ".control", controlData)
+                if saved then
+                    FH_CTRL.record("Профиль", "Сохранён: " .. name)
+                else
+                    fmsg("Не удалось записать профиль. Проверь файлы настроек и права доступа.")
+                end
+            else
+                fmsg("Укажи имя профиля латиницей.")
             end
         end
+
+        imgui.SameLine()
+        if imgui.Button(U("Загрузить профиль"), V2(fs * 13, fs * 2)) then
+            if name ~= "" then
+                local profileSettings = profileRead(dir .. "/" .. name .. ".ini")
+                local profileControl = profileRead(dir .. "/" .. name .. ".control")
+                if profileSettings then
+                    FH_CTRL.backupFile(settingsPath)
+                    local settingsSaved = profileWrite(settingsPath, profileSettings)
+                    local controlSaved = true
+                    if profileControl then
+                        FH_CTRL.backupFile(controlPath)
+                        controlSaved = profileWrite(controlPath, profileControl)
+                    end
+                    if settingsSaved and controlSaved then
+                        if profileControl then FH_CTRL.loadPrefs() end
+                        FH_CTRL.record("Профиль", "Загружен: " .. name)
+                        fmsg("Профиль загружен. Перезапусти скрипт для применения настроек.")
+                    else
+                        fmsg("Не удалось полностью загрузить профиль. Исходные настройки сохранены в .bak.")
+                    end
+                else
+                    fmsg("Профиль не найден.")
+                end
+            end
+        end
+
         imgui.Separator()
-        if imgui.Button("Создать резервную копию", V2(fs * 18, fs * 2.2)) then
+        if imgui.Button(U("Создать резервную копию"), V2(fs * 18, fs * 2.2)) then
             local stamp = os.date("%Y%m%d_%H%M%S")
-            local dir = FH_CTRL.dataDir() .. "/FilippHelper_backups/" .. stamp
-            pcall(createDirectory, FH_CTRL.dataDir() .. "/FilippHelper_backups")
-            pcall(createDirectory, dir)
-            local copied = 0
+            local backupRoot = FH_CTRL.dataDir() .. "/FilippHelper_backups"
+            local backupDir = backupRoot .. "/" .. stamp
+            pcall(createDirectory, backupRoot)
+            pcall(createDirectory, backupDir)
+            local copied, failed = 0, 0
             for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log", "FilippHelper_notifications_state.txt" }) do
-                local src = io.open(FH_CTRL.dataDir() .. "/" .. file, "rb")
-                if src then
-                    local data = src:read("*a") src:close()
-                    local dst = io.open(dir .. "/" .. file, "wb")
-                    if dst then dst:write(data) dst:close() copied = copied + 1 end
+                local data = profileRead(FH_CTRL.dataDir() .. "/" .. file)
+                if data then
+                    if profileWrite(backupDir .. "/" .. file, data) then copied = copied + 1 else failed = failed + 1 end
                 end
             end
             FH_CTRL.record("Резервная копия", "Сохранено файлов: " .. copied .. " (" .. stamp .. ")")
-            fmsg("Резервная копия создана. Файлов: " .. tostring(copied))
+            if failed == 0 then
+                fmsg("Резервная копия создана. Файлов: " .. tostring(copied))
+            else
+                fmsg("Резервная копия создана не полностью. Ошибок записи: " .. tostring(failed))
+            end
         end
-        hint("Профили и копии находятся в папке config рядом с файлами помощника.")
+        hint("Профили сохраняют основные настройки и переключатели модулей. Резервные копии находятся в папке config.")
     end }
-
-
     local navSearch = buf(64)
     local function drawBody()
         local compact = sw < 900 or (sw / math.max(sh, 1)) < 1.15
