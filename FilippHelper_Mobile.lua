@@ -430,7 +430,7 @@ end
 local LITE_DEFAULT = true
 local cfg = {
     automp = true,
-    accent = { 0.26, 0.62, 0.96 },
+    accent = { 0.96, 0.36, 0.16 },
     bg = { 0.07, 0.08, 0.10 },
     alpha = 0.97,
     lite = LITE_DEFAULT,
@@ -2724,57 +2724,74 @@ local function setupGui()
         return names
     end
 
-    pages[12] = { "\208\147\208\187\208\176\208\178\208\189\208\176\209\143", function()
-        title("\208\160\208\176\208\177\208\190\209\135\208\184\208\185\032\209\129\209\130\208\190\208\187", "\208\161\208\178\208\190\208\180\208\186\208\176\032\209\129\208\190\209\129\209\130\208\190\209\143\208\189\208\184\209\143\032\208\184\032\208\177\209\139\209\129\209\130\209\128\209\139\208\185\032\208\180\208\190\209\129\209\130\209\131\208\191\032\208\186\032\209\132\209\131\208\189\208\186\209\134\208\184\209\143\208\188")
+    pages[12] = { "Главная", function()
         local active = CHK and CHK.active
-        imgui.BeginChild("##dashboardHero", V2(0, fs * 4.2), true)
-        hint("\208\161\208\158\208\161\208\162\208\158\208\175\208\157\208\152\208\149\032\208\161\208\149\208\161\208\161\208\152\208\152")
-        bigText(active and "\208\159\208\160\208\158\208\146\208\149\208\160\208\154\208\144\032\208\144\208\154\208\162\208\152\208\146\208\157\208\144" or "\208\159\208\158\208\156\208\158\208\169\208\157\208\152\208\154\032\208\147\208\158\208\162\208\158\208\146", active and GREEN or ACC)
-        hint("\208\160\208\181\208\191\208\190\209\128\209\130\209\139\044\032\208\176\208\186\209\130\208\184\208\178\208\189\208\190\209\129\209\130\209\140\032\208\184\032\208\177\209\139\209\129\209\130\209\128\209\139\208\181\032\208\180\208\181\208\185\209\129\209\130\208\178\208\184\209\143\032\208\178\032\208\190\208\180\208\189\208\190\208\188\032\208\188\208\181\209\129\209\130\208\181\046")
+        local checkedCount = (CHK and CHK.list and #CHK.list) or 0
+        title("Главная", "Состояние сессии и быстрый доступ к функциям")
+
+        imgui.BeginChild("##dashboardHero", V2(0, fs * 4.7), true)
+        hint("СОСТОЯНИЕ СЕССИИ")
+        bigText(active and "ПРОВЕРКА АКТИВНА" or "ПОМОЩНИК ГОТОВ", active and GREEN or ACC)
+        hint("Репорты, контроль активности и инструменты администратора в одном месте.")
         imgui.EndChild()
+
         imgui.Spacing()
-        local cardW = math.max(fs * 8, math.min(fs * 18, (sw - fs * 8) / 2))
+        imgui.TextColored(ACC, U("ПОКАЗАТЕЛИ"))
+        local contentW = imgui.GetContentRegionAvail().x
+        local twoColumns = contentW >= fs * 25
+        local cardW = twoColumns and ((contentW - fs) / 2) or contentW
+
         local function metric(id, label, value, color)
-            imgui.BeginChild("##metric" .. id, V2(cardW, fs * 5.2), true)
+            imgui.BeginChild("##dashboardMetric" .. id, V2(cardW, fs * 4.3), true)
             hint(label)
             imgui.Spacing()
-            imgui.Separator()
             bigText(value, color or ACC)
             imgui.EndChild()
         end
-        metric(1, "\208\160\208\149\208\159\208\158\208\160\208\162\208\171\032\208\146\032\208\161\208\159\208\152\208\161\208\154\208\149", tostring(#reports), ACC) imgui.SameLine()
-        metric(2, "\208\144\208\146\208\162\208\158\032\047\109\112", cfg.automp and "\208\146\208\154\208\155\208\174\208\167\208\149\208\157\208\158" or "\208\146\208\171\208\154\208\155\208\174\208\167\208\149\208\157\208\158", cfg.automp and GREEN or GRAY)
-        metric(3, "\208\159\208\160\208\158\208\146\208\149\208\160\208\154\208\144\032\208\144\208\154\208\162\208\152\208\146\208\157\208\158\208\161\208\162\208\152", active and ("\208\152\208\148\208\129\208\162\058\032" .. #CHK.list) or "\208\157\208\149\032\208\144\208\154\208\162\208\152\208\146\208\157\208\144", active and GREEN or GRAY) imgui.SameLine()
-        metric(4, "\208\159\208\158\208\161\208\155\208\149\208\148\208\157\208\152\208\153\032\073\068\032\208\152\208\151\032\047\114\101", tostring(watchedId or "-"), YEL)
+
+        metric(1, "РЕПОРТЫ В СПИСКЕ", tostring(#reports), ACC)
+        if twoColumns then imgui.SameLine() end
+        metric(2, "АВТО /mp", cfg.automp and "ВКЛЮЧЕНО" or "ВЫКЛЮЧЕНО", cfg.automp and GREEN or GRAY)
+        metric(3, "ПРОВЕРКА АКТИВНОСТИ", active and ("ИДЁТ: " .. tostring(checkedCount)) or "НЕ ЗАПУЩЕНА", active and GREEN or GRAY)
+        if twoColumns then imgui.SameLine() end
+        metric(4, "ПОСЛЕДНИЙ ID /re", tostring(watchedId or "-"), YEL)
 
         imgui.Spacing()
-        imgui.Separator()
-        imgui.TextColored(ACC, U("\208\145\208\171\208\161\208\162\208\160\208\171\208\153\032\208\148\208\158\208\161\208\162\208\163\208\159"))
-        local actionW = cardW
-        local function jump(id, label, page, primaryAction)
+        imgui.TextColored(ACC, U("БЫСТРЫЙ ДОСТУП"))
+        hint("Частые разделы и действия собраны здесь.")
+
+        local actionW = twoColumns and ((imgui.GetContentRegionAvail().x - fs) / 2) or imgui.GetContentRegionAvail().x
+        local function jump(id, label, page, isPrimary)
             local clicked
-            if primaryAction then clicked = primary(label .. "##home" .. id, V2(actionW, fs * 2.65))
-            else clicked = imgui.Button(U(label) .. "##home" .. id, V2(actionW, fs * 2.4)) end
+            if isPrimary then
+                clicked = primary(label .. "##home" .. id, V2(actionW, fs * 2.45))
+            else
+                clicked = imgui.Button(U(label) .. "##home" .. id, V2(actionW, fs * 2.35))
+            end
             if clicked then G.page = page end
         end
-        jump(1, "\208\159\209\128\208\190\208\178\208\181\209\128\208\186\208\176\032\208\176\208\186\209\130\208\184\208\178\208\189\208\190\209\129\209\130\208\184", 13, true) imgui.SameLine()
-        jump(2, "\208\158\209\130\208\186\209\128\209\139\209\130\209\140\032\209\128\208\181\208\191\208\190\209\128\209\130\209\139", 3, false)
-        jump(3, "\208\158\209\130\208\186\209\128\209\139\209\130\209\140\032\209\128\208\176\208\183\208\180\208\176\209\135\208\184", 2, false) imgui.SameLine()
-        jump(4, "\208\156\208\181\209\128\208\190\208\191\209\128\208\184\209\143\209\130\208\184\209\143", 4, false)
-        jump(5, "\208\162\209\128\208\176\208\189\209\129\208\191\208\190\209\128\209\130", 10, false) imgui.SameLine()
-        if imgui.Button(U("\208\157\208\176\209\129\209\130\209\128\208\190\208\185\208\186\208\184") .. "##homeSettings", V2(actionW, fs * 2.4)) then G.page = 8 end
+
+        jump(1, "Проверка активности", 13, true)
+        if twoColumns then imgui.SameLine() end
+        jump(2, "Открыть репорты", 3, false)
+        jump(3, "Раздачи", 2, false)
+        if twoColumns then imgui.SameLine() end
+        jump(4, "Мероприятия", 4, false)
+        jump(5, "Транспорт", 10, false)
+        if twoColumns then imgui.SameLine() end
+        jump(6, "Настройки", 8, false)
 
         imgui.Spacing()
-        imgui.Separator()
-        imgui.TextColored(ACC, U("\208\148\208\149\208\153\208\161\208\162\208\146\208\152\208\175"))
+        imgui.TextColored(ACC, U("ИНСТРУМЕНТЫ"))
+        local toolW = twoColumns and ((imgui.GetContentRegionAvail().x - fs) / 2) or imgui.GetContentRegionAvail().x
         local function action(id, label, fn)
-            if imgui.Button(U(label) .. "##homeAction" .. id, V2(actionW, fs * 2.4)) then post(fn) end
+            if imgui.Button(U(label) .. "##homeAction" .. id, V2(toolW, fs * 2.35)) then post(fn) end
         end
-        action(1, "\208\157\208\176\208\182\208\176\209\130\209\140\032\047\109\112", function() armAutoMp(true) end) imgui.SameLine()
-        action(2, "\208\159\209\128\208\176\208\178\208\184\208\187\208\176\032\208\187\208\184\208\180\208\181\209\128\208\176\208\188", function() INFO.rules() end)
-        action(3, "\208\152\208\189\209\132\208\190\209\128\208\188\208\176\209\134\208\184\209\143\032\208\184\208\179\209\128\208\190\208\186\208\176\208\188", function() INFO.inf() end)
+        action(1, "Включить авто /mp", function() armAutoMp(true) end)
+        if twoColumns then imgui.SameLine() end
+        action(2, "Правила лидерам", function() INFO.rules() end)
+        action(3, "Информация игрокам", function() INFO.inf() end)
         imgui.Spacing()
-        hint("\208\146\209\129\208\181\032\208\186\208\190\208\188\208\176\208\189\208\180\209\139\032\208\184\032\208\191\208\190\208\184\209\129\208\186\032\208\191\208\190\032\208\189\208\184\208\188\032\208\189\208\176\209\133\208\190\208\180\209\143\209\130\209\129\209\143\032\208\178\032\209\128\208\176\208\183\208\180\208\181\208\187\208\181\032\194\171\208\154\208\190\208\188\208\176\208\189\208\180\209\139\194\187\046")
     end }
 
     pages[13] = { "Проверка", function()
@@ -3245,13 +3262,13 @@ local function setupGui()
     end }
 
     local function drawBody()
-        local compact = sw < 900 or sw < sh * 0.9
+        local compact = sw < 900 or (sw / math.max(sh, 1)) < 1.15
         local groups = {
-            { "\208\160\208\144\208\145\208\158\208\167\208\152\208\153\032\208\161\208\162\208\158\208\155", { 12, 3, 13, 14 } },
-            { "\208\144\208\148\208\156\208\152\208\157\208\152\208\161\208\162\208\160\208\152\208\160\208\158\208\146\208\144\208\157\208\152\208\149", { 5, 9, 10 } },
-            { "\208\161\208\158\208\145\208\171\208\162\208\152\208\175", { 2, 4 } },
-            { "\208\161\208\159\208\160\208\144\208\146\208\158\208\167\208\157\208\152\208\154", { 11, 1 } },
-            { "\208\152\208\157\208\161\208\162\208\160\208\163\208\156\208\149\208\157\208\162\208\171", { 6, 7 } }
+            { "РАБОЧИЙ СТОЛ", { 12, 3, 13, 14 } },
+            { "АДМИНИСТРИРОВАНИЕ", { 5, 9, 10 } },
+            { "СОБЫТИЯ", { 2, 4 } },
+            { "СПРАВОЧНИК", { 11, 1 } },
+            { "ИНСТРУМЕНТЫ", { 6, 7 } }
         }
 
         local function drawNavButton(index, width)
@@ -3259,41 +3276,43 @@ local function setupGui()
             if not page then return end
             local active = G.page == index
             if active then
-                imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.66, cfg.accent[2] * 0.66, cfg.accent[3] * 0.66, 1))
-                imgui.PushStyleColor(imgui.Col.ButtonHovered, imgui.ImVec4(cfg.accent[1] * 0.9, cfg.accent[2] * 0.9, cfg.accent[3] * 0.9, 1))
-                imgui.PushStyleColor(imgui.Col.ButtonActive, imgui.ImVec4(cfg.accent[1] * 0.78, cfg.accent[2] * 0.78, cfg.accent[3] * 0.78, 1))
+                imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.48, cfg.accent[2] * 0.48, cfg.accent[3] * 0.48, 1))
+                imgui.PushStyleColor(imgui.Col.ButtonHovered, imgui.ImVec4(cfg.accent[1] * 0.70, cfg.accent[2] * 0.70, cfg.accent[3] * 0.70, 1))
+                imgui.PushStyleColor(imgui.Col.ButtonActive, imgui.ImVec4(cfg.accent[1] * 0.82, cfg.accent[2] * 0.82, cfg.accent[3] * 0.82, 1))
             end
-            local clicked = imgui.Button(U(page[1]) .. "##nav" .. index, V2(width, fs * 2.45))
+            local prefix = active and "> " or "  "
+            local clicked = imgui.Button(prefix .. U(page[1]) .. "##nav" .. index, V2(width, fs * 2.2))
             if active then imgui.PopStyleColor(3) end
             if clicked then G.page = index G.navOpen = false end
         end
 
         local function drawSidebar()
-            local sideW = math.min(math.max(fs * 13, sw * 0.205), fs * 17)
+            local sideW = math.min(math.max(fs * 11.5, sw * 0.18), fs * 15)
             imgui.BeginChild("##sidebar", V2(sideW, 0), true)
-            bigText("FilippHelper", ACC)
-            hint("ADMIN PANEL  /  v" .. VERSION)
+            bigText("INFERNO", ACC)
+            hint("FILIPP HELPER  /  v" .. VERSION)
+            imgui.Spacing()
             imgui.Separator()
+
             for _, group in ipairs(groups) do
                 imgui.Spacing()
-                imgui.TextColored(ACC, U(group[1]))
+                imgui.TextColored(GRAY, U(group[1]))
                 for _, index in ipairs(group[2]) do
                     drawNavButton(index, -1)
                 end
-                imgui.Spacing()
-                imgui.Separator()
             end
+
             imgui.Spacing()
             imgui.Separator()
             drawNavButton(8, -1)
             imgui.Spacing()
-            hint("BYFILIPP  /  INFERNO HELPER")
+            hint("SA-MP  /  MOONLOADER")
             imgui.EndChild()
         end
 
         local function drawMobileNav()
-            local navH = math.min(sh * 0.48, fs * 24)
-            local navW = math.max(fs * 7, (sw - fs * 4) * 0.47)
+            local navH = math.min(sh * 0.46, fs * 23)
+            local navW = math.max(fs * 7.5, (sw - fs * 4) * 0.46)
             imgui.BeginChild("##mobileNav", V2(0, navH), true)
             for _, group in ipairs(groups) do
                 imgui.Spacing()
@@ -3304,42 +3323,52 @@ local function setupGui()
                     count = count + 1
                     if count % 2 == 1 then imgui.SameLine() end
                 end
-                imgui.Spacing()
-                imgui.Separator()
             end
+            imgui.Spacing()
             imgui.Separator()
             drawNavButton(8, -1)
             imgui.EndChild()
         end
 
+        local function getCurrentGroup()
+            for _, group in ipairs(groups) do
+                for _, index in ipairs(group[2]) do
+                    if index == G.page then return group[1] end
+                end
+            end
+            return "НАСТРОЙКИ"
+        end
+
         local function drawWorkspace()
+            local page = pages[G.page] or pages[12]
             imgui.BeginChild("##workspace", V2(0, 0), true)
-            imgui.BeginChild("##workspaceHead", V2(0, fs * 4.2), true)
-            bigText("FilippHelper", ACC)
+            imgui.BeginChild("##workspaceHead", V2(0, fs * 4.0), true)
+            bigText("INFERNO HELPER", ACC)
             imgui.SameLine()
-            hint("v" .. VERSION)
-            imgui.SameLine()
+            hint("CONTROL PANEL  /  v" .. VERSION)
+            hint("РАЗДЕЛ" .. "  /  " .. U(getCurrentGroup()))
             if CHK and CHK.active then
-                imgui.TextColored(GREEN, U("\208\159\208\160\208\158\208\146\208\149\208\160\208\154\208\144\032\208\144\208\154\208\162\208\152\208\146\208\157\208\144"))
+                imgui.SameLine()
+                imgui.TextColored(GREEN, U("ПРОВЕРКА АКТИВНА"))
             else
-                imgui.TextColored(GRAY, U("\208\147\208\158\208\162\208\158\208\146\032\208\154\032\208\160\208\144\208\145\208\158\208\162\208\149"))
+                imgui.SameLine()
+                imgui.TextColored(GRAY, U("СИСТЕМА ГОТОВА"))
             end
             imgui.EndChild()
-            imgui.Separator()
+
             imgui.BeginChild("##workspacePage", V2(0, 0), false)
-            local page = pages[G.page] or pages[12]
             guarded(function() page[2]() end)
             imgui.EndChild()
             imgui.EndChild()
         end
 
         if compact then
-            imgui.BeginChild("##mobileHeader", V2(0, fs * 3.8), true)
-            if imgui.Button(U("\208\160\208\144\208\151\208\148\208\149\208\155\208\171") .. "##navToggle", V2(fs * 8.5, fs * 2.25)) then
+            imgui.BeginChild("##mobileHeader", V2(0, fs * 3.3), true)
+            if imgui.Button(U("РАЗДЕЛЫ") .. "##navToggle", V2(fs * 8.5, fs * 2.15)) then
                 G.navOpen = not G.navOpen
             end
             imgui.SameLine()
-            bigText("FilippHelper", ACC)
+            bigText("INFERNO", ACC)
             imgui.EndChild()
             if G.navOpen then drawMobileNav() end
             drawWorkspace()
@@ -3359,16 +3388,16 @@ local function setupGui()
         local ar, ag, ab = cfg.accent[1], cfg.accent[2], cfg.accent[3]
         local br, bg_, bb = cfg.bg[1], cfg.bg[2], cfg.bg[3]
         local function lift(v, d) return math.max(0, math.min(1, v + d)) end
-        st.WindowPadding = V2(14, 14)
-        st.FramePadding = V2(11, 8)
-        st.ItemSpacing = V2(9, 8)
-        st.WindowRounding, st.ChildRounding = 14, 12
-        st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 10, 8, 9
+        st.WindowPadding = V2(12, 12)
+        st.FramePadding = V2(12, 9)
+        st.ItemSpacing = V2(10, 9)
+        st.WindowRounding, st.ChildRounding = 12, 10
+        st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 8, 7, 7
         st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 1
         set("WindowBg", br, bg_, bb, cfg.lite and 1 or cfg.alpha)
-        set("ChildBg", lift(br, 0.04), lift(bg_, 0.045), lift(bb, 0.055))
+        set("ChildBg", lift(br, 0.025), lift(bg_, 0.030), lift(bb, 0.040))
         set("PopupBg", lift(br, 0.06), lift(bg_, 0.07), lift(bb, 0.09), 0.98)
-        set("Border", ar * 0.22, ag * 0.22, ab * 0.22, 0.72)
+        set("Border", 0.22, 0.25, 0.30, 0.82)
         set("Text", 0.93, 0.94, 0.96)
         set("TextDisabled", 0.56, 0.59, 0.64)
         set("FrameBg", lift(br, 0.08), lift(bg_, 0.09), lift(bb, 0.12))
@@ -3376,9 +3405,9 @@ local function setupGui()
         set("FrameBgActive", lift(br, 0.16), lift(bg_, 0.18), lift(bb, 0.22))
         set("TitleBg", lift(br, 0.02), lift(bg_, 0.02), lift(bb, 0.03))
         set("TitleBgActive", lift(br, 0.05), lift(bg_, 0.06), lift(bb, 0.08))
-        set("Button", lift(br, 0.12), lift(bg_, 0.13), lift(bb, 0.17))
-        set("ButtonHovered", ar * 0.82, ag * 0.82, ab * 0.82, 0.95)
-        set("ButtonActive", ar * 0.66, ag * 0.66, ab * 0.66, 1)
+        set("Button", lift(br, 0.075), lift(bg_, 0.085), lift(bb, 0.105))
+        set("ButtonHovered", ar * 0.72, ag * 0.72, ab * 0.72, 0.96)
+        set("ButtonActive", ar * 0.84, ag * 0.84, ab * 0.84, 1)
         set("Header", ar * 0.60, ag * 0.60, ab * 0.60, 0.42)
         set("HeaderHovered", ar, ag, ab, 0.58)
         set("HeaderActive", ar, ag, ab, 0.76)
