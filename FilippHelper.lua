@@ -35,6 +35,7 @@ local function safeSend(text)
     text = toGame(tostring(text or "")):gsub("%c", " ")
     if text == "" then return end
     if #text > MAX_CHAT_LEN then text = text:sub(1, MAX_CHAT_LEN) end
+    if FH_CTRL and FH_CTRL.record then FH_CTRL.record("Команда", text) end
     local ok, err = pcall(sampSendChat, text)
     if not ok then print("[FH] sampSendChat error: " .. tostring(err)) end
 end
@@ -3493,7 +3494,7 @@ local function setupGui()
             pcall(createDirectory, FH_CTRL.dataDir() .. "/FilippHelper_backups")
             pcall(createDirectory, dir)
             local copied = 0
-            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt" }) do
+            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log" }) do
                 local src = io.open(FH_CTRL.dataDir() .. "/" .. file, "rb")
                 if src then
                     local data = src:read("*a") src:close()
