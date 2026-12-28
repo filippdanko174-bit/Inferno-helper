@@ -138,7 +138,7 @@ function FH_CTRL.loadHistory()
         if nf then
             local notices = {}
             for line in nf:lines() do
-                local t, k, v = line:match("^([^\\t]+)\\t([^\\t]+)\\t(.*)$")
+                local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
                 if t then notices[#notices + 1] = { time = t, kind = k, text = v } end
             end
             nf:close()
