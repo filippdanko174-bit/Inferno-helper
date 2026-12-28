@@ -2494,7 +2494,7 @@ local function setupGui()
 
     local sw, sh = 1280, 720
     pcall(function() sw, sh = getScreenResolution() end)
-    local fs = math.max(14, math.min(26, math.floor(sh / 55)))
+    local fs = math.max(14, math.min(26, math.floor(math.min(sh / 55, sw / 29))))
 
     local fontPath
     local candidates = {}
@@ -2511,7 +2511,7 @@ local function setupGui()
     end
     if not fontPath then return nil end
 
-    local G = { show = imgui.new.bool(false), page = 12, errors = 0, disabled = false, initFailed = false, fs = fs }
+    local G = { show = imgui.new.bool(false), page = 12, navOpen = false, errors = 0, disabled = false, initFailed = false, fs = fs }
     local ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
     local YEL = imgui.ImVec4(1, 0.85, 0.35, 1)
     local GRAY = imgui.ImVec4(0.62, 0.65, 0.70, 1)
@@ -2566,20 +2566,21 @@ local function setupGui()
         if pushed then imgui.PopFont() end
     end
     local function title(s, sub)
+        imgui.Spacing()
         bigText(s, ACC)
         if sub then imgui.TextColored(GRAY, U(sub)) end
-        imgui.Separator() imgui.Spacing()
-    end
-
-    local function primary(label, size)
-        imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.85, cfg.accent[2] * 0.85, cfg.accent[3] * 0.85, 0.85))
-        local clicked = imgui.Button(U(label), size)
+        imgui.Spacing()
+        imgui.PushStyleColor(imgui.Col.Separator, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.55))
+        imgui.Separator()
         imgui.PopStyleColor()
+        imgui.Spacing()
+    end    local function primary(label, size)
+        imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.74, cfg.accent[2] * 0.74, cfg.accent[3] * 0.74, 1))
+        imgui.PushStyleColor(imgui.Col.ButtonHovered, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1))
+        local clicked = imgui.Button(U(label), size)
+        imgui.PopStyleColor(2)
         return clicked
-    end
-    local function hint(s) imgui.TextColored(GRAY, U(s)) end
-
-    local pages = {}
+    end    local pages = {}
 
     pages[1] = { "Команды", function()
         title("Все команды")
@@ -2718,41 +2719,49 @@ local function setupGui()
         return names
     end
 
-    pages[12] = { "Главная", function()
-        title("Главная", "Быстрые действия и состояние")
+    pages[12] = { "\208\147\208\187\208\176\208\178\208\189\208\176\209\143", function()
+        title("\208\160\208\176\208\177\208\190\209\135\208\184\208\185\032\209\129\209\130\208\190\208\187", "\208\161\208\178\208\190\208\180\208\186\208\176\032\209\129\208\190\209\129\209\130\208\190\209\143\208\189\208\184\209\143\032\208\184\032\208\177\209\139\209\129\209\130\209\128\209\139\208\185\032\208\180\208\190\209\129\209\130\209\131\208\191\032\208\186\032\209\132\209\131\208\189\208\186\209\134\208\184\209\143\208\188")
         local active = CHK and CHK.active
-        local function tile(id, label, value, color)
-            imgui.BeginChild("##tile" .. id, V2(fs * 8.6, fs * 4.2), true)
-            imgui.TextColored(GRAY, U(label))
-            bigText(value, color)
+        local cardW = math.max(fs * 8, math.min(fs * 18, (sw - fs * 8) / 2))
+        local function metric(id, label, value, color)
+            imgui.BeginChild("##metric" .. id, V2(cardW, fs * 4.8), true)
+            hint(label)
+            bigText(value, color or ACC)
             imgui.EndChild()
         end
-        tile(1, "Репортов в списке", tostring(#reports), ACC) imgui.SameLine()
-        tile(2, "Авто-/mp", cfg.automp and "вкл" or "выкл", cfg.automp and GREEN or GRAY) imgui.SameLine()
-        tile(3, "Проверка активности", active and ("идёт: " .. #CHK.list) or "нет", active and GREEN or GRAY) imgui.SameLine()
-        tile(4, "ID из /re", tostring(watchedId or "-"), YEL)
+        metric(1, "\208\160\208\149\208\159\208\158\208\160\208\162\208\171\032\208\146\032\208\161\208\159\208\152\208\161\208\154\208\149", tostring(#reports), ACC) imgui.SameLine()
+        metric(2, "\208\144\208\146\208\162\208\158\032\047\109\112", cfg.automp and "\208\146\208\154\208\155\208\174\208\167\208\149\208\157\208\158" or "\208\146\208\171\208\154\208\155\208\174\208\167\208\149\208\157\208\158", cfg.automp and GREEN or GRAY)
+        metric(3, "\208\159\208\160\208\158\208\146\208\149\208\160\208\154\208\144\032\208\144\208\154\208\162\208\152\208\146\208\157\208\158\208\161\208\162\208\152", active and ("\208\152\208\148\208\129\208\162\058\032" .. #CHK.list) or "\208\157\208\149\032\208\144\208\154\208\162\208\152\208\146\208\157\208\144", active and GREEN or GRAY) imgui.SameLine()
+        metric(4, "\208\159\208\158\208\161\208\155\208\149\208\148\208\157\208\152\208\153\032\073\068\032\208\152\208\151\032\047\114\101", tostring(watchedId or "-"), YEL)
+
         imgui.Spacing()
-        local bw = V2(fs * 12.5, fs * 2.4)
-        local function btn(label, id, fn, same, prim)
+        imgui.Separator()
+        imgui.TextColored(ACC, U("\208\145\208\171\208\161\208\162\208\160\208\171\208\153\032\208\148\208\158\208\161\208\162\208\163\208\159"))
+        local actionW = cardW
+        local function jump(id, label, page, primaryAction)
             local clicked
-            if prim then clicked = primary(label .. "##h" .. id, bw) else clicked = imgui.Button(U(label) .. "##h" .. id, bw) end
-            if clicked then post(fn) end
-            if same then imgui.SameLine() end
+            if primaryAction then clicked = primary(label .. "##home" .. id, V2(actionW, fs * 2.4))
+            else clicked = imgui.Button(U(label) .. "##home" .. id, V2(actionW, fs * 2.4)) end
+            if clicked then G.page = page end
         end
-        imgui.TextColored(ACC, U("ПРОВЕРКИ И РЕПОРТЫ"))
-        btn("Проверка активности", 1, function() INFO.a1(selNames()) end, true, true)
-        btn("Список репортов", 2, function() G.page = 3 end, true)
-        btn("Раздача призов", 3, function() G.page = 2 end, false)
-        imgui.Spacing() imgui.TextColored(ACC, U("ТРАНСПОРТ"))
-        btn("Заправить кары", 4, function() carsDo("fuel") end, true)
-        btn("Заспавнить кары", 5, function() carsDo("spawn") end, true)
-        btn("Удалить адм-кары (15 с)", 6, function() carsDo("dv") end, false)
-        imgui.Spacing() imgui.TextColored(ACC, U("МЕРОПРИЯТИЯ И ОБЪЯВЛЕНИЯ"))
-        btn("Нажать /mp", 7, function() armAutoMp(true) end, true)
-        btn("Правила лидерам", 8, function() INFO.rules() end, true)
-        btn("Инфо игрокам", 9, function() INFO.inf() end, false)
+        jump(1, "\208\159\209\128\208\190\208\178\208\181\209\128\208\186\208\176\032\208\176\208\186\209\130\208\184\208\178\208\189\208\190\209\129\209\130\208\184", 13, true) imgui.SameLine()
+        jump(2, "\208\158\209\130\208\186\209\128\209\139\209\130\209\140\032\209\128\208\181\208\191\208\190\209\128\209\130\209\139", 3, false)
+        jump(3, "\208\158\209\130\208\186\209\128\209\139\209\130\209\140\032\209\128\208\176\208\183\208\180\208\176\209\135\208\184", 2, false) imgui.SameLine()
+        jump(4, "\208\156\208\181\209\128\208\190\208\191\209\128\208\184\209\143\209\130\208\184\209\143", 4, false)
+        jump(5, "\208\162\209\128\208\176\208\189\209\129\208\191\208\190\209\128\209\130", 10, false) imgui.SameLine()
+        if imgui.Button(U("\208\157\208\176\209\129\209\130\209\128\208\190\208\185\208\186\208\184") .. "##homeSettings", V2(actionW, fs * 2.4)) then G.page = 8 end
+
         imgui.Spacing()
-        hint("Остальное - в меню слева. Все команды и поиск по ним: страница «Команды».")
+        imgui.Separator()
+        imgui.TextColored(ACC, U("\208\148\208\149\208\153\208\161\208\162\208\146\208\152\208\175"))
+        local function action(id, label, fn)
+            if imgui.Button(U(label) .. "##homeAction" .. id, V2(actionW, fs * 2.4)) then post(fn) end
+        end
+        action(1, "\208\157\208\176\208\182\208\176\209\130\209\140\032\047\109\112", function() armAutoMp(true) end) imgui.SameLine()
+        action(2, "\208\159\209\128\208\176\208\178\208\184\208\187\208\176\032\208\187\208\184\208\180\208\181\209\128\208\176\208\188", function() INFO.rules() end)
+        action(3, "\208\152\208\189\209\132\208\190\209\128\208\188\208\176\209\134\208\184\209\143\032\208\184\208\179\209\128\208\190\208\186\208\176\208\188", function() INFO.inf() end)
+        imgui.Spacing()
+        hint("\208\146\209\129\208\181\032\208\186\208\190\208\188\208\176\208\189\208\180\209\139\032\208\184\032\208\191\208\190\208\184\209\129\208\186\032\208\191\208\190\032\208\189\208\184\208\188\032\208\189\208\176\209\133\208\190\208\180\209\143\209\130\209\129\209\143\032\208\178\032\209\128\208\176\208\183\208\180\208\181\208\187\208\181\032\194\171\208\154\208\190\208\188\208\176\208\189\208\180\209\139\194\187\046")
     end }
 
     pages[13] = { "Проверка", function()
@@ -2816,32 +2825,32 @@ local function setupGui()
         imgui.EndChild()
     end }
 
-    pages[11] = { "\200\237\244\238\240\236\224\246\232\255", function()
-        title("\200\237\244\238\240\236\224\246\232\255", "\206\225\250\255\226\235\229\237\232\255, \239\240\224\226\232\235\224 \232 \238\242\226\229\242\251 \235\232\228\229\240\224\236")
-        local bw = V2(fs * 14, fs * 2)
+    pages[11] = { "\208\152\208\189\209\132\208\190\209\128\208\188\208\176\209\134\208\184\209\143", function()
+        title("\208\152\208\189\209\132\208\190\209\128\208\188\208\176\209\134\208\184\209\143", "\208\158\208\177\209\138\209\143\208\178\208\187\208\181\208\189\208\184\209\143\044\032\208\191\209\128\208\176\208\178\208\184\208\187\208\176\032\208\184\032\208\190\209\130\208\178\208\181\209\130\209\139\032\208\187\208\184\208\180\208\181\209\128\208\176\208\188")
+        local bw = V2(fs * 14, fs * 2.2)
         local function action(id, label, fn)
             if imgui.Button(U(label) .. "##info" .. id, bw) then post(fn) end
         end
 
-        imgui.TextColored(ACC, U("\206\193\218\223\194\203\197\205\200\223"))
-        action(1, "\207\240\224\226\232\235\224 \235\232\228\229\240\224\236", function() infoDo("rules") end)
-        action(2, "\200\237\244\238\240\236\224\246\232\255 \232\227\240\238\234\224\236", function() infoDo("inf") end)
-        action(3, "\192\234\246\232\255 \231\224 \238\237\235\224\233\237", function() infoDo("time") end)
-        if imgui.Button(U("\194\241\242\243\239\235\229\237\232\229 \234 \240\224\231\228\224\247\229") .. "##info4", bw) then
+        imgui.TextColored(ACC, U("\208\158\208\145\208\170\208\175\208\146\208\155\208\149\208\157\208\152\208\175"))
+        action(1, "\208\159\209\128\208\176\208\178\208\184\208\187\208\176\032\208\187\208\184\208\180\208\181\209\128\208\176\208\188", function() infoDo("rules") end)
+        action(2, "\208\152\208\189\209\132\208\190\209\128\208\188\208\176\209\134\208\184\209\143\032\208\184\208\179\209\128\208\190\208\186\208\176\208\188", function() infoDo("inf") end)
+        action(3, "\208\144\208\186\209\134\208\184\209\143\032\208\183\208\176\032\208\190\208\189\208\187\208\176\208\185\208\189", function() infoDo("time") end)
+        if imgui.Button(U("\208\146\209\129\209\130\209\131\208\191\208\187\208\181\208\189\208\184\208\181\032\208\186\032\209\128\208\176\208\183\208\180\208\176\209\135\208\181") .. "##info4", bw) then
             post(function() infoDo("intro", getBuf(B.gwPrize)) end)
         end
-        hint("\207\240\232\231 \228\235\255 \226\241\242\243\239\235\229\237\232\255 \225\229\240\184\242\241\255 \232\231 \239\238\235\255 \240\224\231\228\224\247\232 \237\224 \241\242\240\224\237\232\246\229 \171\208\224\231\228\224\247\232\187.")
+        hint("\208\159\209\128\208\184\208\183\032\208\180\208\187\209\143\032\208\178\209\129\209\130\209\131\208\191\208\187\208\181\208\189\208\184\209\143\032\208\177\208\181\209\128\209\145\209\130\209\129\209\143\032\208\184\208\183\032\208\191\208\190\208\187\209\143\032\209\128\208\176\208\183\208\180\208\176\209\135\208\184\032\208\189\208\176\032\209\129\209\130\209\128\208\176\208\189\208\184\209\134\208\181\032\194\171\208\160\208\176\208\183\208\180\208\176\209\135\208\184\194\187\046")
 
         imgui.Spacing()
         imgui.Separator()
-        imgui.TextColored(ACC, U("\207\192\204\223\210\202\200 \200 \207\208\192\194\200\203\192"))
-        action(5, "\207\240\224\226\232\235\224 \234\224\239\242\238\226", function() infoDo("capt") end)
-        action(6, "\207\240\224\226\232\235\224 \225\232\231\226\224\240\238\226", function() infoDo("biz") end)
+        imgui.TextColored(ACC, U("\208\159\208\144\208\156\208\175\208\162\208\154\208\152\032\208\152\032\208\159\208\160\208\144\208\146\208\152\208\155\208\144"))
+        action(5, "\208\159\209\128\208\176\208\178\208\184\208\187\208\176\032\208\186\208\176\208\191\209\130\208\190\208\178", function() infoDo("capt") end)
+        action(6, "\208\159\209\128\208\176\208\178\208\184\208\187\208\176\032\208\177\208\184\208\183\208\178\208\176\209\128\208\190\208\178", function() infoDo("biz") end)
 
         imgui.Spacing()
         imgui.Separator()
-        imgui.TextColored(ACC, U("\194\206\207\208\206\209\219 \203\200\196\197\208\192\204"))
-        hint("\194\251\225\229\240\232\242\229 \237\238\236\229\240 \226\238\239\240\238\241\224. \206\242\226\229\242 \239\238\255\226\232\242\241\255 \242\238\235\252\234\238 \243 \226\224\241 \226 \247\224\242\229.")
+        imgui.TextColored(ACC, U("\208\146\208\158\208\159\208\160\208\158\208\161\208\171\032\208\155\208\152\208\148\208\149\208\160\208\144\208\156"))
+        hint("\208\146\209\139\208\177\208\181\209\128\208\184\209\130\208\181\032\208\189\208\190\208\188\208\181\209\128\032\208\178\208\190\208\191\209\128\208\190\209\129\208\176\046\032\208\158\209\130\208\178\208\181\209\130\032\208\191\208\190\209\143\208\178\208\184\209\130\209\129\209\143\032\209\130\208\190\208\187\209\140\208\186\208\190\032\209\131\032\208\178\208\176\209\129\032\208\178\032\209\135\208\176\209\130\208\181\046")
         for i = 1, #VOPROS do
             if imgui.Button(tostring(i) .. "##infoq" .. i, V2(fs * 3, fs * 2)) then
                 local n = i
@@ -3223,76 +3232,141 @@ local function setupGui()
     end }
 
     local function drawBody()
+        local compact = sw < 900
+        local groups = {
+            { "\208\160\208\144\208\145\208\158\208\167\208\152\208\153\032\208\161\208\162\208\158\208\155", { 12, 3, 13, 14 } },
+            { "\208\144\208\148\208\156\208\152\208\157\208\152\208\161\208\162\208\160\208\152\208\160\208\158\208\146\208\144\208\157\208\152\208\149", { 5, 9, 10 } },
+            { "\208\161\208\158\208\145\208\171\208\162\208\152\208\175", { 2, 4 } },
+            { "\208\161\208\159\208\160\208\144\208\146\208\158\208\167\208\157\208\152\208\154", { 11, 1 } },
+            { "\208\152\208\157\208\161\208\162\208\160\208\163\208\156\208\149\208\157\208\162\208\171", { 6, 7 } }
+        }
 
-        imgui.BeginChild("##side", V2(fs * 10, 0), true)
-        guarded(function()
+        local function drawNavButton(index, width)
+            local page = pages[index]
+            if not page then return end
+            local active = G.page == index
+            if active then
+                imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.72, cfg.accent[2] * 0.72, cfg.accent[3] * 0.72, 1))
+            end
+            local clicked = imgui.Button(U(page[1]) .. "##nav" .. index, V2(width, fs * 2.25))
+            if active then imgui.PopStyleColor() end
+            if clicked then G.page = index G.navOpen = false end
+        end
+
+        local function drawSidebar()
+            local sideW = math.min(math.max(fs * 12, sw * 0.19), fs * 16)
+            imgui.BeginChild("##sidebar", V2(sideW, 0), true)
             bigText("FilippHelper", ACC)
-            imgui.TextColored(GRAY, U("by ByFilipp  ·  v" .. VERSION))
-            imgui.Separator() imgui.Spacing()
-
-            local groups = {
-                { "\208\192\193\206\215\200\201 \209\210\206\203", { "\195\235\224\226\237\224\255", "\208\229\239\238\240\242\251", "\207\240\238\226\229\240\234\224", "\205\238\240\236\224" } },
-                { "\192\196\204\200\205\200\209\210\208\200\208\206\194\192\205\200\197", { "\204\238\228\229\240\224\246\232\255", "\212\240\224\234\246\232\232", "\199\224\237\255\242\252", "\210\240\224\237\241\239\238\240\242" } },
-                { "\209\206\193\219\210\200\223", { "\208\224\231\228\224\247\232", "\204\229\240\238\239\240\232\255\242\232\255" } },
-                { "\209\207\208\192\194\206\215\205\200\202", { "\200\237\244\238\240\236\224\246\232\255", "\202\238\236\224\237\228\251" } },
-                { "\200\205\209\210\208\211\204\197\205\210\219", { "\200\200", "\193\232\237\228\229\240", "\216\239\224\240\227\224\235\234\232" } },
-            }
-            local byName, used = {}, {}
-            for i, p in ipairs(pages) do byName[p[1]] = i end
-            local function drawBtn(i)
-                local p = pages[i]
-                used[i] = true
-                local active = G.page == i
-                if active then imgui.PushStyleColor(imgui.Col.Button, ACC) end
-                local clicked = imgui.Button(U(p[1]) .. "##p" .. i, V2(-1, fs * 2.1))
-                if active then imgui.PopStyleColor() end
-                if clicked then G.page = i end
-            end
-            for gi, g in ipairs(groups) do
-                imgui.Spacing() imgui.TextColored(GRAY, U(g[1]))
-                for _, name in ipairs(g[2]) do
-                    local i = byName[name]
-                    if i then drawBtn(i) end
-                end
-                if gi == #groups then
-                    for i, p in ipairs(pages) do
-                        if not used[i] and p[1] ~= "Настройки" then drawBtn(i) end
-                    end
+            hint("ADMIN PANEL  /  v" .. VERSION)
+            imgui.Separator()
+            for _, group in ipairs(groups) do
+                imgui.Spacing()
+                imgui.TextColored(GRAY, U(group[1]))
+                for _, index in ipairs(group[2]) do
+                    drawNavButton(index, -1)
                 end
             end
-            local si = byName["Настройки"]
-            if si then imgui.Separator() imgui.Spacing() drawBtn(si) end
-            imgui.Spacing() imgui.TextColored(GRAY, U("Поддержка: @ByFilipp123"))
-        end)
-        imgui.EndChild()
-        imgui.SameLine()
+            imgui.Spacing()
+            imgui.Separator()
+            drawNavButton(8, -1)
+            imgui.Spacing()
+            hint("BYFILIPP  �  INFERNO HELPER")
+            imgui.EndChild()
+        end
 
-        imgui.BeginChild("##content", V2(0, 0), true)
-        guarded(function() pages[G.page][2]() end)
-        imgui.EndChild()
+        local function drawMobileNav()
+            local navH = math.min(sh * 0.48, fs * 24)
+            local navW = math.max(fs * 7, (sw - fs * 4) * 0.47)
+            imgui.BeginChild("##mobileNav", V2(0, navH), true)
+            for _, group in ipairs(groups) do
+                imgui.Spacing()
+                imgui.TextColored(GRAY, U(group[1]))
+                local count = 0
+                for _, index in ipairs(group[2]) do
+                    drawNavButton(index, navW)
+                    count = count + 1
+                    if count % 2 == 1 then imgui.SameLine() end
+                end
+            end
+            imgui.Separator()
+            drawNavButton(8, -1)
+            imgui.EndChild()
+        end
+
+        local function drawWorkspace()
+            imgui.BeginChild("##workspace", V2(0, 0), true)
+            imgui.BeginChild("##workspaceHead", V2(0, fs * 3.8), false)
+            bigText("FilippHelper", ACC)
+            imgui.SameLine()
+            hint("v" .. VERSION)
+            imgui.SameLine()
+            if CHK and CHK.active then
+                imgui.TextColored(GREEN, U("\208\159\208\160\208\158\208\146\208\149\208\160\208\154\208\144\032\208\144\208\154\208\162\208\152\208\146\208\157\208\144"))
+            else
+                imgui.TextColored(GRAY, U("\208\147\208\158\208\162\208\158\208\146\032\208\154\032\208\160\208\144\208\145\208\158\208\162\208\149"))
+            end
+            imgui.EndChild()
+            imgui.Separator()
+            imgui.BeginChild("##workspacePage", V2(0, 0), false)
+            local page = pages[G.page] or pages[12]
+            guarded(function() page[2]() end)
+            imgui.EndChild()
+            imgui.EndChild()
+        end
+
+        if compact then
+            imgui.BeginChild("##mobileHeader", V2(0, fs * 3.8), true)
+            if imgui.Button(U("\208\160\208\144\208\151\208\148\208\149\208\155\208\171") .. "##navToggle", V2(fs * 8.5, fs * 2.25)) then
+                G.navOpen = not G.navOpen
+            end
+            imgui.SameLine()
+            bigText("FilippHelper", ACC)
+            imgui.EndChild()
+            if G.navOpen then drawMobileNav() end
+            drawWorkspace()
+        else
+            drawSidebar()
+            imgui.SameLine()
+            drawWorkspace()
+        end
     end
 
     applyStyle = function()
         local st = imgui.GetStyle()
         local c, Col = st.Colors, imgui.Col
-        local function set(k, r, g, b, a) c[Col[k]] = imgui.ImVec4(r, g, b, a or 1) end
+        local function set(k, r, g, b, a)
+            c[Col[k]] = imgui.ImVec4(r, g, b, a or 1)
+        end
         local ar, ag, ab = cfg.accent[1], cfg.accent[2], cfg.accent[3]
         local br, bg_, bb = cfg.bg[1], cfg.bg[2], cfg.bg[3]
         local function lift(v, d) return math.max(0, math.min(1, v + d)) end
-        st.WindowPadding, st.FramePadding, st.ItemSpacing = V2(12, 12), V2(8, 6), V2(8, 8)
-            st.WindowRounding, st.ChildRounding, st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 10, 8, 6, 6, 8
-            st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 0
-            set("WindowBg", br, bg_, bb, cfg.lite and 1 or cfg.alpha)
-            set("ChildBg", lift(br, 0.03), lift(bg_, 0.03), lift(bb, 0.04))
-            set("Border", lift(br, 0.13), lift(bg_, 0.14), lift(bb, 0.18)) set("Text", 0.92, 0.93, 0.95)
-            set("FrameBg", lift(br, 0.07), lift(bg_, 0.08), lift(bb, 0.10))
-            set("FrameBgHovered", lift(br, 0.11), lift(bg_, 0.13), lift(bb, 0.17)) set("FrameBgActive", lift(br, 0.13), lift(bg_, 0.16), lift(bb, 0.21))
-            set("TitleBg", lift(br, 0.02), lift(bg_, 0.02), lift(bb, 0.03)) set("TitleBgActive", lift(br, 0.04), lift(bg_, 0.05), lift(bb, 0.08))
-            set("Button", lift(br, 0.09), lift(bg_, 0.10), lift(bb, 0.14))
-            set("ButtonHovered", ar * 0.85, ag * 0.85, ab * 0.85) set("ButtonActive", ar * 0.7, ag * 0.7, ab * 0.7)
-            set("Header", ar * 0.75, ag * 0.75, ab * 0.75, 0.6) set("HeaderHovered", ar, ag, ab, 0.7) set("HeaderActive", ar, ag, ab)
-            set("CheckMark", ar, ag, ab) set("SliderGrab", ar, ag, ab) set("SliderGrabActive", ar * 0.8, ag * 0.8, ab * 0.8)
-            set("Separator", lift(br, 0.15), lift(bg_, 0.17), lift(bb, 0.22))
+        st.WindowPadding = V2(10, 10)
+        st.FramePadding = V2(9, 7)
+        st.ItemSpacing = V2(8, 7)
+        st.WindowRounding, st.ChildRounding = 12, 10
+        st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 8, 7, 8
+        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 0
+        set("WindowBg", br, bg_, bb, cfg.lite and 1 or cfg.alpha)
+        set("ChildBg", lift(br, 0.025), lift(bg_, 0.03), lift(bb, 0.04))
+        set("PopupBg", lift(br, 0.06), lift(bg_, 0.07), lift(bb, 0.09), 0.98)
+        set("Border", lift(br, 0.15), lift(bg_, 0.16), lift(bb, 0.19))
+        set("Text", 0.93, 0.94, 0.96)
+        set("TextDisabled", 0.56, 0.59, 0.64)
+        set("FrameBg", lift(br, 0.08), lift(bg_, 0.09), lift(bb, 0.12))
+        set("FrameBgHovered", lift(br, 0.13), lift(bg_, 0.14), lift(bb, 0.18))
+        set("FrameBgActive", lift(br, 0.16), lift(bg_, 0.18), lift(bb, 0.22))
+        set("TitleBg", lift(br, 0.02), lift(bg_, 0.02), lift(bb, 0.03))
+        set("TitleBgActive", lift(br, 0.05), lift(bg_, 0.06), lift(bb, 0.08))
+        set("Button", lift(br, 0.10), lift(bg_, 0.11), lift(bb, 0.15))
+        set("ButtonHovered", ar * 0.85, ag * 0.85, ab * 0.85)
+        set("ButtonActive", ar * 0.70, ag * 0.70, ab * 0.70)
+        set("Header", ar * 0.60, ag * 0.60, ab * 0.60, 0.42)
+        set("HeaderHovered", ar, ag, ab, 0.58)
+        set("HeaderActive", ar, ag, ab, 0.76)
+        set("CheckMark", ar, ag, ab)
+        set("SliderGrab", ar, ag, ab)
+        set("SliderGrabActive", ar * 0.8, ag * 0.8, ab * 0.8)
+        set("Separator", lift(br, 0.18), lift(bg_, 0.19), lift(bb, 0.23))
     end
 
     imgui.OnInitialize(function()
@@ -3310,7 +3384,7 @@ local function setupGui()
         return on
     end, function(self)
         self.HideCursor = false
-        imgui.SetNextWindowSize(V2(fs * 50, fs * 30), imgui.Cond.FirstUseEver)
+        imgui.SetNextWindowSize(V2(math.min(sw * 0.96, fs * 60), math.min(sh * 0.92, fs * 45)), imgui.Cond.FirstUseEver)
         imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
         if imgui.Begin("FilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
             guarded(drawBody)
