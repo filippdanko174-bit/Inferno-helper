@@ -2969,10 +2969,15 @@ local function setupGui()
 
     pages[6] = { "\193\232\237\228\229\240", function()
         title("\209\226\238\232 \225\232\237\228\251")
+        imgui.Text("\207\238\232\241\234 \225\232\237\228\224")
+        imgui.PushItemWidth(-1) imgui.InputText("##bindsearch", bindSearch, 64) imgui.PopItemWidth()
+        local bq = lower1251(trim(getBuf(bindSearch)))
         local names = sortedBindNames()
         imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
         for _, n in ipairs(names) do
-            if imgui.Selectable(U("/" .. n) .. "##b" .. n, sel.bind == n) then sel.bind = n end
+            if bq == "" or lower1251(n):find(bq, 1, true) then
+                if imgui.Selectable(U("/" .. n) .. "##b" .. n, sel.bind == n) then sel.bind = n end
+            end
         end
         imgui.EndChild()
         imgui.SameLine()
@@ -3319,6 +3324,134 @@ local function setupGui()
         hint("\171\209\237\255\242\252\187 (/offleader): \237\224\230\236\232\242\229, \231\224\242\229\236 \171\210\238\247\237\238?\187 \226 \242\229\247\229\237\232\229 5 \241\229\234\243\237\228. \206\242\226\229\242 /getoffstats \241\238\245\240\224\237\255\229\242\241\255 \226 config/FilippHelper_getoffstats_raw.txt.")
     end }
 
+
+    local bindSearch = buf(64)
+    local profileName = buf(32)
+    pages[15] = { "\306\363\360\355\340\353\040\344\345\351\361\362\342\350\351", function()
+        title("\306\363\360\355\340\353\040\344\345\351\361\362\342\350\351", "\310\361\362\356\360\350\377\040\361\356\341\373\362\350\351\040\357\356\354\356\371\355\350\352\340\054\040\352\356\354\340\355\344\040\350\040\360\345\357\356\360\362\356\342")
+        imgui.Text("\317\356\350\361\352")
+        imgui.SameLine()
+        imgui.PushItemWidth(-1) imgui.InputText("##fhlogsearch", B.search, 48) imgui.PopItemWidth()
+        local q = lower1251(trim(getBuf(B.search)))
+        imgui.BeginChild("##fhactivity", V2(0, fs * 22), true)
+        local shown = 0
+        for _, e in ipairs(FH_DATA.activity) do
+            local line = e.time .. "  [" .. e.kind .. "]  " .. e.text
+            if q == "" or lower1251(line):find(q, 1, true) then
+                imgui.TextColored(ACC, toUi(e.time .. "  [" .. e.kind .. "]"))
+                imgui.TextWrapped(toUi(e.text))
+                imgui.Separator()
+                shown = shown + 1
+                if shown >= 60 then break end
+            end
+        end
+        if shown == 0 then hint("\307\340\357\350\361\345\351\040\355\345\040\355\340\351\344\345\355\356\056") end
+        imgui.EndChild()
+        if imgui.Button("\316\367\350\361\362\350\362\374\040\346\363\360\355\340\353", V2(fs * 12, fs * 2)) then
+            FH_DATA.activity = {}
+            pcall(os.remove, fhDataDir() .. "/FilippHelper_activity.log")
+            fhRecord("Система", "\306\363\360\355\340\353\040\356\367\350\371\345\355")
+        end
+    end }
+    pages[16] = { "\323\342\345\344\356\354\353\345\355\350\377", function()
+        title("\326\345\355\362\360\040\363\342\345\344\356\354\353\345\355\350\351", "\305\344\350\355\340\377\040\353\345\355\362\340\040\361\356\356\341\371\345\355\350\351\040\350\040\361\356\341\373\362\350\351")
+        imgui.TextColored(ACC, "\315\345\357\360\356\367\350\362\340\355\355\373\365\072" .. tostring(FH_DATA.unread))
+        if imgui.Button("\316\362\354\345\362\350\362\374\040\342\361\270\040\357\360\356\367\350\362\340\355\355\373\354", V2(fs * 15, fs * 2)) then FH_DATA.unread = 0 end
+        imgui.SameLine()
+        if imgui.Button("\316\367\350\361\362\350\362\374", V2(fs * 8, fs * 2)) then
+            FH_DATA.notifications = {}
+            FH_DATA.unread = 0
+            pcall(os.remove, fhDataDir() .. "/FilippHelper_notifications.log")
+        end
+        imgui.BeginChild("##fhnotifications", V2(0, fs * 23), true)
+        for i = 1, math.min(#FH_DATA.notifications, 80) do
+            local e = FH_DATA.notifications[i]
+            imgui.TextColored(ACC, toUi(e.time .. "  •  " .. e.kind))
+            imgui.TextWrapped(toUi(e.text))
+            imgui.Separator()
+        end
+        if #FH_DATA.notifications == 0 then hint("\315\356\342\373\365\040\363\342\345\344\356\354\353\345\355\350\351\040\357\356\352\340\040\355\345\362\056") end
+        imgui.EndChild()
+    end }
+    pages[17] = { "\314\356\344\363\353\350\040\350\040\344\350\340\343\355\356\361\362\350\352\340", function()
+        title("\314\356\344\363\353\350\040\350\040\344\350\340\343\355\356\361\362\350\352\340", "\321\356\361\362\356\377\355\350\345\040\352\356\354\357\356\355\345\355\362\356\342\040\350\040\344\356\361\362\363\357\355\373\365\040\341\350\341\353\350\356\362\345\352")
+        imgui.BeginChild("##fhmodules", V2(0, fs * 9), true)
+        imgui.TextColored(ACC, "\300\302\322\316\314\300\322\310\307\300\326\310\337")
+        imgui.Text("\300\342\362\356\040\057\155\160\072" .. (cfg.automp and "\302\352\353\376\367\345\355\356" or "\302\373\352\353\376\367\345\355\356"))
+        imgui.Text("\317\360\356\342\345\360\352\340\040\340\352\362\350\342\355\356\361\362\350\072" .. (CHK.active and "\300\352\362\350\342\355\340" or "\315\345\040\347\340\357\363\371\345\355\340"))
+        imgui.Text("\301\350\355\344\345\360\072" .. tostring(#sortedBindNames()) .. "\040\352\356\354\340\355\344")
+        imgui.Text("\310\310\055\357\356\354\356\371\355\350\352\072" .. (AI.ready() and "\315\340\361\362\360\356\345\355" or "\315\345\040\355\340\361\362\360\356\345\355"))
+        imgui.Text("\320\345\357\356\360\362\356\342\040\347\340\040\361\345\361\361\350\376\072" .. tostring(FH_DATA.reports))
+        imgui.Text("\316\362\342\345\362\356\342\040\347\340\040\361\345\361\361\350\376\072" .. tostring(FH_DATA.replies))
+        imgui.EndChild()
+        imgui.Spacing()
+        imgui.TextColored(ACC, "\317\320\316\302\305\320\312\300\040\321\320\305\304\333")
+        local checks = {
+            { "mimgui", pcall(require, "mimgui") },
+            { "ffi", pcall(require, "ffi") },
+            { "samp.events", okEv },
+            { "encoding", encOk },
+            { "requests", pcall(require, "requests") },
+            { "effil", pcall(require, "effil") }
+        }
+        for _, c in ipairs(checks) do
+            imgui.TextColored(c[2] and GREEN or RED, (c[2] and "[OK] " or "[--] ") .. c[1])
+        end
+        imgui.Spacing()
+        if imgui.Button("\316\341\355\356\342\350\362\374\040\344\350\340\343\355\356\361\362\350\352\363", V2(fs * 15, fs * 2)) then
+            fhRecord("Диагностика", "\317\356\353\374\347\356\342\340\362\345\353\374\040\347\340\357\363\361\362\350\353\040\357\356\342\362\356\360\355\363\376\040\357\360\356\342\345\360\352\363")
+        end
+        hint("\304\350\340\343\355\356\361\362\350\352\340\040\357\360\356\342\345\360\377\345\362\040\355\340\353\350\367\350\345\040\341\350\341\353\350\356\362\345\352\056\040\316\355\340\040\355\345\040\347\340\354\345\355\377\345\362\040\362\345\361\362\350\360\356\342\340\355\350\345\040\342\040\350\343\360\345\056")
+    end }
+    pages[18] = { "\317\360\356\364\350\353\350\040\350\040\360\345\347\345\360\342\355\373\345\040\352\356\357\350\350", function()
+        title("\317\360\356\364\350\353\350\040\350\040\360\345\347\345\360\342\355\373\345\040\352\356\357\350\350", "\321\356\365\360\340\355\345\355\350\345\040\355\340\361\362\360\356\345\352\040\350\040\342\356\361\361\362\340\355\356\342\353\345\355\350\345\040\352\356\355\364\350\343\363\360\340\366\350\350")
+        imgui.Text("\310\354\377\040\357\360\356\364\350\353\377")
+        imgui.PushItemWidth(fs * 18) imgui.InputText("##fhprofilename", profileName, 32) imgui.PopItemWidth()
+        local name = trim(getBuf(profileName)):gsub("[^%w_%-]", "")
+        if imgui.Button("\321\356\365\360\340\355\350\362\374\040\357\360\356\364\350\353\374", V2(fs * 13, fs * 2)) then
+            if name ~= "" then
+                local dir = fhDataDir() .. "/FilippHelper_profiles"
+                pcall(createDirectory, dir)
+                local src = io.open(fhDataDir() .. "/FilippHelper_settings.txt", "rb")
+                if src then
+                    local data = src:read("*a") src:close()
+                    local dst = io.open(dir .. "/" .. name .. ".ini", "wb")
+                    if dst then dst:write(data) dst:close() fhRecord("Профиль", "Сохранён: " .. name) else fmsg("\315\345\040\363\344\340\353\356\361\374\040\347\340\357\350\361\340\362\374\040\357\360\356\364\350\353\374\056") end
+                else fmsg("\324\340\351\353\040\355\340\361\362\360\356\345\352\040\345\371\270\040\355\345\040\361\356\347\344\340\355\056") end
+            else fmsg("\323\352\340\346\350\040\350\354\377\040\357\360\356\364\350\353\377\040\353\340\362\350\355\350\366\345\351\056") end
+        end
+        imgui.SameLine()
+        if imgui.Button("\307\340\343\360\363\347\350\362\374\040\357\360\356\364\350\353\374", V2(fs * 13, fs * 2)) then
+            if name ~= "" then
+                local src = io.open(fhDataDir() .. "/FilippHelper_profiles/" .. name .. ".ini", "rb")
+                if src then
+                    local data = src:read("*a") src:close()
+                    local dst = io.open(fhDataDir() .. "/FilippHelper_settings.txt", "wb")
+                    if dst then dst:write(data) dst:close() fhRecord("Профиль", "Загружен: " .. name) fmsg("\317\360\356\364\350\353\374\040\347\340\343\360\363\346\345\355\056\040\317\345\360\345\347\340\357\363\361\362\350\040\361\352\360\350\357\362\040\344\353\377\040\357\360\350\354\345\355\345\355\350\377\056") end
+                else fmsg("\317\360\356\364\350\353\374\040\355\345\040\355\340\351\344\345\355\056") end
+            end
+        end
+        imgui.Separator()
+        if imgui.Button("\321\356\347\344\340\362\374\040\360\345\347\345\360\342\355\363\376\040\352\356\357\350\376", V2(fs * 18, fs * 2.2)) then
+            local stamp = os.date("%Y%m%d_%H%M%S")
+            local dir = fhDataDir() .. "/FilippHelper_backups/" .. stamp
+            pcall(createDirectory, fhDataDir() .. "/FilippHelper_backups")
+            pcall(createDirectory, dir)
+            local copied = 0
+            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt" }) do
+                local src = io.open(fhDataDir() .. "/" .. file, "rb")
+                if src then
+                    local data = src:read("*a") src:close()
+                    local dst = io.open(dir .. "/" .. file, "wb")
+                    if dst then dst:write(data) dst:close() copied = copied + 1 end
+                end
+            end
+            fhRecord("Резервная копия", "Сохранено файлов: " .. copied .. " (" .. stamp .. ")")
+            fmsg("\320\345\347\345\360\342\355\340\377\040\352\356\357\350\377\040\361\356\347\344\340\355\340\056\040\324\340\351\353\356\342\072\040" .. tostring(copied))
+        end
+        hint("\317\360\356\364\350\353\350\040\350\040\352\356\357\350\350\040\355\340\365\356\344\377\362\361\377\040\342\040\357\340\357\352\345\040\143\157\156\146\151\147\040\360\377\344\356\354\040\361\040\364\340\351\353\340\354\350\040\357\356\354\356\371\355\350\352\340\056")
+    end }
+
     local function drawBody()
         local compact = sw < 900 or (sw / math.max(sh, 1)) < 1.15
         local groups = {
@@ -3326,7 +3459,8 @@ local function setupGui()
             { "\192\196\204\200\205\200\209\210\208\200\208\206\194\192\205\200\197", { 5, 9, 10 } },
             { "\209\206\193\219\210\200\223", { 2, 4 } },
             { "\209\207\208\192\194\206\215\205\200\202", { 11, 1 } },
-            { "\200\205\209\210\208\211\204\197\205\210\219", { 6, 7 } }
+            { "\200\205\209\210\208\211\204\197\205\210\219", { 6, 7 } },
+            { "\202\206\205\210\208\206\203\214", { 15, 16, 17, 18 } }
         }
 
         local function drawNavButton(index, width)
