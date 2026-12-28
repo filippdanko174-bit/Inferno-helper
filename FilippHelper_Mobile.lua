@@ -1076,7 +1076,7 @@ uiHandlers[D_EV] = function(button, list)
     local e = EVENTS[list + 1]
     if not e then return end
     ui.evPick = e
-    uiShow(D_EVPRIZE, "FH | Приз для МП «" .. e[2] .. "Â»",
+    uiShow(D_EVPRIZE, "FH | Приз для МП «" .. e[2] .. "»",
         "{FFFFFF}Введите приз (можно оставить пустым).\n" ..
         (e[1] == "infern" and "{FFCC00}Для этого МП: ID ведущего, затем приз. Пример: 55 5кк\n" or "{A9A9A9}Пример: 5кк"),
         "Объявить", "Назад", 1)
@@ -1107,7 +1107,7 @@ end
 
 local function recruit(f)
     sendSeq({
-        "/o [Набор] Внимание! Открыт набор в «" .. f[2] .. "Â».",
+        "/o [Набор] Внимание! Открыт набор в «" .. f[2] .. "».",
         "/o [Набор] Подайте заявку через /rep +.",
     }, 2500)
 end
@@ -1353,13 +1353,13 @@ local function chkLines(sel, word, secs)
     word = trim(word or "")
     if word == "" then word = "1" end
     secs = tonumber(secs) or 0
-    local answer = (word == "1") and "цифру 1" or ("слово «" .. word .. "Â»")
+    local answer = (word == "1") and "цифру 1" or ("слово «" .. word .. "»")
     local tail = secs > 0 and (" Время: " .. math.floor(secs) .. " сек.") or ""
     local lines = { "/a Проверка активности администрации!" }
     if sel and #sel > 0 then
 
         local function clen(x)
-            if #"Ñ" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
+            if #"я" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
             return #x
         end
         local cur, first = {}, true
@@ -2154,7 +2154,7 @@ function LD.cmdNorm(p)
     else fmsg("{FF6666}Не удалось сохранить файл нормы.") end
 end
 
-local IS_UTF8 = ("Ñ"):byte(1) == 209
+local IS_UTF8 = ("я"):byte(1) == 209
 local function lowAny(s)
     s = tostring(s or ""):lower()
     if IS_UTF8 then return lower1251(s) end
@@ -2727,6 +2727,12 @@ local function setupGui()
     pages[12] = { "\208\147\208\187\208\176\208\178\208\189\208\176\209\143", function()
         title("\208\160\208\176\208\177\208\190\209\135\208\184\208\185\032\209\129\209\130\208\190\208\187", "\208\161\208\178\208\190\208\180\208\186\208\176\032\209\129\208\190\209\129\209\130\208\190\209\143\208\189\208\184\209\143\032\208\184\032\208\177\209\139\209\129\209\130\209\128\209\139\208\185\032\208\180\208\190\209\129\209\130\209\131\208\191\032\208\186\032\209\132\209\131\208\189\208\186\209\134\208\184\209\143\208\188")
         local active = CHK and CHK.active
+        imgui.BeginChild("##dashboardHero", V2(0, fs * 4.2), true)
+        hint("\208\161\208\158\208\161\208\162\208\158\208\175\208\157\208\152\208\149\032\208\161\208\149\208\161\208\161\208\152\208\152")
+        bigText(active and "\208\159\208\160\208\158\208\146\208\149\208\160\208\154\208\144\032\208\144\208\154\208\162\208\152\208\146\208\157\208\144" or "\208\159\208\158\208\156\208\158\208\169\208\157\208\152\208\154\032\208\147\208\158\208\162\208\158\208\146", active and GREEN or ACC)
+        hint("\208\160\208\181\208\191\208\190\209\128\209\130\209\139\044\032\208\176\208\186\209\130\208\184\208\178\208\189\208\190\209\129\209\130\209\140\032\208\184\032\208\177\209\139\209\129\209\130\209\128\209\139\208\181\032\208\180\208\181\208\185\209\129\209\130\208\178\208\184\209\143\032\208\178\032\208\190\208\180\208\189\208\190\208\188\032\208\188\208\181\209\129\209\130\208\181\046")
+        imgui.EndChild()
+        imgui.Spacing()
         local cardW = math.max(fs * 8, math.min(fs * 18, (sw - fs * 8) / 2))
         local function metric(id, label, value, color)
             imgui.BeginChild("##metric" .. id, V2(cardW, fs * 5.2), true)
@@ -3274,6 +3280,8 @@ local function setupGui()
                 for _, index in ipairs(group[2]) do
                     drawNavButton(index, -1)
                 end
+                imgui.Spacing()
+                imgui.Separator()
             end
             imgui.Spacing()
             imgui.Separator()
@@ -3296,6 +3304,8 @@ local function setupGui()
                     count = count + 1
                     if count % 2 == 1 then imgui.SameLine() end
                 end
+                imgui.Spacing()
+                imgui.Separator()
             end
             imgui.Separator()
             drawNavButton(8, -1)

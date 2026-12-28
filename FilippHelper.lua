@@ -1072,7 +1072,7 @@ uiHandlers[D_EV] = function(button, list)
     local e = EVENTS[list + 1]
     if not e then return end
     ui.evPick = e
-    uiShow(D_EVPRIZE, "FH | \207\240\232\231 \228\235\255 \204\207 \171" .. e[2] .. "罈",
+    uiShow(D_EVPRIZE, "FH | \207\240\232\231 \228\235\255 \204\207 \171" .. e[2] .. "\187",
         "{FFFFFF}\194\226\229\228\232\242\229 \239\240\232\231 (\236\238\230\237\238 \238\241\242\224\226\232\242\252 \239\243\241\242\251\236).\\n" ..
         (e[1] == "infern" and "{FFCC00}\196\235\255 \253\242\238\227\238 \204\207: ID \226\229\228\243\249\229\227\238, \231\224\242\229\236 \239\240\232\231. \207\240\232\236\229\240: 55 5\234\234\\n" or "{A9A9A9}\207\240\232\236\229\240: 5\234\234"),
         "\206\225\250\255\226\232\242\252", "\205\224\231\224\228", 1)
@@ -1103,7 +1103,7 @@ end
 
 local function recruit(f)
     sendSeq({
-        "/o [\205\224\225\238\240] \194\237\232\236\224\237\232\229! \206\242\234\240\251\242 \237\224\225\238\240 \226 \171" .. f[2] .. "罈.",
+        "/o [\205\224\225\238\240] \194\237\232\236\224\237\232\229! \206\242\234\240\251\242 \237\224\225\238\240 \226 \171" .. f[2] .. "\187.",
         "/o [\205\224\225\238\240] \207\238\228\224\233\242\229 \231\224\255\226\234\243 \247\229\240\229\231 /rep +.",
     }, 2500)
 end
@@ -1349,13 +1349,13 @@ local function chkLines(sel, word, secs)
     word = trim(word or "")
     if word == "" then word = "1" end
     secs = tonumber(secs) or 0
-    local answer = (word == "1") and "\246\232\244\240\243 1" or ("\241\235\238\226\238 \171" .. word .. "罈")
+    local answer = (word == "1") and "\246\232\244\240\243 1" or ("\241\235\238\226\238 \171" .. word .. "\187")
     local tail = secs > 0 and (" \194\240\229\236\255: " .. math.floor(secs) .. " \241\229\234.") or ""
     local lines = { "/a \207\240\238\226\229\240\234\224 \224\234\242\232\226\237\238\241\242\232 \224\228\236\232\237\232\241\242\240\224\246\232\232!" }
     if sel and #sel > 0 then
 
         local function clen(x)
-            if #"藩" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
+            if #"\255" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
             return #x
         end
         local cur, first = {}, true
@@ -2150,7 +2150,7 @@ function LD.cmdNorm(p)
     else fmsg("{FF6666}\205\229 \243\228\224\235\238\241\252 \241\238\245\240\224\237\232\242\252 \244\224\233\235 \237\238\240\236\251.") end
 end
 
-local IS_UTF8 = ("藩"):byte(1) == 209
+local IS_UTF8 = ("\255"):byte(1) == 209
 local function lowAny(s)
     s = tostring(s or ""):lower()
     if IS_UTF8 then return lower1251(s) end
@@ -2723,6 +2723,12 @@ local function setupGui()
     pages[12] = { "\195\235\224\226\237\224\255", function()
         title("\208\224\225\238\247\232\233 \241\242\238\235", "\209\226\238\228\234\224 \241\238\241\242\238\255\237\232\255 \232 \225\251\241\242\240\251\233 \228\238\241\242\243\239 \234 \244\243\237\234\246\232\255\236")
         local active = CHK and CHK.active
+        imgui.BeginChild("##dashboardHero", V2(0, fs * 4.2), true)
+        hint("\209\206\209\210\206\223\205\200\197 \209\197\209\209\200\200")
+        bigText(active and "\207\208\206\194\197\208\202\192 \192\202\210\200\194\205\192" or "\207\206\204\206\217\205\200\202 \195\206\210\206\194", active and GREEN or ACC)
+        hint("\208\229\239\238\240\242\251, \224\234\242\232\226\237\238\241\242\252 \232 \225\251\241\242\240\251\229 \228\229\233\241\242\226\232\255 \226 \238\228\237\238\236 \236\229\241\242\229.")
+        imgui.EndChild()
+        imgui.Spacing()
         local cardW = math.max(fs * 8, math.min(fs * 18, (sw - fs * 8) / 2))
         local function metric(id, label, value, color)
             imgui.BeginChild("##metric" .. id, V2(cardW, fs * 5.2), true)
@@ -3270,6 +3276,8 @@ local function setupGui()
                 for _, index in ipairs(group[2]) do
                     drawNavButton(index, -1)
                 end
+                imgui.Spacing()
+                imgui.Separator()
             end
             imgui.Spacing()
             imgui.Separator()
@@ -3292,6 +3300,8 @@ local function setupGui()
                     count = count + 1
                     if count % 2 == 1 then imgui.SameLine() end
                 end
+                imgui.Spacing()
+                imgui.Separator()
             end
             imgui.Separator()
             drawNavButton(8, -1)
