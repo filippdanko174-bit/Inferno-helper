@@ -39,6 +39,7 @@ local function safeSend(text)
     text = toGame(tostring(text or "")):gsub("%c", " ")
     if text == "" then return end
     if #text > MAX_CHAT_LEN then text = text:sub(1, MAX_CHAT_LEN) end
+    if FH_CTRL and FH_CTRL.record then FH_CTRL.record("Команда", text) end
     local ok, err = pcall(sampSendChat, text)
     if not ok then print("[FH] sampSendChat error: " .. tostring(err)) end
 end
@@ -58,7 +59,103 @@ local function sendSeq(lines, gap, onDone, startDelay)
     end)
 end
 
+
+FH_CTRL = { data = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true } }
+
+function FH_CTRL.loadPrefs()
+    pcall(function()
+        local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_control.txt", "rb")
+        if not f then return end
+        for line in f:lines() do
+            local k, v = line:match("^(%w+)=(%d)$")
+            if k and FH_CTRL.prefs[k] ~= nil then FH_CTRL.prefs[k] = v == "1" end
+        end
+        f:close()
+    end)
+end
+function FH_CTRL.savePrefs()
+    pcall(function()
+        local f = assert(io.open(FH_CTRL.dataDir() .. "/FilippHelper_control.txt", "wb"))
+        for k, v in pairs(FH_CTRL.prefs) do f:write(k, "=", v and "1" or "0", "\r\n") end
+        f:close()
+    end)
+end
+function FH_CTRL.dataDir()
+    local d = getWorkingDirectory() .. "/config"
+    pcall(createDirectory, d)
+    return d
+end
+FH_CTRL.loadPrefs()
+function FH_CTRL.backupFile(path)
+    pcall(function()
+        local src = io.open(path, "rb")
+        if not src then return end
+        local data = src:read("*a")
+        src:close()
+        local dst = io.open(path .. ".bak", "wb")
+        if dst then dst:write(data) dst:close() end
+    end)
+end
+function FH_CTRL.append(fileName, line)
+    pcall(function()
+        local f = io.open(FH_CTRL.dataDir() .. "/" .. fileName, "ab")
+        if f then f:write(line, "\r\n") f:close() end
+    end)
+end
+function FH_CTRL.record(kind, message)
+    local stamp = os.date("%Y-%m-%d %H:%M:%S")
+    local eventKind, eventText = tostring(kind or "Событие"), tostring(message or "")
+    local prev = FH_CTRL.data.activity[1]
+    if FH_CTRL.prefs.smart and prev and prev.kind == eventKind and prev.text == eventText
+       and os.time() - (FH_CTRL.data.lastEventAt or 0) <= 5 then
+        prev.count = (prev.count or 1) + 1
+        FH_CTRL.data.lastEventAt = os.time()
+        return
+    end
+    FH_CTRL.data.lastEventAt = os.time()
+    local entry = { time = stamp, kind = eventKind, text = eventText, count = 1 }
+    table.insert(FH_CTRL.data.activity, 1, entry)
+    if #FH_CTRL.data.activity > FH_CTRL.max then table.remove(FH_CTRL.data.activity) end
+    if FH_CTRL.prefs.notifications then
+        table.insert(FH_CTRL.data.notifications, 1, entry)
+        if #FH_CTRL.data.notifications > FH_CTRL.max then table.remove(FH_CTRL.data.notifications) end
+        FH_CTRL.data.unread = FH_CTRL.data.unread + 1
+        FH_CTRL.append("FilippHelper_notifications.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
+    end
+    FH_CTRL.append("FilippHelper_activity.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
+end
+function FH_CTRL.loadHistory()
+    pcall(function()
+        local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_activity.log", "rb")
+        if not f then return end
+        local rows = {}
+        for line in f:lines() do
+            local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
+            if t then rows[#rows + 1] = { time = t, kind = k, text = v } end
+        end
+        f:close()
+        for i = math.max(1, #rows - FH_CTRL.max + 1), #rows do
+            table.insert(FH_CTRL.data.activity, 1, rows[i])
+        end
+        local nf = io.open(FH_CTRL.dataDir() .. "/FilippHelper_notifications.log", "rb")
+        if nf then
+            local notices = {}
+            for line in nf:lines() do
+                local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
+                if t then notices[#notices + 1] = { time = t, kind = k, text = v } end
+            end
+            nf:close()
+            FH_CTRL.data.notifications = {}
+            for i = math.max(1, #notices - FH_CTRL.max + 1), #notices do
+                table.insert(FH_CTRL.data.notifications, 1, notices[i])
+            end
+        end
+    end)
+end
+FH_CTRL.loadHistory()
+
 local function fmsg(text)
+    FH_CTRL.record("Помощник", text)
     sampAddChatMessage("{66CCFF}[FH] {FFFFFF}" .. text, -1)
 end
 
@@ -72,6 +169,7 @@ local BIND_RESERVED = {}
 for n in ("a o aad pm re rep report me do b s w g c pay mp setstat ban kick jail mute warn q quit save rcon login register"):gmatch("%S+") do BIND_RESERVED[n] = true end
 
 local function bmsg(text)
+    FH_CTRL.record("Биндер", text)
     sampAddChatMessage("{66CCFF}[Binder] {FFFFFF}" .. text, -1)
 end
 
@@ -93,6 +191,7 @@ end
 
 local function saveBinds()
     local ok = pcall(function()
+        FH_CTRL.backupFile(bindPath())
         local f = assert(io.open(bindPath(), "wb"))
         for _, n in ipairs(sortedBindNames()) do
             f:write("[", n, "]\r\n", "#delay ", tostring(binds[n].delay), "\r\n")
@@ -121,6 +220,7 @@ local function bindTags(line, arg, param)
 end
 
 local function runBind(name, arg)
+    if not FH_CTRL.prefs.binder then bmsg("Модуль биндера отключён в центре модулей.") return false end
     local b = binds[name]
     if not b then return end
     if bindRunning then bmsg("Дождитесь окончания предыдущего бинда (или /fstop).") return end
@@ -454,6 +554,7 @@ end
 
 local function saveCfg()
     pcall(function()
+        FH_CTRL.backupFile(configDir() .. "/FilippHelper_settings.txt")
         local f = assert(io.open(configDir() .. "/FilippHelper_settings.txt", "wb"))
         f:write("automp=", cfg.automp and "1" or "0", "\r\n")
         f:write(string.format("accent=%.3f,%.3f,%.3f\r\n", cfg.accent[1], cfg.accent[2], cfg.accent[3]))
@@ -504,6 +605,7 @@ local DEFAULT_TEMPLATES = {
 
 local function saveTemplates()
     pcall(function()
+        FH_CTRL.backupFile(configDir() .. "/FilippHelper_templates.txt")
         local f = assert(io.open(configDir() .. "/FilippHelper_templates.txt", "wb"))
         for _, t in ipairs(templates) do f:write("> ", t, "\r\n") end
         f:close()
@@ -576,12 +678,14 @@ local function replyTo(id, text)
     text = trim(text or "")
     if text == "" then return false end
     safeSend(string.format("/pm %s %s", id, text))
+    FH_CTRL.data.replies = FH_CTRL.data.replies + 1
+    FH_CTRL.record("Ответ на репорт", "ID " .. tostring(id))
     return true
 end
 
 local AI = { busy = false, status = "", result = nil }
 
-function AI.ready() return trim(cfg.aiKey or "") ~= "" and trim(cfg.aiUrl or "") ~= "" end
+function AI.ready() return FH_CTRL.prefs.ai and trim(cfg.aiKey or "") ~= "" and trim(cfg.aiUrl or "") ~= "" end
 
 local function aiClean(text)
     text = tostring(text or ""):gsub("[\r\n]+", " "):gsub("%s+", " ")
@@ -1176,6 +1280,7 @@ end
 
 local function saveNotes()
     local ok = pcall(function()
+        FH_CTRL.backupFile(notesPath())
         local f = assert(io.open(notesPath(), "wb"))
         for _, n in ipairs(notes) do
             f:write("[", n.title, "]\r\n")
@@ -1385,7 +1490,7 @@ end
 
 local function chkResultText()
     local t = { string.format("{FFFFFF}Отметились: {33CC33}%d", #CHK.list) }
-    t[#t + 1] = "{A9A9A9}Ответ: " .. CHK.word .. (CHK.active and "   (проверка идёт)" or "   (проверка закончена)")
+    t[#t + 1] = "{A9A9A9}Ответ: " .. CHK.word .. ((CHK and CHK.active) and "   (проверка идёт)" or "   (проверка закончена)")
     t[#t + 1] = ""
     if #CHK.list == 0 then t[#t + 1] = "{A9A9A9}Пока никто не ответил." end
     for i, e in ipairs(CHK.list) do
@@ -2522,7 +2627,7 @@ local function setupGui()
     local function buf(n) return imgui.new.char[n]() end
     local B = {
         gwWord = buf(64), gwPrize = buf(96), reply = buf(512), evId = buf(12),
-        bindName = buf(24), bindText = buf(256), noteTitle = buf(48), noteText = buf(256), tpl = buf(160), claim = buf(64), evPrize = buf(96), chkWord = buf(24), chkSecs = buf(8), search = buf(48),
+        bindName = buf(24), bindText = buf(256), bindLine = buf(256), noteTitle = buf(48), noteText = buf(256), tpl = buf(160), claim = buf(64), evPrize = buf(96), chkWord = buf(24), chkSecs = buf(8), search = buf(48),
         aiUrl = buf(200), aiKey = buf(200), aiModel = buf(64), aiPrompt = buf(700),
     }
     local accBuf = imgui.new.float[3](cfg.accent[1], cfg.accent[2], cfg.accent[3])
@@ -2550,7 +2655,7 @@ local function setupGui()
         saveCfg()
     end
     local function clearBuf(b) ffi.fill(b, ffi.sizeof(b), 0) end
-    local sel = { report = 0, fraction = 0, bind = "", note = 0, roles = {} }
+    local sel = { report = 0, fraction = 0, bind = "", bindLine = 0, note = 0, roles = {} }
 
     local ucache = {}
     local function U(s)
@@ -2749,12 +2854,14 @@ local function setupGui()
             imgui.EndChild()
         end
 
-        metric(1, "РЕПОРТЫ В СПИСКЕ", tostring(#reports), ACC)
+        metric(1, "РЕПОРТЫ В СПИСКЕ", tostring(FH_CTRL.data.reports), ACC)
         if twoColumns then imgui.SameLine() end
         metric(2, "АВТО /mp", cfg.automp and "ВКЛЮЧЕНО" or "ВЫКЛЮЧЕНО", cfg.automp and GREEN or GRAY)
         metric(3, "ПРОВЕРКА АКТИВНОСТИ", active and ("ИДЁТ: " .. tostring(checkedCount)) or "НЕ ЗАПУЩЕНА", active and GREEN or GRAY)
         if twoColumns then imgui.SameLine() end
         metric(4, "ПОСЛЕДНИЙ ID /re", tostring(watchedId or "-"), YEL)
+        if twoColumns then imgui.SameLine() end
+        metric(5, "Ответов за сессию", tostring(FH_CTRL.data.replies), GREEN)
 
         imgui.Spacing()
         imgui.TextColored(ACC, U("БЫСТРЫЙ ДОСТУП"))
@@ -2791,6 +2898,13 @@ local function setupGui()
         if twoColumns then imgui.SameLine() end
         action(2, "Правила лидерам", function() INFO.rules() end)
         action(3, "Информация игрокам", function() INFO.inf() end)
+        imgui.Spacing()
+        imgui.TextColored(ACC, U("Последние действия"))
+        for i = 1, math.min(3, #FH_CTRL.data.activity) do
+            local event = FH_CTRL.data.activity[i]
+            imgui.TextColored(GRAY, toUi(event.time .. "  " .. event.kind))
+            imgui.TextWrapped(toUi(event.text))
+        end
         imgui.Spacing()
     end }
 
@@ -2911,10 +3025,15 @@ local function setupGui()
 
     pages[6] = { "Биндер", function()
         title("Свои бинды")
+        imgui.Text("Поиск бинда")
+        imgui.PushItemWidth(-1) imgui.InputText("##bindsearch", bindSearch, 64) imgui.PopItemWidth()
+        local bq = lower1251(trim(getBuf(bindSearch)))
         local names = sortedBindNames()
         imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
         for _, n in ipairs(names) do
-            if imgui.Selectable(U("/" .. n) .. "##b" .. n, sel.bind == n) then sel.bind = n end
+            if bq == "" or lower1251(n):find(bq, 1, true) then
+                if imgui.Selectable(U("/" .. n) .. "##b" .. n, sel.bind == n) then sel.bind = n sel.bindLine = 0 end
+            end
         end
         imgui.EndChild()
         imgui.SameLine()
@@ -2922,9 +3041,45 @@ local function setupGui()
         local b = binds[sel.bind]
         if b then
             imgui.TextColored(YEL, U("/" .. sel.bind .. "  (пауза " .. b.delay .. " мс)"))
-            for i, l in ipairs(b.lines) do imgui.TextWrapped(toUi(i .. ". " .. l)) end
+            local category = "Пользовательские"
+            if sel.bind:match("^ban") or sel.bind:match("^kick") or sel.bind:match("^mute") or sel.bind:match("^jail") or sel.bind:match("^warn") then category = "Модерация"
+            elseif sel.bind:match("^info") or sel.bind:match("^rule") or sel.bind:match("^help") then category = "Справка"
+            elseif sel.bind:match("^gw") or sel.bind:match("^ev") or sel.bind:match("^event") then category = "События" end
+            imgui.TextColored(GRAY, U("Категория: " .. category))
+            for i, l in ipairs(b.lines) do
+                if imgui.Selectable(toUi(i .. ". " .. l) .. "##bindline" .. i, sel.bindLine == i) then
+                    sel.bindLine = i
+                    ffi.copy(B.bindLine, cutUtf8(toUi(l), 255))
+                end
+            end
         else hint("Выберите бинд слева или создайте новый ниже.") end
         imgui.EndChild()
+        if b and sel.bindLine > 0 and b.lines[sel.bindLine] then
+            local name = sel.bind
+            imgui.PushItemWidth(-fs * 10) imgui.InputText("##bindlineedit", B.bindLine, 256) imgui.PopItemWidth()
+            imgui.SameLine()
+            if imgui.Button(U("Сохранить строку") .. "##savebindline") then
+                local idx, value = sel.bindLine, trim(getBuf(B.bindLine))
+                if value ~= "" then post(function()
+                    if binds[name] and binds[name].lines[idx] then
+                        binds[name].lines[idx] = value
+                        saveBinds()
+                        FH_CTRL.record("Биндер", "Изменена строка /" .. name)
+                    end
+                end) end
+            end
+            imgui.SameLine()
+            if imgui.Button(U("Удалить строку") .. "##delbindline") then
+                local idx = sel.bindLine
+                post(function()
+                    if binds[name] and binds[name].lines[idx] then
+                        table.remove(binds[name].lines, idx)
+                        if #binds[name].lines == 0 then bindDelete(name) sel.bind = "" else saveBinds() end
+                        sel.bindLine = 0
+                    end
+                end)
+            end
+        end
         if b then
             local name = sel.bind
             if imgui.Button(U("Запустить"), V2(fs * 8, fs * 2)) then post(function() runBind(name, "") end) end
@@ -3261,6 +3416,144 @@ local function setupGui()
         hint("«Снять» (/offleader): нажмите, затем «Точно?» в течение 5 секунд. Ответ /getoffstats сохраняется в config/FilippHelper_getoffstats_raw.txt.")
     end }
 
+
+    local bindSearch = buf(64)
+    local profileName = buf(32)
+    pages[15] = { "Журнал действий", function()
+        title("Журнал действий", "История событий помощника, команд и репортов")
+        imgui.Text("Поиск")
+        imgui.SameLine()
+        imgui.PushItemWidth(-1) imgui.InputText("##fhlogsearch", B.search, 48) imgui.PopItemWidth()
+        local q = lower1251(trim(getBuf(B.search)))
+        imgui.BeginChild("##fhactivity", V2(0, fs * 22), true)
+        local shown = 0
+        for _, e in ipairs(FH_CTRL.data.activity) do
+            local line = e.time .. "  [" .. e.kind .. "]  " .. e.text
+            if q == "" or lower1251(line):find(q, 1, true) then
+                imgui.TextColored(ACC, toUi(e.time .. "  [" .. e.kind .. "]"))
+                imgui.TextWrapped(toUi(e.text))
+                imgui.Separator()
+                shown = shown + 1
+                if shown >= 60 then break end
+            end
+        end
+        if shown == 0 then hint("Записей не найдено.") end
+        imgui.EndChild()
+        if imgui.Button("Очистить журнал", V2(fs * 12, fs * 2)) then
+            FH_CTRL.data.activity = {}
+            pcall(os.remove, FH_CTRL.dataDir() .. "/FilippHelper_activity.log")
+            FH_CTRL.record("Система", "Журнал очищен")
+        end
+    end }
+    pages[16] = { "Уведомления", function()
+        title("Центр уведомлений", "Единая лента сообщений и событий")
+        imgui.TextColored(ACC, "Непрочитанных:" .. tostring(FH_CTRL.data.unread))
+        if imgui.Button("Отметить всё прочитанным", V2(fs * 15, fs * 2)) then FH_CTRL.data.unread = 0 end
+        imgui.SameLine()
+        if imgui.Button("Очистить", V2(fs * 8, fs * 2)) then
+            FH_CTRL.data.notifications = {}
+            FH_CTRL.data.unread = 0
+            pcall(os.remove, FH_CTRL.dataDir() .. "/FilippHelper_notifications.log")
+        end
+        imgui.BeginChild("##fhnotifications", V2(0, fs * 23), true)
+        for i = 1, math.min(#FH_CTRL.data.notifications, 80) do
+            local e = FH_CTRL.data.notifications[i]
+            imgui.TextColored(ACC, toUi(e.time .. "  •  " .. e.kind))
+            imgui.TextWrapped(toUi(e.text))
+            imgui.Separator()
+        end
+        if #FH_CTRL.data.notifications == 0 then hint("Новых уведомлений пока нет.") end
+        imgui.EndChild()
+    end }
+    pages[17] = { "Модули и диагностика", function()
+        title("Модули и диагностика", "Состояние компонентов и доступных библиотек")
+        imgui.BeginChild("##fhmodules", V2(0, fs * 9), true)
+        imgui.TextColored(ACC, "АВТОМАТИЗАЦИЯ")
+        imgui.Text("Авто /mp:" .. (cfg.automp and "Включено" or "Выключено"))
+        imgui.Text("Проверка активности:" .. (CHK.active and "Активна" or "Не запущена"))
+        imgui.Text("Биндер:" .. tostring(#sortedBindNames()) .. " команд")
+        imgui.Text("ИИ-помощник:" .. (AI.ready() and "Настроен" or "Не настроен"))
+        imgui.Text("Репортов за сессию:" .. tostring(FH_CTRL.data.reports))
+        imgui.Text("Ответов за сессию:" .. tostring(FH_CTRL.data.replies))
+        imgui.EndChild()
+        imgui.Spacing()
+        imgui.TextColored(ACC, "ПРОВЕРКА СРЕДЫ")
+        imgui.TextColored(ACC, "УПРАВЛЕНИЕ МОДУЛЯМИ")
+        local notifyBuf = imgui.new.bool(FH_CTRL.prefs.notifications)
+        local smartBuf = imgui.new.bool(FH_CTRL.prefs.smart)
+        local binderBuf = imgui.new.bool(FH_CTRL.prefs.binder)
+        local aiBuf = imgui.new.bool(FH_CTRL.prefs.ai)
+        if imgui.Checkbox("Центр уведомлений", notifyBuf) then FH_CTRL.prefs.notifications = notifyBuf[0] FH_CTRL.savePrefs() end
+        if imgui.Checkbox("Объединять повторы", smartBuf) then FH_CTRL.prefs.smart = smartBuf[0] FH_CTRL.savePrefs() end
+        if imgui.Checkbox("Биндер", binderBuf) then FH_CTRL.prefs.binder = binderBuf[0] FH_CTRL.savePrefs() end
+        if imgui.Checkbox("ИИ-помощник", aiBuf) then FH_CTRL.prefs.ai = aiBuf[0] FH_CTRL.savePrefs() end
+        imgui.Spacing()
+        local checks = {
+            { "mimgui", pcall(require, "mimgui") },
+            { "ffi", pcall(require, "ffi") },
+            { "samp.events", okEv },
+            { "encoding", encOk },
+            { "requests", pcall(require, "requests") },
+            { "effil", pcall(require, "effil") }
+        }
+        for _, c in ipairs(checks) do
+            imgui.TextColored(c[2] and GREEN or RED, (c[2] and "[OK] " or "[--] ") .. c[1])
+        end
+        imgui.Spacing()
+        if imgui.Button("Обновить диагностику", V2(fs * 15, fs * 2)) then
+            FH_CTRL.record("Диагностика", "Пользователь запустил повторную проверку")
+        end
+        hint("Диагностика проверяет наличие библиотек. Она не заменяет тестирование в игре.")
+    end }
+    pages[18] = { "Профили и резервные копии", function()
+        title("Профили и резервные копии", "Сохранение настроек и восстановление конфигурации")
+        imgui.Text("Имя профиля")
+        imgui.PushItemWidth(fs * 18) imgui.InputText("##fhprofilename", profileName, 32) imgui.PopItemWidth()
+        local name = trim(getBuf(profileName)):gsub("[^%w_%-]", "")
+        if imgui.Button("Сохранить профиль", V2(fs * 13, fs * 2)) then
+            if name ~= "" then
+                local dir = FH_CTRL.dataDir() .. "/FilippHelper_profiles"
+                pcall(createDirectory, dir)
+                local src = io.open(FH_CTRL.dataDir() .. "/FilippHelper_settings.txt", "rb")
+                if src then
+                    local data = src:read("*a") src:close()
+                    local dst = io.open(dir .. "/" .. name .. ".ini", "wb")
+                    if dst then dst:write(data) dst:close() FH_CTRL.record("Профиль", "Сохранён: " .. name) else fmsg("Не удалось записать профиль.") end
+                else fmsg("Файл настроек ещё не создан.") end
+            else fmsg("Укажи имя профиля латиницей.") end
+        end
+        imgui.SameLine()
+        if imgui.Button("Загрузить профиль", V2(fs * 13, fs * 2)) then
+            if name ~= "" then
+                local src = io.open(FH_CTRL.dataDir() .. "/FilippHelper_profiles/" .. name .. ".ini", "rb")
+                if src then
+                    local data = src:read("*a") src:close()
+                    local dst = io.open(FH_CTRL.dataDir() .. "/FilippHelper_settings.txt", "wb")
+                    if dst then dst:write(data) dst:close() FH_CTRL.record("Профиль", "Загружен: " .. name) fmsg("Профиль загружен. Перезапусти скрипт для применения.") end
+                else fmsg("Профиль не найден.") end
+            end
+        end
+        imgui.Separator()
+        if imgui.Button("Создать резервную копию", V2(fs * 18, fs * 2.2)) then
+            local stamp = os.date("%Y%m%d_%H%M%S")
+            local dir = FH_CTRL.dataDir() .. "/FilippHelper_backups/" .. stamp
+            pcall(createDirectory, FH_CTRL.dataDir() .. "/FilippHelper_backups")
+            pcall(createDirectory, dir)
+            local copied = 0
+            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log" }) do
+                local src = io.open(FH_CTRL.dataDir() .. "/" .. file, "rb")
+                if src then
+                    local data = src:read("*a") src:close()
+                    local dst = io.open(dir .. "/" .. file, "wb")
+                    if dst then dst:write(data) dst:close() copied = copied + 1 end
+                end
+            end
+            FH_CTRL.record("Резервная копия", "Сохранено файлов: " .. copied .. " (" .. stamp .. ")")
+            fmsg("Резервная копия создана. Файлов: " .. tostring(copied))
+        end
+        hint("Профили и копии находятся в папке config рядом с файлами помощника.")
+    end }
+
     local function drawBody()
         local compact = sw < 900 or (sw / math.max(sh, 1)) < 1.15
         local groups = {
@@ -3268,7 +3561,8 @@ local function setupGui()
             { "АДМИНИСТРИРОВАНИЕ", { 5, 9, 10 } },
             { "СОБЫТИЯ", { 2, 4 } },
             { "СПРАВОЧНИК", { 11, 1 } },
-            { "ИНСТРУМЕНТЫ", { 6, 7 } }
+            { "ИНСТРУМЕНТЫ", { 6, 7 } },
+            { "КОНТРОЛЬ", { 15, 16, 17, 18 } }
         }
 
         local function drawNavButton(index, width)
@@ -3462,6 +3756,8 @@ local function onServerMessageImpl(color, text)
     body = body:gsub("%s*|%s*Уже%s*%d+%s*репорт[^|]*$", "")
 
     table.insert(reports, 1, { name = name, id = id, text = body })
+    FH_CTRL.data.reports = FH_CTRL.data.reports + 1
+    FH_CTRL.record("Новый репорт", name .. "[" .. id .. "]: " .. body)
     if #reports > MAX_REPORTS then table.remove(reports) end
 
     if gw.active and not GW_IGNORE_NAMES[name] and not clean:find(GW_TAG, 1, true)
