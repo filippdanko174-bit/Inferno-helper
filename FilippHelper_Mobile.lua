@@ -100,7 +100,7 @@ local function saveBinds()
         end
         f:close()
     end)
-    if not ok then bmsg("Не удалось сохранить биндер в файл!") end
+    if not ok then bmsg("ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ð±Ð¸Ð½Ð´ÐµÑ€ Ð² Ñ„Ð°Ð¹Ð»!") end
 end
 
 local bindStop = false
@@ -123,7 +123,7 @@ end
 local function runBind(name, arg)
     local b = binds[name]
     if not b then return end
-    if bindRunning then bmsg("Дождитесь окончания предыдущего бинда (или /fstop).") return end
+    if bindRunning then bmsg("Ð”Ð¾Ð¶Ð´Ð¸Ñ‚ÐµÑÑŒ Ð¾ÐºÐ¾Ð½Ñ‡Ð°Ð½Ð¸Ñ Ð¿Ñ€ÐµÐ´Ñ‹Ð´ÑƒÑ‰ÐµÐ³Ð¾ Ð±Ð¸Ð½Ð´Ð° (Ð¸Ð»Ð¸ /fstop).") return end
     arg = arg or ""
     local param = tostring((arg ~= "") and arg or (watchedId or ""))
     local src, delay = b.lines, b.delay
@@ -182,31 +182,31 @@ local function loadBinds()
 end
 
 local function bindHelp()
-    sampShowDialog(4109, "FH | Биндер",
-        "{66CCFF}[ СВОЙ БИНДЕР ]\n\n{33CC33}/fbind {FFFFFF}- отдельное окно биндера (создание и правка без команд).\n\n" ..
-        "{FFFFFF}Создаёт свои команды: набрали {FFFF00}/имя{FFFFFF} -- отправились все строки бинда по очереди.\n\n" ..
-        "{66CCFF}/bnd add имя текст {FFFFFF}- создать бинд / добавить строку.\n" ..
-        "{FFFFFF}  Несколько строк сразу разделяйте {FFFF00}&{FFFFFF} (или {FFFF00};;{FFFFFF}), например:\n" ..
-        "{FFFF00}  /bnd add hi /aad Привет! & {wait(2000)} /aad Как дела?\n" ..
-        "{66CCFF}/bnd rm имя N {FFFFFF}- удалить строку N.\n" ..
-        "{66CCFF}/bnd del имя {FFFFFF}- удалить бинд целиком.\n" ..
-        "{66CCFF}/bnd delay имя мс {FFFFFF}- пауза между строками (300-10000, по умолчанию 1100).\n" ..
-        "{66CCFF}/bnd show имя {FFFFFF}- показать строки бинда.\n" ..
-        "{66CCFF}/bnd list {FFFFFF}- список всех биндов.\n\n" ..
-        "{9933FF}Подстановки в тексте: {FFFF00}{id}{FFFFFF} - ID из команды (/имя 12) или ID из /re,\n" ..
-        "{FFFF00}{arg}{FFFFFF} - всё после команды, {FFFF00}{myid}{FFFFFF} и {FFFF00}{mynick}{FFFFFF} - ваш ID и ник,\n" ..
-        "{FFFF00}{wait(мс)}{FFFFFF} - пауза перед строкой, {FFFF00}/fstop{FFFFFF} - остановить бинд.\n" ..
-        "{9933FF}Имя: латиница, цифры и _ (до 20 символов). Лимит: " .. BIND_MAX .. " биндов по " .. BIND_LINES .. " строк.",
-        "Закрыть", "", 0)
+    sampShowDialog(4109, "FH | Ð‘Ð¸Ð½Ð´ÐµÑ€",
+        "{66CCFF}[ Ð¡Ð’ÐžÐ™ Ð‘Ð˜ÐÐ”Ð•Ð  ]\n\n{33CC33}/fbind {FFFFFF}- Ð¾Ñ‚Ð´ÐµÐ»ÑŒÐ½Ð¾Ðµ Ð¾ÐºÐ½Ð¾ Ð±Ð¸Ð½Ð´ÐµÑ€Ð° (ÑÐ¾Ð·Ð´Ð°Ð½Ð¸Ðµ Ð¸ Ð¿Ñ€Ð°Ð²ÐºÐ° Ð±ÐµÐ· ÐºÐ¾Ð¼Ð°Ð½Ð´).\n\n" ..
+        "{FFFFFF}Ð¡Ð¾Ð·Ð´Ð°Ñ‘Ñ‚ ÑÐ²Ð¾Ð¸ ÐºÐ¾Ð¼Ð°Ð½Ð´Ñ‹: Ð½Ð°Ð±Ñ€Ð°Ð»Ð¸ {FFFF00}/Ð¸Ð¼Ñ{FFFFFF} -- Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð¸Ð»Ð¸ÑÑŒ Ð²ÑÐµ ÑÑ‚Ñ€Ð¾ÐºÐ¸ Ð±Ð¸Ð½Ð´Ð° Ð¿Ð¾ Ð¾Ñ‡ÐµÑ€ÐµÐ´Ð¸.\n\n" ..
+        "{66CCFF}/bnd add Ð¸Ð¼Ñ Ñ‚ÐµÐºÑÑ‚ {FFFFFF}- ÑÐ¾Ð·Ð´Ð°Ñ‚ÑŒ Ð±Ð¸Ð½Ð´ / Ð´Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑÑ‚Ñ€Ð¾ÐºÑƒ.\n" ..
+        "{FFFFFF}  ÐÐµÑÐºÐ¾Ð»ÑŒÐºÐ¾ ÑÑ‚Ñ€Ð¾Ðº ÑÑ€Ð°Ð·Ñƒ Ñ€Ð°Ð·Ð´ÐµÐ»ÑÐ¹Ñ‚Ðµ {FFFF00}&{FFFFFF} (Ð¸Ð»Ð¸ {FFFF00};;{FFFFFF}), Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€:\n" ..
+        "{FFFF00}  /bnd add hi /aad ÐŸÑ€Ð¸Ð²ÐµÑ‚! & {wait(2000)} /aad ÐšÐ°Ðº Ð´ÐµÐ»Ð°?\n" ..
+        "{66CCFF}/bnd rm Ð¸Ð¼Ñ N {FFFFFF}- ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ ÑÑ‚Ñ€Ð¾ÐºÑƒ N.\n" ..
+        "{66CCFF}/bnd del Ð¸Ð¼Ñ {FFFFFF}- ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ Ð±Ð¸Ð½Ð´ Ñ†ÐµÐ»Ð¸ÐºÐ¾Ð¼.\n" ..
+        "{66CCFF}/bnd delay Ð¸Ð¼Ñ Ð¼Ñ {FFFFFF}- Ð¿Ð°ÑƒÐ·Ð° Ð¼ÐµÐ¶Ð´Ñƒ ÑÑ‚Ñ€Ð¾ÐºÐ°Ð¼Ð¸ (300-10000, Ð¿Ð¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ 1100).\n" ..
+        "{66CCFF}/bnd show Ð¸Ð¼Ñ {FFFFFF}- Ð¿Ð¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ ÑÑ‚Ñ€Ð¾ÐºÐ¸ Ð±Ð¸Ð½Ð´Ð°.\n" ..
+        "{66CCFF}/bnd list {FFFFFF}- ÑÐ¿Ð¸ÑÐ¾Ðº Ð²ÑÐµÑ… Ð±Ð¸Ð½Ð´Ð¾Ð².\n\n" ..
+        "{9933FF}ÐŸÐ¾Ð´ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ¸ Ð² Ñ‚ÐµÐºÑÑ‚Ðµ: {FFFF00}{id}{FFFFFF} - ID Ð¸Ð· ÐºÐ¾Ð¼Ð°Ð½Ð´Ñ‹ (/Ð¸Ð¼Ñ 12) Ð¸Ð»Ð¸ ID Ð¸Ð· /re,\n" ..
+        "{FFFF00}{arg}{FFFFFF} - Ð²ÑÑ‘ Ð¿Ð¾ÑÐ»Ðµ ÐºÐ¾Ð¼Ð°Ð½Ð´Ñ‹, {FFFF00}{myid}{FFFFFF} Ð¸ {FFFF00}{mynick}{FFFFFF} - Ð²Ð°Ñˆ ID Ð¸ Ð½Ð¸Ðº,\n" ..
+        "{FFFF00}{wait(Ð¼Ñ)}{FFFFFF} - Ð¿Ð°ÑƒÐ·Ð° Ð¿ÐµÑ€ÐµÐ´ ÑÑ‚Ñ€Ð¾ÐºÐ¾Ð¹, {FFFF00}/fstop{FFFFFF} - Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð±Ð¸Ð½Ð´.\n" ..
+        "{9933FF}Ð˜Ð¼Ñ: Ð»Ð°Ñ‚Ð¸Ð½Ð¸Ñ†Ð°, Ñ†Ð¸Ñ„Ñ€Ñ‹ Ð¸ _ (Ð´Ð¾ 20 ÑÐ¸Ð¼Ð²Ð¾Ð»Ð¾Ð²). Ð›Ð¸Ð¼Ð¸Ñ‚: " .. BIND_MAX .. " Ð±Ð¸Ð½Ð´Ð¾Ð² Ð¿Ð¾ " .. BIND_LINES .. " ÑÑ‚Ñ€Ð¾Ðº.",
+        "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", "", 0)
 end
 
 local function bindAdd(name, text)
-    if not name:match("^[%w_]+$") or #name > 20 then return false, "Имя: латиница, цифры и _ (до 20 символов)." end
+    if not name:match("^[%w_]+$") or #name > 20 then return false, "Ð˜Ð¼Ñ: Ð»Ð°Ñ‚Ð¸Ð½Ð¸Ñ†Ð°, Ñ†Ð¸Ñ„Ñ€Ñ‹ Ð¸ _ (Ð´Ð¾ 20 ÑÐ¸Ð¼Ð²Ð¾Ð»Ð¾Ð²)." end
     name = name:lower()
-    if bindBuiltin[name] or BIND_RESERVED[name] then return false, "Имя /" .. name .. " занято командой хелпера." end
+    if bindBuiltin[name] or BIND_RESERVED[name] then return false, "Ð˜Ð¼Ñ /" .. name .. " Ð·Ð°Ð½ÑÑ‚Ð¾ ÐºÐ¾Ð¼Ð°Ð½Ð´Ð¾Ð¹ Ñ…ÐµÐ»Ð¿ÐµÑ€Ð°." end
     local b = binds[name]
     if not b then
-        if #sortedBindNames() >= BIND_MAX then return false, "Достигнут лимит биндов: " .. BIND_MAX end
+        if #sortedBindNames() >= BIND_MAX then return false, "Ð”Ð¾ÑÑ‚Ð¸Ð³Ð½ÑƒÑ‚ Ð»Ð¸Ð¼Ð¸Ñ‚ Ð±Ð¸Ð½Ð´Ð¾Ð²: " .. BIND_MAX end
         b = { delay = SEND_GAP, lines = {} }
     end
     local added = 0
@@ -218,10 +218,10 @@ local function bindAdd(name, text)
             added = added + 1
         end
     end
-    if added == 0 then return false, "Ничего не добавлено (пустой текст или лимит строк " .. BIND_LINES .. ")." end
+    if added == 0 then return false, "ÐÐ¸Ñ‡ÐµÐ³Ð¾ Ð½Ðµ Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾ (Ð¿ÑƒÑÑ‚Ð¾Ð¹ Ñ‚ÐµÐºÑÑ‚ Ð¸Ð»Ð¸ Ð»Ð¸Ð¼Ð¸Ñ‚ ÑÑ‚Ñ€Ð¾Ðº " .. BIND_LINES .. ")." end
     if not binds[name] then binds[name] = b registerBind(name) end
     saveBinds()
-    return true, string.format("Бинд /%s: добавлено строк %d (всего %d).", name, added, #b.lines), name
+    return true, string.format("Ð‘Ð¸Ð½Ð´ /%s: Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾ ÑÑ‚Ñ€Ð¾Ðº %d (Ð²ÑÐµÐ³Ð¾ %d).", name, added, #b.lines), name
 end
 
 local function bindDelete(name)
@@ -241,30 +241,30 @@ end
 
 local function uiMain()
     ui.names = sortedBindNames()
-    local t = { "{33CC33}[+] Создать новый бинд" }
+    local t = { "{33CC33}[+] Ð¡Ð¾Ð·Ð´Ð°Ñ‚ÑŒ Ð½Ð¾Ð²Ñ‹Ð¹ Ð±Ð¸Ð½Ð´" }
     for _, n in ipairs(ui.names) do
-        t[#t + 1] = string.format("{FFFFFF}/%s {A9A9A9}- строк: %d, пауза %d мс", n, #binds[n].lines, binds[n].delay)
+        t[#t + 1] = string.format("{FFFFFF}/%s {A9A9A9}- ÑÑ‚Ñ€Ð¾Ðº: %d, Ð¿Ð°ÑƒÐ·Ð° %d Ð¼Ñ", n, #binds[n].lines, binds[n].delay)
     end
-    uiShow(D_MAIN, "FH | Биндер", table.concat(t, "\n"), "Выбрать", "Закрыть", 2)
+    uiShow(D_MAIN, "FH | Ð‘Ð¸Ð½Ð´ÐµÑ€", table.concat(t, "\n"), "Ð’Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 2)
 end
 
 local function uiBind()
     if not binds[ui.sel] then return uiMain() end
-    uiShow(D_BIND, "Бинд /" .. ui.sel,
-        "Запустить\nПоказать строки\nДобавить строки\nУдалить строку\nИзменить паузу\n{FF3333}Удалить бинд\nНазад",
-        "Выбрать", "Закрыть", 2)
+    uiShow(D_BIND, "Ð‘Ð¸Ð½Ð´ /" .. ui.sel,
+        "Ð—Ð°Ð¿ÑƒÑÑ‚Ð¸Ñ‚ÑŒ\nÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ ÑÑ‚Ñ€Ð¾ÐºÐ¸\nÐ”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑÑ‚Ñ€Ð¾ÐºÐ¸\nÐ£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ ÑÑ‚Ñ€Ð¾ÐºÑƒ\nÐ˜Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ Ð¿Ð°ÑƒÐ·Ñƒ\n{FF3333}Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ð±Ð¸Ð½Ð´\nÐÐ°Ð·Ð°Ð´",
+        "Ð’Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 2)
 end
 
 local function uiAddPrompt()
-    uiShow(D_ADD, "Бинд /" .. ui.sel .. " | Добавить строки",
-        "Введите текст строки (команда или сообщение).\nНесколько строк сразу разделяйте {FFFF00};;\n{A9A9A9}Подстановки: {id} - ID, {arg} - текст после команды.",
-        "Добавить", "Назад", 1)
+    uiShow(D_ADD, "Ð‘Ð¸Ð½Ð´ /" .. ui.sel .. " | Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑÑ‚Ñ€Ð¾ÐºÐ¸",
+        "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ñ‚ÐµÐºÑÑ‚ ÑÑ‚Ñ€Ð¾ÐºÐ¸ (ÐºÐ¾Ð¼Ð°Ð½Ð´Ð° Ð¸Ð»Ð¸ ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ðµ).\nÐÐµÑÐºÐ¾Ð»ÑŒÐºÐ¾ ÑÑ‚Ñ€Ð¾Ðº ÑÑ€Ð°Ð·Ñƒ Ñ€Ð°Ð·Ð´ÐµÐ»ÑÐ¹Ñ‚Ðµ {FFFF00};;\n{A9A9A9}ÐŸÐ¾Ð´ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ¸: {id} - ID, {arg} - Ñ‚ÐµÐºÑÑ‚ Ð¿Ð¾ÑÐ»Ðµ ÐºÐ¾Ð¼Ð°Ð½Ð´Ñ‹.",
+        "Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ", "ÐÐ°Ð·Ð°Ð´", 1)
 end
 
 uiHandlers[D_MAIN] = function(button, list)
     if button == 0 then return end
     if list == 0 then
-        uiShow(D_NAME, "Новый бинд", "Введите имя команды (латиница, цифры, _):", "Далее", "Назад", 1)
+        uiShow(D_NAME, "ÐÐ¾Ð²Ñ‹Ð¹ Ð±Ð¸Ð½Ð´", "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð¸Ð¼Ñ ÐºÐ¾Ð¼Ð°Ð½Ð´Ñ‹ (Ð»Ð°Ñ‚Ð¸Ð½Ð¸Ñ†Ð°, Ñ†Ð¸Ñ„Ñ€Ñ‹, _):", "Ð”Ð°Ð»ÐµÐµ", "ÐÐ°Ð·Ð°Ð´", 1)
     else
         ui.sel = ui.names[list]
         uiBind()
@@ -275,12 +275,12 @@ uiHandlers[D_NAME] = function(button, _, input)
     if button == 0 then return uiMain() end
     local name = trim(input):lower()
     if not name:match("^[%w_]+$") or #name > 20 then
-        bmsg("Имя: латиница, цифры и _ (до 20 символов).")
-        return uiShow(D_NAME, "Новый бинд", "{FF3333}Неверное имя!\n{FFFFFF}Латиница, цифры, _ (до 20 символов):", "Далее", "Назад", 1)
+        bmsg("Ð˜Ð¼Ñ: Ð»Ð°Ñ‚Ð¸Ð½Ð¸Ñ†Ð°, Ñ†Ð¸Ñ„Ñ€Ñ‹ Ð¸ _ (Ð´Ð¾ 20 ÑÐ¸Ð¼Ð²Ð¾Ð»Ð¾Ð²).")
+        return uiShow(D_NAME, "ÐÐ¾Ð²Ñ‹Ð¹ Ð±Ð¸Ð½Ð´", "{FF3333}ÐÐµÐ²ÐµÑ€Ð½Ð¾Ðµ Ð¸Ð¼Ñ!\n{FFFFFF}Ð›Ð°Ñ‚Ð¸Ð½Ð¸Ñ†Ð°, Ñ†Ð¸Ñ„Ñ€Ñ‹, _ (Ð´Ð¾ 20 ÑÐ¸Ð¼Ð²Ð¾Ð»Ð¾Ð²):", "Ð”Ð°Ð»ÐµÐµ", "ÐÐ°Ð·Ð°Ð´", 1)
     end
     if bindBuiltin[name] or BIND_RESERVED[name] then
-        bmsg("Имя /" .. name .. " занято командой хелпера.")
-        return uiShow(D_NAME, "Новый бинд", "{FF3333}Имя занято командой хелпера!\n{FFFFFF}Введите другое:", "Далее", "Назад", 1)
+        bmsg("Ð˜Ð¼Ñ /" .. name .. " Ð·Ð°Ð½ÑÑ‚Ð¾ ÐºÐ¾Ð¼Ð°Ð½Ð´Ð¾Ð¹ Ñ…ÐµÐ»Ð¿ÐµÑ€Ð°.")
+        return uiShow(D_NAME, "ÐÐ¾Ð²Ñ‹Ð¹ Ð±Ð¸Ð½Ð´", "{FF3333}Ð˜Ð¼Ñ Ð·Ð°Ð½ÑÑ‚Ð¾ ÐºÐ¾Ð¼Ð°Ð½Ð´Ð¾Ð¹ Ñ…ÐµÐ»Ð¿ÐµÑ€Ð°!\n{FFFFFF}Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð´Ñ€ÑƒÐ³Ð¾Ðµ:", "Ð”Ð°Ð»ÐµÐµ", "ÐÐ°Ð·Ð°Ð´", 1)
     end
     ui.sel = name
     uiAddPrompt()
@@ -302,17 +302,17 @@ uiHandlers[D_BIND] = function(button, list)
     elseif list == 1 then
         local t = {}
         for i, l in ipairs(b.lines) do t[i] = string.format("{FFFF00}%d. {FFFFFF}%s", i, l) end
-        uiShow(D_SHOW, "Бинд /" .. ui.sel .. " | Строки", table.concat(t, "\n"), "Назад", "", 0)
+        uiShow(D_SHOW, "Ð‘Ð¸Ð½Ð´ /" .. ui.sel .. " | Ð¡Ñ‚Ñ€Ð¾ÐºÐ¸", table.concat(t, "\n"), "ÐÐ°Ð·Ð°Ð´", "", 0)
     elseif list == 2 then uiAddPrompt()
     elseif list == 3 then
         local t = {}
         for i, l in ipairs(b.lines) do t[i] = i .. ". " .. l end
-        uiShow(D_LINES, "Бинд /" .. ui.sel .. " | Какую строку удалить?", table.concat(t, "\n"), "Удалить", "Назад", 2)
+        uiShow(D_LINES, "Ð‘Ð¸Ð½Ð´ /" .. ui.sel .. " | ÐšÐ°ÐºÑƒÑŽ ÑÑ‚Ñ€Ð¾ÐºÑƒ ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ?", table.concat(t, "\n"), "Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ", "ÐÐ°Ð·Ð°Ð´", 2)
     elseif list == 4 then
-        uiShow(D_DELAY, "Бинд /" .. ui.sel .. " | Пауза",
-            string.format("Пауза между строками в мс (300-10000).\nСейчас: %d", b.delay), "Готово", "Назад", 1)
+        uiShow(D_DELAY, "Ð‘Ð¸Ð½Ð´ /" .. ui.sel .. " | ÐŸÐ°ÑƒÐ·Ð°",
+            string.format("ÐŸÐ°ÑƒÐ·Ð° Ð¼ÐµÐ¶Ð´Ñƒ ÑÑ‚Ñ€Ð¾ÐºÐ°Ð¼Ð¸ Ð² Ð¼Ñ (300-10000).\nÐ¡ÐµÐ¹Ñ‡Ð°Ñ: %d", b.delay), "Ð“Ð¾Ñ‚Ð¾Ð²Ð¾", "ÐÐ°Ð·Ð°Ð´", 1)
     elseif list == 5 then
-        uiShow(D_CONF, "Удаление бинда", "Удалить бинд /" .. ui.sel .. " целиком?", "Да", "Нет", 0)
+        uiShow(D_CONF, "Ð£Ð´Ð°Ð»ÐµÐ½Ð¸Ðµ Ð±Ð¸Ð½Ð´Ð°", "Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ð±Ð¸Ð½Ð´ /" .. ui.sel .. " Ñ†ÐµÐ»Ð¸ÐºÐ¾Ð¼?", "Ð”Ð°", "ÐÐµÑ‚", 0)
     else uiMain() end
 end
 
@@ -324,11 +324,11 @@ uiHandlers[D_LINES] = function(button, list)
         table.remove(b.lines, list + 1)
         if #b.lines == 0 then
             bindDelete(ui.sel)
-            bmsg("Строк не осталось, бинд удалён.")
+            bmsg("Ð¡Ñ‚Ñ€Ð¾Ðº Ð½Ðµ Ð¾ÑÑ‚Ð°Ð»Ð¾ÑÑŒ, Ð±Ð¸Ð½Ð´ ÑƒÐ´Ð°Ð»Ñ‘Ð½.")
             return uiMain()
         end
         saveBinds()
-        bmsg("Строка удалена.")
+        bmsg("Ð¡Ñ‚Ñ€Ð¾ÐºÐ° ÑƒÐ´Ð°Ð»ÐµÐ½Ð°.")
     end
     uiBind()
 end
@@ -339,8 +339,8 @@ uiHandlers[D_DELAY] = function(button, _, input)
         if ms and ms >= 300 and ms <= 10000 then
             binds[ui.sel].delay = math.floor(ms)
             saveBinds()
-            bmsg(string.format("Пауза бинда /%s: %d мс.", ui.sel, ms))
-        else bmsg("Нужно число от 300 до 10000.") end
+            bmsg(string.format("ÐŸÐ°ÑƒÐ·Ð° Ð±Ð¸Ð½Ð´Ð° /%s: %d Ð¼Ñ.", ui.sel, ms))
+        else bmsg("ÐÑƒÐ¶Ð½Ð¾ Ñ‡Ð¸ÑÐ»Ð¾ Ð¾Ñ‚ 300 Ð´Ð¾ 10000.") end
     end
     uiBind()
 end
@@ -348,7 +348,7 @@ end
 uiHandlers[D_CONF] = function(button)
     if button == 1 and binds[ui.sel] then
         bindDelete(ui.sel)
-        bmsg("Бинд /" .. ui.sel .. " удалён.")
+        bmsg("Ð‘Ð¸Ð½Ð´ /" .. ui.sel .. " ÑƒÐ´Ð°Ð»Ñ‘Ð½.")
         return uiMain()
     end
     uiBind()
@@ -378,49 +378,49 @@ local function setupBinder(builtin, reg)
         local sub, rest = (param or ""):match("^(%S+)%s*(.*)$")
         if sub == "add" then
             local name, text = rest:match("^(%S+)%s+(.+)$")
-            if not name then bmsg("Использование: /bnd add имя текст") return end
+            if not name then bmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /bnd add Ð¸Ð¼Ñ Ñ‚ÐµÐºÑÑ‚") return end
             local _, msg = bindAdd(name, text)
             bmsg(msg)
         elseif sub == "del" then
             local name = trim(rest):lower()
-            if not binds[name] then bmsg("Бинд не найден: " .. name) return end
+            if not binds[name] then bmsg("Ð‘Ð¸Ð½Ð´ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½: " .. name) return end
             binds[name] = nil
             pcall(sampUnregisterChatCommand, name)
             saveBinds()
-            bmsg("Бинд /" .. name .. " удалён.")
+            bmsg("Ð‘Ð¸Ð½Ð´ /" .. name .. " ÑƒÐ´Ð°Ð»Ñ‘Ð½.")
         elseif sub == "rm" then
             local name, n = rest:match("^(%S+)%s+(%d+)$")
             name = name and name:lower()
             local b = name and binds[name]
             n = tonumber(n)
-            if not b or not b.lines[n] then bmsg("Использование: /bnd rm имя N (номер строки из /bnd show)") return end
+            if not b or not b.lines[n] then bmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /bnd rm Ð¸Ð¼Ñ N (Ð½Ð¾Ð¼ÐµÑ€ ÑÑ‚Ñ€Ð¾ÐºÐ¸ Ð¸Ð· /bnd show)") return end
             table.remove(b.lines, n)
             if #b.lines == 0 then
                 binds[name] = nil
                 pcall(sampUnregisterChatCommand, name)
-                bmsg("Строк не осталось, бинд /" .. name .. " удалён.")
-            else bmsg("Строка " .. n .. " удалена.") end
+                bmsg("Ð¡Ñ‚Ñ€Ð¾Ðº Ð½Ðµ Ð¾ÑÑ‚Ð°Ð»Ð¾ÑÑŒ, Ð±Ð¸Ð½Ð´ /" .. name .. " ÑƒÐ´Ð°Ð»Ñ‘Ð½.")
+            else bmsg("Ð¡Ñ‚Ñ€Ð¾ÐºÐ° " .. n .. " ÑƒÐ´Ð°Ð»ÐµÐ½Ð°.") end
             saveBinds()
         elseif sub == "delay" then
             local name, ms = rest:match("^(%S+)%s+(%d+)$")
             name = name and name:lower()
             ms = tonumber(ms)
             if not name or not binds[name] or not ms or ms < 300 or ms > 10000 then
-                bmsg("Использование: /bnd delay имя мс (300-10000)") return
+                bmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /bnd delay Ð¸Ð¼Ñ Ð¼Ñ (300-10000)") return
             end
             binds[name].delay = ms
             saveBinds()
-            bmsg(string.format("Пауза бинда /%s: %d мс.", name, ms))
+            bmsg(string.format("ÐŸÐ°ÑƒÐ·Ð° Ð±Ð¸Ð½Ð´Ð° /%s: %d Ð¼Ñ.", name, ms))
         elseif sub == "show" then
             local name = trim(rest):lower()
             local b = binds[name]
-            if not b then bmsg("Бинд не найден: " .. name) return end
-            bmsg(string.format("/%s (пауза %d мс):", name, b.delay))
+            if not b then bmsg("Ð‘Ð¸Ð½Ð´ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½: " .. name) return end
+            bmsg(string.format("/%s (Ð¿Ð°ÑƒÐ·Ð° %d Ð¼Ñ):", name, b.delay))
             for i, l in ipairs(b.lines) do sampAddChatMessage(string.format("{FFFF00}%d. {FFFFFF}%s", i, l), -1) end
         elseif sub == "list" then
             local names = sortedBindNames()
-            if #names == 0 then bmsg("Биндов пока нет. Справка: /binder") return end
-            bmsg("Ваши бинды: /" .. table.concat(names, ", /"))
+            if #names == 0 then bmsg("Ð‘Ð¸Ð½Ð´Ð¾Ð² Ð¿Ð¾ÐºÐ° Ð½ÐµÑ‚. Ð¡Ð¿Ñ€Ð°Ð²ÐºÐ°: /binder") return end
+            bmsg("Ð’Ð°ÑˆÐ¸ Ð±Ð¸Ð½Ð´Ñ‹: /" .. table.concat(names, ", /"))
         else
             bindHelp()
         end
@@ -437,7 +437,7 @@ local cfg = {
     aiUrl = "https://api.openai.com/v1/chat/completions",
     aiKey = "",
     aiModel = "gpt-4o-mini",
-    aiPrompt = "Ты помощник администратора SA-MP сервера. Ответь игроку на репорт вежливо и по делу одним коротким сообщением (до 100 символов), без markdown. Если данных мало - попроси уточнить ID нарушителя. Не выдумывай правила и не обещай наказаний.",
+    aiPrompt = "Ð¢Ñ‹ Ð¿Ð¾Ð¼Ð¾Ñ‰Ð½Ð¸Ðº Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ‚Ð¾Ñ€Ð° SA-MP ÑÐµÑ€Ð²ÐµÑ€Ð°. ÐžÑ‚Ð²ÐµÑ‚ÑŒ Ð¸Ð³Ñ€Ð¾ÐºÑƒ Ð½Ð° Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚ Ð²ÐµÐ¶Ð»Ð¸Ð²Ð¾ Ð¸ Ð¿Ð¾ Ð´ÐµÐ»Ñƒ Ð¾Ð´Ð½Ð¸Ð¼ ÐºÐ¾Ñ€Ð¾Ñ‚ÐºÐ¸Ð¼ ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸ÐµÐ¼ (Ð´Ð¾ 100 ÑÐ¸Ð¼Ð²Ð¾Ð»Ð¾Ð²), Ð±ÐµÐ· markdown. Ð•ÑÐ»Ð¸ Ð´Ð°Ð½Ð½Ñ‹Ñ… Ð¼Ð°Ð»Ð¾ - Ð¿Ð¾Ð¿Ñ€Ð¾ÑÐ¸ ÑƒÑ‚Ð¾Ñ‡Ð½Ð¸Ñ‚ÑŒ ID Ð½Ð°Ñ€ÑƒÑˆÐ¸Ñ‚ÐµÐ»Ñ. ÐÐµ Ð²Ñ‹Ð´ÑƒÐ¼Ñ‹Ð²Ð°Ð¹ Ð¿Ñ€Ð°Ð²Ð¸Ð»Ð° Ð¸ Ð½Ðµ Ð¾Ð±ÐµÑ‰Ð°Ð¹ Ð½Ð°ÐºÐ°Ð·Ð°Ð½Ð¸Ð¹.",
 }
 
 local function configDir()
@@ -493,13 +493,13 @@ end
 local templates = {}
 local TPL_MAX, TPL_LEN = 30, 120
 local DEFAULT_TEMPLATES = {
-    "Здравствуйте! Ваша жалоба принята, разбираемся.",
-    "Передано на рассмотрение старшей администрации.",
-    "Уточните, пожалуйста: ID нарушителя и что произошло.",
-    "Нарушений не обнаружено.",
-    "Игрок наказан, спасибо за обращение!",
-    "С таким вопросом обратитесь на форум проекта.",
-    "Приятной игры на нашем сервере!",
+    "Ð—Ð´Ñ€Ð°Ð²ÑÑ‚Ð²ÑƒÐ¹Ñ‚Ðµ! Ð’Ð°ÑˆÐ° Ð¶Ð°Ð»Ð¾Ð±Ð° Ð¿Ñ€Ð¸Ð½ÑÑ‚Ð°, Ñ€Ð°Ð·Ð±Ð¸Ñ€Ð°ÐµÐ¼ÑÑ.",
+    "ÐŸÐµÑ€ÐµÐ´Ð°Ð½Ð¾ Ð½Ð° Ñ€Ð°ÑÑÐ¼Ð¾Ñ‚Ñ€ÐµÐ½Ð¸Ðµ ÑÑ‚Ð°Ñ€ÑˆÐµÐ¹ Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ†Ð¸Ð¸.",
+    "Ð£Ñ‚Ð¾Ñ‡Ð½Ð¸Ñ‚Ðµ, Ð¿Ð¾Ð¶Ð°Ð»ÑƒÐ¹ÑÑ‚Ð°: ID Ð½Ð°Ñ€ÑƒÑˆÐ¸Ñ‚ÐµÐ»Ñ Ð¸ Ñ‡Ñ‚Ð¾ Ð¿Ñ€Ð¾Ð¸Ð·Ð¾ÑˆÐ»Ð¾.",
+    "ÐÐ°Ñ€ÑƒÑˆÐµÐ½Ð¸Ð¹ Ð½Ðµ Ð¾Ð±Ð½Ð°Ñ€ÑƒÐ¶ÐµÐ½Ð¾.",
+    "Ð˜Ð³Ñ€Ð¾Ðº Ð½Ð°ÐºÐ°Ð·Ð°Ð½, ÑÐ¿Ð°ÑÐ¸Ð±Ð¾ Ð·Ð° Ð¾Ð±Ñ€Ð°Ñ‰ÐµÐ½Ð¸Ðµ!",
+    "Ð¡ Ñ‚Ð°ÐºÐ¸Ð¼ Ð²Ð¾Ð¿Ñ€Ð¾ÑÐ¾Ð¼ Ð¾Ð±Ñ€Ð°Ñ‚Ð¸Ñ‚ÐµÑÑŒ Ð½Ð° Ñ„Ð¾Ñ€ÑƒÐ¼ Ð¿Ñ€Ð¾ÐµÐºÑ‚Ð°.",
+    "ÐŸÑ€Ð¸ÑÑ‚Ð½Ð¾Ð¹ Ð¸Ð³Ñ€Ñ‹ Ð½Ð° Ð½Ð°ÑˆÐµÐ¼ ÑÐµÑ€Ð²ÐµÑ€Ðµ!",
 }
 
 local function saveTemplates()
@@ -529,11 +529,11 @@ end
 
 local function tplAdd(text)
     text = trim((text or ""):gsub("%c", " "))
-    if text == "" then return false, "Пустой шаблон." end
-    if #templates >= TPL_MAX then return false, "Лимит шаблонов: " .. TPL_MAX end
+    if text == "" then return false, "ÐŸÑƒÑÑ‚Ð¾Ð¹ ÑˆÐ°Ð±Ð»Ð¾Ð½." end
+    if #templates >= TPL_MAX then return false, "Ð›Ð¸Ð¼Ð¸Ñ‚ ÑˆÐ°Ð±Ð»Ð¾Ð½Ð¾Ð²: " .. TPL_MAX end
     templates[#templates + 1] = text:sub(1, TPL_LEN)
     saveTemplates()
-    return true, "Шаблон добавлен (всего " .. #templates .. ")."
+    return true, "Ð¨Ð°Ð±Ð»Ð¾Ð½ Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½ (Ð²ÑÐµÐ³Ð¾ " .. #templates .. ")."
 end
 
 local autoMp = { armed = false, t0 = 0 }
@@ -705,8 +705,8 @@ function AI.http(url, key, body, method)
         while true do
             local st = h:status()
             if st == "completed" then break end
-            if st == "failed" or st == "canceled" then return nil, "запрос не выполнен" end
-            if os.clock() - t0 > 40 then pcall(function() h:cancel() end) return nil, "таймаут ответа (40 с)" end
+            if st == "failed" or st == "canceled" then return nil, "Ð·Ð°Ð¿Ñ€Ð¾Ñ Ð½Ðµ Ð²Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½" end
+            if os.clock() - t0 > 40 then pcall(function() h:cancel() end) return nil, "Ñ‚Ð°Ð¹Ð¼Ð°ÑƒÑ‚ Ð¾Ñ‚Ð²ÐµÑ‚Ð° (40 Ñ)" end
             wait(100)
         end
         return h:get()
@@ -756,12 +756,12 @@ function AI.http(url, key, body, method)
             pcall(os.remove, tmp)
         end
     end
-    return nil, "нет способа отправить запрос (нужны effil+requests, ssl.https или curl). Команда /aidiag покажет, что есть"
+    return nil, "Ð½ÐµÑ‚ ÑÐ¿Ð¾ÑÐ¾Ð±Ð° Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ Ð·Ð°Ð¿Ñ€Ð¾Ñ (Ð½ÑƒÐ¶Ð½Ñ‹ effil+requests, ssl.https Ð¸Ð»Ð¸ curl). ÐšÐ¾Ð¼Ð°Ð½Ð´Ð° /aidiag Ð¿Ð¾ÐºÐ°Ð¶ÐµÑ‚, Ñ‡Ñ‚Ð¾ ÐµÑÑ‚ÑŒ"
 end
 
 function AI.ask(system, user, cb)
-    if AI.busy then cb(false, "предыдущий запрос ещё идёт") return end
-    if not AI.ready() then cb(false, "не заполнены адрес API и ключ (/fh - Настройки или /aiset)") return end
+    if AI.busy then cb(false, "Ð¿Ñ€ÐµÐ´Ñ‹Ð´ÑƒÑ‰Ð¸Ð¹ Ð·Ð°Ð¿Ñ€Ð¾Ñ ÐµÑ‰Ñ‘ Ð¸Ð´Ñ‘Ñ‚") return end
+    if not AI.ready() then cb(false, "Ð½Ðµ Ð·Ð°Ð¿Ð¾Ð»Ð½ÐµÐ½Ñ‹ Ð°Ð´Ñ€ÐµÑ API Ð¸ ÐºÐ»ÑŽÑ‡ (/fh - ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸ Ð¸Ð»Ð¸ /aiset)") return end
     AI.busy = true
     lua_thread.create(function()
         local ok, a, b = pcall(function()
@@ -777,13 +777,13 @@ function AI.ask(system, user, cb)
             if url:match("/v1$") then url = url .. "/chat/completions" end
             local code, text = AI.http(url, trim(cfg.aiKey), body)
             if not code then return false, text end
-            if code == 0 then return false, "нет связи: " .. tostring(text):sub(1, 80) end
+            if code == 0 then return false, "Ð½ÐµÑ‚ ÑÐ²ÑÐ·Ð¸: " .. tostring(text):sub(1, 80) end
             local okJ, data = pcall(dec, text)
-            if not okJ or type(data) ~= "table" then return false, "ответ не JSON (код " .. tostring(code) .. ")" end
+            if not okJ or type(data) ~= "table" then return false, "Ð¾Ñ‚Ð²ÐµÑ‚ Ð½Ðµ JSON (ÐºÐ¾Ð´ " .. tostring(code) .. ")" end
             if type(data.error) == "table" and data.error.message then return false, "API: " .. tostring(data.error.message):sub(1, 100) end
             local msg = data.choices and data.choices[1] and data.choices[1].message
             local content = msg and msg.content
-            if type(content) ~= "string" or content == "" then return false, "пустой ответ (код " .. tostring(code) .. ")" end
+            if type(content) ~= "string" or content == "" then return false, "Ð¿ÑƒÑÑ‚Ð¾Ð¹ Ð¾Ñ‚Ð²ÐµÑ‚ (ÐºÐ¾Ð´ " .. tostring(code) .. ")" end
             return true, aiClean(fromUi(content))
         end)
         AI.busy = false
@@ -798,24 +798,24 @@ function AI.diag()
     for _, n in ipairs(names) do
         if pcall(require, n) then have[#have + 1] = n else miss[#miss + 1] = n end
     end
-    fmsg("Есть: " .. (#have > 0 and table.concat(have, ", ") or "ничего"))
-    fmsg("Нет: " .. table.concat(miss, ", "))
-    fmsg("encodeJson: " .. (encodeJson and "да" or "нет (мини-JSON)") .. ", io.popen: " .. (io.popen and "да" or "нет"))
+    fmsg("Ð•ÑÑ‚ÑŒ: " .. (#have > 0 and table.concat(have, ", ") or "Ð½Ð¸Ñ‡ÐµÐ³Ð¾"))
+    fmsg("ÐÐµÑ‚: " .. table.concat(miss, ", "))
+    fmsg("encodeJson: " .. (encodeJson and "Ð´Ð°" or "Ð½ÐµÑ‚ (Ð¼Ð¸Ð½Ð¸-JSON)") .. ", io.popen: " .. (io.popen and "Ð´Ð°" or "Ð½ÐµÑ‚"))
 end
 
 function AI.suggest(r, cb)
-    AI.status = "ИИ думает..."
-    AI.ask(cfg.aiPrompt, "Репорт от игрока " .. r.name .. ": " .. r.text, function(ok, text)
-        AI.status = ok and "Ответ готов, проверьте и отправьте." or ("Ошибка: " .. tostring(text))
+    AI.status = "Ð˜Ð˜ Ð´ÑƒÐ¼Ð°ÐµÑ‚..."
+    AI.ask(cfg.aiPrompt, "Ð ÐµÐ¿Ð¾Ñ€Ñ‚ Ð¾Ñ‚ Ð¸Ð³Ñ€Ð¾ÐºÐ° " .. r.name .. ": " .. r.text, function(ok, text)
+        AI.status = ok and "ÐžÑ‚Ð²ÐµÑ‚ Ð³Ð¾Ñ‚Ð¾Ð², Ð¿Ñ€Ð¾Ð²ÐµÑ€ÑŒÑ‚Ðµ Ð¸ Ð¾Ñ‚Ð¿Ñ€Ð°Ð²ÑŒÑ‚Ðµ." or ("ÐžÑˆÐ¸Ð±ÐºÐ°: " .. tostring(text))
         if ok then AI.result = { id = r.id, text = text } end
         cb(ok, text)
     end)
 end
 
 function AI.test()
-    AI.status = "Проверяю связь..."
-    AI.ask(cfg.aiPrompt, "Привет! Ответь одним коротким предложением.", function(ok, text)
-        AI.status = ok and ("Работает: " .. text) or ("Ошибка: " .. tostring(text))
+    AI.status = "ÐŸÑ€Ð¾Ð²ÐµÑ€ÑÑŽ ÑÐ²ÑÐ·ÑŒ..."
+    AI.ask(cfg.aiPrompt, "ÐŸÑ€Ð¸Ð²ÐµÑ‚! ÐžÑ‚Ð²ÐµÑ‚ÑŒ Ð¾Ð´Ð½Ð¸Ð¼ ÐºÐ¾Ñ€Ð¾Ñ‚ÐºÐ¸Ð¼ Ð¿Ñ€ÐµÐ´Ð»Ð¾Ð¶ÐµÐ½Ð¸ÐµÐ¼.", function(ok, text)
+        AI.status = ok and ("Ð Ð°Ð±Ð¾Ñ‚Ð°ÐµÑ‚: " .. text) or ("ÐžÑˆÐ¸Ð±ÐºÐ°: " .. tostring(text))
     end)
 end
 
@@ -825,10 +825,10 @@ function AI.cmdAsk(p)
     for _, x in ipairs(reports) do
         if not id or x.id == id then r = x break end
     end
-    if not r then fmsg("Репорт не найден. Список: /reports") return end
-    fmsg("Спрашиваю ИИ про репорт от " .. r.name .. "...")
+    if not r then fmsg("Ð ÐµÐ¿Ð¾Ñ€Ñ‚ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½. Ð¡Ð¿Ð¸ÑÐ¾Ðº: /reports") return end
+    fmsg("Ð¡Ð¿Ñ€Ð°ÑˆÐ¸Ð²Ð°ÑŽ Ð˜Ð˜ Ð¿Ñ€Ð¾ Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚ Ð¾Ñ‚ " .. r.name .. "...")
     AI.suggest(r, function(ok, text)
-        fmsg("ИИ: " .. tostring(text))
+        fmsg("Ð˜Ð˜: " .. tostring(text))
         if ok then
             sampSetChatInputText("/rr " .. r.id .. " " .. text)
             sampSetChatInputEnabled(true)
@@ -842,25 +842,25 @@ function AI.cmdSet(p)
     local f = k and AI_FIELDS[lower1251(k)]
     v = trim(v or "")
     if not f or v == "" then
-        fmsg("/aiset url|key|model|prompt значение. Сейчас: ключ " .. (trim(cfg.aiKey) ~= "" and "задан" or "не задан") ..
-            ", модель " .. cfg.aiModel .. ". Проверка: /ai ID")
+        fmsg("/aiset url|key|model|prompt Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ. Ð¡ÐµÐ¹Ñ‡Ð°Ñ: ÐºÐ»ÑŽÑ‡ " .. (trim(cfg.aiKey) ~= "" and "Ð·Ð°Ð´Ð°Ð½" or "Ð½Ðµ Ð·Ð°Ð´Ð°Ð½") ..
+            ", Ð¼Ð¾Ð´ÐµÐ»ÑŒ " .. cfg.aiModel .. ". ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°: /ai ID")
         return
     end
     cfg[f] = v:gsub("[\r\n]+", " ")
     saveCfg()
-    fmsg("ИИ: " .. k .. " сохранено.")
+    fmsg("Ð˜Ð˜: " .. k .. " ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð¾.")
 end
 
 local function uiReports()
     if #reports == 0 then
-        fmsg("Репортов пока нет.")
+        fmsg("Ð ÐµÐ¿Ð¾Ñ€Ñ‚Ð¾Ð² Ð¿Ð¾ÐºÐ° Ð½ÐµÑ‚.")
         return
     end
     local t = {}
     for i, r in ipairs(reports) do
         t[i] = string.format("{FFFF00}[%s] {FFFFFF}%s: {A9A9A9}%s", r.id, r.name, r.text)
     end
-    uiShow(D_RLIST, "FH | Последние репорты", table.concat(t, "\n"), "Ответить", "Закрыть", 2)
+    uiShow(D_RLIST, "FH | ÐŸÐ¾ÑÐ»ÐµÐ´Ð½Ð¸Ðµ Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚Ñ‹", table.concat(t, "\n"), "ÐžÑ‚Ð²ÐµÑ‚Ð¸Ñ‚ÑŒ", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 2)
 end
 
 local D_RTPL = 4147
@@ -869,9 +869,9 @@ local function findReport(id)
 end
 
 local function uiTemplatesFor(r)
-    local t = { "{33CC33}Написать свой ответ" }
+    local t = { "{33CC33}ÐÐ°Ð¿Ð¸ÑÐ°Ñ‚ÑŒ ÑÐ²Ð¾Ð¹ Ð¾Ñ‚Ð²ÐµÑ‚" }
     for _, x in ipairs(templates) do t[#t + 1] = "{FFFFFF}" .. x end
-    uiShow(D_RTPL, "Ответ: " .. r.name .. "[" .. r.id .. "]", table.concat(t, "\n"), "Отправить", "Назад", 2)
+    uiShow(D_RTPL, "ÐžÑ‚Ð²ÐµÑ‚: " .. r.name .. "[" .. r.id .. "]", table.concat(t, "\n"), "ÐžÑ‚Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ", "ÐÐ°Ð·Ð°Ð´", 2)
 end
 
 uiHandlers[D_RLIST] = function(button, list)
@@ -886,8 +886,8 @@ uiHandlers[D_RTPL] = function(button, list)
     local r = ui.replyId and findReport(ui.replyId)
     if button == 0 or not r then return uiReports() end
     if list == 0 then
-        uiShow(D_RREPLY, "Ответ игроку " .. r.name .. "[" .. r.id .. "]",
-            "Жалоба: " .. r.text .. "\n\nВведите ответ (уйдёт через /pm):", "Отправить", "Назад", 1)
+        uiShow(D_RREPLY, "ÐžÑ‚Ð²ÐµÑ‚ Ð¸Ð³Ñ€Ð¾ÐºÑƒ " .. r.name .. "[" .. r.id .. "]",
+            "Ð–Ð°Ð»Ð¾Ð±Ð°: " .. r.text .. "\n\nÐ’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð¾Ñ‚Ð²ÐµÑ‚ (ÑƒÐ¹Ð´Ñ‘Ñ‚ Ñ‡ÐµÑ€ÐµÐ· /pm):", "ÐžÑ‚Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ", "ÐÐ°Ð·Ð°Ð´", 1)
     elseif templates[list] then
         replyTo(r.id, templates[list])
     end
@@ -899,19 +899,19 @@ uiHandlers[D_RREPLY] = function(button, _, input)
 end
 
 local gw = { active = false, last = false, word = "", prize = "", stat = nil, amount = nil, t0 = 0 }
-local GW_TAG = "[Раздача]"
+local GW_TAG = "[Ð Ð°Ð·Ð´Ð°Ñ‡Ð°]"
 local GW_IGNORE_NAMES = { Admin = true, Utka_News = true }
 
 local PRIZE_TYPES = {
-    { 7,  "bank", "банк", "деньги", "money", "руб" },
-    { 1,  "lvl", "лвл", "уровень", "level" },
-    { 3,  "mat", "мат" },
-    { 6,  "exp", "опыт" },
-    { 2,  "закон" },
-    { 5,  "sim", "сим", "номер" },
-    { 12, "box", "бокс" },
-    { 13, "kung", "кунг" },
-    { 14, "kick", "кик" },
+    { 7,  "bank", "Ð±Ð°Ð½Ðº", "Ð´ÐµÐ½ÑŒÐ³Ð¸", "money", "Ñ€ÑƒÐ±" },
+    { 1,  "lvl", "Ð»Ð²Ð»", "ÑƒÑ€Ð¾Ð²ÐµÐ½ÑŒ", "level" },
+    { 3,  "mat", "Ð¼Ð°Ñ‚" },
+    { 6,  "exp", "Ð¾Ð¿Ñ‹Ñ‚" },
+    { 2,  "Ð·Ð°ÐºÐ¾Ð½" },
+    { 5,  "sim", "ÑÐ¸Ð¼", "Ð½Ð¾Ð¼ÐµÑ€" },
+    { 12, "box", "Ð±Ð¾ÐºÑ" },
+    { 13, "kung", "ÐºÑƒÐ½Ð³" },
+    { 14, "kick", "ÐºÐ¸Ðº" },
 }
 
 local function parsePrize(spec)
@@ -939,16 +939,16 @@ local function gwFinish(name, id)
     local isLast = gw.last
     gw.last = false
     local sec = math.max(1, math.floor(os.clock() - gw.t0 + 0.5))
-    local lines = { string.format("/aad %s Победитель - %s! Время: %d сек.", GW_TAG, name, sec) }
+    local lines = { string.format("/aad %s ÐŸÐ¾Ð±ÐµÐ´Ð¸Ñ‚ÐµÐ»ÑŒ - %s! Ð’Ñ€ÐµÐ¼Ñ: %d ÑÐµÐº.", GW_TAG, name, sec) }
     if gw.stat then
-        lines[#lines + 1] = string.format("/pm %s Поздравляю, вы первый! Приз сейчас будет выдан.", id)
+        lines[#lines + 1] = string.format("/pm %s ÐŸÐ¾Ð·Ð´Ñ€Ð°Ð²Ð»ÑÑŽ, Ð²Ñ‹ Ð¿ÐµÑ€Ð²Ñ‹Ð¹! ÐŸÑ€Ð¸Ð· ÑÐµÐ¹Ñ‡Ð°Ñ Ð±ÑƒÐ´ÐµÑ‚ Ð²Ñ‹Ð´Ð°Ð½.", id)
         lines[#lines + 1] = string.format("/setstat %s %d %s", id, gw.stat, gw.amount)
-        lines[#lines + 1] = string.format("/pm %s Приз выдан, приятной игры!", id)
+        lines[#lines + 1] = string.format("/pm %s ÐŸÑ€Ð¸Ð· Ð²Ñ‹Ð´Ð°Ð½, Ð¿Ñ€Ð¸ÑÑ‚Ð½Ð¾Ð¹ Ð¸Ð³Ñ€Ñ‹!", id)
     else
-        fmsg(string.format("{FFFF00}Выдайте приз вручную: %s [%s] -> %s", name, id, gw.prize))
-        lines[#lines + 1] = string.format("/pm %s Поздравляю, вы первый! Приз выдам в ближайшее время.", id)
+        fmsg(string.format("{FFFF00}Ð’Ñ‹Ð´Ð°Ð¹Ñ‚Ðµ Ð¿Ñ€Ð¸Ð· Ð²Ñ€ÑƒÑ‡Ð½ÑƒÑŽ: %s [%s] -> %s", name, id, gw.prize))
+        lines[#lines + 1] = string.format("/pm %s ÐŸÐ¾Ð·Ð´Ñ€Ð°Ð²Ð»ÑÑŽ, Ð²Ñ‹ Ð¿ÐµÑ€Ð²Ñ‹Ð¹! ÐŸÑ€Ð¸Ð· Ð²Ñ‹Ð´Ð°Ð¼ Ð² Ð±Ð»Ð¸Ð¶Ð°Ð¹ÑˆÐµÐµ Ð²Ñ€ÐµÐ¼Ñ.", id)
     end
-    if isLast then lines[#lines + 1] = "/aad " .. GW_TAG .. " Раздача завершена, спасибо всем за участие!" end
+    if isLast then lines[#lines + 1] = "/aad " .. GW_TAG .. " Ð Ð°Ð·Ð´Ð°Ñ‡Ð° Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð°, ÑÐ¿Ð°ÑÐ¸Ð±Ð¾ Ð²ÑÐµÐ¼ Ð·Ð° ÑƒÑ‡Ð°ÑÑ‚Ð¸Ðµ!" end
     sendSeq(lines, SEND_GAP, nil, SEND_GAP)
 end
 
@@ -963,22 +963,22 @@ end
 local function gwStart(param, isLast)
     local word, prize = gwParse(param)
     if not word then
-        fmsg("Использование: /" .. (isLast and "gwlast" or "gw") .. " слово | приз   (например: /gw котик | банк 500000)")
+        fmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /" .. (isLast and "gwlast" or "gw") .. " ÑÐ»Ð¾Ð²Ð¾ | Ð¿Ñ€Ð¸Ð·   (Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€: /gw ÐºÐ¾Ñ‚Ð¸Ðº | Ð±Ð°Ð½Ðº 500000)")
         return
     end
     gw.word, gw.prize, gw.last = lower1251(word), prize, isLast
     gw.stat, gw.amount = parsePrize(prize)
     gw.t0 = os.clock()
     gw.active = true
-    local head = isLast and "ФИНАЛ! " or ""
+    local head = isLast and "Ð¤Ð˜ÐÐÐ›! " or ""
     sendSeq({
-        string.format("/aad %s %sПриз: %s", GW_TAG, head, prize),
-        string.format("/aad %s Кто первым отправит в /rep слово «%s» - тот победил!", GW_TAG, word),
+        string.format("/aad %s %sÐŸÑ€Ð¸Ð·: %s", GW_TAG, head, prize),
+        string.format("/aad %s ÐšÑ‚Ð¾ Ð¿ÐµÑ€Ð²Ñ‹Ð¼ Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ Ð² /rep ÑÐ»Ð¾Ð²Ð¾ Â«%sÂ» - Ñ‚Ð¾Ñ‚ Ð¿Ð¾Ð±ÐµÐ´Ð¸Ð»!", GW_TAG, word),
     }, SEND_GAP)
     if gw.stat then
-        fmsg(string.format("Раздача запущена. Слово: {FFFF00}%s{FFFFFF}. Приз выдастся сам (стата %d, кол-во %s).", word, gw.stat, gw.amount))
+        fmsg(string.format("Ð Ð°Ð·Ð´Ð°Ñ‡Ð° Ð·Ð°Ð¿ÑƒÑ‰ÐµÐ½Ð°. Ð¡Ð»Ð¾Ð²Ð¾: {FFFF00}%s{FFFFFF}. ÐŸÑ€Ð¸Ð· Ð²Ñ‹Ð´Ð°ÑÑ‚ÑÑ ÑÐ°Ð¼ (ÑÑ‚Ð°Ñ‚Ð° %d, ÐºÐ¾Ð»-Ð²Ð¾ %s).", word, gw.stat, gw.amount))
     else
-        fmsg(string.format("Раздача запущена. Слово: {FFFF00}%s{FFFFFF}. Тип приза не распознан - выдавать придётся вручную.", word))
+        fmsg(string.format("Ð Ð°Ð·Ð´Ð°Ñ‡Ð° Ð·Ð°Ð¿ÑƒÑ‰ÐµÐ½Ð°. Ð¡Ð»Ð¾Ð²Ð¾: {FFFF00}%s{FFFFFF}. Ð¢Ð¸Ð¿ Ð¿Ñ€Ð¸Ð·Ð° Ð½Ðµ Ñ€Ð°ÑÐ¿Ð¾Ð·Ð½Ð°Ð½ - Ð²Ñ‹Ð´Ð°Ð²Ð°Ñ‚ÑŒ Ð¿Ñ€Ð¸Ð´Ñ‘Ñ‚ÑÑ Ð²Ñ€ÑƒÑ‡Ð½ÑƒÑŽ.", word))
     end
 end
 
@@ -1006,7 +1006,7 @@ end
 local function uiClaims()
     local t = {}
     for i, c in ipairs(CLAIMS) do t[i] = string.format("{FFFF00}z %s {A9A9A9}(/z %s)", c[2], c[1]) end
-    uiShow(D_Z, "FH | Занять", table.concat(t, "\n"), "Занять", "Закрыть", 2)
+    uiShow(D_Z, "FH | Ð—Ð°Ð½ÑÑ‚ÑŒ", table.concat(t, "\n"), "Ð—Ð°Ð½ÑÑ‚ÑŒ", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 2)
 end
 
 uiHandlers[D_Z] = function(button, list)
@@ -1019,22 +1019,22 @@ local D_EV, D_FR, D_FRACT, D_NOTES, D_NOTE, D_NOTEADD = 4140, 4141, 4142, 4144, 
 local D_EVPRIZE = 4149
 
 local EVENTS = {
-    { "svet", "Светофор", "Бежим к финишу на «Зелёный» и замираем на «Красный».", "Кто двинулся на красный - вылетает. Побеждает первый на финише." },
-    { "poliv", "Поливалка", "Нужно удержаться на крыше, пока вас поливают из БТР.", "Оружие и толчки запрещены. Побеждает последний оставшийся." },
-    { "derbi", "Дерби", "Садимся в машины и таранитесь на арене.", "Побеждает тот, чья машина осталась на ходу последней." },
-    { "pryat", "Прятки", "Прячьтесь от ведущего где угодно на локации.", "По команде можно пользоваться масками и анимациями." },
-    { "parkur", "Паркур", "Кто быстрее всех доберётся до вершины паркур-зоны?", "Без оружия, помех другим и багов." },
-    { "rulet", "Русская рулетка", "Встаём в строй и по очереди пытаем удачу.", "Строй не нарушать, оружие и анимации не использовать." },
-    { "kovsh", "Гонки от Ковша", "Игроки на квадроциклах уворачиваются от Гелика с ковшом.", "Баги, ремонт машин и сторонний софт запрещены. Выживает последний." },
-    { "myaso", "Мясорубка", "Бегаем по локации и уходим от бензопилы ведущего.", "Без оружия, брони и масок. Побеждает последний выживший." },
-    { "dogon", "Догонялки", "Ведущий гонится за игроками.", "Кого ударили кулаком - тот выбыл. Анимации и баги запрещены." },
-    { "car", "Царь горы", "Заберитесь на вершину горы из объектов и держитесь.", "Только кулаки, без оружия и масок. Побеждает тот, кто остался наверху." },
-    { "parash", "Прыжки с парашютом", "Все получают парашюты и приземляются на метку ведущего.", "Промазал или разбился - выбыл. Важна точность." },
-    { "digl", "Король Дигла", "Каждому выдаётся Deagle.", "Нужно убрать всех соперников. Побеждает последний живой." },
-    { "sultan", "Увернись от Султана", "Игроки в строю, ведущий едет на машине.", "Кого задели - тот выбыл. Нужно вовремя подпрыгнуть." },
-    { "paint", "Пейнтбол", "Каждый сам за себя, считаются убийства.", "Побеждает тот, у кого в конце больше фрагментов." },
-    { "krug", "Круг Смерти", "Игроки встают кругом, ведущий выдаёт Deagle с одним патроном.", "Задача - выстрелить в оппонента." },
-    { "infern", "Догони Инфернус", "Найдите на карте ЧЁРНЫЙ INFERNUS ведущего и передайте ему 1 рубль: /pay {id} 1.", "Читы и помехи запрещены. Побеждает первый, кто передал." },
+    { "svet", "Ð¡Ð²ÐµÑ‚Ð¾Ñ„Ð¾Ñ€", "Ð‘ÐµÐ¶Ð¸Ð¼ Ðº Ñ„Ð¸Ð½Ð¸ÑˆÑƒ Ð½Ð° Â«Ð—ÐµÐ»Ñ‘Ð½Ñ‹Ð¹Â» Ð¸ Ð·Ð°Ð¼Ð¸Ñ€Ð°ÐµÐ¼ Ð½Ð° Â«ÐšÑ€Ð°ÑÐ½Ñ‹Ð¹Â».", "ÐšÑ‚Ð¾ Ð´Ð²Ð¸Ð½ÑƒÐ»ÑÑ Ð½Ð° ÐºÑ€Ð°ÑÐ½Ñ‹Ð¹ - Ð²Ñ‹Ð»ÐµÑ‚Ð°ÐµÑ‚. ÐŸÐ¾Ð±ÐµÐ¶Ð´Ð°ÐµÑ‚ Ð¿ÐµÑ€Ð²Ñ‹Ð¹ Ð½Ð° Ñ„Ð¸Ð½Ð¸ÑˆÐµ." },
+    { "poliv", "ÐŸÐ¾Ð»Ð¸Ð²Ð°Ð»ÐºÐ°", "ÐÑƒÐ¶Ð½Ð¾ ÑƒÐ´ÐµÑ€Ð¶Ð°Ñ‚ÑŒÑÑ Ð½Ð° ÐºÑ€Ñ‹ÑˆÐµ, Ð¿Ð¾ÐºÐ° Ð²Ð°Ñ Ð¿Ð¾Ð»Ð¸Ð²Ð°ÑŽÑ‚ Ð¸Ð· Ð‘Ð¢Ð .", "ÐžÑ€ÑƒÐ¶Ð¸Ðµ Ð¸ Ñ‚Ð¾Ð»Ñ‡ÐºÐ¸ Ð·Ð°Ð¿Ñ€ÐµÑ‰ÐµÐ½Ñ‹. ÐŸÐ¾Ð±ÐµÐ¶Ð´Ð°ÐµÑ‚ Ð¿Ð¾ÑÐ»ÐµÐ´Ð½Ð¸Ð¹ Ð¾ÑÑ‚Ð°Ð²ÑˆÐ¸Ð¹ÑÑ." },
+    { "derbi", "Ð”ÐµÑ€Ð±Ð¸", "Ð¡Ð°Ð´Ð¸Ð¼ÑÑ Ð² Ð¼Ð°ÑˆÐ¸Ð½Ñ‹ Ð¸ Ñ‚Ð°Ñ€Ð°Ð½Ð¸Ñ‚ÐµÑÑŒ Ð½Ð° Ð°Ñ€ÐµÐ½Ðµ.", "ÐŸÐ¾Ð±ÐµÐ¶Ð´Ð°ÐµÑ‚ Ñ‚Ð¾Ñ‚, Ñ‡ÑŒÑ Ð¼Ð°ÑˆÐ¸Ð½Ð° Ð¾ÑÑ‚Ð°Ð»Ð°ÑÑŒ Ð½Ð° Ñ…Ð¾Ð´Ñƒ Ð¿Ð¾ÑÐ»ÐµÐ´Ð½ÐµÐ¹." },
+    { "pryat", "ÐŸÑ€ÑÑ‚ÐºÐ¸", "ÐŸÑ€ÑÑ‡ÑŒÑ‚ÐµÑÑŒ Ð¾Ñ‚ Ð²ÐµÐ´ÑƒÑ‰ÐµÐ³Ð¾ Ð³Ð´Ðµ ÑƒÐ³Ð¾Ð´Ð½Ð¾ Ð½Ð° Ð»Ð¾ÐºÐ°Ñ†Ð¸Ð¸.", "ÐŸÐ¾ ÐºÐ¾Ð¼Ð°Ð½Ð´Ðµ Ð¼Ð¾Ð¶Ð½Ð¾ Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒÑÑ Ð¼Ð°ÑÐºÐ°Ð¼Ð¸ Ð¸ Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸ÑÐ¼Ð¸." },
+    { "parkur", "ÐŸÐ°Ñ€ÐºÑƒÑ€", "ÐšÑ‚Ð¾ Ð±Ñ‹ÑÑ‚Ñ€ÐµÐµ Ð²ÑÐµÑ… Ð´Ð¾Ð±ÐµÑ€Ñ‘Ñ‚ÑÑ Ð´Ð¾ Ð²ÐµÑ€ÑˆÐ¸Ð½Ñ‹ Ð¿Ð°Ñ€ÐºÑƒÑ€-Ð·Ð¾Ð½Ñ‹?", "Ð‘ÐµÐ· Ð¾Ñ€ÑƒÐ¶Ð¸Ñ, Ð¿Ð¾Ð¼ÐµÑ… Ð´Ñ€ÑƒÐ³Ð¸Ð¼ Ð¸ Ð±Ð°Ð³Ð¾Ð²." },
+    { "rulet", "Ð ÑƒÑÑÐºÐ°Ñ Ñ€ÑƒÐ»ÐµÑ‚ÐºÐ°", "Ð’ÑÑ‚Ð°Ñ‘Ð¼ Ð² ÑÑ‚Ñ€Ð¾Ð¹ Ð¸ Ð¿Ð¾ Ð¾Ñ‡ÐµÑ€ÐµÐ´Ð¸ Ð¿Ñ‹Ñ‚Ð°ÐµÐ¼ ÑƒÐ´Ð°Ñ‡Ñƒ.", "Ð¡Ñ‚Ñ€Ð¾Ð¹ Ð½Ðµ Ð½Ð°Ñ€ÑƒÑˆÐ°Ñ‚ÑŒ, Ð¾Ñ€ÑƒÐ¶Ð¸Ðµ Ð¸ Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸Ð¸ Ð½Ðµ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÑŒ." },
+    { "kovsh", "Ð“Ð¾Ð½ÐºÐ¸ Ð¾Ñ‚ ÐšÐ¾Ð²ÑˆÐ°", "Ð˜Ð³Ñ€Ð¾ÐºÐ¸ Ð½Ð° ÐºÐ²Ð°Ð´Ñ€Ð¾Ñ†Ð¸ÐºÐ»Ð°Ñ… ÑƒÐ²Ð¾Ñ€Ð°Ñ‡Ð¸Ð²Ð°ÑŽÑ‚ÑÑ Ð¾Ñ‚ Ð“ÐµÐ»Ð¸ÐºÐ° Ñ ÐºÐ¾Ð²ÑˆÐ¾Ð¼.", "Ð‘Ð°Ð³Ð¸, Ñ€ÐµÐ¼Ð¾Ð½Ñ‚ Ð¼Ð°ÑˆÐ¸Ð½ Ð¸ ÑÑ‚Ð¾Ñ€Ð¾Ð½Ð½Ð¸Ð¹ ÑÐ¾Ñ„Ñ‚ Ð·Ð°Ð¿Ñ€ÐµÑ‰ÐµÐ½Ñ‹. Ð’Ñ‹Ð¶Ð¸Ð²Ð°ÐµÑ‚ Ð¿Ð¾ÑÐ»ÐµÐ´Ð½Ð¸Ð¹." },
+    { "myaso", "ÐœÑÑÐ¾Ñ€ÑƒÐ±ÐºÐ°", "Ð‘ÐµÐ³Ð°ÐµÐ¼ Ð¿Ð¾ Ð»Ð¾ÐºÐ°Ñ†Ð¸Ð¸ Ð¸ ÑƒÑ…Ð¾Ð´Ð¸Ð¼ Ð¾Ñ‚ Ð±ÐµÐ½Ð·Ð¾Ð¿Ð¸Ð»Ñ‹ Ð²ÐµÐ´ÑƒÑ‰ÐµÐ³Ð¾.", "Ð‘ÐµÐ· Ð¾Ñ€ÑƒÐ¶Ð¸Ñ, Ð±Ñ€Ð¾Ð½Ð¸ Ð¸ Ð¼Ð°ÑÐ¾Ðº. ÐŸÐ¾Ð±ÐµÐ¶Ð´Ð°ÐµÑ‚ Ð¿Ð¾ÑÐ»ÐµÐ´Ð½Ð¸Ð¹ Ð²Ñ‹Ð¶Ð¸Ð²ÑˆÐ¸Ð¹." },
+    { "dogon", "Ð”Ð¾Ð³Ð¾Ð½ÑÐ»ÐºÐ¸", "Ð’ÐµÐ´ÑƒÑ‰Ð¸Ð¹ Ð³Ð¾Ð½Ð¸Ñ‚ÑÑ Ð·Ð° Ð¸Ð³Ñ€Ð¾ÐºÐ°Ð¼Ð¸.", "ÐšÐ¾Ð³Ð¾ ÑƒÐ´Ð°Ñ€Ð¸Ð»Ð¸ ÐºÑƒÐ»Ð°ÐºÐ¾Ð¼ - Ñ‚Ð¾Ñ‚ Ð²Ñ‹Ð±Ñ‹Ð». ÐÐ½Ð¸Ð¼Ð°Ñ†Ð¸Ð¸ Ð¸ Ð±Ð°Ð³Ð¸ Ð·Ð°Ð¿Ñ€ÐµÑ‰ÐµÐ½Ñ‹." },
+    { "car", "Ð¦Ð°Ñ€ÑŒ Ð³Ð¾Ñ€Ñ‹", "Ð—Ð°Ð±ÐµÑ€Ð¸Ñ‚ÐµÑÑŒ Ð½Ð° Ð²ÐµÑ€ÑˆÐ¸Ð½Ñƒ Ð³Ð¾Ñ€Ñ‹ Ð¸Ð· Ð¾Ð±ÑŠÐµÐºÑ‚Ð¾Ð² Ð¸ Ð´ÐµÑ€Ð¶Ð¸Ñ‚ÐµÑÑŒ.", "Ð¢Ð¾Ð»ÑŒÐºÐ¾ ÐºÑƒÐ»Ð°ÐºÐ¸, Ð±ÐµÐ· Ð¾Ñ€ÑƒÐ¶Ð¸Ñ Ð¸ Ð¼Ð°ÑÐ¾Ðº. ÐŸÐ¾Ð±ÐµÐ¶Ð´Ð°ÐµÑ‚ Ñ‚Ð¾Ñ‚, ÐºÑ‚Ð¾ Ð¾ÑÑ‚Ð°Ð»ÑÑ Ð½Ð°Ð²ÐµÑ€Ñ…Ñƒ." },
+    { "parash", "ÐŸÑ€Ñ‹Ð¶ÐºÐ¸ Ñ Ð¿Ð°Ñ€Ð°ÑˆÑŽÑ‚Ð¾Ð¼", "Ð’ÑÐµ Ð¿Ð¾Ð»ÑƒÑ‡Ð°ÑŽÑ‚ Ð¿Ð°Ñ€Ð°ÑˆÑŽÑ‚Ñ‹ Ð¸ Ð¿Ñ€Ð¸Ð·ÐµÐ¼Ð»ÑÑŽÑ‚ÑÑ Ð½Ð° Ð¼ÐµÑ‚ÐºÑƒ Ð²ÐµÐ´ÑƒÑ‰ÐµÐ³Ð¾.", "ÐŸÑ€Ð¾Ð¼Ð°Ð·Ð°Ð» Ð¸Ð»Ð¸ Ñ€Ð°Ð·Ð±Ð¸Ð»ÑÑ - Ð²Ñ‹Ð±Ñ‹Ð». Ð’Ð°Ð¶Ð½Ð° Ñ‚Ð¾Ñ‡Ð½Ð¾ÑÑ‚ÑŒ." },
+    { "digl", "ÐšÐ¾Ñ€Ð¾Ð»ÑŒ Ð”Ð¸Ð³Ð»Ð°", "ÐšÐ°Ð¶Ð´Ð¾Ð¼Ñƒ Ð²Ñ‹Ð´Ð°Ñ‘Ñ‚ÑÑ Deagle.", "ÐÑƒÐ¶Ð½Ð¾ ÑƒÐ±Ñ€Ð°Ñ‚ÑŒ Ð²ÑÐµÑ… ÑÐ¾Ð¿ÐµÑ€Ð½Ð¸ÐºÐ¾Ð². ÐŸÐ¾Ð±ÐµÐ¶Ð´Ð°ÐµÑ‚ Ð¿Ð¾ÑÐ»ÐµÐ´Ð½Ð¸Ð¹ Ð¶Ð¸Ð²Ð¾Ð¹." },
+    { "sultan", "Ð£Ð²ÐµÑ€Ð½Ð¸ÑÑŒ Ð¾Ñ‚ Ð¡ÑƒÐ»Ñ‚Ð°Ð½Ð°", "Ð˜Ð³Ñ€Ð¾ÐºÐ¸ Ð² ÑÑ‚Ñ€Ð¾ÑŽ, Ð²ÐµÐ´ÑƒÑ‰Ð¸Ð¹ ÐµÐ´ÐµÑ‚ Ð½Ð° Ð¼Ð°ÑˆÐ¸Ð½Ðµ.", "ÐšÐ¾Ð³Ð¾ Ð·Ð°Ð´ÐµÐ»Ð¸ - Ñ‚Ð¾Ñ‚ Ð²Ñ‹Ð±Ñ‹Ð». ÐÑƒÐ¶Ð½Ð¾ Ð²Ð¾Ð²Ñ€ÐµÐ¼Ñ Ð¿Ð¾Ð´Ð¿Ñ€Ñ‹Ð³Ð½ÑƒÑ‚ÑŒ." },
+    { "paint", "ÐŸÐµÐ¹Ð½Ñ‚Ð±Ð¾Ð»", "ÐšÐ°Ð¶Ð´Ñ‹Ð¹ ÑÐ°Ð¼ Ð·Ð° ÑÐµÐ±Ñ, ÑÑ‡Ð¸Ñ‚Ð°ÑŽÑ‚ÑÑ ÑƒÐ±Ð¸Ð¹ÑÑ‚Ð²Ð°.", "ÐŸÐ¾Ð±ÐµÐ¶Ð´Ð°ÐµÑ‚ Ñ‚Ð¾Ñ‚, Ñƒ ÐºÐ¾Ð³Ð¾ Ð² ÐºÐ¾Ð½Ñ†Ðµ Ð±Ð¾Ð»ÑŒÑˆÐµ Ñ„Ñ€Ð°Ð³Ð¼ÐµÐ½Ñ‚Ð¾Ð²." },
+    { "krug", "ÐšÑ€ÑƒÐ³ Ð¡Ð¼ÐµÑ€Ñ‚Ð¸", "Ð˜Ð³Ñ€Ð¾ÐºÐ¸ Ð²ÑÑ‚Ð°ÑŽÑ‚ ÐºÑ€ÑƒÐ³Ð¾Ð¼, Ð²ÐµÐ´ÑƒÑ‰Ð¸Ð¹ Ð²Ñ‹Ð´Ð°Ñ‘Ñ‚ Deagle Ñ Ð¾Ð´Ð½Ð¸Ð¼ Ð¿Ð°Ñ‚Ñ€Ð¾Ð½Ð¾Ð¼.", "Ð—Ð°Ð´Ð°Ñ‡Ð° - Ð²Ñ‹ÑÑ‚Ñ€ÐµÐ»Ð¸Ñ‚ÑŒ Ð² Ð¾Ð¿Ð¿Ð¾Ð½ÐµÐ½Ñ‚Ð°." },
+    { "infern", "Ð”Ð¾Ð³Ð¾Ð½Ð¸ Ð˜Ð½Ñ„ÐµÑ€Ð½ÑƒÑ", "ÐÐ°Ð¹Ð´Ð¸Ñ‚Ðµ Ð½Ð° ÐºÐ°Ñ€Ñ‚Ðµ Ð§ÐÐ ÐÐ«Ð™ INFERNUS Ð²ÐµÐ´ÑƒÑ‰ÐµÐ³Ð¾ Ð¸ Ð¿ÐµÑ€ÐµÐ´Ð°Ð¹Ñ‚Ðµ ÐµÐ¼Ñƒ 1 Ñ€ÑƒÐ±Ð»ÑŒ: /pay {id} 1.", "Ð§Ð¸Ñ‚Ñ‹ Ð¸ Ð¿Ð¾Ð¼ÐµÑ…Ð¸ Ð·Ð°Ð¿Ñ€ÐµÑ‰ÐµÐ½Ñ‹. ÐŸÐ¾Ð±ÐµÐ¶Ð´Ð°ÐµÑ‚ Ð¿ÐµÑ€Ð²Ñ‹Ð¹, ÐºÑ‚Ð¾ Ð¿ÐµÑ€ÐµÐ´Ð°Ð»." },
 }
 
 local function eventByKey(key)
@@ -1050,25 +1050,25 @@ local function announceEvent(e, arg)
     if needId then
         local a, b = arg:match("^(%d+)%s*(.*)$")
         if a then id, prize = a, b else id, prize = watchedId, arg end
-        if not id then fmsg("Нужен ID ведущего: /ev " .. e[1] .. " ID [приз]") return end
+        if not id then fmsg("ÐÑƒÐ¶ÐµÐ½ ID Ð²ÐµÐ´ÑƒÑ‰ÐµÐ³Ð¾: /ev " .. e[1] .. " ID [Ð¿Ñ€Ð¸Ð·]") return end
     end
     prize = trim(prize or "")
     local lines = {
-        string.format("/aad [МП] Внимание, игроки! Скоро стартует мероприятие «%s».", e[2]),
+        string.format("/aad [ÐœÐŸ] Ð’Ð½Ð¸Ð¼Ð°Ð½Ð¸Ðµ, Ð¸Ð³Ñ€Ð¾ÐºÐ¸! Ð¡ÐºÐ¾Ñ€Ð¾ ÑÑ‚Ð°Ñ€Ñ‚ÑƒÐµÑ‚ Ð¼ÐµÑ€Ð¾Ð¿Ñ€Ð¸ÑÑ‚Ð¸Ðµ Â«%sÂ».", e[2]),
     }
     for k = 3, #e do
-        lines[#lines + 1] = "/aad [МП] " .. e[k]:gsub("{id}", id or "")
+        lines[#lines + 1] = "/aad [ÐœÐŸ] " .. e[k]:gsub("{id}", id or "")
     end
-    if prize ~= "" then lines[#lines + 1] = "/aad [МП] Приз победителю: " .. prize .. "." end
-    lines[#lines + 1] = "/aad [МП] Участие свободное для всех. Ждите открытия телепорта."
-    lines[#lines + 1] = "/aad [МП] Нарушители правил МП будут удалены без права на приз."
+    if prize ~= "" then lines[#lines + 1] = "/aad [ÐœÐŸ] ÐŸÑ€Ð¸Ð· Ð¿Ð¾Ð±ÐµÐ´Ð¸Ñ‚ÐµÐ»ÑŽ: " .. prize .. "." end
+    lines[#lines + 1] = "/aad [ÐœÐŸ] Ð£Ñ‡Ð°ÑÑ‚Ð¸Ðµ ÑÐ²Ð¾Ð±Ð¾Ð´Ð½Ð¾Ðµ Ð´Ð»Ñ Ð²ÑÐµÑ…. Ð–Ð´Ð¸Ñ‚Ðµ Ð¾Ñ‚ÐºÑ€Ñ‹Ñ‚Ð¸Ñ Ñ‚ÐµÐ»ÐµÐ¿Ð¾Ñ€Ñ‚Ð°."
+    lines[#lines + 1] = "/aad [ÐœÐŸ] ÐÐ°Ñ€ÑƒÑˆÐ¸Ñ‚ÐµÐ»Ð¸ Ð¿Ñ€Ð°Ð²Ð¸Ð» ÐœÐŸ Ð±ÑƒÐ´ÑƒÑ‚ ÑƒÐ´Ð°Ð»ÐµÐ½Ñ‹ Ð±ÐµÐ· Ð¿Ñ€Ð°Ð²Ð° Ð½Ð° Ð¿Ñ€Ð¸Ð·."
     sendSeq(lines, SEND_GAP, cfg.automp and function() armAutoMp() end or nil)
 end
 
 local function uiEvents()
     local t = {}
     for i, e in ipairs(EVENTS) do t[i] = string.format("{FFFFFF}%s {A9A9A9}(/ev %s)", e[2], e[1]) end
-    uiShow(D_EV, "FH | Мероприятия", table.concat(t, "\n"), "Объявить", "Закрыть", 2)
+    uiShow(D_EV, "FH | ÐœÐµÑ€Ð¾Ð¿Ñ€Ð¸ÑÑ‚Ð¸Ñ", table.concat(t, "\n"), "ÐžÐ±ÑŠÑÐ²Ð¸Ñ‚ÑŒ", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 2)
 end
 
 uiHandlers[D_EV] = function(button, list)
@@ -1076,10 +1076,10 @@ uiHandlers[D_EV] = function(button, list)
     local e = EVENTS[list + 1]
     if not e then return end
     ui.evPick = e
-    uiShow(D_EVPRIZE, "FH | Приз для МП «" .. e[2] .. "»",
-        "{FFFFFF}Введите приз (можно оставить пустым).\n" ..
-        (e[1] == "infern" and "{FFCC00}Для этого МП: ID ведущего, затем приз. Пример: 55 5кк\n" or "{A9A9A9}Пример: 5кк"),
-        "Объявить", "Назад", 1)
+    uiShow(D_EVPRIZE, "FH | ÐŸÑ€Ð¸Ð· Ð´Ð»Ñ ÐœÐŸ Â«" .. e[2] .. "Â»",
+        "{FFFFFF}Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð¿Ñ€Ð¸Ð· (Ð¼Ð¾Ð¶Ð½Ð¾ Ð¾ÑÑ‚Ð°Ð²Ð¸Ñ‚ÑŒ Ð¿ÑƒÑÑ‚Ñ‹Ð¼).\n" ..
+        (e[1] == "infern" and "{FFCC00}Ð”Ð»Ñ ÑÑ‚Ð¾Ð³Ð¾ ÐœÐŸ: ID Ð²ÐµÐ´ÑƒÑ‰ÐµÐ³Ð¾, Ð·Ð°Ñ‚ÐµÐ¼ Ð¿Ñ€Ð¸Ð·. ÐŸÑ€Ð¸Ð¼ÐµÑ€: 55 5ÐºÐº\n" or "{A9A9A9}ÐŸÑ€Ð¸Ð¼ÐµÑ€: 5ÐºÐº"),
+        "ÐžÐ±ÑŠÑÐ²Ð¸Ñ‚ÑŒ", "ÐÐ°Ð·Ð°Ð´", 1)
 end
 
 uiHandlers[D_EVPRIZE] = function(button, _, input)
@@ -1090,15 +1090,15 @@ uiHandlers[D_EVPRIZE] = function(button, _, input)
 end
 
 local FRACTIONS = {
-    { "rus", "Русская мафия", 14, "mafia" }, { "jap", "Японская мафия", 6, "mafia" }, { "ita", "Итальянская мафия", 5, "mafia" },
-    { "fun", "Похоронное бюро", 23, "mafia" }, { "out", "Outlaws MC", 28, "mafia" },
+    { "rus", "Ð ÑƒÑÑÐºÐ°Ñ Ð¼Ð°Ñ„Ð¸Ñ", 14, "mafia" }, { "jap", "Ð¯Ð¿Ð¾Ð½ÑÐºÐ°Ñ Ð¼Ð°Ñ„Ð¸Ñ", 6, "mafia" }, { "ita", "Ð˜Ñ‚Ð°Ð»ÑŒÑÐ½ÑÐºÐ°Ñ Ð¼Ð°Ñ„Ð¸Ñ", 5, "mafia" },
+    { "fun", "ÐŸÐ¾Ñ…Ð¾Ñ€Ð¾Ð½Ð½Ð¾Ðµ Ð±ÑŽÑ€Ð¾", 23, "mafia" }, { "out", "Outlaws MC", 28, "mafia" },
     { "rif", "Rifa Gang", 18, "gang" }, { "bal", "Ballas Gang", 12, "gang" }, { "azt", "Aztec Gang", 17, "gang" },
     { "gro", "Grove Street", 15, "gang" }, { "vag", "LS Vagos", 13, "gang" },
-    { "arm", "Армия ЛС", 3, "gov" }, { "hos", "Больница ЛС", 4, "gov" }, { "mer", "Мэрия", 7, "gov" },
-    { "rad", "Радиоцентр", 16, "gov" }, { "swt", "S.W.A.T", 25, "gov" }, { "gov", "Правительство", 26, "gov" },
-    { "lsp", "LSPD", 1, "gov" }, { "fbi", "FBI", 2, "gov" }, { "rcp", "RCPD", 27, "gov" }, { "sud", "Верховный суд", 29, "gov" },
+    { "arm", "ÐÑ€Ð¼Ð¸Ñ Ð›Ð¡", 3, "gov" }, { "hos", "Ð‘Ð¾Ð»ÑŒÐ½Ð¸Ñ†Ð° Ð›Ð¡", 4, "gov" }, { "mer", "ÐœÑÑ€Ð¸Ñ", 7, "gov" },
+    { "rad", "Ð Ð°Ð´Ð¸Ð¾Ñ†ÐµÐ½Ñ‚Ñ€", 16, "gov" }, { "swt", "S.W.A.T", 25, "gov" }, { "gov", "ÐŸÑ€Ð°Ð²Ð¸Ñ‚ÐµÐ»ÑŒÑÑ‚Ð²Ð¾", 26, "gov" },
+    { "lsp", "LSPD", 1, "gov" }, { "fbi", "FBI", 2, "gov" }, { "rcp", "RCPD", 27, "gov" }, { "sud", "Ð’ÐµÑ€Ñ…Ð¾Ð²Ð½Ñ‹Ð¹ ÑÑƒÐ´", 29, "gov" },
 }
-local RULES_BY_KIND = { mafia = "правил бизваров", gang = "правил каптов", gov = "общих правил лидеров" }
+local RULES_BY_KIND = { mafia = "Ð¿Ñ€Ð°Ð²Ð¸Ð» Ð±Ð¸Ð·Ð²Ð°Ñ€Ð¾Ð²", gang = "Ð¿Ñ€Ð°Ð²Ð¸Ð» ÐºÐ°Ð¿Ñ‚Ð¾Ð²", gov = "Ð¾Ð±Ñ‰Ð¸Ñ… Ð¿Ñ€Ð°Ð²Ð¸Ð» Ð»Ð¸Ð´ÐµÑ€Ð¾Ð²" }
 
 local function fractionByKey(key)
     key = lower1251(key or "")
@@ -1107,16 +1107,16 @@ end
 
 local function recruit(f)
     sendSeq({
-        "/o [Набор] Внимание! Открыт набор в «" .. f[2] .. "».",
-        "/o [Набор] Подайте заявку через /rep +.",
+        "/o [ÐÐ°Ð±Ð¾Ñ€] Ð’Ð½Ð¸Ð¼Ð°Ð½Ð¸Ðµ! ÐžÑ‚ÐºÑ€Ñ‹Ñ‚ Ð½Ð°Ð±Ð¾Ñ€ Ð² Â«" .. f[2] .. "Â».",
+        "/o [ÐÐ°Ð±Ð¾Ñ€] ÐŸÐ¾Ð´Ð°Ð¹Ñ‚Ðµ Ð·Ð°ÑÐ²ÐºÑƒ Ñ‡ÐµÑ€ÐµÐ· /rep +.",
     }, 2500)
 end
 
 local function tryoutAad(f)
     sendSeq({
-        "/aad [Отбор] Внимание! Проходит отбор на пост лидера: " .. f[2] .. ".",
-        "/aad [Отбор] Требования: возраст 13+, связь ВК, знание " .. RULES_BY_KIND[f[4]] .. ".",
-        "/aad [Отбор] Ждите открытия телепорта.",
+        "/aad [ÐžÑ‚Ð±Ð¾Ñ€] Ð’Ð½Ð¸Ð¼Ð°Ð½Ð¸Ðµ! ÐŸÑ€Ð¾Ñ…Ð¾Ð´Ð¸Ñ‚ Ð¾Ñ‚Ð±Ð¾Ñ€ Ð½Ð° Ð¿Ð¾ÑÑ‚ Ð»Ð¸Ð´ÐµÑ€Ð°: " .. f[2] .. ".",
+        "/aad [ÐžÑ‚Ð±Ð¾Ñ€] Ð¢Ñ€ÐµÐ±Ð¾Ð²Ð°Ð½Ð¸Ñ: Ð²Ð¾Ð·Ñ€Ð°ÑÑ‚ 13+, ÑÐ²ÑÐ·ÑŒ Ð’Ðš, Ð·Ð½Ð°Ð½Ð¸Ðµ " .. RULES_BY_KIND[f[4]] .. ".",
+        "/aad [ÐžÑ‚Ð±Ð¾Ñ€] Ð–Ð´Ð¸Ñ‚Ðµ Ð¾Ñ‚ÐºÑ€Ñ‹Ñ‚Ð¸Ñ Ñ‚ÐµÐ»ÐµÐ¿Ð¾Ñ€Ñ‚Ð°.",
     }, SEND_GAP, function()
         if cfg.automp then armAutoMp() else sampSetChatInputText("/mp ") sampSetChatInputEnabled(true) end
     end)
@@ -1124,9 +1124,9 @@ end
 
 local function tryoutO(f)
     sendSeq({
-        "/o [Отбор] Идёт отбор на пост лидера: " .. f[2] .. ".",
-        "/o [Отбор] Нужно: 13+, связь ВК, знание " .. RULES_BY_KIND[f[4]] .. ".",
-        "/o [Отбор] Желающие - пишите /gomp.",
+        "/o [ÐžÑ‚Ð±Ð¾Ñ€] Ð˜Ð´Ñ‘Ñ‚ Ð¾Ñ‚Ð±Ð¾Ñ€ Ð½Ð° Ð¿Ð¾ÑÑ‚ Ð»Ð¸Ð´ÐµÑ€Ð°: " .. f[2] .. ".",
+        "/o [ÐžÑ‚Ð±Ð¾Ñ€] ÐÑƒÐ¶Ð½Ð¾: 13+, ÑÐ²ÑÐ·ÑŒ Ð’Ðš, Ð·Ð½Ð°Ð½Ð¸Ðµ " .. RULES_BY_KIND[f[4]] .. ".",
+        "/o [ÐžÑ‚Ð±Ð¾Ñ€] Ð–ÐµÐ»Ð°ÑŽÑ‰Ð¸Ðµ - Ð¿Ð¸ÑˆÐ¸Ñ‚Ðµ /gomp.",
     }, 2500, function()
         if cfg.automp then armAutoMp() else sampSetChatInputText("/mp ") sampSetChatInputEnabled(true) end
     end)
@@ -1137,7 +1137,7 @@ local function tempLeader(f) safeSend("/templeader " .. f[3]) end
 local function uiFractions()
     local t = {}
     for i, f in ipairs(FRACTIONS) do t[i] = string.format("{FFFFFF}%s {A9A9A9}(%s)", f[2], f[1]) end
-    uiShow(D_FR, "FH | Фракции", table.concat(t, "\n"), "Выбрать", "Закрыть", 2)
+    uiShow(D_FR, "FH | Ð¤Ñ€Ð°ÐºÑ†Ð¸Ð¸", table.concat(t, "\n"), "Ð’Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 2)
 end
 
 uiHandlers[D_FR] = function(button, list)
@@ -1146,8 +1146,8 @@ uiHandlers[D_FR] = function(button, list)
     if not f then return uiFractions() end
     ui.fr = list + 1
     uiShow(D_FRACT, f[2],
-        "Набор (в общий чат /o)\nОтбор на лидера (/aad)\nОтбор на лидера (общий чат /o)\nВзять временную лидерку себе\nНазад",
-        "Выбрать", "Закрыть", 2)
+        "ÐÐ°Ð±Ð¾Ñ€ (Ð² Ð¾Ð±Ñ‰Ð¸Ð¹ Ñ‡Ð°Ñ‚ /o)\nÐžÑ‚Ð±Ð¾Ñ€ Ð½Ð° Ð»Ð¸Ð´ÐµÑ€Ð° (/aad)\nÐžÑ‚Ð±Ð¾Ñ€ Ð½Ð° Ð»Ð¸Ð´ÐµÑ€Ð° (Ð¾Ð±Ñ‰Ð¸Ð¹ Ñ‡Ð°Ñ‚ /o)\nÐ’Ð·ÑÑ‚ÑŒ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð½ÑƒÑŽ Ð»Ð¸Ð´ÐµÑ€ÐºÑƒ ÑÐµÐ±Ðµ\nÐÐ°Ð·Ð°Ð´",
+        "Ð’Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 2)
 end
 
 uiHandlers[D_FRACT] = function(button, list)
@@ -1183,7 +1183,7 @@ local function saveNotes()
         end
         f:close()
     end)
-    if not ok then fmsg("Не удалось сохранить заметки в файл!") end
+    if not ok then fmsg("ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ð·Ð°Ð¼ÐµÑ‚ÐºÐ¸ Ð² Ñ„Ð°Ð¹Ð»!") end
 end
 
 local function loadNotes()
@@ -1212,10 +1212,10 @@ end
 
 local function noteAdd(title, text)
     title = trim(title:gsub("[%[%]]", ""))
-    if title == "" or #title > 40 then return false, "Название: до 40 символов." end
+    if title == "" or #title > 40 then return false, "ÐÐ°Ð·Ð²Ð°Ð½Ð¸Ðµ: Ð´Ð¾ 40 ÑÐ¸Ð¼Ð²Ð¾Ð»Ð¾Ð²." end
     local n = findNote(title)
     if not n then
-        if #notes >= NOTE_MAX then return false, "Лимит заметок: " .. NOTE_MAX end
+        if #notes >= NOTE_MAX then return false, "Ð›Ð¸Ð¼Ð¸Ñ‚ Ð·Ð°Ð¼ÐµÑ‚Ð¾Ðº: " .. NOTE_MAX end
         n = { title = title, lines = {} }
         notes[#notes + 1] = n
     end
@@ -1226,36 +1226,36 @@ local function noteAdd(title, text)
     end
     if added == 0 then
         if #n.lines == 0 then table.remove(notes) end
-        return false, "Пустой текст, ничего не добавлено."
+        return false, "ÐŸÑƒÑÑ‚Ð¾Ð¹ Ñ‚ÐµÐºÑÑ‚, Ð½Ð¸Ñ‡ÐµÐ³Ð¾ Ð½Ðµ Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾."
     end
     saveNotes()
-    return true, string.format("Заметка «%s»: добавлено строк %d (всего %d).", n.title, added, #n.lines)
+    return true, string.format("Ð—Ð°Ð¼ÐµÑ‚ÐºÐ° Â«%sÂ»: Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾ ÑÑ‚Ñ€Ð¾Ðº %d (Ð²ÑÐµÐ³Ð¾ %d).", n.title, added, #n.lines)
 end
 
 local function uiNotes()
-    local t = { "{33CC33}[+] Новая заметка" }
-    for _, n in ipairs(notes) do t[#t + 1] = string.format("{FFFFFF}%s {A9A9A9}- строк: %d", n.title, #n.lines) end
-    uiShow(D_NOTES, "FH | Шпаргалки", table.concat(t, "\n"), "Открыть", "Закрыть", 2)
+    local t = { "{33CC33}[+] ÐÐ¾Ð²Ð°Ñ Ð·Ð°Ð¼ÐµÑ‚ÐºÐ°" }
+    for _, n in ipairs(notes) do t[#t + 1] = string.format("{FFFFFF}%s {A9A9A9}- ÑÑ‚Ñ€Ð¾Ðº: %d", n.title, #n.lines) end
+    uiShow(D_NOTES, "FH | Ð¨Ð¿Ð°Ñ€Ð³Ð°Ð»ÐºÐ¸", table.concat(t, "\n"), "ÐžÑ‚ÐºÑ€Ñ‹Ñ‚ÑŒ", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 2)
 end
 
 uiHandlers[D_NOTES] = function(button, list)
     if button == 0 then return end
     if list == 0 then
-        uiShow(D_NOTEADD, "Новая заметка",
-            "Формат: название | текст\nНесколько строк разделяйте {FFFF00};;\n{A9A9A9}Пример: Нормы | Будни - 1 час ;; Выходные - 1.5 часа",
-            "Сохранить", "Назад", 1)
+        uiShow(D_NOTEADD, "ÐÐ¾Ð²Ð°Ñ Ð·Ð°Ð¼ÐµÑ‚ÐºÐ°",
+            "Ð¤Ð¾Ñ€Ð¼Ð°Ñ‚: Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ | Ñ‚ÐµÐºÑÑ‚\nÐÐµÑÐºÐ¾Ð»ÑŒÐºÐ¾ ÑÑ‚Ñ€Ð¾Ðº Ñ€Ð°Ð·Ð´ÐµÐ»ÑÐ¹Ñ‚Ðµ {FFFF00};;\n{A9A9A9}ÐŸÑ€Ð¸Ð¼ÐµÑ€: ÐÐ¾Ñ€Ð¼Ñ‹ | Ð‘ÑƒÐ´Ð½Ð¸ - 1 Ñ‡Ð°Ñ ;; Ð’Ñ‹Ñ…Ð¾Ð´Ð½Ñ‹Ðµ - 1.5 Ñ‡Ð°ÑÐ°",
+            "Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ", "ÐÐ°Ð·Ð°Ð´", 1)
     else
         local n = notes[list]
         if not n then return uiNotes() end
         ui.note = list
-        uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "Назад", "Удалить", 0)
+        uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "ÐÐ°Ð·Ð°Ð´", "Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ", 0)
     end
 end
 
 uiHandlers[D_NOTEADD] = function(button, _, input)
     if button == 0 then return uiNotes() end
     local title, text = input:match("^(.-)%s*|%s*(.+)$")
-    if not title then fmsg("Формат: название | текст") return uiNotes() end
+    if not title then fmsg("Ð¤Ð¾Ñ€Ð¼Ð°Ñ‚: Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ | Ñ‚ÐµÐºÑÑ‚") return uiNotes() end
     local _, msg = noteAdd(title, text)
     fmsg(msg)
     uiNotes()
@@ -1263,7 +1263,7 @@ end
 
 uiHandlers[D_NOTE] = function(button)
     if button == 0 and ui.note and notes[ui.note] then
-        fmsg("Заметка «" .. notes[ui.note].title .. "» удалена.")
+        fmsg("Ð—Ð°Ð¼ÐµÑ‚ÐºÐ° Â«" .. notes[ui.note].title .. "Â» ÑƒÐ´Ð°Ð»ÐµÐ½Ð°.")
         table.remove(notes, ui.note)
         saveNotes()
     end
@@ -1287,28 +1287,28 @@ local function regAlias(reg, a)
         if mode == "optargs" then safeSend(p == "" and ("/" .. full) or ("/" .. full .. " " .. p)) return end
         if mode == "idin" or mode == "idopt" then
             local id = p:match("^(%d+)") or watchedId
-            if not id then fmsg("Укажите ID: /" .. short .. " ID") return end
+            if not id then fmsg("Ð£ÐºÐ°Ð¶Ð¸Ñ‚Ðµ ID: /" .. short .. " ID") return end
             if mode == "idin" then
                 sampSetChatInputText(string.format("/%s %s ", full, id)) sampSetChatInputEnabled(true)
             else safeSend(string.format("/%s %s", full, id)) end
             return
         end
-        if p == "" then fmsg("Укажите параметры: /" .. short .. " ...") return end
+        if p == "" then fmsg("Ð£ÐºÐ°Ð¶Ð¸Ñ‚Ðµ Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ñ‹: /" .. short .. " ...") return end
         safeSend("/" .. full .. " " .. p)
     end)
 end
 
 local function cmdAr(id)
-    if not id then fmsg("Использование: /ar ID") return end
+    if not id then fmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /ar ID") return end
     local text
     local name = "ID " .. id
     for _, r in ipairs(reports) do
         if r.id == id then text = r.text name = r.name .. "[" .. id .. "]" break end
     end
     sendSeq({
-        string.format("/pm %s Здравствуйте, ваша жалоба принята, передаю её администрации.", id),
-        "/a Коллеги, отвечаем на репорт!",
-        string.format("/a %s | Жалоба: %s", name, text or "текст не найден, смотрите /report"),
+        string.format("/pm %s Ð—Ð´Ñ€Ð°Ð²ÑÑ‚Ð²ÑƒÐ¹Ñ‚Ðµ, Ð²Ð°ÑˆÐ° Ð¶Ð°Ð»Ð¾Ð±Ð° Ð¿Ñ€Ð¸Ð½ÑÑ‚Ð°, Ð¿ÐµÑ€ÐµÐ´Ð°ÑŽ ÐµÑ‘ Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ†Ð¸Ð¸.", id),
+        "/a ÐšÐ¾Ð»Ð»ÐµÐ³Ð¸, Ð¾Ñ‚Ð²ÐµÑ‡Ð°ÐµÐ¼ Ð½Ð° Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚!",
+        string.format("/a %s | Ð–Ð°Ð»Ð¾Ð±Ð°: %s", name, text or "Ñ‚ÐµÐºÑÑ‚ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½, ÑÐ¼Ð¾Ñ‚Ñ€Ð¸Ñ‚Ðµ /report"),
     }, SEND_GAP)
 end
 
@@ -1316,27 +1316,27 @@ local D_RULES = 4150
 
 local D_CHK, D_CHKRES = 4151, 4152
 local ROLES = {
-    { "io", "ИО", "И.О. Основателя" }, { "zo", "ЗО", "Заместитель Основателя" }, { "po", "ПО", "Помощник Основателя" },
-    { "ks", "КС", "Куратор сервера" }, { "zks", "ЗКС", "Заместитель Куратора сервера" },
-    { "ga", "ГА", "Главный администратор" }, { "zga", "ЗГА", "Заместитель Главного администратора" },
-    { "gsg", "ГС госс", "Главный следящий за госс. структурами" }, { "gsgh", "ГС гетто", "Главный следящий за гетто" },
-    { "gsm", "ГС мафии", "Главный следящий за мафиями" },
-    { "zgsg", "ЗГС госс", "Заместитель Главного следящего за госс. структурами" },
-    { "zgsgh", "ЗГС гетто", "Заместитель Главного следящего за гетто" },
-    { "zgsm", "ЗГС мафии", "Заместитель Главного следящего за мафиями" },
-    { "pgsg", "ПГС госс", "Помощник Главного следящего за госс. структурами" },
-    { "pgsgh", "ПГС гетто", "Помощник Главного следящего за гетто" },
-    { "pgsm", "ПГС мафии", "Помощник Главного следящего за мафиями" },
+    { "io", "Ð˜Ðž", "Ð˜.Ðž. ÐžÑÐ½Ð¾Ð²Ð°Ñ‚ÐµÐ»Ñ" }, { "zo", "Ð—Ðž", "Ð—Ð°Ð¼ÐµÑÑ‚Ð¸Ñ‚ÐµÐ»ÑŒ ÐžÑÐ½Ð¾Ð²Ð°Ñ‚ÐµÐ»Ñ" }, { "po", "ÐŸÐž", "ÐŸÐ¾Ð¼Ð¾Ñ‰Ð½Ð¸Ðº ÐžÑÐ½Ð¾Ð²Ð°Ñ‚ÐµÐ»Ñ" },
+    { "ks", "ÐšÐ¡", "ÐšÑƒÑ€Ð°Ñ‚Ð¾Ñ€ ÑÐµÑ€Ð²ÐµÑ€Ð°" }, { "zks", "Ð—ÐšÐ¡", "Ð—Ð°Ð¼ÐµÑÑ‚Ð¸Ñ‚ÐµÐ»ÑŒ ÐšÑƒÑ€Ð°Ñ‚Ð¾Ñ€Ð° ÑÐµÑ€Ð²ÐµÑ€Ð°" },
+    { "ga", "Ð“Ð", "Ð“Ð»Ð°Ð²Ð½Ñ‹Ð¹ Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ‚Ð¾Ñ€" }, { "zga", "Ð—Ð“Ð", "Ð—Ð°Ð¼ÐµÑÑ‚Ð¸Ñ‚ÐµÐ»ÑŒ Ð“Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ‚Ð¾Ñ€Ð°" },
+    { "gsg", "Ð“Ð¡ Ð³Ð¾ÑÑ", "Ð“Ð»Ð°Ð²Ð½Ñ‹Ð¹ ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ð¹ Ð·Ð° Ð³Ð¾ÑÑ. ÑÑ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ð°Ð¼Ð¸" }, { "gsgh", "Ð“Ð¡ Ð³ÐµÑ‚Ñ‚Ð¾", "Ð“Ð»Ð°Ð²Ð½Ñ‹Ð¹ ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ð¹ Ð·Ð° Ð³ÐµÑ‚Ñ‚Ð¾" },
+    { "gsm", "Ð“Ð¡ Ð¼Ð°Ñ„Ð¸Ð¸", "Ð“Ð»Ð°Ð²Ð½Ñ‹Ð¹ ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ð¹ Ð·Ð° Ð¼Ð°Ñ„Ð¸ÑÐ¼Ð¸" },
+    { "zgsg", "Ð—Ð“Ð¡ Ð³Ð¾ÑÑ", "Ð—Ð°Ð¼ÐµÑÑ‚Ð¸Ñ‚ÐµÐ»ÑŒ Ð“Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑÐ»ÐµÐ´ÑÑ‰ÐµÐ³Ð¾ Ð·Ð° Ð³Ð¾ÑÑ. ÑÑ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ð°Ð¼Ð¸" },
+    { "zgsgh", "Ð—Ð“Ð¡ Ð³ÐµÑ‚Ñ‚Ð¾", "Ð—Ð°Ð¼ÐµÑÑ‚Ð¸Ñ‚ÐµÐ»ÑŒ Ð“Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑÐ»ÐµÐ´ÑÑ‰ÐµÐ³Ð¾ Ð·Ð° Ð³ÐµÑ‚Ñ‚Ð¾" },
+    { "zgsm", "Ð—Ð“Ð¡ Ð¼Ð°Ñ„Ð¸Ð¸", "Ð—Ð°Ð¼ÐµÑÑ‚Ð¸Ñ‚ÐµÐ»ÑŒ Ð“Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑÐ»ÐµÐ´ÑÑ‰ÐµÐ³Ð¾ Ð·Ð° Ð¼Ð°Ñ„Ð¸ÑÐ¼Ð¸" },
+    { "pgsg", "ÐŸÐ“Ð¡ Ð³Ð¾ÑÑ", "ÐŸÐ¾Ð¼Ð¾Ñ‰Ð½Ð¸Ðº Ð“Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑÐ»ÐµÐ´ÑÑ‰ÐµÐ³Ð¾ Ð·Ð° Ð³Ð¾ÑÑ. ÑÑ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ð°Ð¼Ð¸" },
+    { "pgsgh", "ÐŸÐ“Ð¡ Ð³ÐµÑ‚Ñ‚Ð¾", "ÐŸÐ¾Ð¼Ð¾Ñ‰Ð½Ð¸Ðº Ð“Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑÐ»ÐµÐ´ÑÑ‰ÐµÐ³Ð¾ Ð·Ð° Ð³ÐµÑ‚Ñ‚Ð¾" },
+    { "pgsm", "ÐŸÐ“Ð¡ Ð¼Ð°Ñ„Ð¸Ð¸", "ÐŸÐ¾Ð¼Ð¾Ñ‰Ð½Ð¸Ðº Ð“Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÑÐ»ÐµÐ´ÑÑ‰ÐµÐ³Ð¾ Ð·Ð° Ð¼Ð°Ñ„Ð¸ÑÐ¼Ð¸" },
 }
 
 local CHK_PRESETS = {
-    { "Руководство", { "io", "zo", "po", "ks", "zks" } },
-    { "Следящие", { "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
-    { "ГА и ЗГА", { "ga", "zga" } },
-    { "Главные следящие", { "gsg", "gsgh", "gsm" } },
-    { "ЗГС", { "zgsg", "zgsgh", "zgsm" } },
-    { "ПГС", { "pgsg", "pgsgh", "pgsm" } },
-    { "Все", { "io", "zo", "po", "ks", "zks", "ga", "zga", "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
+    { "Ð ÑƒÐºÐ¾Ð²Ð¾Ð´ÑÑ‚Ð²Ð¾", { "io", "zo", "po", "ks", "zks" } },
+    { "Ð¡Ð»ÐµÐ´ÑÑ‰Ð¸Ðµ", { "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
+    { "Ð“Ð Ð¸ Ð—Ð“Ð", { "ga", "zga" } },
+    { "Ð“Ð»Ð°Ð²Ð½Ñ‹Ðµ ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ðµ", { "gsg", "gsgh", "gsm" } },
+    { "Ð—Ð“Ð¡", { "zgsg", "zgsgh", "zgsm" } },
+    { "ÐŸÐ“Ð¡", { "pgsg", "pgsgh", "pgsm" } },
+    { "Ð’ÑÐµ", { "io", "zo", "po", "ks", "zks", "ga", "zga", "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
 }
 
 local CHK = { active = false, list = {}, seen = {}, word = "1", t0 = 0, total = 0, secs = 0, thread = nil, token = 0 }
@@ -1353,19 +1353,19 @@ local function chkLines(sel, word, secs)
     word = trim(word or "")
     if word == "" then word = "1" end
     secs = tonumber(secs) or 0
-    local answer = (word == "1") and "цифру 1" or ("слово «" .. word .. "»")
-    local tail = secs > 0 and (" Время: " .. math.floor(secs) .. " сек.") or ""
-    local lines = { "/a Проверка активности администрации!" }
+    local answer = (word == "1") and "Ñ†Ð¸Ñ„Ñ€Ñƒ 1" or ("ÑÐ»Ð¾Ð²Ð¾ Â«" .. word .. "Â»")
+    local tail = secs > 0 and (" Ð’Ñ€ÐµÐ¼Ñ: " .. math.floor(secs) .. " ÑÐµÐº.") or ""
+    local lines = { "/a ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸ Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ†Ð¸Ð¸!" }
     if sel and #sel > 0 then
 
         local function clen(x)
-            if #"я" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
+            if #"Ñ" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
             return #x
         end
         local cur, first = {}, true
         local function flush(last)
             if #cur == 0 then return end
-            lines[#lines + 1] = "/a " .. (first and "Отзываются: " or "") .. table.concat(cur, ", ") .. (last and "." or ",")
+            lines[#lines + 1] = "/a " .. (first and "ÐžÑ‚Ð·Ñ‹Ð²Ð°ÑŽÑ‚ÑÑ: " or "") .. table.concat(cur, ", ") .. (last and "." or ",")
             first, cur = false, {}
         end
         local used = 0
@@ -1375,37 +1375,37 @@ local function chkLines(sel, word, secs)
             cur[#cur + 1] = name
         end
         flush(true)
-        lines[#lines + 1] = "/a Поставьте свой тег и напишите в /a " .. answer .. "." .. tail
+        lines[#lines + 1] = "/a ÐŸÐ¾ÑÑ‚Ð°Ð²ÑŒÑ‚Ðµ ÑÐ²Ð¾Ð¹ Ñ‚ÐµÐ³ Ð¸ Ð½Ð°Ð¿Ð¸ÑˆÐ¸Ñ‚Ðµ Ð² /a " .. answer .. "." .. tail
     else
-        lines[#lines + 1] = "/a Главные и заместители главных следящих - поставьте свой тег."
-        lines[#lines + 1] = "/a Подтвердите присутствие: напишите в /a " .. answer .. "." .. tail
+        lines[#lines + 1] = "/a Ð“Ð»Ð°Ð²Ð½Ñ‹Ðµ Ð¸ Ð·Ð°Ð¼ÐµÑÑ‚Ð¸Ñ‚ÐµÐ»Ð¸ Ð³Ð»Ð°Ð²Ð½Ñ‹Ñ… ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ñ… - Ð¿Ð¾ÑÑ‚Ð°Ð²ÑŒÑ‚Ðµ ÑÐ²Ð¾Ð¹ Ñ‚ÐµÐ³."
+        lines[#lines + 1] = "/a ÐŸÐ¾Ð´Ñ‚Ð²ÐµÑ€Ð´Ð¸Ñ‚Ðµ Ð¿Ñ€Ð¸ÑÑƒÑ‚ÑÑ‚Ð²Ð¸Ðµ: Ð½Ð°Ð¿Ð¸ÑˆÐ¸Ñ‚Ðµ Ð² /a " .. answer .. "." .. tail
     end
     return lines, word, secs
 end
 
 local function chkResultText()
-    local t = { string.format("{FFFFFF}Отметились: {33CC33}%d", #CHK.list) }
-    t[#t + 1] = "{A9A9A9}Ответ: " .. CHK.word .. (CHK.active and "   (проверка идёт)" or "   (проверка закончена)")
+    local t = { string.format("{FFFFFF}ÐžÑ‚Ð¼ÐµÑ‚Ð¸Ð»Ð¸ÑÑŒ: {33CC33}%d", #CHK.list) }
+    t[#t + 1] = "{A9A9A9}ÐžÑ‚Ð²ÐµÑ‚: " .. CHK.word .. (CHK.active and "   (Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð¸Ð´Ñ‘Ñ‚)" or "   (Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð·Ð°ÐºÐ¾Ð½Ñ‡ÐµÐ½Ð°)")
     t[#t + 1] = ""
-    if #CHK.list == 0 then t[#t + 1] = "{A9A9A9}Пока никто не ответил." end
+    if #CHK.list == 0 then t[#t + 1] = "{A9A9A9}ÐŸÐ¾ÐºÐ° Ð½Ð¸ÐºÑ‚Ð¾ Ð½Ðµ Ð¾Ñ‚Ð²ÐµÑ‚Ð¸Ð»." end
     for i, e in ipairs(CHK.list) do
-        t[#t + 1] = string.format("{FFFFFF}%d. %s{A9A9A9}%s  - через %d сек.", i, e.name, e.id and ("[" .. e.id .. "]") or "", e.sec)
+        t[#t + 1] = string.format("{FFFFFF}%d. %s{A9A9A9}%s  - Ñ‡ÐµÑ€ÐµÐ· %d ÑÐµÐº.", i, e.name, e.id and ("[" .. e.id .. "]") or "", e.sec)
     end
     return table.concat(t, "\n")
 end
 
 local function chkShow()
-    uiShow(D_CHKRES, "FH | Итог проверки активности", chkResultText(), "Закрыть", "", 0)
+    uiShow(D_CHKRES, "FH | Ð˜Ñ‚Ð¾Ð³ Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ¸ Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸", chkResultText(), "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", "", 0)
 end
 uiHandlers[D_CHKRES] = function() end
 
 local function chkEnd(announce)
-    if not CHK.active then fmsg("Проверка не запущена.") return end
+    if not CHK.active then fmsg("ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð½Ðµ Ð·Ð°Ð¿ÑƒÑ‰ÐµÐ½Ð°.") return end
     CHK.active = false
     CHK.token = CHK.token + 1
     if CHK.thread then pcall(function() CHK.thread:terminate() end) CHK.thread = nil end
-    fmsg(string.format("Проверка закончена. Отметились: %d (список: /chkres).", #CHK.list))
-    if announce then safeSend(string.format("/a Проверка активности завершена. Отметились: %d.", #CHK.list)) end
+    fmsg(string.format("ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð·Ð°ÐºÐ¾Ð½Ñ‡ÐµÐ½Ð°. ÐžÑ‚Ð¼ÐµÑ‚Ð¸Ð»Ð¸ÑÑŒ: %d (ÑÐ¿Ð¸ÑÐ¾Ðº: /chkres).", #CHK.list))
+    if announce then safeSend(string.format("/a ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸ Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð°. ÐžÑ‚Ð¼ÐµÑ‚Ð¸Ð»Ð¸ÑÑŒ: %d.", #CHK.list)) end
 end
 
 local function chkCollect(text)
@@ -1462,17 +1462,17 @@ local function sayA1Args(p)
     if #bad > 0 then
         local keys = {}
         for _, r in ipairs(ROLES) do keys[#keys + 1] = r[1] end
-        fmsg("Не знаю: " .. table.concat(bad, ", ") .. ". Ключи: " .. table.concat(keys, " ") .. " | t=60 w=слово")
+        fmsg("ÐÐµ Ð·Ð½Ð°ÑŽ: " .. table.concat(bad, ", ") .. ". ÐšÐ»ÑŽÑ‡Ð¸: " .. table.concat(keys, " ") .. " | t=60 w=ÑÐ»Ð¾Ð²Ð¾")
         return
     end
     sayA1(sel, opts)
 end
 
 local function uiChk()
-    local t = { "{33CC33}Общая проверка (без должностей)" }
-    for _, p in ipairs(CHK_PRESETS) do t[#t + 1] = "{66CCFF}Набор: {FFFFFF}" .. p[1] end
+    local t = { "{33CC33}ÐžÐ±Ñ‰Ð°Ñ Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° (Ð±ÐµÐ· Ð´Ð¾Ð»Ð¶Ð½Ð¾ÑÑ‚ÐµÐ¹)" }
+    for _, p in ipairs(CHK_PRESETS) do t[#t + 1] = "{66CCFF}ÐÐ°Ð±Ð¾Ñ€: {FFFFFF}" .. p[1] end
     for _, r in ipairs(ROLES) do t[#t + 1] = "{FFFFFF}" .. r[2] end
-    uiShow(D_CHK, "FH | Проверка активности", table.concat(t, "\n"), "Проверить", "Закрыть", 2)
+    uiShow(D_CHK, "FH | ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸", table.concat(t, "\n"), "ÐŸÑ€Ð¾Ð²ÐµÑ€Ð¸Ñ‚ÑŒ", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 2)
 end
 
 uiHandlers[D_CHK] = function(button, list)
@@ -1486,116 +1486,116 @@ end
 
 local function sayRules()
     sendSeq({
-        "Норма онлайна лидера: в будни 1 час, в выходные 1 час 30 минут.",
-        "Не отыграли норму - получаете выговор.",
-        "3/3 выговоров - снятие с поста лидера и ЧСЛ.",
-        "Час пик в будни: с 17:00 до 20:00.",
-        "Час пик в выходные: с 16:00 до 19:00.",
-        "Отсутствие в час пик тоже карается выговором.",
-        "Вопросы - к следящим вашей структуры.",
+        "ÐÐ¾Ñ€Ð¼Ð° Ð¾Ð½Ð»Ð°Ð¹Ð½Ð° Ð»Ð¸Ð´ÐµÑ€Ð°: Ð² Ð±ÑƒÐ´Ð½Ð¸ 1 Ñ‡Ð°Ñ, Ð² Ð²Ñ‹Ñ…Ð¾Ð´Ð½Ñ‹Ðµ 1 Ñ‡Ð°Ñ 30 Ð¼Ð¸Ð½ÑƒÑ‚.",
+        "ÐÐµ Ð¾Ñ‚Ñ‹Ð³Ñ€Ð°Ð»Ð¸ Ð½Ð¾Ñ€Ð¼Ñƒ - Ð¿Ð¾Ð»ÑƒÑ‡Ð°ÐµÑ‚Ðµ Ð²Ñ‹Ð³Ð¾Ð²Ð¾Ñ€.",
+        "3/3 Ð²Ñ‹Ð³Ð¾Ð²Ð¾Ñ€Ð¾Ð² - ÑÐ½ÑÑ‚Ð¸Ðµ Ñ Ð¿Ð¾ÑÑ‚Ð° Ð»Ð¸Ð´ÐµÑ€Ð° Ð¸ Ð§Ð¡Ð›.",
+        "Ð§Ð°Ñ Ð¿Ð¸Ðº Ð² Ð±ÑƒÐ´Ð½Ð¸: Ñ 17:00 Ð´Ð¾ 20:00.",
+        "Ð§Ð°Ñ Ð¿Ð¸Ðº Ð² Ð²Ñ‹Ñ…Ð¾Ð´Ð½Ñ‹Ðµ: Ñ 16:00 Ð´Ð¾ 19:00.",
+        "ÐžÑ‚ÑÑƒÑ‚ÑÑ‚Ð²Ð¸Ðµ Ð² Ñ‡Ð°Ñ Ð¿Ð¸Ðº Ñ‚Ð¾Ð¶Ðµ ÐºÐ°Ñ€Ð°ÐµÑ‚ÑÑ Ð²Ñ‹Ð³Ð¾Ð²Ð¾Ñ€Ð¾Ð¼.",
+        "Ð’Ð¾Ð¿Ñ€Ð¾ÑÑ‹ - Ðº ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ð¼ Ð²Ð°ÑˆÐµÐ¹ ÑÑ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ñ‹.",
     }, 3500)
 end
 
 local function sayInfo()
     sendSeq({
-        "/aad [INFO] Уважаемые игроки, администрация всегда на связи!",
-        "/aad [INFO] Нашли баг или нарушение - пишите в /rep.",
-        "/aad [INFO] Формулируйте вопрос или жалобу коротко и понятно.",
-        "/aad [INFO] За флуд, оффтоп и оскорбления в репорте выдаётся наказание.",
-        "/aad [INFO] Приятной игры!",
+        "/aad [INFO] Ð£Ð²Ð°Ð¶Ð°ÐµÐ¼Ñ‹Ðµ Ð¸Ð³Ñ€Ð¾ÐºÐ¸, Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ†Ð¸Ñ Ð²ÑÐµÐ³Ð´Ð° Ð½Ð° ÑÐ²ÑÐ·Ð¸!",
+        "/aad [INFO] ÐÐ°ÑˆÐ»Ð¸ Ð±Ð°Ð³ Ð¸Ð»Ð¸ Ð½Ð°Ñ€ÑƒÑˆÐµÐ½Ð¸Ðµ - Ð¿Ð¸ÑˆÐ¸Ñ‚Ðµ Ð² /rep.",
+        "/aad [INFO] Ð¤Ð¾Ñ€Ð¼ÑƒÐ»Ð¸Ñ€ÑƒÐ¹Ñ‚Ðµ Ð²Ð¾Ð¿Ñ€Ð¾Ñ Ð¸Ð»Ð¸ Ð¶Ð°Ð»Ð¾Ð±Ñƒ ÐºÐ¾Ñ€Ð¾Ñ‚ÐºÐ¾ Ð¸ Ð¿Ð¾Ð½ÑÑ‚Ð½Ð¾.",
+        "/aad [INFO] Ð—Ð° Ñ„Ð»ÑƒÐ´, Ð¾Ñ„Ñ„Ñ‚Ð¾Ð¿ Ð¸ Ð¾ÑÐºÐ¾Ñ€Ð±Ð»ÐµÐ½Ð¸Ñ Ð² Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚Ðµ Ð²Ñ‹Ð´Ð°Ñ‘Ñ‚ÑÑ Ð½Ð°ÐºÐ°Ð·Ð°Ð½Ð¸Ðµ.",
+        "/aad [INFO] ÐŸÑ€Ð¸ÑÑ‚Ð½Ð¾Ð¹ Ð¸Ð³Ñ€Ñ‹!",
     }, SEND_GAP)
 end
 
 local function sayTimeInfo()
     sendSeq({
-        "/aad [INFO] Игроки, напоминаем об акции за онлайн!",
-        "/aad [INFO] Отыграйте час на сервере и получите приз.",
-        "/aad [INFO] Награду можно получать до 5 раз в день.",
-        "/aad [INFO] Проверить время и забрать приз: /rep time",
-        "/aad [INFO] С уважением, администрация проекта.",
+        "/aad [INFO] Ð˜Ð³Ñ€Ð¾ÐºÐ¸, Ð½Ð°Ð¿Ð¾Ð¼Ð¸Ð½Ð°ÐµÐ¼ Ð¾Ð± Ð°ÐºÑ†Ð¸Ð¸ Ð·Ð° Ð¾Ð½Ð»Ð°Ð¹Ð½!",
+        "/aad [INFO] ÐžÑ‚Ñ‹Ð³Ñ€Ð°Ð¹Ñ‚Ðµ Ñ‡Ð°Ñ Ð½Ð° ÑÐµÑ€Ð²ÐµÑ€Ðµ Ð¸ Ð¿Ð¾Ð»ÑƒÑ‡Ð¸Ñ‚Ðµ Ð¿Ñ€Ð¸Ð·.",
+        "/aad [INFO] ÐÐ°Ð³Ñ€Ð°Ð´Ñƒ Ð¼Ð¾Ð¶Ð½Ð¾ Ð¿Ð¾Ð»ÑƒÑ‡Ð°Ñ‚ÑŒ Ð´Ð¾ 5 Ñ€Ð°Ð· Ð² Ð´ÐµÐ½ÑŒ.",
+        "/aad [INFO] ÐŸÑ€Ð¾Ð²ÐµÑ€Ð¸Ñ‚ÑŒ Ð²Ñ€ÐµÐ¼Ñ Ð¸ Ð·Ð°Ð±Ñ€Ð°Ñ‚ÑŒ Ð¿Ñ€Ð¸Ð·: /rep time",
+        "/aad [INFO] Ð¡ ÑƒÐ²Ð°Ð¶ÐµÐ½Ð¸ÐµÐ¼, Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ†Ð¸Ñ Ð¿Ñ€Ð¾ÐµÐºÑ‚Ð°.",
     }, SEND_GAP)
 end
 
 local function sayGwIntro(prize)
     prize = trim(prize or "")
     local lines = {
-        "/aad [Раздача] Внимание, игроки! Сейчас пройдёт быстрая раздача призов.",
-        "/aad [Раздача] Приготовьтесь писать кодовое слово в чат!",
+        "/aad [Ð Ð°Ð·Ð´Ð°Ñ‡Ð°] Ð’Ð½Ð¸Ð¼Ð°Ð½Ð¸Ðµ, Ð¸Ð³Ñ€Ð¾ÐºÐ¸! Ð¡ÐµÐ¹Ñ‡Ð°Ñ Ð¿Ñ€Ð¾Ð¹Ð´Ñ‘Ñ‚ Ð±Ñ‹ÑÑ‚Ñ€Ð°Ñ Ñ€Ð°Ð·Ð´Ð°Ñ‡Ð° Ð¿Ñ€Ð¸Ð·Ð¾Ð².",
+        "/aad [Ð Ð°Ð·Ð´Ð°Ñ‡Ð°] ÐŸÑ€Ð¸Ð³Ð¾Ñ‚Ð¾Ð²ÑŒÑ‚ÐµÑÑŒ Ð¿Ð¸ÑÐ°Ñ‚ÑŒ ÐºÐ¾Ð´Ð¾Ð²Ð¾Ðµ ÑÐ»Ð¾Ð²Ð¾ Ð² Ñ‡Ð°Ñ‚!",
     }
-    if prize ~= "" then lines[#lines + 1] = "/aad [Раздача] Приз: " .. prize .. "." end
+    if prize ~= "" then lines[#lines + 1] = "/aad [Ð Ð°Ð·Ð´Ð°Ñ‡Ð°] ÐŸÑ€Ð¸Ð·: " .. prize .. "." end
     sendSeq(lines, SEND_GAP)
 end
 
 local RULES_TEXT = {
     capt = {
-        "FH | Правила каптов",
-        "{66CCFF}Разрешено\n" ..
-        "{FFFFFF}- слайды, полуслайды, +C, сбив переката\n" ..
-        "- крыши, на которые попадают в 2 прыжка или по лестнице\n" ..
-        "- слив вне квадрата после 5 минут капта\n" ..
-        "- капт куском или обрезом, машины для баррикад\n\n" ..
-        "{FF6666}Нельзя (1/3, спавн, джейл или варн)\n" ..
-        "{FFFFFF}- убийство или запрет входа в квадрат до 5 минут\n" ..
-        "- крыши выше 2 прыжков\n" ..
-        "- заходить в интерьер в бою, СК в интерьере банды\n" ..
-        "- обстрел респавна соперника\n" ..
-        "- маска, броня, аптечки, наркотики в бою\n" ..
-        "- чужой скин, если клист банды не совпадает со скином фракции\n\n" ..
-        "{FF6666}Тяжёлые нарушения\n" ..
-        "{FFFFFF}- ДНК, джетпак, дом на колёсах в квадрате: 1/3\n" ..
-        "- антифраг (суицид, релог, подстав под госников): 1/3\n" ..
-        "- отказ дать опру следящим или скрытие читов: варн и минус квадрат\n" ..
-        "- багоюз Double Kill, стрельба по колёсам: 2/3\n" ..
-        "- провокация на слив или СК у респавна: джейл 10 минут\n\n" ..
-        "{FFCC00}Лидерам банд\n" ..
-        "{FFFFFF}- в капте 1-3 ранги фракции или помеха третьей банды: 1/3 лидеру\n" ..
-        "- капт респы любой банды: выговор, отмена капта, минус 3 квадрата\n" ..
-        "- игнор капта или неприезд состава на забив: 1/3 лидеру",
+        "FH | ÐŸÑ€Ð°Ð²Ð¸Ð»Ð° ÐºÐ°Ð¿Ñ‚Ð¾Ð²",
+        "{66CCFF}Ð Ð°Ð·Ñ€ÐµÑˆÐµÐ½Ð¾\n" ..
+        "{FFFFFF}- ÑÐ»Ð°Ð¹Ð´Ñ‹, Ð¿Ð¾Ð»ÑƒÑÐ»Ð°Ð¹Ð´Ñ‹, +C, ÑÐ±Ð¸Ð² Ð¿ÐµÑ€ÐµÐºÐ°Ñ‚Ð°\n" ..
+        "- ÐºÑ€Ñ‹ÑˆÐ¸, Ð½Ð° ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ðµ Ð¿Ð¾Ð¿Ð°Ð´Ð°ÑŽÑ‚ Ð² 2 Ð¿Ñ€Ñ‹Ð¶ÐºÐ° Ð¸Ð»Ð¸ Ð¿Ð¾ Ð»ÐµÑÑ‚Ð½Ð¸Ñ†Ðµ\n" ..
+        "- ÑÐ»Ð¸Ð² Ð²Ð½Ðµ ÐºÐ²Ð°Ð´Ñ€Ð°Ñ‚Ð° Ð¿Ð¾ÑÐ»Ðµ 5 Ð¼Ð¸Ð½ÑƒÑ‚ ÐºÐ°Ð¿Ñ‚Ð°\n" ..
+        "- ÐºÐ°Ð¿Ñ‚ ÐºÑƒÑÐºÐ¾Ð¼ Ð¸Ð»Ð¸ Ð¾Ð±Ñ€ÐµÐ·Ð¾Ð¼, Ð¼Ð°ÑˆÐ¸Ð½Ñ‹ Ð´Ð»Ñ Ð±Ð°Ñ€Ñ€Ð¸ÐºÐ°Ð´\n\n" ..
+        "{FF6666}ÐÐµÐ»ÑŒÐ·Ñ (1/3, ÑÐ¿Ð°Ð²Ð½, Ð´Ð¶ÐµÐ¹Ð» Ð¸Ð»Ð¸ Ð²Ð°Ñ€Ð½)\n" ..
+        "{FFFFFF}- ÑƒÐ±Ð¸Ð¹ÑÑ‚Ð²Ð¾ Ð¸Ð»Ð¸ Ð·Ð°Ð¿Ñ€ÐµÑ‚ Ð²Ñ…Ð¾Ð´Ð° Ð² ÐºÐ²Ð°Ð´Ñ€Ð°Ñ‚ Ð´Ð¾ 5 Ð¼Ð¸Ð½ÑƒÑ‚\n" ..
+        "- ÐºÑ€Ñ‹ÑˆÐ¸ Ð²Ñ‹ÑˆÐµ 2 Ð¿Ñ€Ñ‹Ð¶ÐºÐ¾Ð²\n" ..
+        "- Ð·Ð°Ñ…Ð¾Ð´Ð¸Ñ‚ÑŒ Ð² Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€ Ð² Ð±Ð¾ÑŽ, Ð¡Ðš Ð² Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€Ðµ Ð±Ð°Ð½Ð´Ñ‹\n" ..
+        "- Ð¾Ð±ÑÑ‚Ñ€ÐµÐ» Ñ€ÐµÑÐ¿Ð°Ð²Ð½Ð° ÑÐ¾Ð¿ÐµÑ€Ð½Ð¸ÐºÐ°\n" ..
+        "- Ð¼Ð°ÑÐºÐ°, Ð±Ñ€Ð¾Ð½Ñ, Ð°Ð¿Ñ‚ÐµÑ‡ÐºÐ¸, Ð½Ð°Ñ€ÐºÐ¾Ñ‚Ð¸ÐºÐ¸ Ð² Ð±Ð¾ÑŽ\n" ..
+        "- Ñ‡ÑƒÐ¶Ð¾Ð¹ ÑÐºÐ¸Ð½, ÐµÑÐ»Ð¸ ÐºÐ»Ð¸ÑÑ‚ Ð±Ð°Ð½Ð´Ñ‹ Ð½Ðµ ÑÐ¾Ð²Ð¿Ð°Ð´Ð°ÐµÑ‚ ÑÐ¾ ÑÐºÐ¸Ð½Ð¾Ð¼ Ñ„Ñ€Ð°ÐºÑ†Ð¸Ð¸\n\n" ..
+        "{FF6666}Ð¢ÑÐ¶Ñ‘Ð»Ñ‹Ðµ Ð½Ð°Ñ€ÑƒÑˆÐµÐ½Ð¸Ñ\n" ..
+        "{FFFFFF}- Ð”ÐÐš, Ð´Ð¶ÐµÑ‚Ð¿Ð°Ðº, Ð´Ð¾Ð¼ Ð½Ð° ÐºÐ¾Ð»Ñ‘ÑÐ°Ñ… Ð² ÐºÐ²Ð°Ð´Ñ€Ð°Ñ‚Ðµ: 1/3\n" ..
+        "- Ð°Ð½Ñ‚Ð¸Ñ„Ñ€Ð°Ð³ (ÑÑƒÐ¸Ñ†Ð¸Ð´, Ñ€ÐµÐ»Ð¾Ð³, Ð¿Ð¾Ð´ÑÑ‚Ð°Ð² Ð¿Ð¾Ð´ Ð³Ð¾ÑÐ½Ð¸ÐºÐ¾Ð²): 1/3\n" ..
+        "- Ð¾Ñ‚ÐºÐ°Ð· Ð´Ð°Ñ‚ÑŒ Ð¾Ð¿Ñ€Ñƒ ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ð¼ Ð¸Ð»Ð¸ ÑÐºÑ€Ñ‹Ñ‚Ð¸Ðµ Ñ‡Ð¸Ñ‚Ð¾Ð²: Ð²Ð°Ñ€Ð½ Ð¸ Ð¼Ð¸Ð½ÑƒÑ ÐºÐ²Ð°Ð´Ñ€Ð°Ñ‚\n" ..
+        "- Ð±Ð°Ð³Ð¾ÑŽÐ· Double Kill, ÑÑ‚Ñ€ÐµÐ»ÑŒÐ±Ð° Ð¿Ð¾ ÐºÐ¾Ð»Ñ‘ÑÐ°Ð¼: 2/3\n" ..
+        "- Ð¿Ñ€Ð¾Ð²Ð¾ÐºÐ°Ñ†Ð¸Ñ Ð½Ð° ÑÐ»Ð¸Ð² Ð¸Ð»Ð¸ Ð¡Ðš Ñƒ Ñ€ÐµÑÐ¿Ð°Ð²Ð½Ð°: Ð´Ð¶ÐµÐ¹Ð» 10 Ð¼Ð¸Ð½ÑƒÑ‚\n\n" ..
+        "{FFCC00}Ð›Ð¸Ð´ÐµÑ€Ð°Ð¼ Ð±Ð°Ð½Ð´\n" ..
+        "{FFFFFF}- Ð² ÐºÐ°Ð¿Ñ‚Ðµ 1-3 Ñ€Ð°Ð½Ð³Ð¸ Ñ„Ñ€Ð°ÐºÑ†Ð¸Ð¸ Ð¸Ð»Ð¸ Ð¿Ð¾Ð¼ÐµÑ…Ð° Ñ‚Ñ€ÐµÑ‚ÑŒÐµÐ¹ Ð±Ð°Ð½Ð´Ñ‹: 1/3 Ð»Ð¸Ð´ÐµÑ€Ñƒ\n" ..
+        "- ÐºÐ°Ð¿Ñ‚ Ñ€ÐµÑÐ¿Ñ‹ Ð»ÑŽÐ±Ð¾Ð¹ Ð±Ð°Ð½Ð´Ñ‹: Ð²Ñ‹Ð³Ð¾Ð²Ð¾Ñ€, Ð¾Ñ‚Ð¼ÐµÐ½Ð° ÐºÐ°Ð¿Ñ‚Ð°, Ð¼Ð¸Ð½ÑƒÑ 3 ÐºÐ²Ð°Ð´Ñ€Ð°Ñ‚Ð°\n" ..
+        "- Ð¸Ð³Ð½Ð¾Ñ€ ÐºÐ°Ð¿Ñ‚Ð° Ð¸Ð»Ð¸ Ð½ÐµÐ¿Ñ€Ð¸ÐµÐ·Ð´ ÑÐ¾ÑÑ‚Ð°Ð²Ð° Ð½Ð° Ð·Ð°Ð±Ð¸Ð²: 1/3 Ð»Ð¸Ð´ÐµÑ€Ñƒ",
     },
     biz = {
-        "FH | Правила бизваров",
-        "{66CCFF}Общее\n" ..
-        "{FFFFFF}- забивать стрелу могут только лидер или заместитель, за 30+ минут через ВК\n" ..
-        "- время стрел: с 12:00 до 22:00 по Москве, минимум 2 на 2\n" ..
-        "- длительность 10 минут, нужна опра от лидера и зама, если нет следящих\n" ..
-        "- 3/3 у мафии: фракция теряет 1 бизнес\n\n" ..
-        "{FF6666}Нельзя (1/3)\n" ..
-        "{FFFFFF}- крыши и горы, стрельба по машине при въезде врага\n" ..
-        "- тянуть время вне квадрата, кататься в квадрате на машине дольше 10 секунд (1/3 и спавн)\n" ..
-        "- чужой скин, помощь посторонних (мафии сразу 3/3)\n" ..
-        "- АФК больше 30 секунд, вертолёт или личный транспорт, не впускать врага в квадрат\n" ..
-        "- выход из квадрата, маска, броня, оружие кроме Desert Eagle, M4, Shotgun, Rifle\n" ..
-        "- SK, DB, TK, слив или стрельба вне квадрата, игнор стрелы и следящих\n" ..
-        "- антифраг: прыжок с моста или горы, суицид\n\n" ..
-        "{FF6666}Тяжёлые нарушения\n" ..
-        "{FFFFFF}- баги, сбив анимаций в бою: 2/3\n" ..
-        "- стрельба с пассажирского сиденья: 1/3 и джейл 10 минут\n" ..
-        "- стрела вне 12:00-22:00: остановка стрелы и выговор лидеру",
+        "FH | ÐŸÑ€Ð°Ð²Ð¸Ð»Ð° Ð±Ð¸Ð·Ð²Ð°Ñ€Ð¾Ð²",
+        "{66CCFF}ÐžÐ±Ñ‰ÐµÐµ\n" ..
+        "{FFFFFF}- Ð·Ð°Ð±Ð¸Ð²Ð°Ñ‚ÑŒ ÑÑ‚Ñ€ÐµÐ»Ñƒ Ð¼Ð¾Ð³ÑƒÑ‚ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð»Ð¸Ð´ÐµÑ€ Ð¸Ð»Ð¸ Ð·Ð°Ð¼ÐµÑÑ‚Ð¸Ñ‚ÐµÐ»ÑŒ, Ð·Ð° 30+ Ð¼Ð¸Ð½ÑƒÑ‚ Ñ‡ÐµÑ€ÐµÐ· Ð’Ðš\n" ..
+        "- Ð²Ñ€ÐµÐ¼Ñ ÑÑ‚Ñ€ÐµÐ»: Ñ 12:00 Ð´Ð¾ 22:00 Ð¿Ð¾ ÐœÐ¾ÑÐºÐ²Ðµ, Ð¼Ð¸Ð½Ð¸Ð¼ÑƒÐ¼ 2 Ð½Ð° 2\n" ..
+        "- Ð´Ð»Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾ÑÑ‚ÑŒ 10 Ð¼Ð¸Ð½ÑƒÑ‚, Ð½ÑƒÐ¶Ð½Ð° Ð¾Ð¿Ñ€Ð° Ð¾Ñ‚ Ð»Ð¸Ð´ÐµÑ€Ð° Ð¸ Ð·Ð°Ð¼Ð°, ÐµÑÐ»Ð¸ Ð½ÐµÑ‚ ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ñ…\n" ..
+        "- 3/3 Ñƒ Ð¼Ð°Ñ„Ð¸Ð¸: Ñ„Ñ€Ð°ÐºÑ†Ð¸Ñ Ñ‚ÐµÑ€ÑÐµÑ‚ 1 Ð±Ð¸Ð·Ð½ÐµÑ\n\n" ..
+        "{FF6666}ÐÐµÐ»ÑŒÐ·Ñ (1/3)\n" ..
+        "{FFFFFF}- ÐºÑ€Ñ‹ÑˆÐ¸ Ð¸ Ð³Ð¾Ñ€Ñ‹, ÑÑ‚Ñ€ÐµÐ»ÑŒÐ±Ð° Ð¿Ð¾ Ð¼Ð°ÑˆÐ¸Ð½Ðµ Ð¿Ñ€Ð¸ Ð²ÑŠÐµÐ·Ð´Ðµ Ð²Ñ€Ð°Ð³Ð°\n" ..
+        "- Ñ‚ÑÐ½ÑƒÑ‚ÑŒ Ð²Ñ€ÐµÐ¼Ñ Ð²Ð½Ðµ ÐºÐ²Ð°Ð´Ñ€Ð°Ñ‚Ð°, ÐºÐ°Ñ‚Ð°Ñ‚ÑŒÑÑ Ð² ÐºÐ²Ð°Ð´Ñ€Ð°Ñ‚Ðµ Ð½Ð° Ð¼Ð°ÑˆÐ¸Ð½Ðµ Ð´Ð¾Ð»ÑŒÑˆÐµ 10 ÑÐµÐºÑƒÐ½Ð´ (1/3 Ð¸ ÑÐ¿Ð°Ð²Ð½)\n" ..
+        "- Ñ‡ÑƒÐ¶Ð¾Ð¹ ÑÐºÐ¸Ð½, Ð¿Ð¾Ð¼Ð¾Ñ‰ÑŒ Ð¿Ð¾ÑÑ‚Ð¾Ñ€Ð¾Ð½Ð½Ð¸Ñ… (Ð¼Ð°Ñ„Ð¸Ð¸ ÑÑ€Ð°Ð·Ñƒ 3/3)\n" ..
+        "- ÐÐ¤Ðš Ð±Ð¾Ð»ÑŒÑˆÐµ 30 ÑÐµÐºÑƒÐ½Ð´, Ð²ÐµÑ€Ñ‚Ð¾Ð»Ñ‘Ñ‚ Ð¸Ð»Ð¸ Ð»Ð¸Ñ‡Ð½Ñ‹Ð¹ Ñ‚Ñ€Ð°Ð½ÑÐ¿Ð¾Ñ€Ñ‚, Ð½Ðµ Ð²Ð¿ÑƒÑÐºÐ°Ñ‚ÑŒ Ð²Ñ€Ð°Ð³Ð° Ð² ÐºÐ²Ð°Ð´Ñ€Ð°Ñ‚\n" ..
+        "- Ð²Ñ‹Ñ…Ð¾Ð´ Ð¸Ð· ÐºÐ²Ð°Ð´Ñ€Ð°Ñ‚Ð°, Ð¼Ð°ÑÐºÐ°, Ð±Ñ€Ð¾Ð½Ñ, Ð¾Ñ€ÑƒÐ¶Ð¸Ðµ ÐºÑ€Ð¾Ð¼Ðµ Desert Eagle, M4, Shotgun, Rifle\n" ..
+        "- SK, DB, TK, ÑÐ»Ð¸Ð² Ð¸Ð»Ð¸ ÑÑ‚Ñ€ÐµÐ»ÑŒÐ±Ð° Ð²Ð½Ðµ ÐºÐ²Ð°Ð´Ñ€Ð°Ñ‚Ð°, Ð¸Ð³Ð½Ð¾Ñ€ ÑÑ‚Ñ€ÐµÐ»Ñ‹ Ð¸ ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ñ…\n" ..
+        "- Ð°Ð½Ñ‚Ð¸Ñ„Ñ€Ð°Ð³: Ð¿Ñ€Ñ‹Ð¶Ð¾Ðº Ñ Ð¼Ð¾ÑÑ‚Ð° Ð¸Ð»Ð¸ Ð³Ð¾Ñ€Ñ‹, ÑÑƒÐ¸Ñ†Ð¸Ð´\n\n" ..
+        "{FF6666}Ð¢ÑÐ¶Ñ‘Ð»Ñ‹Ðµ Ð½Ð°Ñ€ÑƒÑˆÐµÐ½Ð¸Ñ\n" ..
+        "{FFFFFF}- Ð±Ð°Ð³Ð¸, ÑÐ±Ð¸Ð² Ð°Ð½Ð¸Ð¼Ð°Ñ†Ð¸Ð¹ Ð² Ð±Ð¾ÑŽ: 2/3\n" ..
+        "- ÑÑ‚Ñ€ÐµÐ»ÑŒÐ±Ð° Ñ Ð¿Ð°ÑÑÐ°Ð¶Ð¸Ñ€ÑÐºÐ¾Ð³Ð¾ ÑÐ¸Ð´ÐµÐ½ÑŒÑ: 1/3 Ð¸ Ð´Ð¶ÐµÐ¹Ð» 10 Ð¼Ð¸Ð½ÑƒÑ‚\n" ..
+        "- ÑÑ‚Ñ€ÐµÐ»Ð° Ð²Ð½Ðµ 12:00-22:00: Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° ÑÑ‚Ñ€ÐµÐ»Ñ‹ Ð¸ Ð²Ñ‹Ð³Ð¾Ð²Ð¾Ñ€ Ð»Ð¸Ð´ÐµÑ€Ñƒ",
     },
 }
 
 local function showRules(kind)
     local r = RULES_TEXT[kind]
-    if r then uiShow(D_RULES, r[1], r[2], "Закрыть", "", 0) end
+    if r then uiShow(D_RULES, r[1], r[2], "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", "", 0) end
 end
 uiHandlers[D_RULES] = function() end
 
 local VOPROS = {
-    { "Что такое ЧП?", "ЧП - час пик, обязательное время онлайна лидеров." },
-    { "Какая норма онлайна у лидера в будни?", "В будни норма - 1 час." },
-    { "Какая норма онлайна у лидера в выходные?", "В выходные норма - 1 час 30 минут." },
-    { "Что обязан делать лидер фракции?", "Следить за фракцией, форумом и составом." },
-    { "Что такое блат?", "Блат - выдача высокой должности без отчётов и обзвона." },
-    { "Со скольки до скольки ЧП в будни?", "В будни ЧП с 17:00 до 20:00." },
-    { "Со скольки до скольки ЧП в выходные?", "В выходные ЧП с 16:00 до 19:00." },
+    { "Ð§Ñ‚Ð¾ Ñ‚Ð°ÐºÐ¾Ðµ Ð§ÐŸ?", "Ð§ÐŸ - Ñ‡Ð°Ñ Ð¿Ð¸Ðº, Ð¾Ð±ÑÐ·Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾Ðµ Ð²Ñ€ÐµÐ¼Ñ Ð¾Ð½Ð»Ð°Ð¹Ð½Ð° Ð»Ð¸Ð´ÐµÑ€Ð¾Ð²." },
+    { "ÐšÐ°ÐºÐ°Ñ Ð½Ð¾Ñ€Ð¼Ð° Ð¾Ð½Ð»Ð°Ð¹Ð½Ð° Ñƒ Ð»Ð¸Ð´ÐµÑ€Ð° Ð² Ð±ÑƒÐ´Ð½Ð¸?", "Ð’ Ð±ÑƒÐ´Ð½Ð¸ Ð½Ð¾Ñ€Ð¼Ð° - 1 Ñ‡Ð°Ñ." },
+    { "ÐšÐ°ÐºÐ°Ñ Ð½Ð¾Ñ€Ð¼Ð° Ð¾Ð½Ð»Ð°Ð¹Ð½Ð° Ñƒ Ð»Ð¸Ð´ÐµÑ€Ð° Ð² Ð²Ñ‹Ñ…Ð¾Ð´Ð½Ñ‹Ðµ?", "Ð’ Ð²Ñ‹Ñ…Ð¾Ð´Ð½Ñ‹Ðµ Ð½Ð¾Ñ€Ð¼Ð° - 1 Ñ‡Ð°Ñ 30 Ð¼Ð¸Ð½ÑƒÑ‚." },
+    { "Ð§Ñ‚Ð¾ Ð¾Ð±ÑÐ·Ð°Ð½ Ð´ÐµÐ»Ð°Ñ‚ÑŒ Ð»Ð¸Ð´ÐµÑ€ Ñ„Ñ€Ð°ÐºÑ†Ð¸Ð¸?", "Ð¡Ð»ÐµÐ´Ð¸Ñ‚ÑŒ Ð·Ð° Ñ„Ñ€Ð°ÐºÑ†Ð¸ÐµÐ¹, Ñ„Ð¾Ñ€ÑƒÐ¼Ð¾Ð¼ Ð¸ ÑÐ¾ÑÑ‚Ð°Ð²Ð¾Ð¼." },
+    { "Ð§Ñ‚Ð¾ Ñ‚Ð°ÐºÐ¾Ðµ Ð±Ð»Ð°Ñ‚?", "Ð‘Ð»Ð°Ñ‚ - Ð²Ñ‹Ð´Ð°Ñ‡Ð° Ð²Ñ‹ÑÐ¾ÐºÐ¾Ð¹ Ð´Ð¾Ð»Ð¶Ð½Ð¾ÑÑ‚Ð¸ Ð±ÐµÐ· Ð¾Ñ‚Ñ‡Ñ‘Ñ‚Ð¾Ð² Ð¸ Ð¾Ð±Ð·Ð²Ð¾Ð½Ð°." },
+    { "Ð¡Ð¾ ÑÐºÐ¾Ð»ÑŒÐºÐ¸ Ð´Ð¾ ÑÐºÐ¾Ð»ÑŒÐºÐ¸ Ð§ÐŸ Ð² Ð±ÑƒÐ´Ð½Ð¸?", "Ð’ Ð±ÑƒÐ´Ð½Ð¸ Ð§ÐŸ Ñ 17:00 Ð´Ð¾ 20:00." },
+    { "Ð¡Ð¾ ÑÐºÐ¾Ð»ÑŒÐºÐ¸ Ð´Ð¾ ÑÐºÐ¾Ð»ÑŒÐºÐ¸ Ð§ÐŸ Ð² Ð²Ñ‹Ñ…Ð¾Ð´Ð½Ñ‹Ðµ?", "Ð’ Ð²Ñ‹Ñ…Ð¾Ð´Ð½Ñ‹Ðµ Ð§ÐŸ Ñ 16:00 Ð´Ð¾ 19:00." },
 }
 
 local function askVopros(p)
     local n = tonumber((p or ""):match("^%d+"))
     local v = n and VOPROS[n]
-    if not v then fmsg("Использование: /vopros 1-" .. #VOPROS .. " (вопрос лидеру в чат, ответ покажу вам).") return end
+    if not v then fmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /vopros 1-" .. #VOPROS .. " (Ð²Ð¾Ð¿Ñ€Ð¾Ñ Ð»Ð¸Ð´ÐµÑ€Ñƒ Ð² Ñ‡Ð°Ñ‚, Ð¾Ñ‚Ð²ÐµÑ‚ Ð¿Ð¾ÐºÐ°Ð¶Ñƒ Ð²Ð°Ð¼).") return end
     safeSend(v[1])
-    fmsg("Ответ: " .. v[2])
+    fmsg("ÐžÑ‚Ð²ÐµÑ‚: " .. v[2])
 end
 
 local INFO = {
@@ -1605,10 +1605,10 @@ local INFO = {
 local vrThread
 
 local function dvTimer(spawn)
-    if vrThread then fmsg("Таймер уже идёт (остановить: /vrstop).") return end
+    if vrThread then fmsg("Ð¢Ð°Ð¹Ð¼ÐµÑ€ ÑƒÐ¶Ðµ Ð¸Ð´Ñ‘Ñ‚ (Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ: /vrstop).") return end
     vrThread = lua_thread.create(function()
         pcall(function()
-            safeSend("/a Через 15 секунд админ-транспорт будет удалён" .. (spawn and " и весь транспорт сервера возвращён на места!" or "!"))
+            safeSend("/a Ð§ÐµÑ€ÐµÐ· 15 ÑÐµÐºÑƒÐ½Ð´ Ð°Ð´Ð¼Ð¸Ð½-Ñ‚Ñ€Ð°Ð½ÑÐ¿Ð¾Ñ€Ñ‚ Ð±ÑƒÐ´ÐµÑ‚ ÑƒÐ´Ð°Ð»Ñ‘Ð½" .. (spawn and " Ð¸ Ð²ÐµÑÑŒ Ñ‚Ñ€Ð°Ð½ÑÐ¿Ð¾Ñ€Ñ‚ ÑÐµÑ€Ð²ÐµÑ€Ð° Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‰Ñ‘Ð½ Ð½Ð° Ð¼ÐµÑÑ‚Ð°!" or "!"))
             wait(15000)
             safeSend("/dvall")
             if spawn then wait(1500) safeSend("/spawncars") end
@@ -1620,12 +1620,12 @@ local function registerExtra(reg)
     reg("ev", function(p)
         local key, arg = p:match("^(%S+)%s*(.*)$")
         local e = key and eventByKey(key)
-        if e then announceEvent(e, arg) elseif key then fmsg("Нет такого МП: " .. key .. ". Список: /ev") else uiEvents() end
+        if e then announceEvent(e, arg) elseif key then fmsg("ÐÐµÑ‚ Ñ‚Ð°ÐºÐ¾Ð³Ð¾ ÐœÐŸ: " .. key .. ". Ð¡Ð¿Ð¸ÑÐ¾Ðº: /ev") else uiEvents() end
     end)
     local function byKey(cmd, fn)
         reg(cmd, function(p)
             local f = fractionByKey(trim(p))
-            if f then fn(f) else fmsg("Укажите фракцию: /" .. cmd .. " ключ (список ключей: /fr)") end
+            if f then fn(f) else fmsg("Ð£ÐºÐ°Ð¶Ð¸Ñ‚Ðµ Ñ„Ñ€Ð°ÐºÑ†Ð¸ÑŽ: /" .. cmd .. " ÐºÐ»ÑŽÑ‡ (ÑÐ¿Ð¸ÑÐ¾Ðº ÐºÐ»ÑŽÑ‡ÐµÐ¹: /fr)") end
         end)
     end
     byKey("nab", recruit) byKey("otb", tryoutAad) byKey("otbo", tryoutO) byKey("tlead", tempLeader)
@@ -1635,16 +1635,16 @@ local function registerExtra(reg)
         local sub, rest = p:match("^(%S+)%s*(.*)$")
         if sub == "add" then
             local title, text = rest:match("^(.-)%s*|%s*(.+)$")
-            if not title then fmsg("Использование: /note add название | текст") return end
+            if not title then fmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /note add Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ | Ñ‚ÐµÐºÑÑ‚") return end
             local _, msg = noteAdd(title, text) fmsg(msg)
         elseif sub == "del" then
             local n, i = findNote(rest)
-            if not n then fmsg("Заметка не найдена.") return end
-            table.remove(notes, i) saveNotes() fmsg("Заметка удалена.")
+            if not n then fmsg("Ð—Ð°Ð¼ÐµÑ‚ÐºÐ° Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½Ð°.") return end
+            table.remove(notes, i) saveNotes() fmsg("Ð—Ð°Ð¼ÐµÑ‚ÐºÐ° ÑƒÐ´Ð°Ð»ÐµÐ½Ð°.")
         elseif sub == "show" then
             local n = findNote(rest)
-            if not n then fmsg("Заметка не найдена.") return end
-            uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "Назад", "Закрыть", 0)
+            if not n then fmsg("Ð—Ð°Ð¼ÐµÑ‚ÐºÐ° Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½Ð°.") return end
+            uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "ÐÐ°Ð·Ð°Ð´", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 0)
         else uiNotes() end
     end)
     reg("notes", uiNotes)
@@ -1653,10 +1653,10 @@ local function registerExtra(reg)
 
     reg("poll", function(p)
         local who = trim(p)
-        if who == "" then fmsg("Использование: /poll должность и ник (например: /poll ГА Ivan_Ivanov)") return end
+        if who == "" then fmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /poll Ð´Ð¾Ð»Ð¶Ð½Ð¾ÑÑ‚ÑŒ Ð¸ Ð½Ð¸Ðº (Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€: /poll Ð“Ð Ivan_Ivanov)") return end
         sendSeq({
-            "/aad [Опрос] Игроки, уделите минуту!",
-            "/aad [Опрос] Оцените работу: " .. who .. ". Отправьте в /rep цифру от 1 до 5.",
+            "/aad [ÐžÐ¿Ñ€Ð¾Ñ] Ð˜Ð³Ñ€Ð¾ÐºÐ¸, ÑƒÐ´ÐµÐ»Ð¸Ñ‚Ðµ Ð¼Ð¸Ð½ÑƒÑ‚Ñƒ!",
+            "/aad [ÐžÐ¿Ñ€Ð¾Ñ] ÐžÑ†ÐµÐ½Ð¸Ñ‚Ðµ Ñ€Ð°Ð±Ð¾Ñ‚Ñƒ: " .. who .. ". ÐžÑ‚Ð¿Ñ€Ð°Ð²ÑŒÑ‚Ðµ Ð² /rep Ñ†Ð¸Ñ„Ñ€Ñƒ Ð¾Ñ‚ 1 Ð´Ð¾ 5.",
         }, SEND_GAP)
     end)
 
@@ -1692,8 +1692,8 @@ local function registerExtra(reg)
         if vrThread then
             pcall(function() vrThread:terminate() end)
             vrThread = nil
-            fmsg("Таймер респавна остановлен.")
-        else fmsg("Таймер не запущен.") end
+            fmsg("Ð¢Ð°Ð¹Ð¼ÐµÑ€ Ñ€ÐµÑÐ¿Ð°Ð²Ð½Ð° Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½.")
+        else fmsg("Ð¢Ð°Ð¹Ð¼ÐµÑ€ Ð½Ðµ Ð·Ð°Ð¿ÑƒÑ‰ÐµÐ½.") end
     end)
 
     reg("tpl", function(p)
@@ -1702,10 +1702,10 @@ local function registerExtra(reg)
             local _, msg = tplAdd(rest) fmsg(msg)
         elseif sub == "del" then
             local n = tonumber(rest)
-            if n and templates[n] then table.remove(templates, n) saveTemplates() fmsg("Шаблон удалён.")
-            else fmsg("Использование: /tpl del N") end
+            if n and templates[n] then table.remove(templates, n) saveTemplates() fmsg("Ð¨Ð°Ð±Ð»Ð¾Ð½ ÑƒÐ´Ð°Ð»Ñ‘Ð½.")
+            else fmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /tpl del N") end
         else
-            fmsg("Шаблоны ответов (отправить: /rt [ID] N; добавить: /tpl add текст; удалить: /tpl del N):")
+            fmsg("Ð¨Ð°Ð±Ð»Ð¾Ð½Ñ‹ Ð¾Ñ‚Ð²ÐµÑ‚Ð¾Ð² (Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ: /rt [ID] N; Ð´Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ: /tpl add Ñ‚ÐµÐºÑÑ‚; ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ: /tpl del N):")
             for i, t in ipairs(templates) do sampAddChatMessage(string.format("{FFFF00}%d. {FFFFFF}%s", i, t), -1) end
         end
     end)
@@ -1713,7 +1713,7 @@ local function registerExtra(reg)
         local id, n = p:match("^(%d+)%s+(%d+)$")
         if not id then n = p:match("^(%d+)$") id = watchedId end
         n = tonumber(n)
-        if not id or not n or not templates[n] then fmsg("Использование: /rt [ID] номер_шаблона (список: /tpl)") return end
+        if not id or not n or not templates[n] then fmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /rt [ID] Ð½Ð¾Ð¼ÐµÑ€_ÑˆÐ°Ð±Ð»Ð¾Ð½Ð° (ÑÐ¿Ð¸ÑÐ¾Ðº: /tpl)") return end
         replyTo(id, templates[n])
     end)
     reg("mpa", function() armAutoMp(true) end)
@@ -1721,73 +1721,73 @@ local function registerExtra(reg)
         local k, v = p:match("^(%S+)%s+(%S+)$")
         if k == "automp" and (v == "on" or v == "off") then
             cfg.automp = (v == "on") saveCfg()
-            fmsg("Авто-/mp после анонса МП: " .. (cfg.automp and "включено" or "выключено"))
-        else fmsg("Использование: /fhset automp on|off (сейчас: " .. (cfg.automp and "on" or "off") .. ")") end
+            fmsg("ÐÐ²Ñ‚Ð¾-/mp Ð¿Ð¾ÑÐ»Ðµ Ð°Ð½Ð¾Ð½ÑÐ° ÐœÐŸ: " .. (cfg.automp and "Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¾" or "Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¾"))
+        else fmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /fhset automp on|off (ÑÐµÐ¹Ñ‡Ð°Ñ: " .. (cfg.automp and "on" or "off") .. ")") end
     end)
     loadNotes()
 end
 
 local D_CMDS, D_CMDPAGE = 4130, 4131
 local CMD_PAGES = {
-    { "Раздачи",
-      "{66CCFF}/gw слово | приз {FFFFFF}- запустить раздачу\n" ..
-      "{66CCFF}/gwlast слово | приз {FFFFFF}- финальный раунд, сам закроет раздачу\n" ..
-      "{66CCFF}/gwstop {FFFFFF}- отменить раздачу\n\n" ..
-      "{A9A9A9}Приз: тип и число. Примеры: {FFFF00}банк 500000{A9A9A9}, {FFFF00}лвл 3{A9A9A9}, {FFFF00}#9 15{A9A9A9} (номер статы).\n" ..
-      "Типы: банк, лвл, мат, опыт, закон, сим, бокс, кунг, кик." },
-    { "Репорты",
-      "{66CCFF}/reports {FFFFFF}- последние 15 репортов, выбрали - ответили\n" ..
-      "{66CCFF}/rr [ID] текст {FFFFFF}- ответ игроку через /pm\n\n" ..
-      "{A9A9A9}Если ID не указан, берётся игрок из последней команды /re." },
-    { "Биндер",
-      "{66CCFF}/fbind {FFFFFF}- окно биндера\n" ..
-      "{66CCFF}/bnd add имя текст {FFFFFF}- создать бинд / добавить строку (несколько через ;;)\n" ..
-      "{66CCFF}/bnd rm имя N {FFFFFF}- удалить строку\n" ..
-      "{66CCFF}/bnd del имя {FFFFFF}- удалить бинд\n" ..
-      "{66CCFF}/bnd delay имя мс {FFFFFF}- пауза между строками\n" ..
-      "{66CCFF}/bnd show имя, /bnd list {FFFFFF}- просмотр\n\n" ..
-      "{A9A9A9}В тексте: {FFFF00}{id}{A9A9A9} - ID игрока, {FFFF00}{arg}{A9A9A9} - текст после команды.\n" ..
-      "Строка с / уходит как команда, остальное - в обычный чат." },
-    { "Мероприятия",
-      "{66CCFF}/ev {FFFFFF}- список МП, выбрали - объявление ушло в /aad\n" ..
-      "{66CCFF}/ev ключ {FFFFFF}- сразу объявить (например /ev svet). Для «infern»: /ev infern ID. Приз: /ev svet 5кк или /ev infern ID 5кк\n\n" ..
-      "{A9A9A9}Ключи: svet poliv derbi pryat parkur rulet kovsh myaso dogon car parash digl sultan paint krug infern" },
-    { "Фракции",
-      "{66CCFF}/fr {FFFFFF}- окно фракций: набор, отбор, временная лидерка\n" ..
-      "{66CCFF}/nab ключ {FFFFFF}- набор в /o\n" ..
-      "{66CCFF}/otb ключ {FFFFFF}- отбор на лидера в /aad (потом откроется ввод /mp)\n" ..
-      "{66CCFF}/otbo ключ {FFFFFF}- отбор на лидера в /o\n" ..
-      "{66CCFF}/tlead ключ {FFFFFF}- взять временную лидерку (/templeader)\n\n" ..
-      "{A9A9A9}Ключи: rus jap ita fun out rif bal azt gro vag arm hos mer rad swt gov lsp fbi rcp sud" },
-    { "Наказания",
-      "{FFFFFF}Вставляют команду с ID в строку ввода: {66CCFF}/jj /mut /ww {A9A9A9}(jail, mute, warn)\n" ..
-      "{FFFFFF}С параметрами: {66CCFF}/bb /uw /uj /unm /ub /ib /ip /bip /ofl /mkl /gzc /bp\n" ..
-      "{FFFFFF}По ID или из /re: {66CCFF}/gs /inv {A9A9A9}(getstats, checkinv)\n" ..
-      "{FFFFFF}Без параметров: {66CCFF}/fuel /gh /wh\n\n" ..
-      "{A9A9A9}Расшифровка: bb-ban, uw-unwarn, uj-unjail, unm-unmute, ub-unban, ib-iban, ip-pgetip,\nbip-banip, ofl-offleader, mkl-makeleader, gzc-gzcolor, bp-setbizprod, wh-warehouse." },
-    { "Прочее",
-      "{66CCFF}/ar ID {FFFFFF}- ответ на репорт: /pm игроку + текст жалобы в /a\n" ..
-      "{66CCFF}/poll должность ник {FFFFFF}- опрос игроков об оценке работы админа\n" ..
-      "{66CCFF}/vr {FFFFFF}- через 15 сек удалить и вернуть весь транспорт, {66CCFF}/vrstop {FFFFFF}- отмена\n" ..
-      "{66CCFF}/notes {FFFFFF}- шпаргалки; {66CCFF}/note add название | текст{FFFFFF}, {66CCFF}/note del название" },
-    { "Общее",
-      "{66CCFF}/fh {FFFFFF}- главное меню\n" ..
-      "{66CCFF}/fcmd {FFFFFF}- это окно со списком команд\n" ..
-      "{66CCFF}/binder {FFFFFF}- справка по биндеру\n\n" ..
-      "{A9A9A9}Свои сокращения создавайте в биндере, например:\n{FFFF00}/bnd add jl /jail {id} {arg}" },
+    { "Ð Ð°Ð·Ð´Ð°Ñ‡Ð¸",
+      "{66CCFF}/gw ÑÐ»Ð¾Ð²Ð¾ | Ð¿Ñ€Ð¸Ð· {FFFFFF}- Ð·Ð°Ð¿ÑƒÑÑ‚Ð¸Ñ‚ÑŒ Ñ€Ð°Ð·Ð´Ð°Ñ‡Ñƒ\n" ..
+      "{66CCFF}/gwlast ÑÐ»Ð¾Ð²Ð¾ | Ð¿Ñ€Ð¸Ð· {FFFFFF}- Ñ„Ð¸Ð½Ð°Ð»ÑŒÐ½Ñ‹Ð¹ Ñ€Ð°ÑƒÐ½Ð´, ÑÐ°Ð¼ Ð·Ð°ÐºÑ€Ð¾ÐµÑ‚ Ñ€Ð°Ð·Ð´Ð°Ñ‡Ñƒ\n" ..
+      "{66CCFF}/gwstop {FFFFFF}- Ð¾Ñ‚Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ Ñ€Ð°Ð·Ð´Ð°Ñ‡Ñƒ\n\n" ..
+      "{A9A9A9}ÐŸÑ€Ð¸Ð·: Ñ‚Ð¸Ð¿ Ð¸ Ñ‡Ð¸ÑÐ»Ð¾. ÐŸÑ€Ð¸Ð¼ÐµÑ€Ñ‹: {FFFF00}Ð±Ð°Ð½Ðº 500000{A9A9A9}, {FFFF00}Ð»Ð²Ð» 3{A9A9A9}, {FFFF00}#9 15{A9A9A9} (Ð½Ð¾Ð¼ÐµÑ€ ÑÑ‚Ð°Ñ‚Ñ‹).\n" ..
+      "Ð¢Ð¸Ð¿Ñ‹: Ð±Ð°Ð½Ðº, Ð»Ð²Ð», Ð¼Ð°Ñ‚, Ð¾Ð¿Ñ‹Ñ‚, Ð·Ð°ÐºÐ¾Ð½, ÑÐ¸Ð¼, Ð±Ð¾ÐºÑ, ÐºÑƒÐ½Ð³, ÐºÐ¸Ðº." },
+    { "Ð ÐµÐ¿Ð¾Ñ€Ñ‚Ñ‹",
+      "{66CCFF}/reports {FFFFFF}- Ð¿Ð¾ÑÐ»ÐµÐ´Ð½Ð¸Ðµ 15 Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚Ð¾Ð², Ð²Ñ‹Ð±Ñ€Ð°Ð»Ð¸ - Ð¾Ñ‚Ð²ÐµÑ‚Ð¸Ð»Ð¸\n" ..
+      "{66CCFF}/rr [ID] Ñ‚ÐµÐºÑÑ‚ {FFFFFF}- Ð¾Ñ‚Ð²ÐµÑ‚ Ð¸Ð³Ñ€Ð¾ÐºÑƒ Ñ‡ÐµÑ€ÐµÐ· /pm\n\n" ..
+      "{A9A9A9}Ð•ÑÐ»Ð¸ ID Ð½Ðµ ÑƒÐºÐ°Ð·Ð°Ð½, Ð±ÐµÑ€Ñ‘Ñ‚ÑÑ Ð¸Ð³Ñ€Ð¾Ðº Ð¸Ð· Ð¿Ð¾ÑÐ»ÐµÐ´Ð½ÐµÐ¹ ÐºÐ¾Ð¼Ð°Ð½Ð´Ñ‹ /re." },
+    { "Ð‘Ð¸Ð½Ð´ÐµÑ€",
+      "{66CCFF}/fbind {FFFFFF}- Ð¾ÐºÐ½Ð¾ Ð±Ð¸Ð½Ð´ÐµÑ€Ð°\n" ..
+      "{66CCFF}/bnd add Ð¸Ð¼Ñ Ñ‚ÐµÐºÑÑ‚ {FFFFFF}- ÑÐ¾Ð·Ð´Ð°Ñ‚ÑŒ Ð±Ð¸Ð½Ð´ / Ð´Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑÑ‚Ñ€Ð¾ÐºÑƒ (Ð½ÐµÑÐºÐ¾Ð»ÑŒÐºÐ¾ Ñ‡ÐµÑ€ÐµÐ· ;;)\n" ..
+      "{66CCFF}/bnd rm Ð¸Ð¼Ñ N {FFFFFF}- ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ ÑÑ‚Ñ€Ð¾ÐºÑƒ\n" ..
+      "{66CCFF}/bnd del Ð¸Ð¼Ñ {FFFFFF}- ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ Ð±Ð¸Ð½Ð´\n" ..
+      "{66CCFF}/bnd delay Ð¸Ð¼Ñ Ð¼Ñ {FFFFFF}- Ð¿Ð°ÑƒÐ·Ð° Ð¼ÐµÐ¶Ð´Ñƒ ÑÑ‚Ñ€Ð¾ÐºÐ°Ð¼Ð¸\n" ..
+      "{66CCFF}/bnd show Ð¸Ð¼Ñ, /bnd list {FFFFFF}- Ð¿Ñ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€\n\n" ..
+      "{A9A9A9}Ð’ Ñ‚ÐµÐºÑÑ‚Ðµ: {FFFF00}{id}{A9A9A9} - ID Ð¸Ð³Ñ€Ð¾ÐºÐ°, {FFFF00}{arg}{A9A9A9} - Ñ‚ÐµÐºÑÑ‚ Ð¿Ð¾ÑÐ»Ðµ ÐºÐ¾Ð¼Ð°Ð½Ð´Ñ‹.\n" ..
+      "Ð¡Ñ‚Ñ€Ð¾ÐºÐ° Ñ / ÑƒÑ…Ð¾Ð´Ð¸Ñ‚ ÐºÐ°Ðº ÐºÐ¾Ð¼Ð°Ð½Ð´Ð°, Ð¾ÑÑ‚Ð°Ð»ÑŒÐ½Ð¾Ðµ - Ð² Ð¾Ð±Ñ‹Ñ‡Ð½Ñ‹Ð¹ Ñ‡Ð°Ñ‚." },
+    { "ÐœÐµÑ€Ð¾Ð¿Ñ€Ð¸ÑÑ‚Ð¸Ñ",
+      "{66CCFF}/ev {FFFFFF}- ÑÐ¿Ð¸ÑÐ¾Ðº ÐœÐŸ, Ð²Ñ‹Ð±Ñ€Ð°Ð»Ð¸ - Ð¾Ð±ÑŠÑÐ²Ð»ÐµÐ½Ð¸Ðµ ÑƒÑˆÐ»Ð¾ Ð² /aad\n" ..
+      "{66CCFF}/ev ÐºÐ»ÑŽÑ‡ {FFFFFF}- ÑÑ€Ð°Ð·Ñƒ Ð¾Ð±ÑŠÑÐ²Ð¸Ñ‚ÑŒ (Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€ /ev svet). Ð”Ð»Ñ Â«infernÂ»: /ev infern ID. ÐŸÑ€Ð¸Ð·: /ev svet 5ÐºÐº Ð¸Ð»Ð¸ /ev infern ID 5ÐºÐº\n\n" ..
+      "{A9A9A9}ÐšÐ»ÑŽÑ‡Ð¸: svet poliv derbi pryat parkur rulet kovsh myaso dogon car parash digl sultan paint krug infern" },
+    { "Ð¤Ñ€Ð°ÐºÑ†Ð¸Ð¸",
+      "{66CCFF}/fr {FFFFFF}- Ð¾ÐºÐ½Ð¾ Ñ„Ñ€Ð°ÐºÑ†Ð¸Ð¹: Ð½Ð°Ð±Ð¾Ñ€, Ð¾Ñ‚Ð±Ð¾Ñ€, Ð²Ñ€ÐµÐ¼ÐµÐ½Ð½Ð°Ñ Ð»Ð¸Ð´ÐµÑ€ÐºÐ°\n" ..
+      "{66CCFF}/nab ÐºÐ»ÑŽÑ‡ {FFFFFF}- Ð½Ð°Ð±Ð¾Ñ€ Ð² /o\n" ..
+      "{66CCFF}/otb ÐºÐ»ÑŽÑ‡ {FFFFFF}- Ð¾Ñ‚Ð±Ð¾Ñ€ Ð½Ð° Ð»Ð¸Ð´ÐµÑ€Ð° Ð² /aad (Ð¿Ð¾Ñ‚Ð¾Ð¼ Ð¾Ñ‚ÐºÑ€Ð¾ÐµÑ‚ÑÑ Ð²Ð²Ð¾Ð´ /mp)\n" ..
+      "{66CCFF}/otbo ÐºÐ»ÑŽÑ‡ {FFFFFF}- Ð¾Ñ‚Ð±Ð¾Ñ€ Ð½Ð° Ð»Ð¸Ð´ÐµÑ€Ð° Ð² /o\n" ..
+      "{66CCFF}/tlead ÐºÐ»ÑŽÑ‡ {FFFFFF}- Ð²Ð·ÑÑ‚ÑŒ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð½ÑƒÑŽ Ð»Ð¸Ð´ÐµÑ€ÐºÑƒ (/templeader)\n\n" ..
+      "{A9A9A9}ÐšÐ»ÑŽÑ‡Ð¸: rus jap ita fun out rif bal azt gro vag arm hos mer rad swt gov lsp fbi rcp sud" },
+    { "ÐÐ°ÐºÐ°Ð·Ð°Ð½Ð¸Ñ",
+      "{FFFFFF}Ð’ÑÑ‚Ð°Ð²Ð»ÑÑŽÑ‚ ÐºÐ¾Ð¼Ð°Ð½Ð´Ñƒ Ñ ID Ð² ÑÑ‚Ñ€Ð¾ÐºÑƒ Ð²Ð²Ð¾Ð´Ð°: {66CCFF}/jj /mut /ww {A9A9A9}(jail, mute, warn)\n" ..
+      "{FFFFFF}Ð¡ Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ð°Ð¼Ð¸: {66CCFF}/bb /uw /uj /unm /ub /ib /ip /bip /ofl /mkl /gzc /bp\n" ..
+      "{FFFFFF}ÐŸÐ¾ ID Ð¸Ð»Ð¸ Ð¸Ð· /re: {66CCFF}/gs /inv {A9A9A9}(getstats, checkinv)\n" ..
+      "{FFFFFF}Ð‘ÐµÐ· Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ð¾Ð²: {66CCFF}/fuel /gh /wh\n\n" ..
+      "{A9A9A9}Ð Ð°ÑÑˆÐ¸Ñ„Ñ€Ð¾Ð²ÐºÐ°: bb-ban, uw-unwarn, uj-unjail, unm-unmute, ub-unban, ib-iban, ip-pgetip,\nbip-banip, ofl-offleader, mkl-makeleader, gzc-gzcolor, bp-setbizprod, wh-warehouse." },
+    { "ÐŸÑ€Ð¾Ñ‡ÐµÐµ",
+      "{66CCFF}/ar ID {FFFFFF}- Ð¾Ñ‚Ð²ÐµÑ‚ Ð½Ð° Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚: /pm Ð¸Ð³Ñ€Ð¾ÐºÑƒ + Ñ‚ÐµÐºÑÑ‚ Ð¶Ð°Ð»Ð¾Ð±Ñ‹ Ð² /a\n" ..
+      "{66CCFF}/poll Ð´Ð¾Ð»Ð¶Ð½Ð¾ÑÑ‚ÑŒ Ð½Ð¸Ðº {FFFFFF}- Ð¾Ð¿Ñ€Ð¾Ñ Ð¸Ð³Ñ€Ð¾ÐºÐ¾Ð² Ð¾Ð± Ð¾Ñ†ÐµÐ½ÐºÐµ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ Ð°Ð´Ð¼Ð¸Ð½Ð°\n" ..
+      "{66CCFF}/vr {FFFFFF}- Ñ‡ÐµÑ€ÐµÐ· 15 ÑÐµÐº ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ Ð¸ Ð²ÐµÑ€Ð½ÑƒÑ‚ÑŒ Ð²ÐµÑÑŒ Ñ‚Ñ€Ð°Ð½ÑÐ¿Ð¾Ñ€Ñ‚, {66CCFF}/vrstop {FFFFFF}- Ð¾Ñ‚Ð¼ÐµÐ½Ð°\n" ..
+      "{66CCFF}/notes {FFFFFF}- ÑˆÐ¿Ð°Ñ€Ð³Ð°Ð»ÐºÐ¸; {66CCFF}/note add Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ | Ñ‚ÐµÐºÑÑ‚{FFFFFF}, {66CCFF}/note del Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ" },
+    { "ÐžÐ±Ñ‰ÐµÐµ",
+      "{66CCFF}/fh {FFFFFF}- Ð³Ð»Ð°Ð²Ð½Ð¾Ðµ Ð¼ÐµÐ½ÑŽ\n" ..
+      "{66CCFF}/fcmd {FFFFFF}- ÑÑ‚Ð¾ Ð¾ÐºÐ½Ð¾ ÑÐ¾ ÑÐ¿Ð¸ÑÐºÐ¾Ð¼ ÐºÐ¾Ð¼Ð°Ð½Ð´\n" ..
+      "{66CCFF}/binder {FFFFFF}- ÑÐ¿Ñ€Ð°Ð²ÐºÐ° Ð¿Ð¾ Ð±Ð¸Ð½Ð´ÐµÑ€Ñƒ\n\n" ..
+      "{A9A9A9}Ð¡Ð²Ð¾Ð¸ ÑÐ¾ÐºÑ€Ð°Ñ‰ÐµÐ½Ð¸Ñ ÑÐ¾Ð·Ð´Ð°Ð²Ð°Ð¹Ñ‚Ðµ Ð² Ð±Ð¸Ð½Ð´ÐµÑ€Ðµ, Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€:\n{FFFF00}/bnd add jl /jail {id} {arg}" },
 }
 
 local function uiCommands()
     local t = {}
     for i, p in ipairs(CMD_PAGES) do t[i] = "{FFFFFF}" .. p[1] end
-    uiShow(D_CMDS, "FH | Команды", table.concat(t, "\n"), "Открыть", "Закрыть", 2)
+    uiShow(D_CMDS, "FH | ÐšÐ¾Ð¼Ð°Ð½Ð´Ñ‹", table.concat(t, "\n"), "ÐžÑ‚ÐºÑ€Ñ‹Ñ‚ÑŒ", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 2)
 end
 
 uiHandlers[D_CMDS] = function(button, list)
     if button == 0 then return end
     local p = CMD_PAGES[list + 1]
     if not p then return uiCommands() end
-    uiShow(D_CMDPAGE, "FH | " .. p[1], p[2], "Назад", "Закрыть", 0)
+    uiShow(D_CMDPAGE, "FH | " .. p[1], p[2], "ÐÐ°Ð·Ð°Ð´", "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", 0)
 end
 
 uiHandlers[D_CMDPAGE] = function(button)
@@ -1805,56 +1805,56 @@ end
 local function infoDo(kind, arg) local f = INFO[kind] if f then f(arg) end end
 
 local MENU_ROWS = {
-    { "#", "Раздачи" },
-    { "/gw слово | приз", "запустить раздачу (банк 500000, лвл 3, #9 15)" },
-    { "/gwlast слово | приз", "финальный раунд, сам закроет раздачу" },
-    { "/gwstop", "отменить раздачу" },
-    { "#", "Репорты" },
-    { "/reports", "последние 15 репортов, быстрый ответ" },
-    { "/rr [ID] текст", "ответить игроку через /pm" },
-    { "/ai [ID]  /aiset  /aidiag", "ИИ-подсказка ответа на репорт; настройка API (/aiset url|key|model|prompt); /aidiag - что доступно для запросов" },
-    { "/ar ID", "ответ + текст жалобы в /a" },
-    { "/tpl  /rt [ID] N", "шаблоны ответов: список, отправка" },
-    { "#", "Мероприятия и опросы" },
-    { "/ev [ключ] [ID] [приз]", "анонс МП в /aad с призом (список: /ev)" },
-    { "/poll должность ник", "опрос об оценке работы админа" },
-    { "#", "Фракции" },
-    { "/fr", "окно: набор, отбор, лидерка" },
-    { "/nab /otb /otbo /tlead ключ", "набор /o, отбор /aad, отбор /o, лидерка" },
+    { "#", "Ð Ð°Ð·Ð´Ð°Ñ‡Ð¸" },
+    { "/gw ÑÐ»Ð¾Ð²Ð¾ | Ð¿Ñ€Ð¸Ð·", "Ð·Ð°Ð¿ÑƒÑÑ‚Ð¸Ñ‚ÑŒ Ñ€Ð°Ð·Ð´Ð°Ñ‡Ñƒ (Ð±Ð°Ð½Ðº 500000, Ð»Ð²Ð» 3, #9 15)" },
+    { "/gwlast ÑÐ»Ð¾Ð²Ð¾ | Ð¿Ñ€Ð¸Ð·", "Ñ„Ð¸Ð½Ð°Ð»ÑŒÐ½Ñ‹Ð¹ Ñ€Ð°ÑƒÐ½Ð´, ÑÐ°Ð¼ Ð·Ð°ÐºÑ€Ð¾ÐµÑ‚ Ñ€Ð°Ð·Ð´Ð°Ñ‡Ñƒ" },
+    { "/gwstop", "Ð¾Ñ‚Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ Ñ€Ð°Ð·Ð´Ð°Ñ‡Ñƒ" },
+    { "#", "Ð ÐµÐ¿Ð¾Ñ€Ñ‚Ñ‹" },
+    { "/reports", "Ð¿Ð¾ÑÐ»ÐµÐ´Ð½Ð¸Ðµ 15 Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚Ð¾Ð², Ð±Ñ‹ÑÑ‚Ñ€Ñ‹Ð¹ Ð¾Ñ‚Ð²ÐµÑ‚" },
+    { "/rr [ID] Ñ‚ÐµÐºÑÑ‚", "Ð¾Ñ‚Ð²ÐµÑ‚Ð¸Ñ‚ÑŒ Ð¸Ð³Ñ€Ð¾ÐºÑƒ Ñ‡ÐµÑ€ÐµÐ· /pm" },
+    { "/ai [ID]  /aiset  /aidiag", "Ð˜Ð˜-Ð¿Ð¾Ð´ÑÐºÐ°Ð·ÐºÐ° Ð¾Ñ‚Ð²ÐµÑ‚Ð° Ð½Ð° Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚; Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ° API (/aiset url|key|model|prompt); /aidiag - Ñ‡Ñ‚Ð¾ Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð½Ð¾ Ð´Ð»Ñ Ð·Ð°Ð¿Ñ€Ð¾ÑÐ¾Ð²" },
+    { "/ar ID", "Ð¾Ñ‚Ð²ÐµÑ‚ + Ñ‚ÐµÐºÑÑ‚ Ð¶Ð°Ð»Ð¾Ð±Ñ‹ Ð² /a" },
+    { "/tpl  /rt [ID] N", "ÑˆÐ°Ð±Ð»Ð¾Ð½Ñ‹ Ð¾Ñ‚Ð²ÐµÑ‚Ð¾Ð²: ÑÐ¿Ð¸ÑÐ¾Ðº, Ð¾Ñ‚Ð¿Ñ€Ð°Ð²ÐºÐ°" },
+    { "#", "ÐœÐµÑ€Ð¾Ð¿Ñ€Ð¸ÑÑ‚Ð¸Ñ Ð¸ Ð¾Ð¿Ñ€Ð¾ÑÑ‹" },
+    { "/ev [ÐºÐ»ÑŽÑ‡] [ID] [Ð¿Ñ€Ð¸Ð·]", "Ð°Ð½Ð¾Ð½Ñ ÐœÐŸ Ð² /aad Ñ Ð¿Ñ€Ð¸Ð·Ð¾Ð¼ (ÑÐ¿Ð¸ÑÐ¾Ðº: /ev)" },
+    { "/poll Ð´Ð¾Ð»Ð¶Ð½Ð¾ÑÑ‚ÑŒ Ð½Ð¸Ðº", "Ð¾Ð¿Ñ€Ð¾Ñ Ð¾Ð± Ð¾Ñ†ÐµÐ½ÐºÐµ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹ Ð°Ð´Ð¼Ð¸Ð½Ð°" },
+    { "#", "Ð¤Ñ€Ð°ÐºÑ†Ð¸Ð¸" },
+    { "/fr", "Ð¾ÐºÐ½Ð¾: Ð½Ð°Ð±Ð¾Ñ€, Ð¾Ñ‚Ð±Ð¾Ñ€, Ð»Ð¸Ð´ÐµÑ€ÐºÐ°" },
+    { "/nab /otb /otbo /tlead ÐºÐ»ÑŽÑ‡", "Ð½Ð°Ð±Ð¾Ñ€ /o, Ð¾Ñ‚Ð±Ð¾Ñ€ /aad, Ð¾Ñ‚Ð±Ð¾Ñ€ /o, Ð»Ð¸Ð´ÐµÑ€ÐºÐ°" },
     { "#", "\207\208\206\194\197\208\202\192 \192\202\210\200\194\205\206\209\210\200" },
-    { "/a1  /chk [ио зо gsg t=60 w=слово]", "проверка активности по должностям, таймер и слово ответа" },
-    { "/chkres  /chkend", "кто отметился; закончить и объявить итог в /a" },
+    { "/a1  /chk [Ð¸Ð¾ Ð·Ð¾ gsg t=60 w=ÑÐ»Ð¾Ð²Ð¾]", "Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸ Ð¿Ð¾ Ð´Ð¾Ð»Ð¶Ð½Ð¾ÑÑ‚ÑÐ¼, Ñ‚Ð°Ð¹Ð¼ÐµÑ€ Ð¸ ÑÐ»Ð¾Ð²Ð¾ Ð¾Ñ‚Ð²ÐµÑ‚Ð°" },
+    { "/chkres  /chkend", "ÐºÑ‚Ð¾ Ð¾Ñ‚Ð¼ÐµÑ‚Ð¸Ð»ÑÑ; Ð·Ð°ÐºÐ¾Ð½Ñ‡Ð¸Ñ‚ÑŒ Ð¸ Ð¾Ð±ÑŠÑÐ²Ð¸Ñ‚ÑŒ Ð¸Ñ‚Ð¾Ð³ Ð² /a" },
     { "#", "\206\193\218\223\194\203\197\205\200\223 \200 \209\207\208\192\194\202\192" },
-    { "/pravila", "нормы онлайна и час пик лидерам в чат" },
-    { "/inf  /timeinfo", "инфо для игроков и акция за онлайн в /aad" },
-    { "/razdintro [приз]", "вступление перед раздачей в /aad" },
-    { "/captlist  /bizwarlist", "памятки по правилам каптов и бизваров" },
-    { "/vopros 1-7", "вопрос лидеру в чат, ответ покажет вам" },
-    { "#", "Наказания" },
-    { "/jj /mut /ww [ID]", "jail, mute, warn - вставят команду в ввод" },
+    { "/pravila", "Ð½Ð¾Ñ€Ð¼Ñ‹ Ð¾Ð½Ð»Ð°Ð¹Ð½Ð° Ð¸ Ñ‡Ð°Ñ Ð¿Ð¸Ðº Ð»Ð¸Ð´ÐµÑ€Ð°Ð¼ Ð² Ñ‡Ð°Ñ‚" },
+    { "/inf  /timeinfo", "Ð¸Ð½Ñ„Ð¾ Ð´Ð»Ñ Ð¸Ð³Ñ€Ð¾ÐºÐ¾Ð² Ð¸ Ð°ÐºÑ†Ð¸Ñ Ð·Ð° Ð¾Ð½Ð»Ð°Ð¹Ð½ Ð² /aad" },
+    { "/razdintro [Ð¿Ñ€Ð¸Ð·]", "Ð²ÑÑ‚ÑƒÐ¿Ð»ÐµÐ½Ð¸Ðµ Ð¿ÐµÑ€ÐµÐ´ Ñ€Ð°Ð·Ð´Ð°Ñ‡ÐµÐ¹ Ð² /aad" },
+    { "/captlist  /bizwarlist", "Ð¿Ð°Ð¼ÑÑ‚ÐºÐ¸ Ð¿Ð¾ Ð¿Ñ€Ð°Ð²Ð¸Ð»Ð°Ð¼ ÐºÐ°Ð¿Ñ‚Ð¾Ð² Ð¸ Ð±Ð¸Ð·Ð²Ð°Ñ€Ð¾Ð²" },
+    { "/vopros 1-7", "Ð²Ð¾Ð¿Ñ€Ð¾Ñ Ð»Ð¸Ð´ÐµÑ€Ñƒ Ð² Ñ‡Ð°Ñ‚, Ð¾Ñ‚Ð²ÐµÑ‚ Ð¿Ð¾ÐºÐ°Ð¶ÐµÑ‚ Ð²Ð°Ð¼" },
+    { "#", "ÐÐ°ÐºÐ°Ð·Ð°Ð½Ð¸Ñ" },
+    { "/jj /mut /ww [ID]", "jail, mute, warn - Ð²ÑÑ‚Ð°Ð²ÑÑ‚ ÐºÐ¾Ð¼Ð°Ð½Ð´Ñƒ Ð² Ð²Ð²Ð¾Ð´" },
     { "/bb /uw /uj /unm /ub", "ban, unwarn, unjail, unmute, unban" },
     { "/ib /ip /bip /ofl /mkl", "iban, pgetip, banip, offleader, makeleader" },
-    { "/admnorm /admcheck [ник]", "норма админов: окно (нлист из ВК), проверка через /getoffstats" },
-    { "/lds /ldrefresh /ldnorm [ghetto|mafia|gov|all]", "лидеры: окно, обновить из /aleaders и /leaders, норма в файл (list - простой список, иначе BBCode)" },
-    { "/gs /inv [ID]", "getstats, checkinv (ID или из /re)" },
+    { "/admnorm /admcheck [Ð½Ð¸Ðº]", "Ð½Ð¾Ñ€Ð¼Ð° Ð°Ð´Ð¼Ð¸Ð½Ð¾Ð²: Ð¾ÐºÐ½Ð¾ (Ð½Ð»Ð¸ÑÑ‚ Ð¸Ð· Ð’Ðš), Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° Ñ‡ÐµÑ€ÐµÐ· /getoffstats" },
+    { "/lds /ldrefresh /ldnorm [ghetto|mafia|gov|all]", "Ð»Ð¸Ð´ÐµÑ€Ñ‹: Ð¾ÐºÐ½Ð¾, Ð¾Ð±Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð¸Ð· /aleaders Ð¸ /leaders, Ð½Ð¾Ñ€Ð¼Ð° Ð² Ñ„Ð°Ð¹Ð» (list - Ð¿Ñ€Ð¾ÑÑ‚Ð¾Ð¹ ÑÐ¿Ð¸ÑÐ¾Ðº, Ð¸Ð½Ð°Ñ‡Ðµ BBCode)" },
+    { "/gs /inv [ID]", "getstats, checkinv (ID Ð¸Ð»Ð¸ Ð¸Ð· /re)" },
     { "/fuel /fc /gh /wh /gzc /bp", "fuelcars, ghetto, warehouse, gzcolor, setbizprod" },
-    { "/spc /dva /dvs", "spawncars; удаление админ-каров (таймер 15 с в /a); то же + spawncars" },
-    { "/vr  /vrstop", "то же, что /dvs; отмена таймера" },
-    { "#", "Прочее" },
-    { "/z [ключ]", "занять задачу: 3 раза «z ...» в /a (список: /z)" },
-    { "/vr  /vrstop", "респавн транспорта через 15 сек / отмена" },
-    { "/mpa  /fhset automp on|off", "ввести /mp и нажать 1-ю строку / авто-режим" },
-    { "/fbind  /bnd", "свой биндер: окно и команды (справка /binder)" },
-    { "/notes", "шпаргалки (свои заметки)" },
+    { "/spc /dva /dvs", "spawncars; ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ðµ Ð°Ð´Ð¼Ð¸Ð½-ÐºÐ°Ñ€Ð¾Ð² (Ñ‚Ð°Ð¹Ð¼ÐµÑ€ 15 Ñ Ð² /a); Ñ‚Ð¾ Ð¶Ðµ + spawncars" },
+    { "/vr  /vrstop", "Ñ‚Ð¾ Ð¶Ðµ, Ñ‡Ñ‚Ð¾ /dvs; Ð¾Ñ‚Ð¼ÐµÐ½Ð° Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð°" },
+    { "#", "ÐŸÑ€Ð¾Ñ‡ÐµÐµ" },
+    { "/z [ÐºÐ»ÑŽÑ‡]", "Ð·Ð°Ð½ÑÑ‚ÑŒ Ð·Ð°Ð´Ð°Ñ‡Ñƒ: 3 Ñ€Ð°Ð·Ð° Â«z ...Â» Ð² /a (ÑÐ¿Ð¸ÑÐ¾Ðº: /z)" },
+    { "/vr  /vrstop", "Ñ€ÐµÑÐ¿Ð°Ð²Ð½ Ñ‚Ñ€Ð°Ð½ÑÐ¿Ð¾Ñ€Ñ‚Ð° Ñ‡ÐµÑ€ÐµÐ· 15 ÑÐµÐº / Ð¾Ñ‚Ð¼ÐµÐ½Ð°" },
+    { "/mpa  /fhset automp on|off", "Ð²Ð²ÐµÑÑ‚Ð¸ /mp Ð¸ Ð½Ð°Ð¶Ð°Ñ‚ÑŒ 1-ÑŽ ÑÑ‚Ñ€Ð¾ÐºÑƒ / Ð°Ð²Ñ‚Ð¾-Ñ€ÐµÐ¶Ð¸Ð¼" },
+    { "/fbind  /bnd", "ÑÐ²Ð¾Ð¹ Ð±Ð¸Ð½Ð´ÐµÑ€: Ð¾ÐºÐ½Ð¾ Ð¸ ÐºÐ¾Ð¼Ð°Ð½Ð´Ñ‹ (ÑÐ¿Ñ€Ð°Ð²ÐºÐ° /binder)" },
+    { "/notes", "ÑˆÐ¿Ð°Ñ€Ð³Ð°Ð»ÐºÐ¸ (ÑÐ²Ð¾Ð¸ Ð·Ð°Ð¼ÐµÑ‚ÐºÐ¸)" },
 }
 
 local function uiMenu()
-    local t = { "{A9A9A9}Команда\t{A9A9A9}Что делает" }
+    local t = { "{A9A9A9}ÐšÐ¾Ð¼Ð°Ð½Ð´Ð°\t{A9A9A9}Ð§Ñ‚Ð¾ Ð´ÐµÐ»Ð°ÐµÑ‚" }
     for _, r in ipairs(MENU_ROWS) do
         if r[1] == "#" then t[#t + 1] = "{66CCFF}" .. r[2] .. "\t"
         else t[#t + 1] = "{FFFF00}" .. r[1] .. "\t{FFFFFF}" .. r[2] end
     end
-    uiShow(D_MENU, "FH " .. VERSION .. " | Команды", table.concat(t, "\n"), "Закрыть", "", 5)
+    uiShow(D_MENU, "FH " .. VERSION .. " | ÐšÐ¾Ð¼Ð°Ð½Ð´Ñ‹", table.concat(t, "\n"), "Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ", "", 5)
 end
 
 uiHandlers[D_MENU] = function() end
@@ -1907,7 +1907,7 @@ local function ldCat(fr)
     for _, g in ipairs(LD_GHETTO) do
         if low:find(g.key, 1, true) then return "ghetto" end
     end
-    if fr:find("афия", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
+    if fr:find("Ð°Ñ„Ð¸Ñ", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
     return "gov"
 end
 
@@ -1920,7 +1920,7 @@ local function ldParse(text)
     text = fromGame(tostring(text or "")):gsub("{%x%x%x%x%x%x}", ""):gsub("\r", "")
     for line in (text .. "\n"):gmatch("(.-)\n") do
         line = trim(line:gsub("\t", " "))
-        local fr, nick, rest = line:match("^Лидер%s+(.-):%s*([%w_%.%[%]]+)(.*)$")
+        local fr, nick, rest = line:match("^Ð›Ð¸Ð´ÐµÑ€%s+(.-):%s*([%w_%.%[%]]+)(.*)$")
         if not fr then
             fr, nick, rest = line:match("^(.-):%s*([%a][%w%.%[%]]*_[%w_%.%[%]]+)(.*)$")
         end
@@ -1943,7 +1943,7 @@ function LD.capture(id, style, title, text)
     local body = fromGame(tostring(text or ""))
     if #list == 0 then
         local ttl = fromGame(tostring(title or ""))
-        if not (ttl:find("идер", 1, true) or body:find("идер", 1, true)) then return false end
+        if not (ttl:find("Ð¸Ð´ÐµÑ€", 1, true) or body:find("Ð¸Ð´ÐµÑ€", 1, true)) then return false end
         LD.rawMiss[LD.expect] = body
     else
         LD.raw[LD.expect] = body
@@ -1984,7 +1984,7 @@ function LD.saveRaw()
         local f = assert(io.open(ldDir() .. "/FilippHelper_leaders_raw.txt", "wb"))
         for _, k in ipairs { "all", "online" } do
             f:write("=== ", k == "all" and "/aleaders" or "/leaders", " ===\r\n")
-            f:write(((LD.raw[k] or LD.rawMiss[k] or "(диалог не пришёл)"):gsub("\r?\n", "\r\n")), "\r\n")
+            f:write(((LD.raw[k] or LD.rawMiss[k] or "(Ð´Ð¸Ð°Ð»Ð¾Ð³ Ð½Ðµ Ð¿Ñ€Ð¸ÑˆÑ‘Ð»)"):gsub("\r?\n", "\r\n")), "\r\n")
         end
         f:close()
     end)
@@ -1993,7 +1993,7 @@ end
 function LD.refresh()
     if LD.busy then return end
     LD.busy = true
-    LD.status = "Запрашиваю /aleaders..."
+    LD.status = "Ð—Ð°Ð¿Ñ€Ð°ÑˆÐ¸Ð²Ð°ÑŽ /aleaders..."
     LD.raw, LD.rawMiss = {}, {}
     lua_thread.create(function()
         local ok, err = pcall(function()
@@ -2006,7 +2006,7 @@ function LD.refresh()
                 return LD.got
             end
             ask("/aleaders", "all")
-            LD.status = "Запрашиваю /leaders..."
+            LD.status = "Ð—Ð°Ð¿Ñ€Ð°ÑˆÐ¸Ð²Ð°ÑŽ /leaders..."
             wait(2000)
             ask("/leaders", "online")
             LD.merge()
@@ -2015,29 +2015,29 @@ function LD.refresh()
         LD.busy, LD.expect = false, nil
         if not ok then
             print("[FH] leaders error: " .. tostring(err))
-            LD.status = "Ошибка, смотрите moonloader.log"
+            LD.status = "ÐžÑˆÐ¸Ð±ÐºÐ°, ÑÐ¼Ð¾Ñ‚Ñ€Ð¸Ñ‚Ðµ moonloader.log"
             return
         end
         if #LD.rows == 0 then
-            LD.status = "Лидеры не найдены (формат диалога не распознан)."
-            fmsg("{FF6666}Не удалось разобрать диалоги. Сырой текст сохранён: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
+            LD.status = "Ð›Ð¸Ð´ÐµÑ€Ñ‹ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½Ñ‹ (Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚ Ð´Ð¸Ð°Ð»Ð¾Ð³Ð° Ð½Ðµ Ñ€Ð°ÑÐ¿Ð¾Ð·Ð½Ð°Ð½)."
+            fmsg("{FF6666}ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ Ñ€Ð°Ð·Ð¾Ð±Ñ€Ð°Ñ‚ÑŒ Ð´Ð¸Ð°Ð»Ð¾Ð³Ð¸. Ð¡Ñ‹Ñ€Ð¾Ð¹ Ñ‚ÐµÐºÑÑ‚ ÑÐ¾Ñ…Ñ€Ð°Ð½Ñ‘Ð½: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
         else
-            LD.status = string.format("Лидеров: %d (в сети: %d)", #LD.rows, #LD.online)
-            fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}Окно: {FFFF00}/lds")
+            LD.status = string.format("Ð›Ð¸Ð´ÐµÑ€Ð¾Ð²: %d (Ð² ÑÐµÑ‚Ð¸: %d)", #LD.rows, #LD.online)
+            fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}ÐžÐºÐ½Ð¾: {FFFF00}/lds")
         end
     end)
 end
 
 function LD.report(scope)
-    local out = { "[CENTER][SIZE=4][B][COLOR=#FFD700]ОНЛАЙН СТРУКТУР НА " .. os.date("%d.%m") .. "[/COLOR][/B][/SIZE][/CENTER]", "" }
+    local out = { "[CENTER][SIZE=4][B][COLOR=#FFD700]ÐžÐÐ›ÐÐ™Ð Ð¡Ð¢Ð Ð£ÐšÐ¢Ð£Ð  ÐÐ " .. os.date("%d.%m") .. "[/COLOR][/B][/SIZE][/CENTER]", "" }
     local function block(name, color, items, cat)
         out[#out + 1] = string.format("[COLOR=#%s][B]%s:[/B][/COLOR]", color, name)
         if #items == 0 then
-            out[#out + 1] = "[COLOR=#C9D1D9]Лидер: отсутствует[/COLOR]"
+            out[#out + 1] = "[COLOR=#C9D1D9]Ð›Ð¸Ð´ÐµÑ€: Ð¾Ñ‚ÑÑƒÑ‚ÑÑ‚Ð²ÑƒÐµÑ‚[/COLOR]"
         else
             for _, r in ipairs(items) do
-                out[#out + 1] = string.format("[COLOR=#C9D1D9]Лидер: %s | Онлайн: %s | %s[/COLOR]", r.nick, ldHM(r.min),
-                    r.min >= LD.norm[cat] and "Выполнено" or "Не выполнено")
+                out[#out + 1] = string.format("[COLOR=#C9D1D9]Ð›Ð¸Ð´ÐµÑ€: %s | ÐžÐ½Ð»Ð°Ð¹Ð½: %s | %s[/COLOR]", r.nick, ldHM(r.min),
+                    r.min >= LD.norm[cat] and "Ð’Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¾" or "ÐÐµ Ð²Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¾")
             end
         end
         out[#out + 1] = ""
@@ -2071,7 +2071,7 @@ function LD.plain(scope)
     local out = {}
     local function add(name, items)
         if #items == 0 then
-            out[#out + 1] = name .. ": отсутствует"
+            out[#out + 1] = name .. ": Ð¾Ñ‚ÑÑƒÑ‚ÑÑ‚Ð²ÑƒÐµÑ‚"
         else
             for _, r in ipairs(items) do out[#out + 1] = string.format("%s: %s | %s", name, r.nick, ldHM(r.min)) end
         end
@@ -2146,22 +2146,22 @@ function LD.cmdNorm(p)
         if w == "list" or w == "struct" or w == "forum" then fmt = w
         elseif ({ ghetto = true, mafia = true, gov = true, all = true, lead = true })[w] then scope = w end
     end
-    if #LD.rows == 0 and not (fmt == "struct" and #AD.list > 0) then fmsg("Список лидеров пуст. Сначала /ldrefresh.") return end
+    if #LD.rows == 0 and not (fmt == "struct" and #AD.list > 0) then fmsg("Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð»Ð¸Ð´ÐµÑ€Ð¾Ð² Ð¿ÑƒÑÑ‚. Ð¡Ð½Ð°Ñ‡Ð°Ð»Ð° /ldrefresh.") return end
     local text = LD.build(scope, fmt)
     if scope == "lead" then text = nrOut(text) end
     local path = LD.saveReport(text)
-    if path then fmsg("{66FF66}Норма сохранена в файл: {FFFFFF}" .. path)
-    else fmsg("{FF6666}Не удалось сохранить файл нормы.") end
+    if path then fmsg("{66FF66}ÐÐ¾Ñ€Ð¼Ð° ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ð° Ð² Ñ„Ð°Ð¹Ð»: {FFFFFF}" .. path)
+    else fmsg("{FF6666}ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ñ„Ð°Ð¹Ð» Ð½Ð¾Ñ€Ð¼Ñ‹.") end
 end
 
-local IS_UTF8 = ("я"):byte(1) == 209
+local IS_UTF8 = ("Ñ"):byte(1) == 209
 local function lowAny(s)
     s = tostring(s or ""):lower()
     if IS_UTF8 then return lower1251(s) end
     return (s:gsub("[\192-\223]", function(c) return string.char(c:byte() + 32) end))
 end
 
-AD = { list = {}, res = {}, expect = nil, cap = nil, busy = false, status = "", norm = 120, key = "онлайн", pageIdx = 14 }
+AD = { list = {}, res = {}, expect = nil, cap = nil, busy = false, status = "", norm = 120, key = "Ð¾Ð½Ð»Ð°Ð¹Ð½", pageIdx = 14 }
 
 function AD.parse(text)
     local out = {}
@@ -2251,7 +2251,7 @@ function AD.dialog(id, style, title, text)
     local body = fromGame(tostring(text or ""))
     local ttl = fromGame(tostring(title or ""))
     local nl = AD.expect:lower()
-    if not (body:lower():find(nl, 1, true) or ttl:lower():find(nl, 1, true) or lowAny(ttl):find("стат", 1, true)) then return false end
+    if not (body:lower():find(nl, 1, true) or ttl:lower():find(nl, 1, true) or lowAny(ttl):find("ÑÑ‚Ð°Ñ‚", 1, true)) then return false end
     body = body:gsub("{%x%x%x%x%x%x}", ""):gsub("\r", "")
     for line in (body .. "\n"):gmatch("(.-)\n") do
         line = trim(line:gsub("\t", " "))
@@ -2282,7 +2282,7 @@ function AD.extract(lines)
         local s, e = lowAny(ln):find(key, 1, true)
         if s then
             local tail = ln:sub(e + 1)
-            local h, m = tail:match("(%d+)%s*ч%D-(%d+)%s*м")
+            local h, m = tail:match("(%d+)%s*Ñ‡%D-(%d+)%s*Ð¼")
             if not h then h, m = tail:match("(%d+):(%d+)") end
             if h then return tonumber(h) * 60 + tonumber(m), ln end
             local n = tail:match("(%d+)")
@@ -2306,7 +2306,7 @@ function AD.saveRaw()
             local r = AD.res[a.nick:lower()]
             if r then
                 f:write("=== ", a.nick, " ===\r\n")
-                if #r.lines == 0 then f:write("(ответа не было)\r\n") end
+                if #r.lines == 0 then f:write("(Ð¾Ñ‚Ð²ÐµÑ‚Ð° Ð½Ðµ Ð±Ñ‹Ð»Ð¾)\r\n") end
                 for _, ln in ipairs(r.lines) do f:write(ln, "\r\n") end
             end
         end
@@ -2316,14 +2316,14 @@ end
 
 function AD.run(nicks)
     if AD.busy then return end
-    if #nicks == 0 then AD.status = "Список админов пуст." return end
+    if #nicks == 0 then AD.status = "Ð¡Ð¿Ð¸ÑÐ¾Ðº Ð°Ð´Ð¼Ð¸Ð½Ð¾Ð² Ð¿ÑƒÑÑ‚." return end
     local queue = {}
     for i, a in ipairs(nicks) do queue[i] = a end
     AD.busy = true
     lua_thread.create(function()
         local ok, err = pcall(function()
             for i, a in ipairs(queue) do
-                AD.status = string.format("Проверка %d/%d: %s", i, #queue, a.nick)
+                AD.status = string.format("ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° %d/%d: %s", i, #queue, a.nick)
                 local cap = { lines = {}, last = nil, dialog = false }
                 AD.cap, AD.expect = cap, a.nick
                 safeSend("/getoffstats " .. a.nick)
@@ -2341,27 +2341,27 @@ function AD.run(nicks)
         AD.busy, AD.expect, AD.cap = false, nil, nil
         if not ok then
             print("[FH] AD.run error: " .. tostring(err))
-            AD.status = "Ошибка, смотрите moonloader.log"
+            AD.status = "ÐžÑˆÐ¸Ð±ÐºÐ°, ÑÐ¼Ð¾Ñ‚Ñ€Ð¸Ñ‚Ðµ moonloader.log"
         else
             local got = 0
             for _, a in ipairs(queue) do
                 local r = AD.res[a.nick:lower()]
                 if r and r.value then got = got + 1 end
             end
-            AD.status = string.format("Проверено: %d, норма найдена у %d", #queue, got)
+            AD.status = string.format("ÐŸÑ€Ð¾Ð²ÐµÑ€ÐµÐ½Ð¾: %d, Ð½Ð¾Ñ€Ð¼Ð° Ð½Ð°Ð¹Ð´ÐµÐ½Ð° Ñƒ %d", #queue, got)
             pcall(AD.saveRaw)
-            fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}Окно: {FFFF00}/admnorm")
+            fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}ÐžÐºÐ½Ð¾: {FFFF00}/admnorm")
         end
     end)
 end
 
 function AD.report()
-    local lines = { "Норма админов (" .. AD.key .. " >= " .. AD.norm .. ")" }
+    local lines = { "ÐÐ¾Ñ€Ð¼Ð° Ð°Ð´Ð¼Ð¸Ð½Ð¾Ð² (" .. AD.key .. " >= " .. AD.norm .. ")" }
     for _, a in ipairs(AD.list) do
         local r = AD.res[a.nick:lower()]
         local st
-        if r and r.value then st = r.value .. " | " .. (r.value >= AD.norm and "Выполнено" or "Не выполнено")
-        else st = "нет данных" end
+        if r and r.value then st = r.value .. " | " .. (r.value >= AD.norm and "Ð’Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¾" or "ÐÐµ Ð²Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¾")
+        else st = "Ð½ÐµÑ‚ Ð´Ð°Ð½Ð½Ñ‹Ñ…" end
         lines[#lines + 1] = a.nick .. " | " .. a.role .. " | " .. st
     end
     return table.concat(lines, "\n")
@@ -2380,15 +2380,15 @@ end
 local NR_TAG = { ghetto = "#ghetto", mafia = "#mafia", gov = "#goss" }
 
 local function nrHM(min)
-    return string.format("%dч %dмин", math.floor(min / 60), min % 60)
+    return string.format("%dÑ‡ %dÐ¼Ð¸Ð½", math.floor(min / 60), min % 60)
 end
 
 function AD.cat(role)
     local low = lowAny(role)
-    if low:find("куратор", 1, true) then return nil end
-    if low:find("goss", 1, true) or low:find("gov", 1, true) or low:find("госс", 1, true) then return "gov" end
-    if low:find("mafia", 1, true) or low:find("мафи", 1, true) then return "mafia" end
-    if low:find("ghetto", 1, true) or low:find("гетто", 1, true) then return "ghetto" end
+    if low:find("ÐºÑƒÑ€Ð°Ñ‚Ð¾Ñ€", 1, true) then return nil end
+    if low:find("goss", 1, true) or low:find("gov", 1, true) or low:find("Ð³Ð¾ÑÑ", 1, true) then return "gov" end
+    if low:find("mafia", 1, true) or low:find("Ð¼Ð°Ñ„Ð¸", 1, true) then return "mafia" end
+    if low:find("ghetto", 1, true) or low:find("Ð³ÐµÑ‚Ñ‚Ð¾", 1, true) then return "ghetto" end
     return nil
 end
 
@@ -2398,18 +2398,18 @@ function LD.struct(scope)
         if scope == "all" or scope == cat then
             out[#out + 1] = NR_TAG[cat]
             out[#out + 1] = ""
-            out[#out + 1] = "Следящие :"
+            out[#out + 1] = "Ð¡Ð»ÐµÐ´ÑÑ‰Ð¸Ðµ :"
             local n = 0
             for _, a in ipairs(AD.list) do
                 if AD.cat(a.role) == cat then
                     n = n + 1
                     local r = AD.res[a.nick:lower()]
-                    out[#out + 1] = string.format("%d. %s | %s | %s", n, a.nick, a.role, (r and r.value) and nrHM(r.value) or "нет данных")
+                    out[#out + 1] = string.format("%d. %s | %s | %s", n, a.nick, a.role, (r and r.value) and nrHM(r.value) or "Ð½ÐµÑ‚ Ð´Ð°Ð½Ð½Ñ‹Ñ…")
                 end
             end
-            if n == 0 then out[#out + 1] = "отсутствуют" end
+            if n == 0 then out[#out + 1] = "Ð¾Ñ‚ÑÑƒÑ‚ÑÑ‚Ð²ÑƒÑŽÑ‚" end
             out[#out + 1] = ""
-            out[#out + 1] = "Лидеры :"
+            out[#out + 1] = "Ð›Ð¸Ð´ÐµÑ€Ñ‹ :"
             local m = 0
             for _, r in ipairs(LD.rows) do
                 if r.cat == cat then
@@ -2417,7 +2417,7 @@ function LD.struct(scope)
                     out[#out + 1] = string.format("%s | %s | %s", r.nick, r.fr, nrHM(r.min or 0))
                 end
             end
-            if m == 0 then out[#out + 1] = "отсутствуют" end
+            if m == 0 then out[#out + 1] = "Ð¾Ñ‚ÑÑƒÑ‚ÑÑ‚Ð²ÑƒÑŽÑ‚" end
             out[#out + 1] = ""
         end
     end
@@ -2442,44 +2442,44 @@ end
 
 function AD.rank(role)
     local low = " " .. lowAny(role) .. " "
-    if low:find("куратор", 1, true) and (low:find("сервер", 1, true) or low:find(" кс ", 1, true)) or (low:find(" кс ", 1, true) and low:find("зам", 1, true)) then
-        if low:find("зам", 1, true) then return "R", 2, "Заместитель Куратора Сервера" end
-        return "R", 1, "Куратор Сервер"
+    if low:find("ÐºÑƒÑ€Ð°Ñ‚Ð¾Ñ€", 1, true) and (low:find("ÑÐµÑ€Ð²ÐµÑ€", 1, true) or low:find(" ÐºÑ ", 1, true)) or (low:find(" ÐºÑ ", 1, true) and low:find("Ð·Ð°Ð¼", 1, true)) then
+        if low:find("Ð·Ð°Ð¼", 1, true) then return "R", 2, "Ð—Ð°Ð¼ÐµÑÑ‚Ð¸Ñ‚ÐµÐ»ÑŒ ÐšÑƒÑ€Ð°Ñ‚Ð¾Ñ€Ð° Ð¡ÐµÑ€Ð²ÐµÑ€Ð°" end
+        return "R", 1, "ÐšÑƒÑ€Ð°Ñ‚Ð¾Ñ€ Ð¡ÐµÑ€Ð²ÐµÑ€"
     end
-    if low:find(" зга ", 1, true) or (low:find("главн", 1, true) and low:find("администратор", 1, true) and low:find("зам", 1, true)) then
-        return "L", 2, "Заместитель Главного Администратора"
+    if low:find(" Ð·Ð³Ð° ", 1, true) or (low:find("Ð³Ð»Ð°Ð²Ð½", 1, true) and low:find("Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ‚Ð¾Ñ€", 1, true) and low:find("Ð·Ð°Ð¼", 1, true)) then
+        return "L", 2, "Ð—Ð°Ð¼ÐµÑÑ‚Ð¸Ñ‚ÐµÐ»ÑŒ Ð“Ð»Ð°Ð²Ð½Ð¾Ð³Ð¾ ÐÐ´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ‚Ð¾Ñ€Ð°"
     end
-    if low:find(" га ", 1, true) or (low:find("главн", 1, true) and low:find("администратор", 1, true)) then
-        return "L", 1, "Главный Администратор"
+    if low:find(" Ð³Ð° ", 1, true) or (low:find("Ð³Ð»Ð°Ð²Ð½", 1, true) and low:find("Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ‚Ð¾Ñ€", 1, true)) then
+        return "L", 1, "Ð“Ð»Ð°Ð²Ð½Ñ‹Ð¹ ÐÐ´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ‚Ð¾Ñ€"
     end
-    if low:find(" gs ", 1, true) or low:find(" гс ", 1, true) then
+    if low:find(" gs ", 1, true) or low:find(" Ð³Ñ ", 1, true) then
         local c = AD.cat(role)
-        if c == "ghetto" then return "G", 1, "Главный Следящий за Нелегальными Группировками" end
-        if c == "gov" then return "G", 2, "Главный Следящий за Государственными Структурами" end
-        if c == "mafia" then return "G", 3, "Главный Следящий за Преступными Группировками" end
+        if c == "ghetto" then return "G", 1, "Ð“Ð»Ð°Ð²Ð½Ñ‹Ð¹ Ð¡Ð»ÐµÐ´ÑÑ‰Ð¸Ð¹ Ð·Ð° ÐÐµÐ»ÐµÐ³Ð°Ð»ÑŒÐ½Ñ‹Ð¼Ð¸ Ð“Ñ€ÑƒÐ¿Ð¿Ð¸Ñ€Ð¾Ð²ÐºÐ°Ð¼Ð¸" end
+        if c == "gov" then return "G", 2, "Ð“Ð»Ð°Ð²Ð½Ñ‹Ð¹ Ð¡Ð»ÐµÐ´ÑÑ‰Ð¸Ð¹ Ð·Ð° Ð“Ð¾ÑÑƒÐ´Ð°Ñ€ÑÑ‚Ð²ÐµÐ½Ð½Ñ‹Ð¼Ð¸ Ð¡Ñ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ð°Ð¼Ð¸" end
+        if c == "mafia" then return "G", 3, "Ð“Ð»Ð°Ð²Ð½Ñ‹Ð¹ Ð¡Ð»ÐµÐ´ÑÑ‰Ð¸Ð¹ Ð·Ð° ÐŸÑ€ÐµÑÑ‚ÑƒÐ¿Ð½Ñ‹Ð¼Ð¸ Ð“Ñ€ÑƒÐ¿Ð¿Ð¸Ñ€Ð¾Ð²ÐºÐ°Ð¼Ð¸" end
     end
     return nil
 end
 
 function LD.lead()
     local date = os.date("%d.%m")
-    local out = { "норма " .. date, "" }
-    for _, g in ipairs { { "R", "КРАСНАЯ АДМИНИСТРАЦИЯ" }, { "L", "ВЕДУЩАЯ АДМИНИСТРАЦИЯ" }, { "G", "ГЛАВНЫЕ СЛЕДЯЩИЕ" } } do
+    local out = { "Ð½Ð¾Ñ€Ð¼Ð° " .. date, "" }
+    for _, g in ipairs { { "R", "ÐšÐ ÐÐ¡ÐÐÐ¯ ÐÐ”ÐœÐ˜ÐÐ˜Ð¡Ð¢Ð ÐÐ¦Ð˜Ð¯" }, { "L", "Ð’Ð•Ð”Ð£Ð©ÐÐ¯ ÐÐ”ÐœÐ˜ÐÐ˜Ð¡Ð¢Ð ÐÐ¦Ð˜Ð¯" }, { "G", "Ð“Ð›ÐÐ’ÐÐ«Ð• Ð¡Ð›Ð•Ð”Ð¯Ð©Ð˜Ð•" } } do
         local items = {}
         for i, a in ipairs(AD.list) do
             local k, ord, ttl = AD.rank(a.role)
             if k == g[1] then
                 local r = AD.res[a.nick:lower()]
-                local t = (r and r.value) and string.format("%dч %dм", math.floor(r.value / 60), r.value % 60) or "нет данных"
-                items[#items + 1] = { ord = ord, i = i, line = string.format("<<%s>> %s — %s — %s", k, ttl, a.nick, t) }
+                local t = (r and r.value) and string.format("%dÑ‡ %dÐ¼", math.floor(r.value / 60), r.value % 60) or "Ð½ÐµÑ‚ Ð´Ð°Ð½Ð½Ñ‹Ñ…"
+                items[#items + 1] = { ord = ord, i = i, line = string.format("<<%s>> %s â€” %s â€” %s", k, ttl, a.nick, t) }
             end
         end
         table.sort(items, function(x, y) if x.ord ~= y.ord then return x.ord < y.ord end return x.i < y.i end)
         out[#out + 1] = "<<P>> " .. g[2] .. ":"
         out[#out + 1] = ""
-        if #items == 0 then out[#out + 1] = "отсутствуют" out[#out + 1] = "" end
+        if #items == 0 then out[#out + 1] = "Ð¾Ñ‚ÑÑƒÑ‚ÑÑ‚Ð²ÑƒÑŽÑ‚" out[#out + 1] = "" end
         for _, it in ipairs(items) do out[#out + 1] = it.line out[#out + 1] = "" end
-        out[#out + 1] = "#норма " .. date
+        out[#out + 1] = "#Ð½Ð¾Ñ€Ð¼Ð° " .. date
         out[#out + 1] = ""
     end
     return table.concat(out, "\n")
@@ -2574,17 +2574,22 @@ local function setupGui()
         imgui.Separator()
         imgui.PopStyleColor()
         imgui.Spacing()
-    end    local function primary(label, size)
+    end
+
+    local function primary(label, size)
         imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.74, cfg.accent[2] * 0.74, cfg.accent[3] * 0.74, 1))
         imgui.PushStyleColor(imgui.Col.ButtonHovered, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1))
         local clicked = imgui.Button(U(label), size)
         imgui.PopStyleColor(2)
         return clicked
-    end    local pages = {}
+    end
 
-    pages[1] = { "Команды", function()
-        title("Все команды")
-        imgui.Text(U("Поиск")) imgui.SameLine()
+    local function hint(s) return imgui.TextColored(GRAY, U(s)) end
+    local pages = {}
+
+    pages[1] = { "ÐšÐ¾Ð¼Ð°Ð½Ð´Ñ‹", function()
+        title("Ð’ÑÐµ ÐºÐ¾Ð¼Ð°Ð½Ð´Ñ‹")
+        imgui.Text(U("ÐŸÐ¾Ð¸ÑÐº")) imgui.SameLine()
         imgui.PushItemWidth(fs * 16) imgui.InputText("##cmdsearch", B.search, 40) imgui.PopItemWidth()
         local q = lower1251(trim(getBuf(B.search)))
         local head
@@ -2599,36 +2604,36 @@ local function setupGui()
         end
     end }
 
-    pages[2] = { "Раздачи", function()
-        title("Раздача призов")
-        imgui.Text(U("Кодовое слово")) imgui.PushItemWidth(-1) imgui.InputText("##gwword", B.gwWord, 64) imgui.PopItemWidth()
-        imgui.Text(U("Приз")) imgui.PushItemWidth(-1) imgui.InputText("##gwprize", B.gwPrize, 96) imgui.PopItemWidth()
-        hint("Формат приза: тип и число. Например: банк 500000, лвл 3, #9 15 (номер статы).")
+    pages[2] = { "Ð Ð°Ð·Ð´Ð°Ñ‡Ð¸", function()
+        title("Ð Ð°Ð·Ð´Ð°Ñ‡Ð° Ð¿Ñ€Ð¸Ð·Ð¾Ð²")
+        imgui.Text(U("ÐšÐ¾Ð´Ð¾Ð²Ð¾Ðµ ÑÐ»Ð¾Ð²Ð¾")) imgui.PushItemWidth(-1) imgui.InputText("##gwword", B.gwWord, 64) imgui.PopItemWidth()
+        imgui.Text(U("ÐŸÑ€Ð¸Ð·")) imgui.PushItemWidth(-1) imgui.InputText("##gwprize", B.gwPrize, 96) imgui.PopItemWidth()
+        hint("Ð¤Ð¾Ñ€Ð¼Ð°Ñ‚ Ð¿Ñ€Ð¸Ð·Ð°: Ñ‚Ð¸Ð¿ Ð¸ Ñ‡Ð¸ÑÐ»Ð¾. ÐÐ°Ð¿Ñ€Ð¸Ð¼ÐµÑ€: Ð±Ð°Ð½Ðº 500000, Ð»Ð²Ð» 3, #9 15 (Ð½Ð¾Ð¼ÐµÑ€ ÑÑ‚Ð°Ñ‚Ñ‹).")
         imgui.Spacing()
         local function start(isLast)
             local w, p = getBuf(B.gwWord), getBuf(B.gwPrize)
             post(function() gwStart(w .. " | " .. p, isLast) end)
         end
-        if imgui.Button(U("Старт"), V2(fs * 7, fs * 2)) then start(false) end
+        if imgui.Button(U("Ð¡Ñ‚Ð°Ñ€Ñ‚"), V2(fs * 7, fs * 2)) then start(false) end
         imgui.SameLine()
-        if imgui.Button(U("Финальный раунд"), V2(fs * 10, fs * 2)) then start(true) end
+        if imgui.Button(U("Ð¤Ð¸Ð½Ð°Ð»ÑŒÐ½Ñ‹Ð¹ Ñ€Ð°ÑƒÐ½Ð´"), V2(fs * 10, fs * 2)) then start(true) end
         imgui.SameLine()
-        if imgui.Button(U("Стоп"), V2(fs * 6, fs * 2)) then post(function() gw.active = false gw.last = false fmsg("Раздача отменена.") end) end
+        if imgui.Button(U("Ð¡Ñ‚Ð¾Ð¿"), V2(fs * 6, fs * 2)) then post(function() gw.active = false gw.last = false fmsg("Ð Ð°Ð·Ð´Ð°Ñ‡Ð° Ð¾Ñ‚Ð¼ÐµÐ½ÐµÐ½Ð°.") end) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
         if gw.active then
-            imgui.TextColored(GREEN, U("Идёт раздача"))
-            imgui.Text(U("Слово: " .. gw.word))
-            imgui.Text(U("Приз: " .. gw.prize))
-            if not gw.stat then imgui.TextColored(RED, U("Тип приза не распознан - выдавать вручную.")) end
+            imgui.TextColored(GREEN, U("Ð˜Ð´Ñ‘Ñ‚ Ñ€Ð°Ð·Ð´Ð°Ñ‡Ð°"))
+            imgui.Text(U("Ð¡Ð»Ð¾Ð²Ð¾: " .. gw.word))
+            imgui.Text(U("ÐŸÑ€Ð¸Ð·: " .. gw.prize))
+            if not gw.stat then imgui.TextColored(RED, U("Ð¢Ð¸Ð¿ Ð¿Ñ€Ð¸Ð·Ð° Ð½Ðµ Ñ€Ð°ÑÐ¿Ð¾Ð·Ð½Ð°Ð½ - Ð²Ñ‹Ð´Ð°Ð²Ð°Ñ‚ÑŒ Ð²Ñ€ÑƒÑ‡Ð½ÑƒÑŽ.")) end
         else
-            imgui.TextColored(GRAY, U("Раздача не запущена."))
+            imgui.TextColored(GRAY, U("Ð Ð°Ð·Ð´Ð°Ñ‡Ð° Ð½Ðµ Ð·Ð°Ð¿ÑƒÑ‰ÐµÐ½Ð°."))
         end
     end }
 
-    pages[3] = { "Репорты", function()
-        title("Последние репорты")
+    pages[3] = { "Ð ÐµÐ¿Ð¾Ñ€Ñ‚Ñ‹", function()
+        title("ÐŸÐ¾ÑÐ»ÐµÐ´Ð½Ð¸Ðµ Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚Ñ‹")
         if #reports == 0 then
-            hint("Репортов пока нет.")
+            hint("Ð ÐµÐ¿Ð¾Ñ€Ñ‚Ð¾Ð² Ð¿Ð¾ÐºÐ° Ð½ÐµÑ‚.")
         else
             imgui.BeginChild("##replist", V2(0, fs * 9), true)
             for i, r in ipairs(reports) do
@@ -2643,25 +2648,25 @@ local function setupGui()
             end
             if r then
                 imgui.Spacing()
-                imgui.PushItemWidth(-1) imgui.InputTextWithHint("##reply", U("Ответ игроку (уйдёт через /pm)"), B.reply, 512) imgui.PopItemWidth()
-                if imgui.Button(U("Ответить"), V2(fs * 8, fs * 2)) then
+                imgui.PushItemWidth(-1) imgui.InputTextWithHint("##reply", U("ÐžÑ‚Ð²ÐµÑ‚ Ð¸Ð³Ñ€Ð¾ÐºÑƒ (ÑƒÐ¹Ð´Ñ‘Ñ‚ Ñ‡ÐµÑ€ÐµÐ· /pm)"), B.reply, 512) imgui.PopItemWidth()
+                if imgui.Button(U("ÐžÑ‚Ð²ÐµÑ‚Ð¸Ñ‚ÑŒ"), V2(fs * 8, fs * 2)) then
                     local text, id = getBuf(B.reply), r.id
                     post(function() if replyTo(id, text) then clearBuf(B.reply) end end)
                 end
                 imgui.SameLine()
-                if imgui.Button(U("Принять в /a"), V2(fs * 9, fs * 2)) then
+                if imgui.Button(U("ÐŸÑ€Ð¸Ð½ÑÑ‚ÑŒ Ð² /a"), V2(fs * 9, fs * 2)) then
                     local id = r.id
                     post(function() cmdAr(id) end)
                 end
                 imgui.SameLine()
-                if primary("ИИ ответ##aibtn", V2(fs * 8, fs * 2)) then
+                if primary("Ð˜Ð˜ Ð¾Ñ‚Ð²ÐµÑ‚##aibtn", V2(fs * 8, fs * 2)) then
                     local rr = r
                     post(function() AI.suggest(rr, function() end) end)
                 end
                 if AI.status ~= "" then imgui.TextColored(GRAY, toUi(AI.status)) end
-            else hint("Выберите репорт из списка.") end
+            else hint("Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚ Ð¸Ð· ÑÐ¿Ð¸ÑÐºÐ°.") end
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Шаблоны ответов (нажмите - текст попадёт в поле ответа)"))
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Ð¨Ð°Ð±Ð»Ð¾Ð½Ñ‹ Ð¾Ñ‚Ð²ÐµÑ‚Ð¾Ð² (Ð½Ð°Ð¶Ð¼Ð¸Ñ‚Ðµ - Ñ‚ÐµÐºÑÑ‚ Ð¿Ð¾Ð¿Ð°Ð´Ñ‘Ñ‚ Ð² Ð¿Ð¾Ð»Ðµ Ð¾Ñ‚Ð²ÐµÑ‚Ð°)"))
         for i, t in ipairs(templates) do
             if imgui.SmallButton(U("x") .. "##td" .. i) then
                 local idx = i
@@ -2670,9 +2675,9 @@ local function setupGui()
             imgui.SameLine()
             if imgui.Selectable(toUi(t) .. "##tp" .. i, false) then ffi.copy(B.reply, toUi(t):sub(1, 500)) end
         end
-        imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##tplnew", U("новый шаблон"), B.tpl, 160) imgui.PopItemWidth()
+        imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##tplnew", U("Ð½Ð¾Ð²Ñ‹Ð¹ ÑˆÐ°Ð±Ð»Ð¾Ð½"), B.tpl, 160) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Добавить шаблон"), V2(fs * 8, 0)) then
+        if imgui.Button(U("Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑˆÐ°Ð±Ð»Ð¾Ð½"), V2(fs * 8, 0)) then
             local text = getBuf(B.tpl)
             post(function()
                 local ok, msg = tplAdd(text)
@@ -2682,11 +2687,11 @@ local function setupGui()
         end
     end }
 
-    pages[4] = { "Мероприятия", function()
-        title("Анонсы МП в /aad")
-        imgui.Text(U("ID ведущего (для «Догони Инфернус»)")) imgui.SameLine()
+    pages[4] = { "ÐœÐµÑ€Ð¾Ð¿Ñ€Ð¸ÑÑ‚Ð¸Ñ", function()
+        title("ÐÐ½Ð¾Ð½ÑÑ‹ ÐœÐŸ Ð² /aad")
+        imgui.Text(U("ID Ð²ÐµÐ´ÑƒÑ‰ÐµÐ³Ð¾ (Ð´Ð»Ñ Â«Ð”Ð¾Ð³Ð¾Ð½Ð¸ Ð˜Ð½Ñ„ÐµÑ€Ð½ÑƒÑÂ»)")) imgui.SameLine()
         imgui.PushItemWidth(fs * 5) imgui.InputText("##evid", B.evId, 12) imgui.PopItemWidth()
-        imgui.Text(U("Приз (необязательно)")) imgui.SameLine()
+        imgui.Text(U("ÐŸÑ€Ð¸Ð· (Ð½ÐµÐ¾Ð±ÑÐ·Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾)")) imgui.SameLine()
         imgui.PushItemWidth(fs * 14) imgui.InputText("##evprize", B.evPrize, 90) imgui.PopItemWidth()
         imgui.Spacing()
         for i, e in ipairs(EVENTS) do
@@ -2698,19 +2703,19 @@ local function setupGui()
         end
     end }
 
-    pages[10] = { "Транспорт", function()
-        title("Транспорт сервера")
+    pages[10] = { "Ð¢Ñ€Ð°Ð½ÑÐ¿Ð¾Ñ€Ñ‚", function()
+        title("Ð¢Ñ€Ð°Ð½ÑÐ¿Ð¾Ñ€Ñ‚ ÑÐµÑ€Ð²ÐµÑ€Ð°")
         local bw = V2(fs * 14, fs * 2)
-        if imgui.Button(U("Заспавнить кары сервера") .. "##cs", bw) then post(function() carsDo("spawn") end) end
+        if imgui.Button(U("Ð—Ð°ÑÐ¿Ð°Ð²Ð½Ð¸Ñ‚ÑŒ ÐºÐ°Ñ€Ñ‹ ÑÐµÑ€Ð²ÐµÑ€Ð°") .. "##cs", bw) then post(function() carsDo("spawn") end) end
         imgui.SameLine()
-        if imgui.Button(U("Удалить админ-кары") .. "##cd", bw) then post(function() carsDo("dv") end) end
-        if imgui.Button(U("Удалить + заспавнить") .. "##cds", bw) then post(function() carsDo("dvs") end) end
+        if imgui.Button(U("Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ð°Ð´Ð¼Ð¸Ð½-ÐºÐ°Ñ€Ñ‹") .. "##cd", bw) then post(function() carsDo("dv") end) end
+        if imgui.Button(U("Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ + Ð·Ð°ÑÐ¿Ð°Ð²Ð½Ð¸Ñ‚ÑŒ") .. "##cds", bw) then post(function() carsDo("dvs") end) end
         imgui.SameLine()
-        if imgui.Button(U("Заправить кары") .. "##cf", bw) then post(function() carsDo("fuel") end) end
+        if imgui.Button(U("Ð—Ð°Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ ÐºÐ°Ñ€Ñ‹") .. "##cf", bw) then post(function() carsDo("fuel") end) end
         imgui.Spacing()
         imgui.Spacing()
-        hint("Удаление админ-каров: сначала предупреждение в /a, через 15 секунд /dvall.")
-        if imgui.Button(U("Отменить удаление") .. "##cvs", bw) then post(function() pcall(sampProcessChatInput, "/vrstop") end) end
+        hint("Ð£Ð´Ð°Ð»ÐµÐ½Ð¸Ðµ Ð°Ð´Ð¼Ð¸Ð½-ÐºÐ°Ñ€Ð¾Ð²: ÑÐ½Ð°Ñ‡Ð°Ð»Ð° Ð¿Ñ€ÐµÐ´ÑƒÐ¿Ñ€ÐµÐ¶Ð´ÐµÐ½Ð¸Ðµ Ð² /a, Ñ‡ÐµÑ€ÐµÐ· 15 ÑÐµÐºÑƒÐ½Ð´ /dvall.")
+        if imgui.Button(U("ÐžÑ‚Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ðµ") .. "##cvs", bw) then post(function() pcall(sampProcessChatInput, "/vrstop") end) end
     end }
 
     local function selNames()
@@ -2764,9 +2769,9 @@ local function setupGui()
         hint("\208\146\209\129\208\181\032\208\186\208\190\208\188\208\176\208\189\208\180\209\139\032\208\184\032\208\191\208\190\208\184\209\129\208\186\032\208\191\208\190\032\208\189\208\184\208\188\032\208\189\208\176\209\133\208\190\208\180\209\143\209\130\209\129\209\143\032\208\178\032\209\128\208\176\208\183\208\180\208\181\208\187\208\181\032\194\171\208\154\208\190\208\188\208\176\208\189\208\180\209\139\194\187\046")
     end }
 
-    pages[13] = { "Проверка", function()
-        title("Проверка активности")
-        hint("Выберите должности или набор. Если никого не выбрать - общая проверка.")
+    pages[13] = { "ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°", function()
+        title("ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾ÑÑ‚Ð¸")
+        hint("Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð´Ð¾Ð»Ð¶Ð½Ð¾ÑÑ‚Ð¸ Ð¸Ð»Ð¸ Ð½Ð°Ð±Ð¾Ñ€. Ð•ÑÐ»Ð¸ Ð½Ð¸ÐºÐ¾Ð³Ð¾ Ð½Ðµ Ð²Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ - Ð¾Ð±Ñ‰Ð°Ñ Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ°.")
         for i, p in ipairs(CHK_PRESETS) do
             if imgui.Button(U(p[1]) .. "##pre" .. i, V2(fs * 9, fs * 1.8)) then
                 sel.roles = {}
@@ -2776,51 +2781,51 @@ local function setupGui()
             end
             imgui.SameLine()
         end
-        if imgui.Button(U("Сбросить") .. "##prer", V2(fs * 7, fs * 1.8)) then sel.roles = {} end
+        if imgui.Button(U("Ð¡Ð±Ñ€Ð¾ÑÐ¸Ñ‚ÑŒ") .. "##prer", V2(fs * 7, fs * 1.8)) then sel.roles = {} end
         imgui.Spacing()
         local function roleBtn(i)
             if imgui.Selectable(U(ROLES[i][2]) .. "##crole" .. i, sel.roles[i] == true, 0, V2(fs * 6, fs * 1.4)) then sel.roles[i] = not sel.roles[i] end
         end
-        imgui.TextColored(ACC, U("Руководящие"))
+        imgui.TextColored(ACC, U("Ð ÑƒÐºÐ¾Ð²Ð¾Ð´ÑÑ‰Ð¸Ðµ"))
         for i = 1, 7 do
             roleBtn(i)
             if i ~= 4 and i < 7 then imgui.SameLine() end
         end
-        imgui.Spacing() imgui.TextColored(ACC, U("Следящие (ГС, ЗГС, ПГС по структурам)"))
+        imgui.Spacing() imgui.TextColored(ACC, U("Ð¡Ð»ÐµÐ´ÑÑ‰Ð¸Ðµ (Ð“Ð¡, Ð—Ð“Ð¡, ÐŸÐ“Ð¡ Ð¿Ð¾ ÑÑ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ð°Ð¼)"))
         for i = 8, #ROLES do
             roleBtn(i)
             if (i - 7) % 3 ~= 0 and i < #ROLES then imgui.SameLine() end
         end
         imgui.Spacing()
-        imgui.Text(U("Ответ")) imgui.SameLine()
+        imgui.Text(U("ÐžÑ‚Ð²ÐµÑ‚")) imgui.SameLine()
         imgui.PushItemWidth(fs * 6) imgui.InputText("##chkword", B.chkWord, 20) imgui.PopItemWidth()
-        imgui.SameLine() imgui.Text(U("Секунд")) imgui.SameLine()
+        imgui.SameLine() imgui.Text(U("Ð¡ÐµÐºÑƒÐ½Ð´")) imgui.SameLine()
         imgui.PushItemWidth(fs * 4) imgui.InputText("##chksecs", B.chkSecs, 6) imgui.PopItemWidth()
-        imgui.SameLine() hint("(0 - без таймера)")
+        imgui.SameLine() hint("(0 - Ð±ÐµÐ· Ñ‚Ð°Ð¹Ð¼ÐµÑ€Ð°)")
         local word = trim(getBuf(B.chkWord))
         local secs = tonumber(getBuf(B.chkSecs)) or 0
         imgui.Spacing()
-        imgui.TextColored(YEL, U("Что уйдёт в /a:"))
+        imgui.TextColored(YEL, U("Ð§Ñ‚Ð¾ ÑƒÐ¹Ð´Ñ‘Ñ‚ Ð² /a:"))
         local lines = chkLines(selNames(), word, secs)
         for _, l in ipairs(lines) do imgui.TextWrapped(U(l)) end
         imgui.Spacing()
         local bw = V2(fs * 11, fs * 2.2)
-        if primary("Начать проверку##chkgo", bw) then
+        if primary("ÐÐ°Ñ‡Ð°Ñ‚ÑŒ Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÑƒ##chkgo", bw) then
             local names = selNames()
             post(function() sayA1(names, { word = word, seconds = secs }) end)
         end
         imgui.SameLine()
-        if imgui.Button(U("Завершить и объявить") .. "##chkfin", bw) then post(function() chkEnd(true) end) end
+        if imgui.Button(U("Ð—Ð°Ð²ÐµÑ€ÑˆÐ¸Ñ‚ÑŒ Ð¸ Ð¾Ð±ÑŠÑÐ²Ð¸Ñ‚ÑŒ") .. "##chkfin", bw) then post(function() chkEnd(true) end) end
         imgui.SameLine()
-        if imgui.Button(U("Итог окном") .. "##chkres", bw) then post(chkShow) end
+        if imgui.Button(U("Ð˜Ñ‚Ð¾Ð³ Ð¾ÐºÐ½Ð¾Ð¼") .. "##chkres", bw) then post(chkShow) end
         imgui.Spacing()
-        if CHK.active then imgui.TextColored(GREEN, U("Идёт проверка. Отметились: " .. #CHK.list))
-        else imgui.TextColored(GRAY, U("Проверка не идёт. Последний результат: " .. #CHK.list)) end
+        if CHK.active then imgui.TextColored(GREEN, U("Ð˜Ð´Ñ‘Ñ‚ Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ°. ÐžÑ‚Ð¼ÐµÑ‚Ð¸Ð»Ð¸ÑÑŒ: " .. #CHK.list))
+        else imgui.TextColored(GRAY, U("ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð½Ðµ Ð¸Ð´Ñ‘Ñ‚. ÐŸÐ¾ÑÐ»ÐµÐ´Ð½Ð¸Ð¹ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚: " .. #CHK.list)) end
         imgui.BeginChild("##chkans", V2(0, fs * 7), true)
-        if #CHK.list == 0 then hint("Пока никто не ответил.") end
+        if #CHK.list == 0 then hint("ÐŸÐ¾ÐºÐ° Ð½Ð¸ÐºÑ‚Ð¾ Ð½Ðµ Ð¾Ñ‚Ð²ÐµÑ‚Ð¸Ð».") end
         for i, e in ipairs(CHK.list) do
             imgui.Text(U(i .. ". " .. e.name .. (e.id and ("[" .. e.id .. "]") or "")))
-            imgui.SameLine(fs * 16) imgui.TextColored(GRAY, U("через " .. e.sec .. " сек."))
+            imgui.SameLine(fs * 16) imgui.TextColored(GRAY, U("Ñ‡ÐµÑ€ÐµÐ· " .. e.sec .. " ÑÐµÐº."))
         end
         imgui.EndChild()
     end }
@@ -2860,8 +2865,8 @@ local function setupGui()
         end
     end }
 
-    pages[5] = { "Фракции", function()
-        title("Наборы, отборы, лидерки")
+    pages[5] = { "Ð¤Ñ€Ð°ÐºÑ†Ð¸Ð¸", function()
+        title("ÐÐ°Ð±Ð¾Ñ€Ñ‹, Ð¾Ñ‚Ð±Ð¾Ñ€Ñ‹, Ð»Ð¸Ð´ÐµÑ€ÐºÐ¸")
         imgui.BeginChild("##frlist", V2(0, fs * 11), true)
         for i, f in ipairs(FRACTIONS) do
             if imgui.Selectable(U(f[2]) .. "##f" .. i, sel.fraction == i) then sel.fraction = i end
@@ -2869,18 +2874,18 @@ local function setupGui()
         imgui.EndChild()
         local f = FRACTIONS[sel.fraction]
         imgui.Spacing()
-        if not f then hint("Выберите фракцию.") return end
+        if not f then hint("Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ñ„Ñ€Ð°ÐºÑ†Ð¸ÑŽ.") return end
         imgui.TextColored(YEL, U(f[2]))
-        if imgui.Button(U("Набор (/o)"), V2(fs * 9, fs * 2)) then post(function() recruit(f) end) end
+        if imgui.Button(U("ÐÐ°Ð±Ð¾Ñ€ (/o)"), V2(fs * 9, fs * 2)) then post(function() recruit(f) end) end
         imgui.SameLine()
-        if imgui.Button(U("Отбор (/aad)"), V2(fs * 9, fs * 2)) then post(function() tryoutAad(f) end) end
+        if imgui.Button(U("ÐžÑ‚Ð±Ð¾Ñ€ (/aad)"), V2(fs * 9, fs * 2)) then post(function() tryoutAad(f) end) end
         imgui.SameLine()
-        if imgui.Button(U("Отбор (/o)"), V2(fs * 9, fs * 2)) then post(function() tryoutO(f) end) end
-        if imgui.Button(U("Взять лидерку"), V2(fs * 9, fs * 2)) then post(function() tempLeader(f) end) end
+        if imgui.Button(U("ÐžÑ‚Ð±Ð¾Ñ€ (/o)"), V2(fs * 9, fs * 2)) then post(function() tryoutO(f) end) end
+        if imgui.Button(U("Ð’Ð·ÑÑ‚ÑŒ Ð»Ð¸Ð´ÐµÑ€ÐºÑƒ"), V2(fs * 9, fs * 2)) then post(function() tempLeader(f) end) end
     end }
 
-    pages[6] = { "Биндер", function()
-        title("Свои бинды")
+    pages[6] = { "Ð‘Ð¸Ð½Ð´ÐµÑ€", function()
+        title("Ð¡Ð²Ð¾Ð¸ Ð±Ð¸Ð½Ð´Ñ‹")
         local names = sortedBindNames()
         imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
         for _, n in ipairs(names) do
@@ -2891,21 +2896,21 @@ local function setupGui()
         imgui.BeginChild("##bindinfo", V2(0, fs * 10), true)
         local b = binds[sel.bind]
         if b then
-            imgui.TextColored(YEL, U("/" .. sel.bind .. "  (пауза " .. b.delay .. " мс)"))
+            imgui.TextColored(YEL, U("/" .. sel.bind .. "  (Ð¿Ð°ÑƒÐ·Ð° " .. b.delay .. " Ð¼Ñ)"))
             for i, l in ipairs(b.lines) do imgui.TextWrapped(toUi(i .. ". " .. l)) end
-        else hint("Выберите бинд слева или создайте новый ниже.") end
+        else hint("Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð±Ð¸Ð½Ð´ ÑÐ»ÐµÐ²Ð° Ð¸Ð»Ð¸ ÑÐ¾Ð·Ð´Ð°Ð¹Ñ‚Ðµ Ð½Ð¾Ð²Ñ‹Ð¹ Ð½Ð¸Ð¶Ðµ.") end
         imgui.EndChild()
         if b then
             local name = sel.bind
-            if imgui.Button(U("Запустить"), V2(fs * 8, fs * 2)) then post(function() runBind(name, "") end) end
+            if imgui.Button(U("Ð—Ð°Ð¿ÑƒÑÑ‚Ð¸Ñ‚ÑŒ"), V2(fs * 8, fs * 2)) then post(function() runBind(name, "") end) end
             imgui.SameLine()
-            if imgui.Button(U("Удалить бинд"), V2(fs * 9, fs * 2)) then post(function() bindDelete(name) sel.bind = "" end) end
+            if imgui.Button(U("Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ð±Ð¸Ð½Ð´"), V2(fs * 9, fs * 2)) then post(function() bindDelete(name) sel.bind = "" end) end
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Новый бинд / добавить строку"))
-        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U("имя"), B.bindName, 24) imgui.PopItemWidth()
-        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U("текст; несколько строк через ;;"), B.bindText, 256) imgui.PopItemWidth()
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("ÐÐ¾Ð²Ñ‹Ð¹ Ð±Ð¸Ð½Ð´ / Ð´Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑÑ‚Ñ€Ð¾ÐºÑƒ"))
+        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U("Ð¸Ð¼Ñ"), B.bindName, 24) imgui.PopItemWidth()
+        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U("Ñ‚ÐµÐºÑÑ‚; Ð½ÐµÑÐºÐ¾Ð»ÑŒÐºÐ¾ ÑÑ‚Ñ€Ð¾Ðº Ñ‡ÐµÑ€ÐµÐ· ;;"), B.bindText, 256) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Добавить"), V2(fs * 6, 0)) then
+        if imgui.Button(U("Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ"), V2(fs * 6, 0)) then
             local name, text = trim(getBuf(B.bindName)):lower(), getBuf(B.bindText)
             post(function()
                 local ok, msg, n2 = bindAdd(name, text)
@@ -2915,8 +2920,8 @@ local function setupGui()
         end
     end }
 
-    pages[7] = { "Шпаргалки", function()
-        title("Свои заметки")
+    pages[7] = { "Ð¨Ð¿Ð°Ñ€Ð³Ð°Ð»ÐºÐ¸", function()
+        title("Ð¡Ð²Ð¾Ð¸ Ð·Ð°Ð¼ÐµÑ‚ÐºÐ¸")
         imgui.BeginChild("##notelist", V2(fs * 12, fs * 10), true)
         for i, n in ipairs(notes) do
             if imgui.Selectable(toUi(n.title) .. "##n" .. i, sel.note == i) then sel.note = i end
@@ -2926,17 +2931,17 @@ local function setupGui()
         imgui.BeginChild("##noteinfo", V2(0, fs * 10), true)
         local n = notes[sel.note]
         if n then for _, l in ipairs(n.lines) do imgui.TextWrapped(toUi(l)) end
-        else hint("Выберите заметку слева или создайте новую ниже.") end
+        else hint("Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð·Ð°Ð¼ÐµÑ‚ÐºÑƒ ÑÐ»ÐµÐ²Ð° Ð¸Ð»Ð¸ ÑÐ¾Ð·Ð´Ð°Ð¹Ñ‚Ðµ Ð½Ð¾Ð²ÑƒÑŽ Ð½Ð¸Ð¶Ðµ.") end
         imgui.EndChild()
-        if n and imgui.Button(U("Удалить заметку"), V2(fs * 10, fs * 2)) then
+        if n and imgui.Button(U("Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ð·Ð°Ð¼ÐµÑ‚ÐºÑƒ"), V2(fs * 10, fs * 2)) then
             local idx = sel.note
             post(function() table.remove(notes, idx) saveNotes() sel.note = 0 end)
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Новая заметка / добавить строку"))
-        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##ntitle", U("название"), B.noteTitle, 48) imgui.PopItemWidth()
-        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##ntext", U("текст; несколько строк через ;;"), B.noteText, 256) imgui.PopItemWidth()
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("ÐÐ¾Ð²Ð°Ñ Ð·Ð°Ð¼ÐµÑ‚ÐºÐ° / Ð´Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑÑ‚Ñ€Ð¾ÐºÑƒ"))
+        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##ntitle", U("Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ"), B.noteTitle, 48) imgui.PopItemWidth()
+        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##ntext", U("Ñ‚ÐµÐºÑÑ‚; Ð½ÐµÑÐºÐ¾Ð»ÑŒÐºÐ¾ ÑÑ‚Ñ€Ð¾Ðº Ñ‡ÐµÑ€ÐµÐ· ;;"), B.noteText, 256) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Сохранить"), V2(fs * 6, 0)) then
+        if imgui.Button(U("Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ"), V2(fs * 6, 0)) then
             local t, x = getBuf(B.noteTitle), getBuf(B.noteText)
             post(function()
                 local ok, msg = noteAdd(t, x)
@@ -2955,22 +2960,22 @@ local function setupGui()
         post(saveCfg)
     end
     local PRESETS = {
-        { "Синяя", 0.26, 0.62, 0.96 }, { "Красная", 0.92, 0.30, 0.30 }, { "Зелёная", 0.30, 0.78, 0.45 },
-        { "Фиолетовая", 0.62, 0.40, 0.95 }, { "Оранжевая", 0.98, 0.58, 0.20 },
+        { "Ð¡Ð¸Ð½ÑÑ", 0.26, 0.62, 0.96 }, { "ÐšÑ€Ð°ÑÐ½Ð°Ñ", 0.92, 0.30, 0.30 }, { "Ð—ÐµÐ»Ñ‘Ð½Ð°Ñ", 0.30, 0.78, 0.45 },
+        { "Ð¤Ð¸Ð¾Ð»ÐµÑ‚Ð¾Ð²Ð°Ñ", 0.62, 0.40, 0.95 }, { "ÐžÑ€Ð°Ð½Ð¶ÐµÐ²Ð°Ñ", 0.98, 0.58, 0.20 },
     }
 
-    pages[8] = { "Настройки", function()
-        title("Оформление окна")
-        imgui.Text(U("Цвет акцента")) imgui.PushItemWidth(fs * 16)
+    pages[8] = { "ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸", function()
+        title("ÐžÑ„Ð¾Ñ€Ð¼Ð»ÐµÐ½Ð¸Ðµ Ð¾ÐºÐ½Ð°")
+        imgui.Text(U("Ð¦Ð²ÐµÑ‚ Ð°ÐºÑ†ÐµÐ½Ñ‚Ð°")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##acc", accBuf) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Text(U("Цвет фона")) imgui.PushItemWidth(fs * 16)
+        imgui.Text(U("Ð¦Ð²ÐµÑ‚ Ñ„Ð¾Ð½Ð°")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##bg", bgBuf) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Text(U("Прозрачность фона")) imgui.PushItemWidth(fs * 16)
+        imgui.Text(U("ÐŸÑ€Ð¾Ð·Ñ€Ð°Ñ‡Ð½Ð¾ÑÑ‚ÑŒ Ñ„Ð¾Ð½Ð°")) imgui.PushItemWidth(fs * 16)
         if imgui.SliderFloat("##alpha", alphaBuf, 0.5, 1.0) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Spacing() imgui.Text(U("Готовые цвета акцента:"))
+        imgui.Spacing() imgui.Text(U("Ð“Ð¾Ñ‚Ð¾Ð²Ñ‹Ðµ Ñ†Ð²ÐµÑ‚Ð° Ð°ÐºÑ†ÐµÐ½Ñ‚Ð°:"))
         for i, p in ipairs(PRESETS) do
             if imgui.Button(U(p[1]) .. "##pr" .. i, V2(fs * 8, fs * 1.8)) then
                 accBuf[0], accBuf[1], accBuf[2] = p[2], p[3], p[4]
@@ -2978,51 +2983,51 @@ local function setupGui()
             end
             if i < #PRESETS then imgui.SameLine() end
         end
-        if imgui.Button(U("Сбросить цвета"), V2(fs * 10, fs * 1.8)) then
+        if imgui.Button(U("Ð¡Ð±Ñ€Ð¾ÑÐ¸Ñ‚ÑŒ Ñ†Ð²ÐµÑ‚Ð°"), V2(fs * 10, fs * 1.8)) then
             accBuf[0], accBuf[1], accBuf[2] = 0.26, 0.62, 0.96
             bgBuf[0], bgBuf[1], bgBuf[2] = 0.07, 0.08, 0.10
             alphaBuf[0] = 0.97
             applyColors()
         end
         imgui.Spacing()
-        if imgui.Checkbox(U("Лёгкий режим (если окно лагает)"), liteBuf) then
+        if imgui.Checkbox(U("Ð›Ñ‘Ð³ÐºÐ¸Ð¹ Ñ€ÐµÐ¶Ð¸Ð¼ (ÐµÑÐ»Ð¸ Ð¾ÐºÐ½Ð¾ Ð»Ð°Ð³Ð°ÐµÑ‚)"), liteBuf) then
             cfg.lite = liteBuf[0] and true or false
             applyStyle()
             post(saveCfg)
         end
-        hint("Убирает блики и прозрачность окна - заметно меньше нагрузка на телефоне.")
+        hint("Ð£Ð±Ð¸Ñ€Ð°ÐµÑ‚ Ð±Ð»Ð¸ÐºÐ¸ Ð¸ Ð¿Ñ€Ð¾Ð·Ñ€Ð°Ñ‡Ð½Ð¾ÑÑ‚ÑŒ Ð¾ÐºÐ½Ð° - Ð·Ð°Ð¼ÐµÑ‚Ð½Ð¾ Ð¼ÐµÐ½ÑŒÑˆÐµ Ð½Ð°Ð³Ñ€ÑƒÐ·ÐºÐ° Ð½Ð° Ñ‚ÐµÐ»ÐµÑ„Ð¾Ð½Ðµ.")
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("Мероприятия")
-        if imgui.Checkbox(U("После анонса МП вводить /mp и нажимать 1-ю строку"), autoBuf) then
+        title("ÐœÐµÑ€Ð¾Ð¿Ñ€Ð¸ÑÑ‚Ð¸Ñ")
+        if imgui.Checkbox(U("ÐŸÐ¾ÑÐ»Ðµ Ð°Ð½Ð¾Ð½ÑÐ° ÐœÐŸ Ð²Ð²Ð¾Ð´Ð¸Ñ‚ÑŒ /mp Ð¸ Ð½Ð°Ð¶Ð¸Ð¼Ð°Ñ‚ÑŒ 1-ÑŽ ÑÑ‚Ñ€Ð¾ÐºÑƒ"), autoBuf) then
             cfg.automp = autoBuf[0] and true or false
             post(saveCfg)
         end
-        hint("То же вручную: /mpa. Переключатель командой: /fhset automp on|off.")
+        hint("Ð¢Ð¾ Ð¶Ðµ Ð²Ñ€ÑƒÑ‡Ð½ÑƒÑŽ: /mpa. ÐŸÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð°Ñ‚ÐµÐ»ÑŒ ÐºÐ¾Ð¼Ð°Ð½Ð´Ð¾Ð¹: /fhset automp on|off.")
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("ИИ-ответы на репорты")
-        hint("Любой сервис с OpenAI-совместимым API (chat/completions). Нужны библиотеки effil и requests.")
-        hint("Ключ хранится в moonloader/config/FilippHelper_settings.txt - не выкладывайте этот файл.")
+        title("Ð˜Ð˜-Ð¾Ñ‚Ð²ÐµÑ‚Ñ‹ Ð½Ð° Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚Ñ‹")
+        hint("Ð›ÑŽÐ±Ð¾Ð¹ ÑÐµÑ€Ð²Ð¸Ñ Ñ OpenAI-ÑÐ¾Ð²Ð¼ÐµÑÑ‚Ð¸Ð¼Ñ‹Ð¼ API (chat/completions). ÐÑƒÐ¶Ð½Ñ‹ Ð±Ð¸Ð±Ð»Ð¸Ð¾Ñ‚ÐµÐºÐ¸ effil Ð¸ requests.")
+        hint("ÐšÐ»ÑŽÑ‡ Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑÑ Ð² moonloader/config/FilippHelper_settings.txt - Ð½Ðµ Ð²Ñ‹ÐºÐ»Ð°Ð´Ñ‹Ð²Ð°Ð¹Ñ‚Ðµ ÑÑ‚Ð¾Ñ‚ Ñ„Ð°Ð¹Ð».")
         local pw = (imgui.InputTextFlags and imgui.InputTextFlags.Password) or 0
-        imgui.Text(U("Адрес API")) imgui.PushItemWidth(-1) imgui.InputText("##aiurl", B.aiUrl, 200) imgui.PopItemWidth()
-        imgui.Text(U("Ключ API")) imgui.PushItemWidth(-1) imgui.InputText("##aikey", B.aiKey, 200, pw) imgui.PopItemWidth()
-        imgui.Text(U("Модель")) imgui.PushItemWidth(-1) imgui.InputText("##aimodel", B.aiModel, 60) imgui.PopItemWidth()
-        imgui.Text(U("Инструкция для ИИ (правила вашего сервера, стиль ответа)"))
+        imgui.Text(U("ÐÐ´Ñ€ÐµÑ API")) imgui.PushItemWidth(-1) imgui.InputText("##aiurl", B.aiUrl, 200) imgui.PopItemWidth()
+        imgui.Text(U("ÐšÐ»ÑŽÑ‡ API")) imgui.PushItemWidth(-1) imgui.InputText("##aikey", B.aiKey, 200, pw) imgui.PopItemWidth()
+        imgui.Text(U("ÐœÐ¾Ð´ÐµÐ»ÑŒ")) imgui.PushItemWidth(-1) imgui.InputText("##aimodel", B.aiModel, 60) imgui.PopItemWidth()
+        imgui.Text(U("Ð˜Ð½ÑÑ‚Ñ€ÑƒÐºÑ†Ð¸Ñ Ð´Ð»Ñ Ð˜Ð˜ (Ð¿Ñ€Ð°Ð²Ð¸Ð»Ð° Ð²Ð°ÑˆÐµÐ³Ð¾ ÑÐµÑ€Ð²ÐµÑ€Ð°, ÑÑ‚Ð¸Ð»ÑŒ Ð¾Ñ‚Ð²ÐµÑ‚Ð°)"))
         imgui.PushItemWidth(-1) imgui.InputText("##aiprompt", B.aiPrompt, 690) imgui.PopItemWidth()
-        if imgui.Button(U("Сохранить") .. "##aisave", V2(fs * 9, fs * 2)) then post(function() saveAi() fmsg("Настройки ИИ сохранены.") end) end
+        if imgui.Button(U("Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ") .. "##aisave", V2(fs * 9, fs * 2)) then post(function() saveAi() fmsg("ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸ Ð˜Ð˜ ÑÐ¾Ñ…Ñ€Ð°Ð½ÐµÐ½Ñ‹.") end) end
         imgui.SameLine()
-        if imgui.Button(U("Сохранить и проверить") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
+        if imgui.Button(U("Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ð¸ Ð¿Ñ€Ð¾Ð²ÐµÑ€Ð¸Ñ‚ÑŒ") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
         if AI.status ~= "" then imgui.TextWrapped(toUi(AI.status)) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("О скрипте")
-        imgui.Text(U("FilippHelper - крутой помощник администратора: репорты, раздачи, проверки,"))
-        imgui.Text(U("биндер, норма лидеров и следящих. Версия " .. VERSION .. "."))
+        title("Ðž ÑÐºÑ€Ð¸Ð¿Ñ‚Ðµ")
+        imgui.Text(U("FilippHelper - ÐºÑ€ÑƒÑ‚Ð¾Ð¹ Ð¿Ð¾Ð¼Ð¾Ñ‰Ð½Ð¸Ðº Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ‚Ð¾Ñ€Ð°: Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚Ñ‹, Ñ€Ð°Ð·Ð´Ð°Ñ‡Ð¸, Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ¸,"))
+        imgui.Text(U("Ð±Ð¸Ð½Ð´ÐµÑ€, Ð½Ð¾Ñ€Ð¼Ð° Ð»Ð¸Ð´ÐµÑ€Ð¾Ð² Ð¸ ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ñ…. Ð’ÐµÑ€ÑÐ¸Ñ " .. VERSION .. "."))
         imgui.Spacing()
         imgui.Text("Author: ByFilipp")
     end }
 
-    pages[9] = { "Занять", function()
-        title("Занять задачу")
-        hint("Нажмите кнопку - в /a три раза подряд уйдёт «z ...».")
+    pages[9] = { "Ð—Ð°Ð½ÑÑ‚ÑŒ", function()
+        title("Ð—Ð°Ð½ÑÑ‚ÑŒ Ð·Ð°Ð´Ð°Ñ‡Ñƒ")
+        hint("ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ ÐºÐ½Ð¾Ð¿ÐºÑƒ - Ð² /a Ñ‚Ñ€Ð¸ Ñ€Ð°Ð·Ð° Ð¿Ð¾Ð´Ñ€ÑÐ´ ÑƒÐ¹Ð´Ñ‘Ñ‚ Â«z ...Â».")
         imgui.Spacing()
         for i, c in ipairs(CLAIMS) do
             if imgui.Button(toUi("z " .. c[2]) .. "##z" .. i, V2(fs * 11, fs * 2)) then
@@ -3032,10 +3037,10 @@ local function setupGui()
             if i % 3 ~= 0 then imgui.SameLine() end
         end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        imgui.Text(U("Свой текст (после «z »)"))
+        imgui.Text(U("Ð¡Ð²Ð¾Ð¹ Ñ‚ÐµÐºÑÑ‚ (Ð¿Ð¾ÑÐ»Ðµ Â«z Â»)"))
         imgui.PushItemWidth(-fs * 7) imgui.InputText("##claimtext", B.claim, 64) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Занять") .. "##claimgo", V2(fs * 6, 0)) then
+        if imgui.Button(U("Ð—Ð°Ð½ÑÑ‚ÑŒ") .. "##claimgo", V2(fs * 6, 0)) then
             local txt = getBuf(B.claim)
             post(function() claim(txt) end)
         end
@@ -3052,17 +3057,17 @@ local function setupGui()
 
     local ldBuf = { ghetto = imgui.new.int(LD.norm.ghetto), mafia = imgui.new.int(LD.norm.mafia), gov = imgui.new.int(LD.norm.gov) }
     local ldScope, ldFmt = "all", "struct"
-    local LD_SCOPES = { { "all", "Все" }, { "ghetto", "Гетто" }, { "mafia", "Мафии" }, { "gov", "Госс (ТД)" }, { "lead", "Ведущие" } }
+    local LD_SCOPES = { { "all", "Ð’ÑÐµ" }, { "ghetto", "Ð“ÐµÑ‚Ñ‚Ð¾" }, { "mafia", "ÐœÐ°Ñ„Ð¸Ð¸" }, { "gov", "Ð“Ð¾ÑÑ (Ð¢Ð”)" }, { "lead", "Ð’ÐµÐ´ÑƒÑ‰Ð¸Ðµ" } }
     local adNorm = imgui.new.int(AD.norm)
     local adKey = buf(40)
     ffi.copy(adKey, cutUtf8(toUi(AD.key), 39))
     local adPaste = buf(8192)
 
     local function nrSettings()
-        hint("Норма лидеров, минут онлайн:")
+        hint("ÐÐ¾Ñ€Ð¼Ð° Ð»Ð¸Ð´ÐµÑ€Ð¾Ð², Ð¼Ð¸Ð½ÑƒÑ‚ Ð¾Ð½Ð»Ð°Ð¹Ð½:")
         for i, k in ipairs { "ghetto", "mafia", "gov" } do
             if i > 1 then imgui.SameLine() end
-            imgui.Text(U(k == "ghetto" and "Гетто" or (k == "mafia" and "Мафии" or "Госс")))
+            imgui.Text(U(k == "ghetto" and "Ð“ÐµÑ‚Ñ‚Ð¾" or (k == "mafia" and "ÐœÐ°Ñ„Ð¸Ð¸" or "Ð“Ð¾ÑÑ")))
             imgui.SameLine() imgui.PushItemWidth(fs * 5)
             if imgui.InputInt("##ldn" .. k, ldBuf[k], 0) then
                 LD.norm[k] = math.max(0, math.min(1440, ldBuf[k][0]))
@@ -3071,14 +3076,14 @@ local function setupGui()
             imgui.PopItemWidth()
         end
         imgui.Spacing()
-        hint("Норма следящих: слово из ответа /getoffstats и минимум:")
+        hint("ÐÐ¾Ñ€Ð¼Ð° ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ñ…: ÑÐ»Ð¾Ð²Ð¾ Ð¸Ð· Ð¾Ñ‚Ð²ÐµÑ‚Ð° /getoffstats Ð¸ Ð¼Ð¸Ð½Ð¸Ð¼ÑƒÐ¼:")
         imgui.PushItemWidth(fs * 10)
         if imgui.InputText("##adkey", adKey, 40) then
             AD.key = getBuf(adKey)
             post(function() AD.recalc() AD.saveCfg() end)
         end
         imgui.PopItemWidth()
-        imgui.SameLine() imgui.Text(U("минимум"))
+        imgui.SameLine() imgui.Text(U("Ð¼Ð¸Ð½Ð¸Ð¼ÑƒÐ¼"))
         imgui.SameLine() imgui.PushItemWidth(fs * 5)
         if imgui.InputInt("##adnorm", adNorm, 0) then
             AD.norm = math.max(0, math.min(100000, adNorm[0]))
@@ -3086,36 +3091,36 @@ local function setupGui()
         end
         imgui.PopItemWidth()
         imgui.Spacing()
-        hint("Вставьте нлист из ВК (берутся только ник и должность):")
+        hint("Ð’ÑÑ‚Ð°Ð²ÑŒÑ‚Ðµ Ð½Ð»Ð¸ÑÑ‚ Ð¸Ð· Ð’Ðš (Ð±ÐµÑ€ÑƒÑ‚ÑÑ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð½Ð¸Ðº Ð¸ Ð´Ð¾Ð»Ð¶Ð½Ð¾ÑÑ‚ÑŒ):")
         imgui.InputTextMultiline("##adpaste", adPaste, 8192, V2(-1, fs * 6))
-        if imgui.Button(U("Добавить из поля") .. "##adaddf", V2(fs * 10, fs * 1.9)) then
+        if imgui.Button(U("Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ð¸Ð· Ð¿Ð¾Ð»Ñ") .. "##adaddf", V2(fs * 10, fs * 1.9)) then
             local text = getBuf(adPaste)
             post(function()
                 local a, u = AD.add(text)
-                AD.status = string.format("Добавлено: %d, обновлено: %d, всего: %d", a, u, #AD.list)
+                AD.status = string.format("Ð”Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾: %d, Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¾: %d, Ð²ÑÐµÐ³Ð¾: %d", a, u, #AD.list)
                 ffi.fill(adPaste, ffi.sizeof(adPaste), 0)
             end)
         end
         imgui.SameLine()
-        if imgui.Button(U("Добавить из буфера") .. "##adaddc", V2(fs * 11, fs * 1.9)) then
+        if imgui.Button(U("Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ Ð¸Ð· Ð±ÑƒÑ„ÐµÑ€Ð°") .. "##adaddc", V2(fs * 11, fs * 1.9)) then
             local okc, clip = pcall(function() return ffi.string(imgui.GetClipboardText()) end)
             if okc and clip then
                 clip = fromUi(clip)
                 post(function()
                     local a, u = AD.add(clip)
-                    AD.status = string.format("Добавлено: %d, обновлено: %d, всего: %d", a, u, #AD.list)
+                    AD.status = string.format("Ð”Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾: %d, Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¾: %d, Ð²ÑÐµÐ³Ð¾: %d", a, u, #AD.list)
                 end)
             else
-                AD.status = "Буфер обмена пуст."
+                AD.status = "Ð‘ÑƒÑ„ÐµÑ€ Ð¾Ð±Ð¼ÐµÐ½Ð° Ð¿ÑƒÑÑ‚."
             end
         end
         imgui.SameLine()
         local armedClr = AD.armClear and os.clock() - AD.armClear < 5
         if armedClr then imgui.PushStyleColor(imgui.Col.Button, RED) end
-        if imgui.Button(U(armedClr and "Точно?" or "Очистить список") .. "##adclr", V2(fs * 9, fs * 1.9)) then
+        if imgui.Button(U(armedClr and "Ð¢Ð¾Ñ‡Ð½Ð¾?" or "ÐžÑ‡Ð¸ÑÑ‚Ð¸Ñ‚ÑŒ ÑÐ¿Ð¸ÑÐ¾Ðº") .. "##adclr", V2(fs * 9, fs * 1.9)) then
             if armedClr then
                 AD.armClear = nil
-                post(function() AD.list, AD.res = {}, {} AD.save() AD.status = "Список следящих очищен." end)
+                post(function() AD.list, AD.res = {}, {} AD.save() AD.status = "Ð¡Ð¿Ð¸ÑÐ¾Ðº ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ñ… Ð¾Ñ‡Ð¸Ñ‰ÐµÐ½." end)
             else
                 AD.armClear = os.clock()
             end
@@ -3123,12 +3128,12 @@ local function setupGui()
         if armedClr then imgui.PopStyleColor() end
     end
 
-    pages[14] = { "Норма", function()
-        title("Норма", "Лидеры (/aleaders, /leaders) и следящие (нлист, /getoffstats) по структурам")
-        if primary("Обновить всё##nrall", V2(fs * 9, fs * 2)) then post(LD.updateAll) end
+    pages[14] = { "ÐÐ¾Ñ€Ð¼Ð°", function()
+        title("ÐÐ¾Ñ€Ð¼Ð°", "Ð›Ð¸Ð´ÐµÑ€Ñ‹ (/aleaders, /leaders) Ð¸ ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ðµ (Ð½Ð»Ð¸ÑÑ‚, /getoffstats) Ð¿Ð¾ ÑÑ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ð°Ð¼")
+        if primary("ÐžÐ±Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð²ÑÑ‘##nrall", V2(fs * 9, fs * 2)) then post(LD.updateAll) end
         imgui.SameLine()
         local st = (AD.busy and AD.status) or (LD.busy and LD.status) or (AD.status ~= "" and AD.status) or LD.status
-        imgui.TextColored((AD.busy or LD.busy) and YEL or GRAY, EU(st ~= "" and st or "Нажмите «Обновить всё»."))
+        imgui.TextColored((AD.busy or LD.busy) and YEL or GRAY, EU(st ~= "" and st or "ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ Â«ÐžÐ±Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð²ÑÑ‘Â»."))
         imgui.Spacing()
         for i, sc in ipairs(LD_SCOPES) do
             if i > 1 then imgui.SameLine() end
@@ -3138,7 +3143,7 @@ local function setupGui()
             if act then imgui.PopStyleColor() end
         end
         imgui.Spacing()
-        for i, f in ipairs { { "struct", "Структуры" }, { "forum", "Для форума" }, { "list", "Простой список" } } do
+        for i, f in ipairs { { "struct", "Ð¡Ñ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ñ‹" }, { "forum", "Ð”Ð»Ñ Ñ„Ð¾Ñ€ÑƒÐ¼Ð°" }, { "list", "ÐŸÑ€Ð¾ÑÑ‚Ð¾Ð¹ ÑÐ¿Ð¸ÑÐ¾Ðº" } } do
             if i > 1 then imgui.SameLine() end
             local act = ldFmt == f[1]
             if act then imgui.PushStyleColor(imgui.Col.Button, ACC) end
@@ -3146,11 +3151,11 @@ local function setupGui()
             if act then imgui.PopStyleColor() end
         end
         imgui.Spacing()
-        if imgui.CollapsingHeader(U("Настройки нормы и список следящих") .. "##nrset") then nrSettings() end
+        if imgui.CollapsingHeader(U("ÐÐ°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ¸ Ð½Ð¾Ñ€Ð¼Ñ‹ Ð¸ ÑÐ¿Ð¸ÑÐ¾Ðº ÑÐ»ÐµÐ´ÑÑ‰Ð¸Ñ…") .. "##nrset") then nrSettings() end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
 
         if ldScope ~= "lead" then
-            imgui.TextColored(ACC, U("Лидеры"))
+            imgui.TextColored(ACC, U("Ð›Ð¸Ð´ÐµÑ€Ñ‹"))
             imgui.Spacing()
             local shown = 0
             for i, r in ipairs(LD.rows) do
@@ -3161,11 +3166,11 @@ local function setupGui()
                     imgui.TextColored(GRAY, EU(r.fr))
                     imgui.SameLine(w * 0.30) imgui.Text(EU(r.nick))
                     imgui.SameLine(w * 0.58) imgui.TextColored(r.online and GREEN or GRAY, U(ldHM(r.min)))
-                    imgui.SameLine(w * 0.70) imgui.TextColored(done and GREEN or RED, U(done and "Выполнено" or "Не выполнено"))
+                    imgui.SameLine(w * 0.70) imgui.TextColored(done and GREEN or RED, U(done and "Ð’Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¾" or "ÐÐµ Ð²Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¾"))
                     imgui.Indent(fs * 1.5)
                     local armed = LD.arm and LD.arm.nick == r.nick and os.clock() - LD.arm.t < 5
                     if armed then imgui.PushStyleColor(imgui.Col.Button, RED) end
-                    local clicked = imgui.Button(U(armed and "Точно?" or "Снять") .. "##ldoff" .. i, V2(fs * 5, 0))
+                    local clicked = imgui.Button(U(armed and "Ð¢Ð¾Ñ‡Ð½Ð¾?" or "Ð¡Ð½ÑÑ‚ÑŒ") .. "##ldoff" .. i, V2(fs * 5, 0))
                     if armed then imgui.PopStyleColor() end
                     if clicked then
                         if armed then
@@ -3180,12 +3185,12 @@ local function setupGui()
                     imgui.Spacing()
                 end
             end
-            if shown == 0 then hint("Лидеров нет. Нажмите «Обновить всё».") end
+            if shown == 0 then hint("Ð›Ð¸Ð´ÐµÑ€Ð¾Ð² Ð½ÐµÑ‚. ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ Â«ÐžÐ±Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð²ÑÑ‘Â».") end
             imgui.Spacing() imgui.Separator() imgui.Spacing()
         end
 
         if ldFmt ~= "forum" or ldScope == "lead" then
-            imgui.TextColored(ACC, U("Следящие"))
+            imgui.TextColored(ACC, U("Ð¡Ð»ÐµÐ´ÑÑ‰Ð¸Ðµ"))
             imgui.Spacing()
             local shownA = 0
             for i, a in ipairs(AD.list) do
@@ -3198,17 +3203,17 @@ local function setupGui()
                     imgui.SameLine(w * 0.64)
                     if r and r.value then
                         local done = r.value >= AD.norm
-                        imgui.TextColored(done and GREEN or RED, U(nrHM(r.value) .. "  " .. (done and "Выполнено" or "Не выполнено")))
+                        imgui.TextColored(done and GREEN or RED, U(nrHM(r.value) .. "  " .. (done and "Ð’Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¾" or "ÐÐµ Ð²Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½Ð¾")))
                     else
-                        imgui.TextColored(GRAY, U(r and "нет данных" or "не проверен"))
+                        imgui.TextColored(GRAY, U(r and "Ð½ÐµÑ‚ Ð´Ð°Ð½Ð½Ñ‹Ñ…" or "Ð½Ðµ Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐµÐ½"))
                     end
                     imgui.Indent(fs * 1.5)
-                    if imgui.Button(U("Проверить") .. "##adck" .. i, V2(fs * 6, 0)) then
+                    if imgui.Button(U("ÐŸÑ€Ð¾Ð²ÐµÑ€Ð¸Ñ‚ÑŒ") .. "##adck" .. i, V2(fs * 6, 0)) then
                         local one = { a }
                         post(function() AD.run(one) end)
                     end
                     imgui.SameLine()
-                    if imgui.Button(U("Убрать") .. "##addel" .. i, V2(fs * 5, 0)) then
+                    if imgui.Button(U("Ð£Ð±Ñ€Ð°Ñ‚ÑŒ") .. "##addel" .. i, V2(fs * 5, 0)) then
                         local nk = a.nick
                         post(function() AD.remove(nk) end)
                     end
@@ -3216,19 +3221,19 @@ local function setupGui()
                     imgui.Spacing()
                 end
             end
-            if shownA == 0 then hint("Следящих нет. Добавьте нлист в настройках выше.") end
+            if shownA == 0 then hint("Ð¡Ð»ÐµÐ´ÑÑ‰Ð¸Ñ… Ð½ÐµÑ‚. Ð”Ð¾Ð±Ð°Ð²ÑŒÑ‚Ðµ Ð½Ð»Ð¸ÑÑ‚ Ð² Ð½Ð°ÑÑ‚Ñ€Ð¾Ð¹ÐºÐ°Ñ… Ð²Ñ‹ÑˆÐµ.") end
             imgui.Spacing() imgui.Separator() imgui.Spacing()
         end
 
-        if primary("Скопировать норму##ldcopy", V2(fs * 11, fs * 2)) then
+        if primary("Ð¡ÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ Ð½Ð¾Ñ€Ð¼Ñƒ##ldcopy", V2(fs * 11, fs * 2)) then
             imgui.SetClipboardText(nrOut(LD.build(ldScope, ldFmt)))
-            LD.status = "Норма скопирована в буфер."
+            LD.status = "ÐÐ¾Ñ€Ð¼Ð° ÑÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð° Ð² Ð±ÑƒÑ„ÐµÑ€."
         end
         imgui.SameLine()
-        if imgui.Button(U("Сохранить в файл") .. "##ldsave", V2(fs * 11, fs * 2)) then
+        if imgui.Button(U("Ð¡Ð¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑŒ Ð² Ñ„Ð°Ð¹Ð»") .. "##ldsave", V2(fs * 11, fs * 2)) then
             post(function() LD.cmdNorm(ldScope .. " " .. ldFmt) end)
         end
-        hint("«Снять» (/offleader): нажмите, затем «Точно?» в течение 5 секунд. Ответ /getoffstats сохраняется в config/FilippHelper_getoffstats_raw.txt.")
+        hint("Â«Ð¡Ð½ÑÑ‚ÑŒÂ» (/offleader): Ð½Ð°Ð¶Ð¼Ð¸Ñ‚Ðµ, Ð·Ð°Ñ‚ÐµÐ¼ Â«Ð¢Ð¾Ñ‡Ð½Ð¾?Â» Ð² Ñ‚ÐµÑ‡ÐµÐ½Ð¸Ðµ 5 ÑÐµÐºÑƒÐ½Ð´. ÐžÑ‚Ð²ÐµÑ‚ /getoffstats ÑÐ¾Ñ…Ñ€Ð°Ð½ÑÐµÑ‚ÑÑ Ð² config/FilippHelper_getoffstats_raw.txt.")
     end }
 
     local function drawBody()
@@ -3270,7 +3275,7 @@ local function setupGui()
             imgui.Separator()
             drawNavButton(8, -1)
             imgui.Spacing()
-            hint("BYFILIPP  �  INFERNO HELPER")
+            hint("BYFILIPP  ·  INFERNO HELPER")
             imgui.EndChild()
         end
 
@@ -3405,12 +3410,12 @@ local function onServerMessageImpl(color, text)
     text = fromGame(text)
     pcall(chkCollect, text)
     if AD.expect then pcall(AD.chat, text) end
-    if not text:find("Репорт", 1, true) then return end
+    if not text:find("Ð ÐµÐ¿Ð¾Ñ€Ñ‚", 1, true) then return end
 
     local clean = text:gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
-    local name, id, body = clean:match("Репорт от ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
+    local name, id, body = clean:match("Ð ÐµÐ¿Ð¾Ñ€Ñ‚ Ð¾Ñ‚ ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
     if not name then return end
-    body = body:gsub("%s*|%s*Уже%s*%d+%s*репорт[^|]*$", "")
+    body = body:gsub("%s*|%s*Ð£Ð¶Ðµ%s*%d+%s*Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚[^|]*$", "")
 
     table.insert(reports, 1, { name = name, id = id, text = body })
     if #reports > MAX_REPORTS then table.remove(reports) end
@@ -3442,7 +3447,7 @@ local function registerCommands(reg)
         if guiState and guiState.ready() then guiState.page = LD.pageIdx guiState.show[0] = true else LD.cmdNorm("all") end
     end)
     reg("admnorm", function()
-        if guiState and guiState.ready() then guiState.page = AD.pageIdx guiState.show[0] = true else fmsg("Окно недоступно.") end
+        if guiState and guiState.ready() then guiState.page = AD.pageIdx guiState.show[0] = true else fmsg("ÐžÐºÐ½Ð¾ Ð½ÐµÐ´Ð¾ÑÑ‚ÑƒÐ¿Ð½Ð¾.") end
     end)
     reg("admcheck", function(p)
         p = trim(p or "")
@@ -3452,7 +3457,7 @@ local function registerCommands(reg)
         end
         AD.run({ { nick = p, role = "" } })
     end)
-    reg("fstop", function() bindStop = true bmsg("Бинд остановлен.") end)
+    reg("fstop", function() bindStop = true bmsg("Ð‘Ð¸Ð½Ð´ Ð¾ÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½.") end)
     reg("fh", function()
         if guiState and guiState.ready() then guiState.toggle() else uiMenu() end
     end)
@@ -3461,13 +3466,13 @@ local function registerCommands(reg)
     reg("gw", function(p) gwStart(p, false) end)
     reg("gwlast", function(p) gwStart(p, true) end)
     reg("gwstop", function()
-        if gw.active then gw.active = false gw.last = false fmsg("Раздача отменена.")
-        else fmsg("Сейчас нет активной раздачи.") end
+        if gw.active then gw.active = false gw.last = false fmsg("Ð Ð°Ð·Ð´Ð°Ñ‡Ð° Ð¾Ñ‚Ð¼ÐµÐ½ÐµÐ½Ð°.")
+        else fmsg("Ð¡ÐµÐ¹Ñ‡Ð°Ñ Ð½ÐµÑ‚ Ð°ÐºÑ‚Ð¸Ð²Ð½Ð¾Ð¹ Ñ€Ð°Ð·Ð´Ð°Ñ‡Ð¸.") end
     end)
     reg("rr", function(p)
         local id, text = p:match("^(%d+)%s+(.+)$")
         if not id then id, text = watchedId, p end
-        if not id or not replyTo(id, text) then fmsg("Использование: /rr [ID] текст") end
+        if not id or not replyTo(id, text) then fmsg("Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ð½Ð¸Ðµ: /rr [ID] Ñ‚ÐµÐºÑÑ‚") end
     end)
 end
 
@@ -3494,7 +3499,7 @@ function main()
             local ok, err = pcall(fn, type(arg) == "string" and fromGame(arg) or "")
             if not ok then
                 print("[FH] command /" .. name .. " error: " .. tostring(err))
-                fmsg("{FF3333}Ошибка в команде /" .. name .. ", подробности в moonloader.log")
+                fmsg("{FF3333}ÐžÑˆÐ¸Ð±ÐºÐ° Ð² ÐºÐ¾Ð¼Ð°Ð½Ð´Ðµ /" .. name .. ", Ð¿Ð¾Ð´Ñ€Ð¾Ð±Ð½Ð¾ÑÑ‚Ð¸ Ð² moonloader.log")
             end
         end)
     end
@@ -3506,8 +3511,8 @@ function main()
     local okB, errB = pcall(setupBinder, builtin, guardedReg)
     if not okB then print("[FH] binder setup error: " .. tostring(errB)) end
 
-    fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- загружен")
-    fmsg("{A9A9A9}Меню: {FFFF00}/fh {A9A9A9}| команды: {FFFF00}/fcmd {A9A9A9}| поддержка: {FFFF00}@ByFilipp123")
+    fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- Ð·Ð°Ð³Ñ€ÑƒÐ¶ÐµÐ½")
+    fmsg("{A9A9A9}ÐœÐµÐ½ÑŽ: {FFFF00}/fh {A9A9A9}| ÐºÐ¾Ð¼Ð°Ð½Ð´Ñ‹: {FFFF00}/fcmd {A9A9A9}| Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ°: {FFFF00}@ByFilipp123")
 
     while true do
         wait(100)
