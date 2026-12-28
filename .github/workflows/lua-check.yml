@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - '**.lua'
+      - 'tests/**'
       - '.github/workflows/lua-check.yml'
   workflow_dispatch:
 
