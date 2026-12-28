@@ -96,7 +96,7 @@ local function saveBinds()
         end
         f:close()
     end)
-    if not ok then bmsg("Íå óäàëîñü ñîõðàíèòü áèíäåð â ôàéë!") end
+    if not ok then bmsg("�疇 籀瓣�禱簾簽羹 簽簾繭簸�穩癡簷羹 獺癡穩瓣疇簸 璽 繫�矇禱!") end
 end
 
 local bindStop = false
@@ -119,7 +119,7 @@ end
 local function runBind(name, arg)
     local b = binds[name]
     if not b then return end
-    if bindRunning then bmsg("Äîæäèòåñü îêîí÷àíèÿ ïðåäûäóùåãî áèíäà (èëè /fstop).") return end
+    if bindRunning then bmsg("�簾疆瓣癡簷疇簽羹 簾礙簾穩繩�穩癡藩 簿簸疇瓣羶瓣籀羅疇瓊簾 獺癡穩瓣� (癡禱癡 /fstop).") return end
     arg = arg or ""
     local param = tostring((arg ~= "") and arg or (watchedId or ""))
     local src, delay = b.lines, b.delay
@@ -178,31 +178,31 @@ local function loadBinds()
 end
 
 local function bindHelp()
-    sampShowDialog(4109, "FH | Áèíäåð",
-        "{66CCFF}[ ÑÂÎÉ ÁÈÍÄÅÐ ]\n\n{33CC33}/fbind {FFFFFF}- îòäåëüíîå îêíî áèíäåðà (ñîçäàíèå è ïðàâêà áåç êîìàíä).\n\n" ..
-        "{FFFFFF}Ñîçäà¸ò ñâîè êîìàíäû: íàáðàëè {FFFF00}/èìÿ{FFFFFF} -- îòïðàâèëèñü âñå ñòðîêè áèíäà ïî î÷åðåäè.\n\n" ..
-        "{66CCFF}/bnd add èìÿ òåêñò {FFFFFF}- ñîçäàòü áèíä / äîáàâèòü ñòðîêó.\n" ..
-        "{FFFFFF}  Íåñêîëüêî ñòðîê ñðàçó ðàçäåëÿéòå {FFFF00}&{FFFFFF} (èëè {FFFF00};;{FFFFFF}), íàïðèìåð:\n" ..
-        "{FFFF00}  /bnd add hi /aad Ïðèâåò! & {wait(2000)} /aad Êàê äåëà?\n" ..
-        "{66CCFF}/bnd rm èìÿ N {FFFFFF}- óäàëèòü ñòðîêó N.\n" ..
-        "{66CCFF}/bnd del èìÿ {FFFFFF}- óäàëèòü áèíä öåëèêîì.\n" ..
-        "{66CCFF}/bnd delay èìÿ ìñ {FFFFFF}- ïàóçà ìåæäó ñòðîêàìè (300-10000, ïî óìîë÷àíèþ 1100).\n" ..
-        "{66CCFF}/bnd show èìÿ {FFFFFF}- ïîêàçàòü ñòðîêè áèíäà.\n" ..
-        "{66CCFF}/bnd list {FFFFFF}- ñïèñîê âñåõ áèíäîâ.\n\n" ..
-        "{9933FF}Ïîäñòàíîâêè â òåêñòå: {FFFF00}{id}{FFFFFF} - ID èç êîìàíäû (/èìÿ 12) èëè ID èç /re,\n" ..
-        "{FFFF00}{arg}{FFFFFF} - âñ¸ ïîñëå êîìàíäû, {FFFF00}{myid}{FFFFFF} è {FFFF00}{mynick}{FFFFFF} - âàø ID è íèê,\n" ..
-        "{FFFF00}{wait(ìñ)}{FFFFFF} - ïàóçà ïåðåä ñòðîêîé, {FFFF00}/fstop{FFFFFF} - îñòàíîâèòü áèíä.\n" ..
-        "{9933FF}Èìÿ: ëàòèíèöà, öèôðû è _ (äî 20 ñèìâîëîâ). Ëèìèò: " .. BIND_MAX .. " áèíäîâ ïî " .. BIND_LINES .. " ñòðîê.",
-        "Çàêðûòü", "", 0)
+    sampShowDialog(4109, "FH | �癡穩瓣疇簸",
+        "{66CCFF}[ ���� ������ ]\n\n{33CC33}/fbind {FFFFFF}- 簾簷瓣疇禱羹穩簾疇 簾礙穩簾 獺癡穩瓣疇簸� (簽簾癟瓣�穩癡疇 癡 簿簸�璽礙� 獺疇癟 礙簾穫�穩瓣).\n\n" ..
+        "{FFFFFF}�簾癟瓣�繡簷 簽璽簾癡 礙簾穫�穩瓣羶: 穩�獺簸�禱癡 {FFFF00}/癡穫藩{FFFFFF} -- 簾簷簿簸�璽癡禱癡簽羹 璽簽疇 簽簷簸簾礙癡 獺癡穩瓣� 簿簾 簾繩疇簸疇瓣癡.\n\n" ..
+        "{66CCFF}/bnd add 癡穫藩 簷疇礙簽簷 {FFFFFF}- 簽簾癟瓣�簷羹 獺癡穩瓣 / 瓣簾獺�璽癡簷羹 簽簷簸簾礙籀.\n" ..
+        "{FFFFFF}  �疇簽礙簾禱羹礙簾 簽簷簸簾礙 簽簸�癟籀 簸�癟瓣疇禱藩矇簷疇 {FFFF00}&{FFFFFF} (癡禱癡 {FFFF00};;{FFFFFF}), 穩�簿簸癡穫疇簸:\n" ..
+        "{FFFF00}  /bnd add hi /aad �簸癡璽疇簷! & {wait(2000)} /aad ��礙 瓣疇禱�?\n" ..
+        "{66CCFF}/bnd rm 癡穫藩 N {FFFFFF}- 籀瓣�禱癡簷羹 簽簷簸簾礙籀 N.\n" ..
+        "{66CCFF}/bnd del 癡穫藩 {FFFFFF}- 籀瓣�禱癡簷羹 獺癡穩瓣 繹疇禱癡礙簾穫.\n" ..
+        "{66CCFF}/bnd delay 癡穫藩 穫簽 {FFFFFF}- 簿�籀癟� 穫疇疆瓣籀 簽簷簸簾礙�穫癡 (300-10000, 簿簾 籀穫簾禱繩�穩癡臘 1100).\n" ..
+        "{66CCFF}/bnd show 癡穫藩 {FFFFFF}- 簿簾礙�癟�簷羹 簽簷簸簾礙癡 獺癡穩瓣�.\n" ..
+        "{66CCFF}/bnd list {FFFFFF}- 簽簿癡簽簾礙 璽簽疇繭 獺癡穩瓣簾璽.\n\n" ..
+        "{9933FF}�簾瓣簽簷�穩簾璽礙癡 璽 簷疇礙簽簷疇: {FFFF00}{id}{FFFFFF} - ID 癡癟 礙簾穫�穩瓣羶 (/癡穫藩 12) 癡禱癡 ID 癡癟 /re,\n" ..
+        "{FFFF00}{arg}{FFFFFF} - 璽簽繡 簿簾簽禱疇 礙簾穫�穩瓣羶, {FFFF00}{myid}{FFFFFF} 癡 {FFFF00}{mynick}{FFFFFF} - 璽�繪 ID 癡 穩癡礙,\n" ..
+        "{FFFF00}{wait(穫簽)}{FFFFFF} - 簿�籀癟� 簿疇簸疇瓣 簽簷簸簾礙簾矇, {FFFF00}/fstop{FFFFFF} - 簾簽簷�穩簾璽癡簷羹 獺癡穩瓣.\n" ..
+        "{9933FF}�穫藩: 禱�簷癡穩癡繹�, 繹癡繫簸羶 癡 _ (瓣簾 20 簽癡穫璽簾禱簾璽). �癡穫癡簷: " .. BIND_MAX .. " 獺癡穩瓣簾璽 簿簾 " .. BIND_LINES .. " 簽簷簸簾礙.",
+        "��礙簸羶簷羹", "", 0)
 end
 
 local function bindAdd(name, text)
-    if not name:match("^[%w_]+$") or #name > 20 then return false, "Èìÿ: ëàòèíèöà, öèôðû è _ (äî 20 ñèìâîëîâ)." end
+    if not name:match("^[%w_]+$") or #name > 20 then return false, "�穫藩: 禱�簷癡穩癡繹�, 繹癡繫簸羶 癡 _ (瓣簾 20 簽癡穫璽簾禱簾璽)." end
     name = name:lower()
-    if bindBuiltin[name] or BIND_RESERVED[name] then return false, "Èìÿ /" .. name .. " çàíÿòî êîìàíäîé õåëïåðà." end
+    if bindBuiltin[name] or BIND_RESERVED[name] then return false, "�穫藩 /" .. name .. " 癟�穩藩簷簾 礙簾穫�穩瓣簾矇 繭疇禱簿疇簸�." end
     local b = binds[name]
     if not b then
-        if #sortedBindNames() >= BIND_MAX then return false, "Äîñòèãíóò ëèìèò áèíäîâ: " .. BIND_MAX end
+        if #sortedBindNames() >= BIND_MAX then return false, "�簾簽簷癡瓊穩籀簷 禱癡穫癡簷 獺癡穩瓣簾璽: " .. BIND_MAX end
         b = { delay = SEND_GAP, lines = {} }
     end
     local added = 0
@@ -214,10 +214,10 @@ local function bindAdd(name, text)
             added = added + 1
         end
     end
-    if added == 0 then return false, "Íè÷åãî íå äîáàâëåíî (ïóñòîé òåêñò èëè ëèìèò ñòðîê " .. BIND_LINES .. ")." end
+    if added == 0 then return false, "�癡繩疇瓊簾 穩疇 瓣簾獺�璽禱疇穩簾 (簿籀簽簷簾矇 簷疇礙簽簷 癡禱癡 禱癡穫癡簷 簽簷簸簾礙 " .. BIND_LINES .. ")." end
     if not binds[name] then binds[name] = b registerBind(name) end
     saveBinds()
-    return true, string.format("Áèíä /%s: äîáàâëåíî ñòðîê %d (âñåãî %d).", name, added, #b.lines), name
+    return true, string.format("�癡穩瓣 /%s: 瓣簾獺�璽禱疇穩簾 簽簷簸簾礙 %d (璽簽疇瓊簾 %d).", name, added, #b.lines), name
 end
 
 local function bindDelete(name)
@@ -237,30 +237,30 @@ end
 
 local function uiMain()
     ui.names = sortedBindNames()
-    local t = { "{33CC33}[+] Ñîçäàòü íîâûé áèíä" }
+    local t = { "{33CC33}[+] �簾癟瓣�簷羹 穩簾璽羶矇 獺癡穩瓣" }
     for _, n in ipairs(ui.names) do
-        t[#t + 1] = string.format("{FFFFFF}/%s {A9A9A9}- ñòðîê: %d, ïàóçà %d ìñ", n, #binds[n].lines, binds[n].delay)
+        t[#t + 1] = string.format("{FFFFFF}/%s {A9A9A9}- 簽簷簸簾礙: %d, 簿�籀癟� %d 穫簽", n, #binds[n].lines, binds[n].delay)
     end
-    uiShow(D_MAIN, "FH | Áèíäåð", table.concat(t, "\n"), "Âûáðàòü", "Çàêðûòü", 2)
+    uiShow(D_MAIN, "FH | �癡穩瓣疇簸", table.concat(t, "\n"), "�羶獺簸�簷羹", "��礙簸羶簷羹", 2)
 end
 
 local function uiBind()
     if not binds[ui.sel] then return uiMain() end
-    uiShow(D_BIND, "Áèíä /" .. ui.sel,
-        "Çàïóñòèòü\nÏîêàçàòü ñòðîêè\nÄîáàâèòü ñòðîêè\nÓäàëèòü ñòðîêó\nÈçìåíèòü ïàóçó\n{FF3333}Óäàëèòü áèíä\nÍàçàä",
-        "Âûáðàòü", "Çàêðûòü", 2)
+    uiShow(D_BIND, "�癡穩瓣 /" .. ui.sel,
+        "��簿籀簽簷癡簷羹\n�簾礙�癟�簷羹 簽簷簸簾礙癡\n�簾獺�璽癡簷羹 簽簷簸簾礙癡\n�瓣�禱癡簷羹 簽簷簸簾礙籀\n�癟穫疇穩癡簷羹 簿�籀癟籀\n{FF3333}�瓣�禱癡簷羹 獺癡穩瓣\n��癟�瓣",
+        "�羶獺簸�簷羹", "��礙簸羶簷羹", 2)
 end
 
 local function uiAddPrompt()
-    uiShow(D_ADD, "Áèíä /" .. ui.sel .. " | Äîáàâèòü ñòðîêè",
-        "Ââåäèòå òåêñò ñòðîêè (êîìàíäà èëè ñîîáùåíèå).\nÍåñêîëüêî ñòðîê ñðàçó ðàçäåëÿéòå {FFFF00};;\n{A9A9A9}Ïîäñòàíîâêè: {id} - ID, {arg} - òåêñò ïîñëå êîìàíäû.",
-        "Äîáàâèòü", "Íàçàä", 1)
+    uiShow(D_ADD, "�癡穩瓣 /" .. ui.sel .. " | �簾獺�璽癡簷羹 簽簷簸簾礙癡",
+        "�璽疇瓣癡簷疇 簷疇礙簽簷 簽簷簸簾礙癡 (礙簾穫�穩瓣� 癡禱癡 簽簾簾獺羅疇穩癡疇).\n�疇簽礙簾禱羹礙簾 簽簷簸簾礙 簽簸�癟籀 簸�癟瓣疇禱藩矇簷疇 {FFFF00};;\n{A9A9A9}�簾瓣簽簷�穩簾璽礙癡: {id} - ID, {arg} - 簷疇礙簽簷 簿簾簽禱疇 礙簾穫�穩瓣羶.",
+        "�簾獺�璽癡簷羹", "��癟�瓣", 1)
 end
 
 uiHandlers[D_MAIN] = function(button, list)
     if button == 0 then return end
     if list == 0 then
-        uiShow(D_NAME, "Íîâûé áèíä", "Ââåäèòå èìÿ êîìàíäû (ëàòèíèöà, öèôðû, _):", "Äàëåå", "Íàçàä", 1)
+        uiShow(D_NAME, "�簾璽羶矇 獺癡穩瓣", "�璽疇瓣癡簷疇 癡穫藩 礙簾穫�穩瓣羶 (禱�簷癡穩癡繹�, 繹癡繫簸羶, _):", "��禱疇疇", "��癟�瓣", 1)
     else
         ui.sel = ui.names[list]
         uiBind()
@@ -271,12 +271,12 @@ uiHandlers[D_NAME] = function(button, _, input)
     if button == 0 then return uiMain() end
     local name = trim(input):lower()
     if not name:match("^[%w_]+$") or #name > 20 then
-        bmsg("Èìÿ: ëàòèíèöà, öèôðû è _ (äî 20 ñèìâîëîâ).")
-        return uiShow(D_NAME, "Íîâûé áèíä", "{FF3333}Íåâåðíîå èìÿ!\n{FFFFFF}Ëàòèíèöà, öèôðû, _ (äî 20 ñèìâîëîâ):", "Äàëåå", "Íàçàä", 1)
+        bmsg("�穫藩: 禱�簷癡穩癡繹�, 繹癡繫簸羶 癡 _ (瓣簾 20 簽癡穫璽簾禱簾璽).")
+        return uiShow(D_NAME, "�簾璽羶矇 獺癡穩瓣", "{FF3333}�疇璽疇簸穩簾疇 癡穫藩!\n{FFFFFF}��簷癡穩癡繹�, 繹癡繫簸羶, _ (瓣簾 20 簽癡穫璽簾禱簾璽):", "��禱疇疇", "��癟�瓣", 1)
     end
     if bindBuiltin[name] or BIND_RESERVED[name] then
-        bmsg("Èìÿ /" .. name .. " çàíÿòî êîìàíäîé õåëïåðà.")
-        return uiShow(D_NAME, "Íîâûé áèíä", "{FF3333}Èìÿ çàíÿòî êîìàíäîé õåëïåðà!\n{FFFFFF}Ââåäèòå äðóãîå:", "Äàëåå", "Íàçàä", 1)
+        bmsg("�穫藩 /" .. name .. " 癟�穩藩簷簾 礙簾穫�穩瓣簾矇 繭疇禱簿疇簸�.")
+        return uiShow(D_NAME, "�簾璽羶矇 獺癡穩瓣", "{FF3333}�穫藩 癟�穩藩簷簾 礙簾穫�穩瓣簾矇 繭疇禱簿疇簸�!\n{FFFFFF}�璽疇瓣癡簷疇 瓣簸籀瓊簾疇:", "��禱疇疇", "��癟�瓣", 1)
     end
     ui.sel = name
     uiAddPrompt()
@@ -298,17 +298,17 @@ uiHandlers[D_BIND] = function(button, list)
     elseif list == 1 then
         local t = {}
         for i, l in ipairs(b.lines) do t[i] = string.format("{FFFF00}%d. {FFFFFF}%s", i, l) end
-        uiShow(D_SHOW, "Áèíä /" .. ui.sel .. " | Ñòðîêè", table.concat(t, "\n"), "Íàçàä", "", 0)
+        uiShow(D_SHOW, "�癡穩瓣 /" .. ui.sel .. " | �簷簸簾礙癡", table.concat(t, "\n"), "��癟�瓣", "", 0)
     elseif list == 2 then uiAddPrompt()
     elseif list == 3 then
         local t = {}
         for i, l in ipairs(b.lines) do t[i] = i .. ". " .. l end
-        uiShow(D_LINES, "Áèíä /" .. ui.sel .. " | Êàêóþ ñòðîêó óäàëèòü?", table.concat(t, "\n"), "Óäàëèòü", "Íàçàä", 2)
+        uiShow(D_LINES, "�癡穩瓣 /" .. ui.sel .. " | ��礙籀臘 簽簷簸簾礙籀 籀瓣�禱癡簷羹?", table.concat(t, "\n"), "�瓣�禱癡簷羹", "��癟�瓣", 2)
     elseif list == 4 then
-        uiShow(D_DELAY, "Áèíä /" .. ui.sel .. " | Ïàóçà",
-            string.format("Ïàóçà ìåæäó ñòðîêàìè â ìñ (300-10000).\nÑåé÷àñ: %d", b.delay), "Ãîòîâî", "Íàçàä", 1)
+        uiShow(D_DELAY, "�癡穩瓣 /" .. ui.sel .. " | ��籀癟�",
+            string.format("��籀癟� 穫疇疆瓣籀 簽簷簸簾礙�穫癡 璽 穫簽 (300-10000).\n�疇矇繩�簽: %d", b.delay), "�簾簷簾璽簾", "��癟�瓣", 1)
     elseif list == 5 then
-        uiShow(D_CONF, "Óäàëåíèå áèíäà", "Óäàëèòü áèíä /" .. ui.sel .. " öåëèêîì?", "Äà", "Íåò", 0)
+        uiShow(D_CONF, "�瓣�禱疇穩癡疇 獺癡穩瓣�", "�瓣�禱癡簷羹 獺癡穩瓣 /" .. ui.sel .. " 繹疇禱癡礙簾穫?", "��", "�疇簷", 0)
     else uiMain() end
 end
 
@@ -320,11 +320,11 @@ uiHandlers[D_LINES] = function(button, list)
         table.remove(b.lines, list + 1)
         if #b.lines == 0 then
             bindDelete(ui.sel)
-            bmsg("Ñòðîê íå îñòàëîñü, áèíä óäàë¸í.")
+            bmsg("�簷簸簾礙 穩疇 簾簽簷�禱簾簽羹, 獺癡穩瓣 籀瓣�禱繡穩.")
             return uiMain()
         end
         saveBinds()
-        bmsg("Ñòðîêà óäàëåíà.")
+        bmsg("�簷簸簾礙� 籀瓣�禱疇穩�.")
     end
     uiBind()
 end
@@ -335,8 +335,8 @@ uiHandlers[D_DELAY] = function(button, _, input)
         if ms and ms >= 300 and ms <= 10000 then
             binds[ui.sel].delay = math.floor(ms)
             saveBinds()
-            bmsg(string.format("Ïàóçà áèíäà /%s: %d ìñ.", ui.sel, ms))
-        else bmsg("Íóæíî ÷èñëî îò 300 äî 10000.") end
+            bmsg(string.format("��籀癟� 獺癡穩瓣� /%s: %d 穫簽.", ui.sel, ms))
+        else bmsg("�籀疆穩簾 繩癡簽禱簾 簾簷 300 瓣簾 10000.") end
     end
     uiBind()
 end
@@ -344,7 +344,7 @@ end
 uiHandlers[D_CONF] = function(button)
     if button == 1 and binds[ui.sel] then
         bindDelete(ui.sel)
-        bmsg("Áèíä /" .. ui.sel .. " óäàë¸í.")
+        bmsg("�癡穩瓣 /" .. ui.sel .. " 籀瓣�禱繡穩.")
         return uiMain()
     end
     uiBind()
@@ -374,49 +374,49 @@ local function setupBinder(builtin, reg)
         local sub, rest = (param or ""):match("^(%S+)%s*(.*)$")
         if sub == "add" then
             local name, text = rest:match("^(%S+)%s+(.+)$")
-            if not name then bmsg("Èñïîëüçîâàíèå: /bnd add èìÿ òåêñò") return end
+            if not name then bmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /bnd add 癡穫藩 簷疇礙簽簷") return end
             local _, msg = bindAdd(name, text)
             bmsg(msg)
         elseif sub == "del" then
             local name = trim(rest):lower()
-            if not binds[name] then bmsg("Áèíä íå íàéäåí: " .. name) return end
+            if not binds[name] then bmsg("�癡穩瓣 穩疇 穩�矇瓣疇穩: " .. name) return end
             binds[name] = nil
             pcall(sampUnregisterChatCommand, name)
             saveBinds()
-            bmsg("Áèíä /" .. name .. " óäàë¸í.")
+            bmsg("�癡穩瓣 /" .. name .. " 籀瓣�禱繡穩.")
         elseif sub == "rm" then
             local name, n = rest:match("^(%S+)%s+(%d+)$")
             name = name and name:lower()
             local b = name and binds[name]
             n = tonumber(n)
-            if not b or not b.lines[n] then bmsg("Èñïîëüçîâàíèå: /bnd rm èìÿ N (íîìåð ñòðîêè èç /bnd show)") return end
+            if not b or not b.lines[n] then bmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /bnd rm 癡穫藩 N (穩簾穫疇簸 簽簷簸簾礙癡 癡癟 /bnd show)") return end
             table.remove(b.lines, n)
             if #b.lines == 0 then
                 binds[name] = nil
                 pcall(sampUnregisterChatCommand, name)
-                bmsg("Ñòðîê íå îñòàëîñü, áèíä /" .. name .. " óäàë¸í.")
-            else bmsg("Ñòðîêà " .. n .. " óäàëåíà.") end
+                bmsg("�簷簸簾礙 穩疇 簾簽簷�禱簾簽羹, 獺癡穩瓣 /" .. name .. " 籀瓣�禱繡穩.")
+            else bmsg("�簷簸簾礙� " .. n .. " 籀瓣�禱疇穩�.") end
             saveBinds()
         elseif sub == "delay" then
             local name, ms = rest:match("^(%S+)%s+(%d+)$")
             name = name and name:lower()
             ms = tonumber(ms)
             if not name or not binds[name] or not ms or ms < 300 or ms > 10000 then
-                bmsg("Èñïîëüçîâàíèå: /bnd delay èìÿ ìñ (300-10000)") return
+                bmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /bnd delay 癡穫藩 穫簽 (300-10000)") return
             end
             binds[name].delay = ms
             saveBinds()
-            bmsg(string.format("Ïàóçà áèíäà /%s: %d ìñ.", name, ms))
+            bmsg(string.format("��籀癟� 獺癡穩瓣� /%s: %d 穫簽.", name, ms))
         elseif sub == "show" then
             local name = trim(rest):lower()
             local b = binds[name]
-            if not b then bmsg("Áèíä íå íàéäåí: " .. name) return end
-            bmsg(string.format("/%s (ïàóçà %d ìñ):", name, b.delay))
+            if not b then bmsg("�癡穩瓣 穩疇 穩�矇瓣疇穩: " .. name) return end
+            bmsg(string.format("/%s (簿�籀癟� %d 穫簽):", name, b.delay))
             for i, l in ipairs(b.lines) do sampAddChatMessage(string.format("{FFFF00}%d. {FFFFFF}%s", i, l), -1) end
         elseif sub == "list" then
             local names = sortedBindNames()
-            if #names == 0 then bmsg("Áèíäîâ ïîêà íåò. Ñïðàâêà: /binder") return end
-            bmsg("Âàøè áèíäû: /" .. table.concat(names, ", /"))
+            if #names == 0 then bmsg("�癡穩瓣簾璽 簿簾礙� 穩疇簷. �簿簸�璽礙�: /binder") return end
+            bmsg("��繪癡 獺癡穩瓣羶: /" .. table.concat(names, ", /"))
         else
             bindHelp()
         end
@@ -433,7 +433,7 @@ local cfg = {
     aiUrl = "https://api.openai.com/v1/chat/completions",
     aiKey = "",
     aiModel = "gpt-4o-mini",
-    aiPrompt = "Òû ïîìîùíèê àäìèíèñòðàòîðà SA-MP ñåðâåðà. Îòâåòü èãðîêó íà ðåïîðò âåæëèâî è ïî äåëó îäíèì êîðîòêèì ñîîáùåíèåì (äî 100 ñèìâîëîâ), áåç markdown. Åñëè äàííûõ ìàëî - ïîïðîñè óòî÷íèòü ID íàðóøèòåëÿ. Íå âûäóìûâàé ïðàâèëà è íå îáåùàé íàêàçàíèé.",
+    aiPrompt = "�羶 簿簾穫簾羅穩癡礙 �瓣穫癡穩癡簽簷簸�簷簾簸� SA-MP 簽疇簸璽疇簸�. �簷璽疇簷羹 癡瓊簸簾礙籀 穩� 簸疇簿簾簸簷 璽疇疆禱癡璽簾 癡 簿簾 瓣疇禱籀 簾瓣穩癡穫 礙簾簸簾簷礙癡穫 簽簾簾獺羅疇穩癡疇穫 (瓣簾 100 簽癡穫璽簾禱簾璽), 獺疇癟 markdown. �簽禱癡 瓣�穩穩羶繭 穫�禱簾 - 簿簾簿簸簾簽癡 籀簷簾繩穩癡簷羹 ID 穩�簸籀繪癡簷疇禱藩. �疇 璽羶瓣籀穫羶璽�矇 簿簸�璽癡禱� 癡 穩疇 簾獺疇羅�矇 穩�礙�癟�穩癡矇.",
 }
 
 local function configDir()
@@ -489,13 +489,13 @@ end
 local templates = {}
 local TPL_MAX, TPL_LEN = 30, 120
 local DEFAULT_TEMPLATES = {
-    "Çäðàâñòâóéòå! Âàøà æàëîáà ïðèíÿòà, ðàçáèðàåìñÿ.",
-    "Ïåðåäàíî íà ðàññìîòðåíèå ñòàðøåé àäìèíèñòðàöèè.",
-    "Óòî÷íèòå, ïîæàëóéñòà: ID íàðóøèòåëÿ è ÷òî ïðîèçîøëî.",
-    "Íàðóøåíèé íå îáíàðóæåíî.",
-    "Èãðîê íàêàçàí, ñïàñèáî çà îáðàùåíèå!",
-    "Ñ òàêèì âîïðîñîì îáðàòèòåñü íà ôîðóì ïðîåêòà.",
-    "Ïðèÿòíîé èãðû íà íàøåì ñåðâåðå!",
+    "�瓣簸�璽簽簷璽籀矇簷疇! ��繪� 疆�禱簾獺� 簿簸癡穩藩簷�, 簸�癟獺癡簸�疇穫簽藩.",
+    "�疇簸疇瓣�穩簾 穩� 簸�簽簽穫簾簷簸疇穩癡疇 簽簷�簸繪疇矇 �瓣穫癡穩癡簽簷簸�繹癡癡.",
+    "�簷簾繩穩癡簷疇, 簿簾疆�禱籀矇簽簷�: ID 穩�簸籀繪癡簷疇禱藩 癡 繩簷簾 簿簸簾癡癟簾繪禱簾.",
+    "��簸籀繪疇穩癡矇 穩疇 簾獺穩�簸籀疆疇穩簾.",
+    "�瓊簸簾礙 穩�礙�癟�穩, 簽簿�簽癡獺簾 癟� 簾獺簸�羅疇穩癡疇!",
+    "� 簷�礙癡穫 璽簾簿簸簾簽簾穫 簾獺簸�簷癡簷疇簽羹 穩� 繫簾簸籀穫 簿簸簾疇礙簷�.",
+    "�簸癡藩簷穩簾矇 癡瓊簸羶 穩� 穩�繪疇穫 簽疇簸璽疇簸疇!",
 }
 
 local function saveTemplates()
@@ -525,11 +525,11 @@ end
 
 local function tplAdd(text)
     text = trim((text or ""):gsub("%c", " "))
-    if text == "" then return false, "Ïóñòîé øàáëîí." end
-    if #templates >= TPL_MAX then return false, "Ëèìèò øàáëîíîâ: " .. TPL_MAX end
+    if text == "" then return false, "�籀簽簷簾矇 繪�獺禱簾穩." end
+    if #templates >= TPL_MAX then return false, "�癡穫癡簷 繪�獺禱簾穩簾璽: " .. TPL_MAX end
     templates[#templates + 1] = text:sub(1, TPL_LEN)
     saveTemplates()
-    return true, "Øàáëîí äîáàâëåí (âñåãî " .. #templates .. ")."
+    return true, "��獺禱簾穩 瓣簾獺�璽禱疇穩 (璽簽疇瓊簾 " .. #templates .. ")."
 end
 
 local autoMp = { armed = false, t0 = 0 }
@@ -701,8 +701,8 @@ function AI.http(url, key, body, method)
         while true do
             local st = h:status()
             if st == "completed" then break end
-            if st == "failed" or st == "canceled" then return nil, "çàïðîñ íå âûïîëíåí" end
-            if os.clock() - t0 > 40 then pcall(function() h:cancel() end) return nil, "òàéìàóò îòâåòà (40 ñ)" end
+            if st == "failed" or st == "canceled" then return nil, "癟�簿簸簾簽 穩疇 璽羶簿簾禱穩疇穩" end
+            if os.clock() - t0 > 40 then pcall(function() h:cancel() end) return nil, "簷�矇穫�籀簷 簾簷璽疇簷� (40 簽)" end
             wait(100)
         end
         return h:get()
@@ -752,12 +752,12 @@ function AI.http(url, key, body, method)
             pcall(os.remove, tmp)
         end
     end
-    return nil, "íåò ñïîñîáà îòïðàâèòü çàïðîñ (íóæíû effil+requests, ssl.https èëè curl). Êîìàíäà /aidiag ïîêàæåò, ÷òî åñòü"
+    return nil, "穩疇簷 簽簿簾簽簾獺� 簾簷簿簸�璽癡簷羹 癟�簿簸簾簽 (穩籀疆穩羶 effil+requests, ssl.https 癡禱癡 curl). �簾穫�穩瓣� /aidiag 簿簾礙�疆疇簷, 繩簷簾 疇簽簷羹"
 end
 
 function AI.ask(system, user, cb)
-    if AI.busy then cb(false, "ïðåäûäóùèé çàïðîñ åù¸ èä¸ò") return end
-    if not AI.ready() then cb(false, "íå çàïîëíåíû àäðåñ API è êëþ÷ (/fh - Íàñòðîéêè èëè /aiset)") return end
+    if AI.busy then cb(false, "簿簸疇瓣羶瓣籀羅癡矇 癟�簿簸簾簽 疇羅繡 癡瓣繡簷") return end
+    if not AI.ready() then cb(false, "穩疇 癟�簿簾禱穩疇穩羶 �瓣簸疇簽 API 癡 礙禱臘繩 (/fh - ��簽簷簸簾矇礙癡 癡禱癡 /aiset)") return end
     AI.busy = true
     lua_thread.create(function()
         local ok, a, b = pcall(function()
@@ -773,13 +773,13 @@ function AI.ask(system, user, cb)
             if url:match("/v1$") then url = url .. "/chat/completions" end
             local code, text = AI.http(url, trim(cfg.aiKey), body)
             if not code then return false, text end
-            if code == 0 then return false, "íåò ñâÿçè: " .. tostring(text):sub(1, 80) end
+            if code == 0 then return false, "穩疇簷 簽璽藩癟癡: " .. tostring(text):sub(1, 80) end
             local okJ, data = pcall(dec, text)
-            if not okJ or type(data) ~= "table" then return false, "îòâåò íå JSON (êîä " .. tostring(code) .. ")" end
+            if not okJ or type(data) ~= "table" then return false, "簾簷璽疇簷 穩疇 JSON (礙簾瓣 " .. tostring(code) .. ")" end
             if type(data.error) == "table" and data.error.message then return false, "API: " .. tostring(data.error.message):sub(1, 100) end
             local msg = data.choices and data.choices[1] and data.choices[1].message
             local content = msg and msg.content
-            if type(content) ~= "string" or content == "" then return false, "ïóñòîé îòâåò (êîä " .. tostring(code) .. ")" end
+            if type(content) ~= "string" or content == "" then return false, "簿籀簽簷簾矇 簾簷璽疇簷 (礙簾瓣 " .. tostring(code) .. ")" end
             return true, aiClean(fromUi(content))
         end)
         AI.busy = false
@@ -794,24 +794,24 @@ function AI.diag()
     for _, n in ipairs(names) do
         if pcall(require, n) then have[#have + 1] = n else miss[#miss + 1] = n end
     end
-    fmsg("Åñòü: " .. (#have > 0 and table.concat(have, ", ") or "íè÷åãî"))
-    fmsg("Íåò: " .. table.concat(miss, ", "))
-    fmsg("encodeJson: " .. (encodeJson and "äà" or "íåò (ìèíè-JSON)") .. ", io.popen: " .. (io.popen and "äà" or "íåò"))
+    fmsg("�簽簷羹: " .. (#have > 0 and table.concat(have, ", ") or "穩癡繩疇瓊簾"))
+    fmsg("�疇簷: " .. table.concat(miss, ", "))
+    fmsg("encodeJson: " .. (encodeJson and "瓣�" or "穩疇簷 (穫癡穩癡-JSON)") .. ", io.popen: " .. (io.popen and "瓣�" or "穩疇簷"))
 end
 
 function AI.suggest(r, cb)
-    AI.status = "ÈÈ äóìàåò..."
-    AI.ask(cfg.aiPrompt, "Ðåïîðò îò èãðîêà " .. r.name .. ": " .. r.text, function(ok, text)
-        AI.status = ok and "Îòâåò ãîòîâ, ïðîâåðüòå è îòïðàâüòå." or ("Îøèáêà: " .. tostring(text))
+    AI.status = "�� 瓣籀穫�疇簷..."
+    AI.ask(cfg.aiPrompt, "�疇簿簾簸簷 簾簷 癡瓊簸簾礙� " .. r.name .. ": " .. r.text, function(ok, text)
+        AI.status = ok and "�簷璽疇簷 瓊簾簷簾璽, 簿簸簾璽疇簸羹簷疇 癡 簾簷簿簸�璽羹簷疇." or ("�繪癡獺礙�: " .. tostring(text))
         if ok then AI.result = { id = r.id, text = text } end
         cb(ok, text)
     end)
 end
 
 function AI.test()
-    AI.status = "Ïðîâåðÿþ ñâÿçü..."
-    AI.ask(cfg.aiPrompt, "Ïðèâåò! Îòâåòü îäíèì êîðîòêèì ïðåäëîæåíèåì.", function(ok, text)
-        AI.status = ok and ("Ðàáîòàåò: " .. text) or ("Îøèáêà: " .. tostring(text))
+    AI.status = "�簸簾璽疇簸藩臘 簽璽藩癟羹..."
+    AI.ask(cfg.aiPrompt, "�簸癡璽疇簷! �簷璽疇簷羹 簾瓣穩癡穫 礙簾簸簾簷礙癡穫 簿簸疇瓣禱簾疆疇穩癡疇穫.", function(ok, text)
+        AI.status = ok and ("��獺簾簷�疇簷: " .. text) or ("�繪癡獺礙�: " .. tostring(text))
     end)
 end
 
@@ -821,10 +821,10 @@ function AI.cmdAsk(p)
     for _, x in ipairs(reports) do
         if not id or x.id == id then r = x break end
     end
-    if not r then fmsg("Ðåïîðò íå íàéäåí. Ñïèñîê: /reports") return end
-    fmsg("Ñïðàøèâàþ ÈÈ ïðî ðåïîðò îò " .. r.name .. "...")
+    if not r then fmsg("�疇簿簾簸簷 穩疇 穩�矇瓣疇穩. �簿癡簽簾礙: /reports") return end
+    fmsg("�簿簸�繪癡璽�臘 �� 簿簸簾 簸疇簿簾簸簷 簾簷 " .. r.name .. "...")
     AI.suggest(r, function(ok, text)
-        fmsg("ÈÈ: " .. tostring(text))
+        fmsg("��: " .. tostring(text))
         if ok then
             sampSetChatInputText("/rr " .. r.id .. " " .. text)
             sampSetChatInputEnabled(true)
@@ -838,25 +838,25 @@ function AI.cmdSet(p)
     local f = k and AI_FIELDS[lower1251(k)]
     v = trim(v or "")
     if not f or v == "" then
-        fmsg("/aiset url|key|model|prompt çíà÷åíèå. Ñåé÷àñ: êëþ÷ " .. (trim(cfg.aiKey) ~= "" and "çàäàí" or "íå çàäàí") ..
-            ", ìîäåëü " .. cfg.aiModel .. ". Ïðîâåðêà: /ai ID")
+        fmsg("/aiset url|key|model|prompt 癟穩�繩疇穩癡疇. �疇矇繩�簽: 礙禱臘繩 " .. (trim(cfg.aiKey) ~= "" and "癟�瓣�穩" or "穩疇 癟�瓣�穩") ..
+            ", 穫簾瓣疇禱羹 " .. cfg.aiModel .. ". �簸簾璽疇簸礙�: /ai ID")
         return
     end
     cfg[f] = v:gsub("[\r\n]+", " ")
     saveCfg()
-    fmsg("ÈÈ: " .. k .. " ñîõðàíåíî.")
+    fmsg("��: " .. k .. " 簽簾繭簸�穩疇穩簾.")
 end
 
 local function uiReports()
     if #reports == 0 then
-        fmsg("Ðåïîðòîâ ïîêà íåò.")
+        fmsg("�疇簿簾簸簷簾璽 簿簾礙� 穩疇簷.")
         return
     end
     local t = {}
     for i, r in ipairs(reports) do
         t[i] = string.format("{FFFF00}[%s] {FFFFFF}%s: {A9A9A9}%s", r.id, r.name, r.text)
     end
-    uiShow(D_RLIST, "FH | Ïîñëåäíèå ðåïîðòû", table.concat(t, "\n"), "Îòâåòèòü", "Çàêðûòü", 2)
+    uiShow(D_RLIST, "FH | �簾簽禱疇瓣穩癡疇 簸疇簿簾簸簷羶", table.concat(t, "\n"), "�簷璽疇簷癡簷羹", "��礙簸羶簷羹", 2)
 end
 
 local D_RTPL = 4147
@@ -865,9 +865,9 @@ local function findReport(id)
 end
 
 local function uiTemplatesFor(r)
-    local t = { "{33CC33}Íàïèñàòü ñâîé îòâåò" }
+    local t = { "{33CC33}��簿癡簽�簷羹 簽璽簾矇 簾簷璽疇簷" }
     for _, x in ipairs(templates) do t[#t + 1] = "{FFFFFF}" .. x end
-    uiShow(D_RTPL, "Îòâåò: " .. r.name .. "[" .. r.id .. "]", table.concat(t, "\n"), "Îòïðàâèòü", "Íàçàä", 2)
+    uiShow(D_RTPL, "�簷璽疇簷: " .. r.name .. "[" .. r.id .. "]", table.concat(t, "\n"), "�簷簿簸�璽癡簷羹", "��癟�瓣", 2)
 end
 
 uiHandlers[D_RLIST] = function(button, list)
@@ -882,8 +882,8 @@ uiHandlers[D_RTPL] = function(button, list)
     local r = ui.replyId and findReport(ui.replyId)
     if button == 0 or not r then return uiReports() end
     if list == 0 then
-        uiShow(D_RREPLY, "Îòâåò èãðîêó " .. r.name .. "[" .. r.id .. "]",
-            "Æàëîáà: " .. r.text .. "\n\nÂâåäèòå îòâåò (óéä¸ò ÷åðåç /pm):", "Îòïðàâèòü", "Íàçàä", 1)
+        uiShow(D_RREPLY, "�簷璽疇簷 癡瓊簸簾礙籀 " .. r.name .. "[" .. r.id .. "]",
+            "��禱簾獺�: " .. r.text .. "\n\n�璽疇瓣癡簷疇 簾簷璽疇簷 (籀矇瓣繡簷 繩疇簸疇癟 /pm):", "�簷簿簸�璽癡簷羹", "��癟�瓣", 1)
     elseif templates[list] then
         replyTo(r.id, templates[list])
     end
@@ -895,19 +895,19 @@ uiHandlers[D_RREPLY] = function(button, _, input)
 end
 
 local gw = { active = false, last = false, word = "", prize = "", stat = nil, amount = nil, t0 = 0 }
-local GW_TAG = "[Ðàçäà÷à]"
+local GW_TAG = "[��癟瓣�繩�]"
 local GW_IGNORE_NAMES = { Admin = true, Utka_News = true }
 
 local PRIZE_TYPES = {
-    { 7,  "bank", "áàíê", "äåíüãè", "money", "ðóá" },
-    { 1,  "lvl", "ëâë", "óðîâåíü", "level" },
-    { 3,  "mat", "ìàò" },
-    { 6,  "exp", "îïûò" },
-    { 2,  "çàêîí" },
-    { 5,  "sim", "ñèì", "íîìåð" },
-    { 12, "box", "áîêñ" },
-    { 13, "kung", "êóíã" },
-    { 14, "kick", "êèê" },
+    { 7,  "bank", "獺�穩礙", "瓣疇穩羹瓊癡", "money", "簸籀獺" },
+    { 1,  "lvl", "禱璽禱", "籀簸簾璽疇穩羹", "level" },
+    { 3,  "mat", "穫�簷" },
+    { 6,  "exp", "簾簿羶簷" },
+    { 2,  "癟�礙簾穩" },
+    { 5,  "sim", "簽癡穫", "穩簾穫疇簸" },
+    { 12, "box", "獺簾礙簽" },
+    { 13, "kung", "礙籀穩瓊" },
+    { 14, "kick", "礙癡礙" },
 }
 
 local function parsePrize(spec)
@@ -935,16 +935,16 @@ local function gwFinish(name, id)
     local isLast = gw.last
     gw.last = false
     local sec = math.max(1, math.floor(os.clock() - gw.t0 + 0.5))
-    local lines = { string.format("/aad %s Ïîáåäèòåëü - %s! Âðåìÿ: %d ñåê.", GW_TAG, name, sec) }
+    local lines = { string.format("/aad %s �簾獺疇瓣癡簷疇禱羹 - %s! �簸疇穫藩: %d 簽疇礙.", GW_TAG, name, sec) }
     if gw.stat then
-        lines[#lines + 1] = string.format("/pm %s Ïîçäðàâëÿþ, âû ïåðâûé! Ïðèç ñåé÷àñ áóäåò âûäàí.", id)
+        lines[#lines + 1] = string.format("/pm %s �簾癟瓣簸�璽禱藩臘, 璽羶 簿疇簸璽羶矇! �簸癡癟 簽疇矇繩�簽 獺籀瓣疇簷 璽羶瓣�穩.", id)
         lines[#lines + 1] = string.format("/setstat %s %d %s", id, gw.stat, gw.amount)
-        lines[#lines + 1] = string.format("/pm %s Ïðèç âûäàí, ïðèÿòíîé èãðû!", id)
+        lines[#lines + 1] = string.format("/pm %s �簸癡癟 璽羶瓣�穩, 簿簸癡藩簷穩簾矇 癡瓊簸羶!", id)
     else
-        fmsg(string.format("{FFFF00}Âûäàéòå ïðèç âðó÷íóþ: %s [%s] -> %s", name, id, gw.prize))
-        lines[#lines + 1] = string.format("/pm %s Ïîçäðàâëÿþ, âû ïåðâûé! Ïðèç âûäàì â áëèæàéøåå âðåìÿ.", id)
+        fmsg(string.format("{FFFF00}�羶瓣�矇簷疇 簿簸癡癟 璽簸籀繩穩籀臘: %s [%s] -> %s", name, id, gw.prize))
+        lines[#lines + 1] = string.format("/pm %s �簾癟瓣簸�璽禱藩臘, 璽羶 簿疇簸璽羶矇! �簸癡癟 璽羶瓣�穫 璽 獺禱癡疆�矇繪疇疇 璽簸疇穫藩.", id)
     end
-    if isLast then lines[#lines + 1] = "/aad " .. GW_TAG .. " Ðàçäà÷à çàâåðøåíà, ñïàñèáî âñåì çà ó÷àñòèå!" end
+    if isLast then lines[#lines + 1] = "/aad " .. GW_TAG .. " ��癟瓣�繩� 癟�璽疇簸繪疇穩�, 簽簿�簽癡獺簾 璽簽疇穫 癟� 籀繩�簽簷癡疇!" end
     sendSeq(lines, SEND_GAP, nil, SEND_GAP)
 end
 
@@ -959,22 +959,22 @@ end
 local function gwStart(param, isLast)
     local word, prize = gwParse(param)
     if not word then
-        fmsg("Èñïîëüçîâàíèå: /" .. (isLast and "gwlast" or "gw") .. " ñëîâî | ïðèç   (íàïðèìåð: /gw êîòèê | áàíê 500000)")
+        fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /" .. (isLast and "gwlast" or "gw") .. " 簽禱簾璽簾 | 簿簸癡癟   (穩�簿簸癡穫疇簸: /gw 礙簾簷癡礙 | 獺�穩礙 500000)")
         return
     end
     gw.word, gw.prize, gw.last = lower1251(word), prize, isLast
     gw.stat, gw.amount = parsePrize(prize)
     gw.t0 = os.clock()
     gw.active = true
-    local head = isLast and "ÔÈÍÀË! " or ""
+    local head = isLast and "�����! " or ""
     sendSeq({
-        string.format("/aad %s %sÏðèç: %s", GW_TAG, head, prize),
-        string.format("/aad %s Êòî ïåðâûì îòïðàâèò â /rep ñëîâî «%s» - òîò ïîáåäèë!", GW_TAG, word),
+        string.format("/aad %s %s�簸癡癟: %s", GW_TAG, head, prize),
+        string.format("/aad %s �簷簾 簿疇簸璽羶穫 簾簷簿簸�璽癡簷 璽 /rep 簽禱簾璽簾 竄%s罈 - 簷簾簷 簿簾獺疇瓣癡禱!", GW_TAG, word),
     }, SEND_GAP)
     if gw.stat then
-        fmsg(string.format("Ðàçäà÷à çàïóùåíà. Ñëîâî: {FFFF00}%s{FFFFFF}. Ïðèç âûäàñòñÿ ñàì (ñòàòà %d, êîë-âî %s).", word, gw.stat, gw.amount))
+        fmsg(string.format("��癟瓣�繩� 癟�簿籀羅疇穩�. �禱簾璽簾: {FFFF00}%s{FFFFFF}. �簸癡癟 璽羶瓣�簽簷簽藩 簽�穫 (簽簷�簷� %d, 礙簾禱-璽簾 %s).", word, gw.stat, gw.amount))
     else
-        fmsg(string.format("Ðàçäà÷à çàïóùåíà. Ñëîâî: {FFFF00}%s{FFFFFF}. Òèï ïðèçà íå ðàñïîçíàí - âûäàâàòü ïðèä¸òñÿ âðó÷íóþ.", word))
+        fmsg(string.format("��癟瓣�繩� 癟�簿籀羅疇穩�. �禱簾璽簾: {FFFF00}%s{FFFFFF}. �癡簿 簿簸癡癟� 穩疇 簸�簽簿簾癟穩�穩 - 璽羶瓣�璽�簷羹 簿簸癡瓣繡簷簽藩 璽簸籀繩穩籀臘.", word))
     end
 end
 
@@ -1002,7 +1002,7 @@ end
 local function uiClaims()
     local t = {}
     for i, c in ipairs(CLAIMS) do t[i] = string.format("{FFFF00}z %s {A9A9A9}(/z %s)", c[2], c[1]) end
-    uiShow(D_Z, "FH | Çàíÿòü", table.concat(t, "\n"), "Çàíÿòü", "Çàêðûòü", 2)
+    uiShow(D_Z, "FH | ��穩藩簷羹", table.concat(t, "\n"), "��穩藩簷羹", "��礙簸羶簷羹", 2)
 end
 
 uiHandlers[D_Z] = function(button, list)
@@ -1015,22 +1015,22 @@ local D_EV, D_FR, D_FRACT, D_NOTES, D_NOTE, D_NOTEADD = 4140, 4141, 4142, 4144, 
 local D_EVPRIZE = 4149
 
 local EVENTS = {
-    { "svet", "Ñâåòîôîð", "Áåæèì ê ôèíèøó íà «Çåë¸íûé» è çàìèðàåì íà «Êðàñíûé».", "Êòî äâèíóëñÿ íà êðàñíûé - âûëåòàåò. Ïîáåæäàåò ïåðâûé íà ôèíèøå." },
-    { "poliv", "Ïîëèâàëêà", "Íóæíî óäåðæàòüñÿ íà êðûøå, ïîêà âàñ ïîëèâàþò èç ÁÒÐ.", "Îðóæèå è òîë÷êè çàïðåùåíû. Ïîáåæäàåò ïîñëåäíèé îñòàâøèéñÿ." },
-    { "derbi", "Äåðáè", "Ñàäèìñÿ â ìàøèíû è òàðàíèòåñü íà àðåíå.", "Ïîáåæäàåò òîò, ÷üÿ ìàøèíà îñòàëàñü íà õîäó ïîñëåäíåé." },
-    { "pryat", "Ïðÿòêè", "Ïðÿ÷üòåñü îò âåäóùåãî ãäå óãîäíî íà ëîêàöèè.", "Ïî êîìàíäå ìîæíî ïîëüçîâàòüñÿ ìàñêàìè è àíèìàöèÿìè." },
-    { "parkur", "Ïàðêóð", "Êòî áûñòðåå âñåõ äîáåð¸òñÿ äî âåðøèíû ïàðêóð-çîíû?", "Áåç îðóæèÿ, ïîìåõ äðóãèì è áàãîâ." },
-    { "rulet", "Ðóññêàÿ ðóëåòêà", "Âñòà¸ì â ñòðîé è ïî î÷åðåäè ïûòàåì óäà÷ó.", "Ñòðîé íå íàðóøàòü, îðóæèå è àíèìàöèè íå èñïîëüçîâàòü." },
-    { "kovsh", "Ãîíêè îò Êîâøà", "Èãðîêè íà êâàäðîöèêëàõ óâîðà÷èâàþòñÿ îò Ãåëèêà ñ êîâøîì.", "Áàãè, ðåìîíò ìàøèí è ñòîðîííèé ñîôò çàïðåùåíû. Âûæèâàåò ïîñëåäíèé." },
-    { "myaso", "Ìÿñîðóáêà", "Áåãàåì ïî ëîêàöèè è óõîäèì îò áåíçîïèëû âåäóùåãî.", "Áåç îðóæèÿ, áðîíè è ìàñîê. Ïîáåæäàåò ïîñëåäíèé âûæèâøèé." },
-    { "dogon", "Äîãîíÿëêè", "Âåäóùèé ãîíèòñÿ çà èãðîêàìè.", "Êîãî óäàðèëè êóëàêîì - òîò âûáûë. Àíèìàöèè è áàãè çàïðåùåíû." },
-    { "car", "Öàðü ãîðû", "Çàáåðèòåñü íà âåðøèíó ãîðû èç îáúåêòîâ è äåðæèòåñü.", "Òîëüêî êóëàêè, áåç îðóæèÿ è ìàñîê. Ïîáåæäàåò òîò, êòî îñòàëñÿ íàâåðõó." },
-    { "parash", "Ïðûæêè ñ ïàðàøþòîì", "Âñå ïîëó÷àþò ïàðàøþòû è ïðèçåìëÿþòñÿ íà ìåòêó âåäóùåãî.", "Ïðîìàçàë èëè ðàçáèëñÿ - âûáûë. Âàæíà òî÷íîñòü." },
-    { "digl", "Êîðîëü Äèãëà", "Êàæäîìó âûäà¸òñÿ Deagle.", "Íóæíî óáðàòü âñåõ ñîïåðíèêîâ. Ïîáåæäàåò ïîñëåäíèé æèâîé." },
-    { "sultan", "Óâåðíèñü îò Ñóëòàíà", "Èãðîêè â ñòðîþ, âåäóùèé åäåò íà ìàøèíå.", "Êîãî çàäåëè - òîò âûáûë. Íóæíî âîâðåìÿ ïîäïðûãíóòü." },
-    { "paint", "Ïåéíòáîë", "Êàæäûé ñàì çà ñåáÿ, ñ÷èòàþòñÿ óáèéñòâà.", "Ïîáåæäàåò òîò, ó êîãî â êîíöå áîëüøå ôðàãìåíòîâ." },
-    { "krug", "Êðóã Ñìåðòè", "Èãðîêè âñòàþò êðóãîì, âåäóùèé âûäà¸ò Deagle ñ îäíèì ïàòðîíîì.", "Çàäà÷à - âûñòðåëèòü â îïïîíåíòà." },
-    { "infern", "Äîãîíè Èíôåðíóñ", "Íàéäèòå íà êàðòå ×¨ÐÍÛÉ INFERNUS âåäóùåãî è ïåðåäàéòå åìó 1 ðóáëü: /pay {id} 1.", "×èòû è ïîìåõè çàïðåùåíû. Ïîáåæäàåò ïåðâûé, êòî ïåðåäàë." },
+    { "svet", "�璽疇簷簾繫簾簸", "�疇疆癡穫 礙 繫癡穩癡繪籀 穩� 竄�疇禱繡穩羶矇罈 癡 癟�穫癡簸�疇穫 穩� 竄�簸�簽穩羶矇罈.", "�簷簾 瓣璽癡穩籀禱簽藩 穩� 礙簸�簽穩羶矇 - 璽羶禱疇簷�疇簷. �簾獺疇疆瓣�疇簷 簿疇簸璽羶矇 穩� 繫癡穩癡繪疇." },
+    { "poliv", "�簾禱癡璽�禱礙�", "�籀疆穩簾 籀瓣疇簸疆�簷羹簽藩 穩� 礙簸羶繪疇, 簿簾礙� 璽�簽 簿簾禱癡璽�臘簷 癡癟 ���.", "�簸籀疆癡疇 癡 簷簾禱繩礙癡 癟�簿簸疇羅疇穩羶. �簾獺疇疆瓣�疇簷 簿簾簽禱疇瓣穩癡矇 簾簽簷�璽繪癡矇簽藩." },
+    { "derbi", "�疇簸獺癡", "��瓣癡穫簽藩 璽 穫�繪癡穩羶 癡 簷�簸�穩癡簷疇簽羹 穩� �簸疇穩疇.", "�簾獺疇疆瓣�疇簷 簷簾簷, 繩羹藩 穫�繪癡穩� 簾簽簷�禱�簽羹 穩� 繭簾瓣籀 簿簾簽禱疇瓣穩疇矇." },
+    { "pryat", "�簸藩簷礙癡", "�簸藩繩羹簷疇簽羹 簾簷 璽疇瓣籀羅疇瓊簾 瓊瓣疇 籀瓊簾瓣穩簾 穩� 禱簾礙�繹癡癡.", "�簾 礙簾穫�穩瓣疇 穫簾疆穩簾 簿簾禱羹癟簾璽�簷羹簽藩 穫�簽礙�穫癡 癡 �穩癡穫�繹癡藩穫癡." },
+    { "parkur", "��簸礙籀簸", "�簷簾 獺羶簽簷簸疇疇 璽簽疇繭 瓣簾獺疇簸繡簷簽藩 瓣簾 璽疇簸繪癡穩羶 簿�簸礙籀簸-癟簾穩羶?", "�疇癟 簾簸籀疆癡藩, 簿簾穫疇繭 瓣簸籀瓊癡穫 癡 獺�瓊簾璽." },
+    { "rulet", "�籀簽簽礙�藩 簸籀禱疇簷礙�", "�簽簷�繡穫 璽 簽簷簸簾矇 癡 簿簾 簾繩疇簸疇瓣癡 簿羶簷�疇穫 籀瓣�繩籀.", "�簷簸簾矇 穩疇 穩�簸籀繪�簷羹, 簾簸籀疆癡疇 癡 �穩癡穫�繹癡癡 穩疇 癡簽簿簾禱羹癟簾璽�簷羹." },
+    { "kovsh", "�簾穩礙癡 簾簷 �簾璽繪�", "�瓊簸簾礙癡 穩� 礙璽�瓣簸簾繹癡礙禱�繭 籀璽簾簸�繩癡璽�臘簷簽藩 簾簷 �疇禱癡礙� 簽 礙簾璽繪簾穫.", "��瓊癡, 簸疇穫簾穩簷 穫�繪癡穩 癡 簽簷簾簸簾穩穩癡矇 簽簾繫簷 癟�簿簸疇羅疇穩羶. �羶疆癡璽�疇簷 簿簾簽禱疇瓣穩癡矇." },
+    { "myaso", "�藩簽簾簸籀獺礙�", "�疇瓊�疇穫 簿簾 禱簾礙�繹癡癡 癡 籀繭簾瓣癡穫 簾簷 獺疇穩癟簾簿癡禱羶 璽疇瓣籀羅疇瓊簾.", "�疇癟 簾簸籀疆癡藩, 獺簸簾穩癡 癡 穫�簽簾礙. �簾獺疇疆瓣�疇簷 簿簾簽禱疇瓣穩癡矇 璽羶疆癡璽繪癡矇." },
+    { "dogon", "�簾瓊簾穩藩禱礙癡", "�疇瓣籀羅癡矇 瓊簾穩癡簷簽藩 癟� 癡瓊簸簾礙�穫癡.", "�簾瓊簾 籀瓣�簸癡禱癡 礙籀禱�礙簾穫 - 簷簾簷 璽羶獺羶禱. �穩癡穫�繹癡癡 癡 獺�瓊癡 癟�簿簸疇羅疇穩羶." },
+    { "car", "��簸羹 瓊簾簸羶", "��獺疇簸癡簷疇簽羹 穩� 璽疇簸繪癡穩籀 瓊簾簸羶 癡癟 簾獺繳疇礙簷簾璽 癡 瓣疇簸疆癡簷疇簽羹.", "�簾禱羹礙簾 礙籀禱�礙癡, 獺疇癟 簾簸籀疆癡藩 癡 穫�簽簾礙. �簾獺疇疆瓣�疇簷 簷簾簷, 礙簷簾 簾簽簷�禱簽藩 穩�璽疇簸繭籀." },
+    { "parash", "�簸羶疆礙癡 簽 簿�簸�繪臘簷簾穫", "�簽疇 簿簾禱籀繩�臘簷 簿�簸�繪臘簷羶 癡 簿簸癡癟疇穫禱藩臘簷簽藩 穩� 穫疇簷礙籀 璽疇瓣籀羅疇瓊簾.", "�簸簾穫�癟�禱 癡禱癡 簸�癟獺癡禱簽藩 - 璽羶獺羶禱. ��疆穩� 簷簾繩穩簾簽簷羹." },
+    { "digl", "�簾簸簾禱羹 �癡瓊禱�", "��疆瓣簾穫籀 璽羶瓣�繡簷簽藩 Deagle.", "�籀疆穩簾 籀獺簸�簷羹 璽簽疇繭 簽簾簿疇簸穩癡礙簾璽. �簾獺疇疆瓣�疇簷 簿簾簽禱疇瓣穩癡矇 疆癡璽簾矇." },
+    { "sultan", "�璽疇簸穩癡簽羹 簾簷 �籀禱簷�穩�", "�瓊簸簾礙癡 璽 簽簷簸簾臘, 璽疇瓣籀羅癡矇 疇瓣疇簷 穩� 穫�繪癡穩疇.", "�簾瓊簾 癟�瓣疇禱癡 - 簷簾簷 璽羶獺羶禱. �籀疆穩簾 璽簾璽簸疇穫藩 簿簾瓣簿簸羶瓊穩籀簷羹." },
+    { "paint", "�疇矇穩簷獺簾禱", "��疆瓣羶矇 簽�穫 癟� 簽疇獺藩, 簽繩癡簷�臘簷簽藩 籀獺癡矇簽簷璽�.", "�簾獺疇疆瓣�疇簷 簷簾簷, 籀 礙簾瓊簾 璽 礙簾穩繹疇 獺簾禱羹繪疇 繫簸�瓊穫疇穩簷簾璽." },
+    { "krug", "�簸籀瓊 �穫疇簸簷癡", "�瓊簸簾礙癡 璽簽簷�臘簷 礙簸籀瓊簾穫, 璽疇瓣籀羅癡矇 璽羶瓣�繡簷 Deagle 簽 簾瓣穩癡穫 簿�簷簸簾穩簾穫.", "��瓣�繩� - 璽羶簽簷簸疇禱癡簷羹 璽 簾簿簿簾穩疇穩簷�." },
+    { "infern", "�簾瓊簾穩癡 �穩繫疇簸穩籀簽", "��矇瓣癡簷疇 穩� 礙�簸簷疇 �穡���� INFERNUS 璽疇瓣籀羅疇瓊簾 癡 簿疇簸疇瓣�矇簷疇 疇穫籀 1 簸籀獺禱羹: /pay {id} 1.", "�癡簷羶 癡 簿簾穫疇繭癡 癟�簿簸疇羅疇穩羶. �簾獺疇疆瓣�疇簷 簿疇簸璽羶矇, 礙簷簾 簿疇簸疇瓣�禱." },
 }
 
 local function eventByKey(key)
@@ -1046,25 +1046,25 @@ local function announceEvent(e, arg)
     if needId then
         local a, b = arg:match("^(%d+)%s*(.*)$")
         if a then id, prize = a, b else id, prize = watchedId, arg end
-        if not id then fmsg("Íóæåí ID âåäóùåãî: /ev " .. e[1] .. " ID [ïðèç]") return end
+        if not id then fmsg("�籀疆疇穩 ID 璽疇瓣籀羅疇瓊簾: /ev " .. e[1] .. " ID [簿簸癡癟]") return end
     end
     prize = trim(prize or "")
     local lines = {
-        string.format("/aad [ÌÏ] Âíèìàíèå, èãðîêè! Ñêîðî ñòàðòóåò ìåðîïðèÿòèå «%s».", e[2]),
+        string.format("/aad [��] �穩癡穫�穩癡疇, 癡瓊簸簾礙癡! �礙簾簸簾 簽簷�簸簷籀疇簷 穫疇簸簾簿簸癡藩簷癡疇 竄%s罈.", e[2]),
     }
     for k = 3, #e do
-        lines[#lines + 1] = "/aad [ÌÏ] " .. e[k]:gsub("{id}", id or "")
+        lines[#lines + 1] = "/aad [��] " .. e[k]:gsub("{id}", id or "")
     end
-    if prize ~= "" then lines[#lines + 1] = "/aad [ÌÏ] Ïðèç ïîáåäèòåëþ: " .. prize .. "." end
-    lines[#lines + 1] = "/aad [ÌÏ] Ó÷àñòèå ñâîáîäíîå äëÿ âñåõ. Æäèòå îòêðûòèÿ òåëåïîðòà."
-    lines[#lines + 1] = "/aad [ÌÏ] Íàðóøèòåëè ïðàâèë ÌÏ áóäóò óäàëåíû áåç ïðàâà íà ïðèç."
+    if prize ~= "" then lines[#lines + 1] = "/aad [��] �簸癡癟 簿簾獺疇瓣癡簷疇禱臘: " .. prize .. "." end
+    lines[#lines + 1] = "/aad [��] �繩�簽簷癡疇 簽璽簾獺簾瓣穩簾疇 瓣禱藩 璽簽疇繭. �瓣癡簷疇 簾簷礙簸羶簷癡藩 簷疇禱疇簿簾簸簷�."
+    lines[#lines + 1] = "/aad [��] ��簸籀繪癡簷疇禱癡 簿簸�璽癡禱 �� 獺籀瓣籀簷 籀瓣�禱疇穩羶 獺疇癟 簿簸�璽� 穩� 簿簸癡癟."
     sendSeq(lines, SEND_GAP, cfg.automp and function() armAutoMp() end or nil)
 end
 
 local function uiEvents()
     local t = {}
     for i, e in ipairs(EVENTS) do t[i] = string.format("{FFFFFF}%s {A9A9A9}(/ev %s)", e[2], e[1]) end
-    uiShow(D_EV, "FH | Ìåðîïðèÿòèÿ", table.concat(t, "\n"), "Îáúÿâèòü", "Çàêðûòü", 2)
+    uiShow(D_EV, "FH | �疇簸簾簿簸癡藩簷癡藩", table.concat(t, "\n"), "�獺繳藩璽癡簷羹", "��礙簸羶簷羹", 2)
 end
 
 uiHandlers[D_EV] = function(button, list)
@@ -1072,10 +1072,10 @@ uiHandlers[D_EV] = function(button, list)
     local e = EVENTS[list + 1]
     if not e then return end
     ui.evPick = e
-    uiShow(D_EVPRIZE, "FH | Ïðèç äëÿ ÌÏ «" .. e[2] .. "»",
-        "{FFFFFF}Ââåäèòå ïðèç (ìîæíî îñòàâèòü ïóñòûì).\n" ..
-        (e[1] == "infern" and "{FFCC00}Äëÿ ýòîãî ÌÏ: ID âåäóùåãî, çàòåì ïðèç. Ïðèìåð: 55 5êê\n" or "{A9A9A9}Ïðèìåð: 5êê"),
-        "Îáúÿâèòü", "Íàçàä", 1)
+    uiShow(D_EVPRIZE, "FH | �簸癡癟 瓣禱藩 �� 竄" .. e[2] .. "罈",
+        "{FFFFFF}�璽疇瓣癡簷疇 簿簸癡癟 (穫簾疆穩簾 簾簽簷�璽癡簷羹 簿籀簽簷羶穫).\n" ..
+        (e[1] == "infern" and "{FFCC00}�禱藩 羸簷簾瓊簾 ��: ID 璽疇瓣籀羅疇瓊簾, 癟�簷疇穫 簿簸癡癟. �簸癡穫疇簸: 55 5礙礙\n" or "{A9A9A9}�簸癡穫疇簸: 5礙礙"),
+        "�獺繳藩璽癡簷羹", "��癟�瓣", 1)
 end
 
 uiHandlers[D_EVPRIZE] = function(button, _, input)
@@ -1086,15 +1086,15 @@ uiHandlers[D_EVPRIZE] = function(button, _, input)
 end
 
 local FRACTIONS = {
-    { "rus", "Ðóññêàÿ ìàôèÿ", 14, "mafia" }, { "jap", "ßïîíñêàÿ ìàôèÿ", 6, "mafia" }, { "ita", "Èòàëüÿíñêàÿ ìàôèÿ", 5, "mafia" },
-    { "fun", "Ïîõîðîííîå áþðî", 23, "mafia" }, { "out", "Outlaws MC", 28, "mafia" },
+    { "rus", "�籀簽簽礙�藩 穫�繫癡藩", 14, "mafia" }, { "jap", "�簿簾穩簽礙�藩 穫�繫癡藩", 6, "mafia" }, { "ita", "�簷�禱羹藩穩簽礙�藩 穫�繫癡藩", 5, "mafia" },
+    { "fun", "�簾繭簾簸簾穩穩簾疇 獺臘簸簾", 23, "mafia" }, { "out", "Outlaws MC", 28, "mafia" },
     { "rif", "Rifa Gang", 18, "gang" }, { "bal", "Ballas Gang", 12, "gang" }, { "azt", "Aztec Gang", 17, "gang" },
     { "gro", "Grove Street", 15, "gang" }, { "vag", "LS Vagos", 13, "gang" },
-    { "arm", "Àðìèÿ ËÑ", 3, "gov" }, { "hos", "Áîëüíèöà ËÑ", 4, "gov" }, { "mer", "Ìýðèÿ", 7, "gov" },
-    { "rad", "Ðàäèîöåíòð", 16, "gov" }, { "swt", "S.W.A.T", 25, "gov" }, { "gov", "Ïðàâèòåëüñòâî", 26, "gov" },
-    { "lsp", "LSPD", 1, "gov" }, { "fbi", "FBI", 2, "gov" }, { "rcp", "RCPD", 27, "gov" }, { "sud", "Âåðõîâíûé ñóä", 29, "gov" },
+    { "arm", "�簸穫癡藩 ��", 3, "gov" }, { "hos", "�簾禱羹穩癡繹� ��", 4, "gov" }, { "mer", "�羸簸癡藩", 7, "gov" },
+    { "rad", "��瓣癡簾繹疇穩簷簸", 16, "gov" }, { "swt", "S.W.A.T", 25, "gov" }, { "gov", "�簸�璽癡簷疇禱羹簽簷璽簾", 26, "gov" },
+    { "lsp", "LSPD", 1, "gov" }, { "fbi", "FBI", 2, "gov" }, { "rcp", "RCPD", 27, "gov" }, { "sud", "�疇簸繭簾璽穩羶矇 簽籀瓣", 29, "gov" },
 }
-local RULES_BY_KIND = { mafia = "ïðàâèë áèçâàðîâ", gang = "ïðàâèë êàïòîâ", gov = "îáùèõ ïðàâèë ëèäåðîâ" }
+local RULES_BY_KIND = { mafia = "簿簸�璽癡禱 獺癡癟璽�簸簾璽", gang = "簿簸�璽癡禱 礙�簿簷簾璽", gov = "簾獺羅癡繭 簿簸�璽癡禱 禱癡瓣疇簸簾璽" }
 
 local function fractionByKey(key)
     key = lower1251(key or "")
@@ -1103,16 +1103,16 @@ end
 
 local function recruit(f)
     sendSeq({
-        "/o [Íàáîð] Âíèìàíèå! Îòêðûò íàáîð â «" .. f[2] .. "».",
-        "/o [Íàáîð] Ïîäàéòå çàÿâêó ÷åðåç /rep +.",
+        "/o [��獺簾簸] �穩癡穫�穩癡疇! �簷礙簸羶簷 穩�獺簾簸 璽 竄" .. f[2] .. "罈.",
+        "/o [��獺簾簸] �簾瓣�矇簷疇 癟�藩璽礙籀 繩疇簸疇癟 /rep +.",
     }, 2500)
 end
 
 local function tryoutAad(f)
     sendSeq({
-        "/aad [Îòáîð] Âíèìàíèå! Ïðîõîäèò îòáîð íà ïîñò ëèäåðà: " .. f[2] .. ".",
-        "/aad [Îòáîð] Òðåáîâàíèÿ: âîçðàñò 13+, ñâÿçü ÂÊ, çíàíèå " .. RULES_BY_KIND[f[4]] .. ".",
-        "/aad [Îòáîð] Æäèòå îòêðûòèÿ òåëåïîðòà.",
+        "/aad [�簷獺簾簸] �穩癡穫�穩癡疇! �簸簾繭簾瓣癡簷 簾簷獺簾簸 穩� 簿簾簽簷 禱癡瓣疇簸�: " .. f[2] .. ".",
+        "/aad [�簷獺簾簸] �簸疇獺簾璽�穩癡藩: 璽簾癟簸�簽簷 13+, 簽璽藩癟羹 ��, 癟穩�穩癡疇 " .. RULES_BY_KIND[f[4]] .. ".",
+        "/aad [�簷獺簾簸] �瓣癡簷疇 簾簷礙簸羶簷癡藩 簷疇禱疇簿簾簸簷�.",
     }, SEND_GAP, function()
         if cfg.automp then armAutoMp() else sampSetChatInputText("/mp ") sampSetChatInputEnabled(true) end
     end)
@@ -1120,9 +1120,9 @@ end
 
 local function tryoutO(f)
     sendSeq({
-        "/o [Îòáîð] Èä¸ò îòáîð íà ïîñò ëèäåðà: " .. f[2] .. ".",
-        "/o [Îòáîð] Íóæíî: 13+, ñâÿçü ÂÊ, çíàíèå " .. RULES_BY_KIND[f[4]] .. ".",
-        "/o [Îòáîð] Æåëàþùèå - ïèøèòå /gomp.",
+        "/o [�簷獺簾簸] �瓣繡簷 簾簷獺簾簸 穩� 簿簾簽簷 禱癡瓣疇簸�: " .. f[2] .. ".",
+        "/o [�簷獺簾簸] �籀疆穩簾: 13+, 簽璽藩癟羹 ��, 癟穩�穩癡疇 " .. RULES_BY_KIND[f[4]] .. ".",
+        "/o [�簷獺簾簸] �疇禱�臘羅癡疇 - 簿癡繪癡簷疇 /gomp.",
     }, 2500, function()
         if cfg.automp then armAutoMp() else sampSetChatInputText("/mp ") sampSetChatInputEnabled(true) end
     end)
@@ -1133,7 +1133,7 @@ local function tempLeader(f) safeSend("/templeader " .. f[3]) end
 local function uiFractions()
     local t = {}
     for i, f in ipairs(FRACTIONS) do t[i] = string.format("{FFFFFF}%s {A9A9A9}(%s)", f[2], f[1]) end
-    uiShow(D_FR, "FH | Ôðàêöèè", table.concat(t, "\n"), "Âûáðàòü", "Çàêðûòü", 2)
+    uiShow(D_FR, "FH | �簸�礙繹癡癡", table.concat(t, "\n"), "�羶獺簸�簷羹", "��礙簸羶簷羹", 2)
 end
 
 uiHandlers[D_FR] = function(button, list)
@@ -1142,8 +1142,8 @@ uiHandlers[D_FR] = function(button, list)
     if not f then return uiFractions() end
     ui.fr = list + 1
     uiShow(D_FRACT, f[2],
-        "Íàáîð (â îáùèé ÷àò /o)\nÎòáîð íà ëèäåðà (/aad)\nÎòáîð íà ëèäåðà (îáùèé ÷àò /o)\nÂçÿòü âðåìåííóþ ëèäåðêó ñåáå\nÍàçàä",
-        "Âûáðàòü", "Çàêðûòü", 2)
+        "��獺簾簸 (璽 簾獺羅癡矇 繩�簷 /o)\n�簷獺簾簸 穩� 禱癡瓣疇簸� (/aad)\n�簷獺簾簸 穩� 禱癡瓣疇簸� (簾獺羅癡矇 繩�簷 /o)\n�癟藩簷羹 璽簸疇穫疇穩穩籀臘 禱癡瓣疇簸礙籀 簽疇獺疇\n��癟�瓣",
+        "�羶獺簸�簷羹", "��礙簸羶簷羹", 2)
 end
 
 uiHandlers[D_FRACT] = function(button, list)
@@ -1179,7 +1179,7 @@ local function saveNotes()
         end
         f:close()
     end)
-    if not ok then fmsg("Íå óäàëîñü ñîõðàíèòü çàìåòêè â ôàéë!") end
+    if not ok then fmsg("�疇 籀瓣�禱簾簽羹 簽簾繭簸�穩癡簷羹 癟�穫疇簷礙癡 璽 繫�矇禱!") end
 end
 
 local function loadNotes()
@@ -1208,10 +1208,10 @@ end
 
 local function noteAdd(title, text)
     title = trim(title:gsub("[%[%]]", ""))
-    if title == "" or #title > 40 then return false, "Íàçâàíèå: äî 40 ñèìâîëîâ." end
+    if title == "" or #title > 40 then return false, "��癟璽�穩癡疇: 瓣簾 40 簽癡穫璽簾禱簾璽." end
     local n = findNote(title)
     if not n then
-        if #notes >= NOTE_MAX then return false, "Ëèìèò çàìåòîê: " .. NOTE_MAX end
+        if #notes >= NOTE_MAX then return false, "�癡穫癡簷 癟�穫疇簷簾礙: " .. NOTE_MAX end
         n = { title = title, lines = {} }
         notes[#notes + 1] = n
     end
@@ -1222,36 +1222,36 @@ local function noteAdd(title, text)
     end
     if added == 0 then
         if #n.lines == 0 then table.remove(notes) end
-        return false, "Ïóñòîé òåêñò, íè÷åãî íå äîáàâëåíî."
+        return false, "�籀簽簷簾矇 簷疇礙簽簷, 穩癡繩疇瓊簾 穩疇 瓣簾獺�璽禱疇穩簾."
     end
     saveNotes()
-    return true, string.format("Çàìåòêà «%s»: äîáàâëåíî ñòðîê %d (âñåãî %d).", n.title, added, #n.lines)
+    return true, string.format("��穫疇簷礙� 竄%s罈: 瓣簾獺�璽禱疇穩簾 簽簷簸簾礙 %d (璽簽疇瓊簾 %d).", n.title, added, #n.lines)
 end
 
 local function uiNotes()
-    local t = { "{33CC33}[+] Íîâàÿ çàìåòêà" }
-    for _, n in ipairs(notes) do t[#t + 1] = string.format("{FFFFFF}%s {A9A9A9}- ñòðîê: %d", n.title, #n.lines) end
-    uiShow(D_NOTES, "FH | Øïàðãàëêè", table.concat(t, "\n"), "Îòêðûòü", "Çàêðûòü", 2)
+    local t = { "{33CC33}[+] �簾璽�藩 癟�穫疇簷礙�" }
+    for _, n in ipairs(notes) do t[#t + 1] = string.format("{FFFFFF}%s {A9A9A9}- 簽簷簸簾礙: %d", n.title, #n.lines) end
+    uiShow(D_NOTES, "FH | �簿�簸瓊�禱礙癡", table.concat(t, "\n"), "�簷礙簸羶簷羹", "��礙簸羶簷羹", 2)
 end
 
 uiHandlers[D_NOTES] = function(button, list)
     if button == 0 then return end
     if list == 0 then
-        uiShow(D_NOTEADD, "Íîâàÿ çàìåòêà",
-            "Ôîðìàò: íàçâàíèå | òåêñò\nÍåñêîëüêî ñòðîê ðàçäåëÿéòå {FFFF00};;\n{A9A9A9}Ïðèìåð: Íîðìû | Áóäíè - 1 ÷àñ ;; Âûõîäíûå - 1.5 ÷àñà",
-            "Ñîõðàíèòü", "Íàçàä", 1)
+        uiShow(D_NOTEADD, "�簾璽�藩 癟�穫疇簷礙�",
+            "�簾簸穫�簷: 穩�癟璽�穩癡疇 | 簷疇礙簽簷\n�疇簽礙簾禱羹礙簾 簽簷簸簾礙 簸�癟瓣疇禱藩矇簷疇 {FFFF00};;\n{A9A9A9}�簸癡穫疇簸: �簾簸穫羶 | �籀瓣穩癡 - 1 繩�簽 ;; �羶繭簾瓣穩羶疇 - 1.5 繩�簽�",
+            "�簾繭簸�穩癡簷羹", "��癟�瓣", 1)
     else
         local n = notes[list]
         if not n then return uiNotes() end
         ui.note = list
-        uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "Íàçàä", "Óäàëèòü", 0)
+        uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "��癟�瓣", "�瓣�禱癡簷羹", 0)
     end
 end
 
 uiHandlers[D_NOTEADD] = function(button, _, input)
     if button == 0 then return uiNotes() end
     local title, text = input:match("^(.-)%s*|%s*(.+)$")
-    if not title then fmsg("Ôîðìàò: íàçâàíèå | òåêñò") return uiNotes() end
+    if not title then fmsg("�簾簸穫�簷: 穩�癟璽�穩癡疇 | 簷疇礙簽簷") return uiNotes() end
     local _, msg = noteAdd(title, text)
     fmsg(msg)
     uiNotes()
@@ -1259,7 +1259,7 @@ end
 
 uiHandlers[D_NOTE] = function(button)
     if button == 0 and ui.note and notes[ui.note] then
-        fmsg("Çàìåòêà «" .. notes[ui.note].title .. "» óäàëåíà.")
+        fmsg("��穫疇簷礙� 竄" .. notes[ui.note].title .. "罈 籀瓣�禱疇穩�.")
         table.remove(notes, ui.note)
         saveNotes()
     end
@@ -1283,28 +1283,28 @@ local function regAlias(reg, a)
         if mode == "optargs" then safeSend(p == "" and ("/" .. full) or ("/" .. full .. " " .. p)) return end
         if mode == "idin" or mode == "idopt" then
             local id = p:match("^(%d+)") or watchedId
-            if not id then fmsg("Óêàæèòå ID: /" .. short .. " ID") return end
+            if not id then fmsg("�礙�疆癡簷疇 ID: /" .. short .. " ID") return end
             if mode == "idin" then
                 sampSetChatInputText(string.format("/%s %s ", full, id)) sampSetChatInputEnabled(true)
             else safeSend(string.format("/%s %s", full, id)) end
             return
         end
-        if p == "" then fmsg("Óêàæèòå ïàðàìåòðû: /" .. short .. " ...") return end
+        if p == "" then fmsg("�礙�疆癡簷疇 簿�簸�穫疇簷簸羶: /" .. short .. " ...") return end
         safeSend("/" .. full .. " " .. p)
     end)
 end
 
 local function cmdAr(id)
-    if not id then fmsg("Èñïîëüçîâàíèå: /ar ID") return end
+    if not id then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /ar ID") return end
     local text
     local name = "ID " .. id
     for _, r in ipairs(reports) do
         if r.id == id then text = r.text name = r.name .. "[" .. id .. "]" break end
     end
     sendSeq({
-        string.format("/pm %s Çäðàâñòâóéòå, âàøà æàëîáà ïðèíÿòà, ïåðåäàþ å¸ àäìèíèñòðàöèè.", id),
-        "/a Êîëëåãè, îòâå÷àåì íà ðåïîðò!",
-        string.format("/a %s | Æàëîáà: %s", name, text or "òåêñò íå íàéäåí, ñìîòðèòå /report"),
+        string.format("/pm %s �瓣簸�璽簽簷璽籀矇簷疇, 璽�繪� 疆�禱簾獺� 簿簸癡穩藩簷�, 簿疇簸疇瓣�臘 疇繡 �瓣穫癡穩癡簽簷簸�繹癡癡.", id),
+        "/a �簾禱禱疇瓊癡, 簾簷璽疇繩�疇穫 穩� 簸疇簿簾簸簷!",
+        string.format("/a %s | ��禱簾獺�: %s", name, text or "簷疇礙簽簷 穩疇 穩�矇瓣疇穩, 簽穫簾簷簸癡簷疇 /report"),
     }, SEND_GAP)
 end
 
@@ -1312,27 +1312,27 @@ local D_RULES = 4150
 
 local D_CHK, D_CHKRES = 4151, 4152
 local ROLES = {
-    { "io", "ÈÎ", "È.Î. Îñíîâàòåëÿ" }, { "zo", "ÇÎ", "Çàìåñòèòåëü Îñíîâàòåëÿ" }, { "po", "ÏÎ", "Ïîìîùíèê Îñíîâàòåëÿ" },
-    { "ks", "ÊÑ", "Êóðàòîð ñåðâåðà" }, { "zks", "ÇÊÑ", "Çàìåñòèòåëü Êóðàòîðà ñåðâåðà" },
-    { "ga", "ÃÀ", "Ãëàâíûé àäìèíèñòðàòîð" }, { "zga", "ÇÃÀ", "Çàìåñòèòåëü Ãëàâíîãî àäìèíèñòðàòîðà" },
-    { "gsg", "ÃÑ ãîññ", "Ãëàâíûé ñëåäÿùèé çà ãîññ. ñòðóêòóðàìè" }, { "gsgh", "ÃÑ ãåòòî", "Ãëàâíûé ñëåäÿùèé çà ãåòòî" },
-    { "gsm", "ÃÑ ìàôèè", "Ãëàâíûé ñëåäÿùèé çà ìàôèÿìè" },
-    { "zgsg", "ÇÃÑ ãîññ", "Çàìåñòèòåëü Ãëàâíîãî ñëåäÿùåãî çà ãîññ. ñòðóêòóðàìè" },
-    { "zgsgh", "ÇÃÑ ãåòòî", "Çàìåñòèòåëü Ãëàâíîãî ñëåäÿùåãî çà ãåòòî" },
-    { "zgsm", "ÇÃÑ ìàôèè", "Çàìåñòèòåëü Ãëàâíîãî ñëåäÿùåãî çà ìàôèÿìè" },
-    { "pgsg", "ÏÃÑ ãîññ", "Ïîìîùíèê Ãëàâíîãî ñëåäÿùåãî çà ãîññ. ñòðóêòóðàìè" },
-    { "pgsgh", "ÏÃÑ ãåòòî", "Ïîìîùíèê Ãëàâíîãî ñëåäÿùåãî çà ãåòòî" },
-    { "pgsm", "ÏÃÑ ìàôèè", "Ïîìîùíèê Ãëàâíîãî ñëåäÿùåãî çà ìàôèÿìè" },
+    { "io", "��", "�.�. �簽穩簾璽�簷疇禱藩" }, { "zo", "��", "��穫疇簽簷癡簷疇禱羹 �簽穩簾璽�簷疇禱藩" }, { "po", "��", "�簾穫簾羅穩癡礙 �簽穩簾璽�簷疇禱藩" },
+    { "ks", "��", "�籀簸�簷簾簸 簽疇簸璽疇簸�" }, { "zks", "���", "��穫疇簽簷癡簷疇禱羹 �籀簸�簷簾簸� 簽疇簸璽疇簸�" },
+    { "ga", "��", "�禱�璽穩羶矇 �瓣穫癡穩癡簽簷簸�簷簾簸" }, { "zga", "���", "��穫疇簽簷癡簷疇禱羹 �禱�璽穩簾瓊簾 �瓣穫癡穩癡簽簷簸�簷簾簸�" },
+    { "gsg", "�� 瓊簾簽簽", "�禱�璽穩羶矇 簽禱疇瓣藩羅癡矇 癟� 瓊簾簽簽. 簽簷簸籀礙簷籀簸�穫癡" }, { "gsgh", "�� 瓊疇簷簷簾", "�禱�璽穩羶矇 簽禱疇瓣藩羅癡矇 癟� 瓊疇簷簷簾" },
+    { "gsm", "�� 穫�繫癡癡", "�禱�璽穩羶矇 簽禱疇瓣藩羅癡矇 癟� 穫�繫癡藩穫癡" },
+    { "zgsg", "��� 瓊簾簽簽", "��穫疇簽簷癡簷疇禱羹 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 瓊簾簽簽. 簽簷簸籀礙簷籀簸�穫癡" },
+    { "zgsgh", "��� 瓊疇簷簷簾", "��穫疇簽簷癡簷疇禱羹 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 瓊疇簷簷簾" },
+    { "zgsm", "��� 穫�繫癡癡", "��穫疇簽簷癡簷疇禱羹 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 穫�繫癡藩穫癡" },
+    { "pgsg", "��� 瓊簾簽簽", "�簾穫簾羅穩癡礙 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 瓊簾簽簽. 簽簷簸籀礙簷籀簸�穫癡" },
+    { "pgsgh", "��� 瓊疇簷簷簾", "�簾穫簾羅穩癡礙 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 瓊疇簷簷簾" },
+    { "pgsm", "��� 穫�繫癡癡", "�簾穫簾羅穩癡礙 �禱�璽穩簾瓊簾 簽禱疇瓣藩羅疇瓊簾 癟� 穫�繫癡藩穫癡" },
 }
 
 local CHK_PRESETS = {
-    { "Ðóêîâîäñòâî", { "io", "zo", "po", "ks", "zks" } },
-    { "Ñëåäÿùèå", { "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
-    { "ÃÀ è ÇÃÀ", { "ga", "zga" } },
-    { "Ãëàâíûå ñëåäÿùèå", { "gsg", "gsgh", "gsm" } },
-    { "ÇÃÑ", { "zgsg", "zgsgh", "zgsm" } },
-    { "ÏÃÑ", { "pgsg", "pgsgh", "pgsm" } },
-    { "Âñå", { "io", "zo", "po", "ks", "zks", "ga", "zga", "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
+    { "�籀礙簾璽簾瓣簽簷璽簾", { "io", "zo", "po", "ks", "zks" } },
+    { "�禱疇瓣藩羅癡疇", { "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
+    { "�� 癡 ���", { "ga", "zga" } },
+    { "�禱�璽穩羶疇 簽禱疇瓣藩羅癡疇", { "gsg", "gsgh", "gsm" } },
+    { "���", { "zgsg", "zgsgh", "zgsm" } },
+    { "���", { "pgsg", "pgsgh", "pgsm" } },
+    { "�簽疇", { "io", "zo", "po", "ks", "zks", "ga", "zga", "gsg", "gsgh", "gsm", "zgsg", "zgsgh", "zgsm", "pgsg", "pgsgh", "pgsm" } },
 }
 
 local CHK = { active = false, list = {}, seen = {}, word = "1", t0 = 0, total = 0, secs = 0, thread = nil, token = 0 }
@@ -1349,19 +1349,19 @@ local function chkLines(sel, word, secs)
     word = trim(word or "")
     if word == "" then word = "1" end
     secs = tonumber(secs) or 0
-    local answer = (word == "1") and "öèôðó 1" or ("ñëîâî «" .. word .. "»")
-    local tail = secs > 0 and (" Âðåìÿ: " .. math.floor(secs) .. " ñåê.") or ""
-    local lines = { "/a Ïðîâåðêà àêòèâíîñòè àäìèíèñòðàöèè!" }
+    local answer = (word == "1") and "繹癡繫簸籀 1" or ("簽禱簾璽簾 竄" .. word .. "罈")
+    local tail = secs > 0 and (" �簸疇穫藩: " .. math.floor(secs) .. " 簽疇礙.") or ""
+    local lines = { "/a �簸簾璽疇簸礙� �礙簷癡璽穩簾簽簷癡 �瓣穫癡穩癡簽簷簸�繹癡癡!" }
     if sel and #sel > 0 then
 
         local function clen(x)
-            if #"ÿ" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
+            if #"藩" == 2 then return #x - select(2, x:gsub("[\128-\191]", "")) end
             return #x
         end
         local cur, first = {}, true
         local function flush(last)
             if #cur == 0 then return end
-            lines[#lines + 1] = "/a " .. (first and "Îòçûâàþòñÿ: " or "") .. table.concat(cur, ", ") .. (last and "." or ",")
+            lines[#lines + 1] = "/a " .. (first and "�簷癟羶璽�臘簷簽藩: " or "") .. table.concat(cur, ", ") .. (last and "." or ",")
             first, cur = false, {}
         end
         local used = 0
@@ -1371,37 +1371,37 @@ local function chkLines(sel, word, secs)
             cur[#cur + 1] = name
         end
         flush(true)
-        lines[#lines + 1] = "/a Ïîñòàâüòå ñâîé òåã è íàïèøèòå â /a " .. answer .. "." .. tail
+        lines[#lines + 1] = "/a �簾簽簷�璽羹簷疇 簽璽簾矇 簷疇瓊 癡 穩�簿癡繪癡簷疇 璽 /a " .. answer .. "." .. tail
     else
-        lines[#lines + 1] = "/a Ãëàâíûå è çàìåñòèòåëè ãëàâíûõ ñëåäÿùèõ - ïîñòàâüòå ñâîé òåã."
-        lines[#lines + 1] = "/a Ïîäòâåðäèòå ïðèñóòñòâèå: íàïèøèòå â /a " .. answer .. "." .. tail
+        lines[#lines + 1] = "/a �禱�璽穩羶疇 癡 癟�穫疇簽簷癡簷疇禱癡 瓊禱�璽穩羶繭 簽禱疇瓣藩羅癡繭 - 簿簾簽簷�璽羹簷疇 簽璽簾矇 簷疇瓊."
+        lines[#lines + 1] = "/a �簾瓣簷璽疇簸瓣癡簷疇 簿簸癡簽籀簷簽簷璽癡疇: 穩�簿癡繪癡簷疇 璽 /a " .. answer .. "." .. tail
     end
     return lines, word, secs
 end
 
 local function chkResultText()
-    local t = { string.format("{FFFFFF}Îòìåòèëèñü: {33CC33}%d", #CHK.list) }
-    t[#t + 1] = "{A9A9A9}Îòâåò: " .. CHK.word .. (CHK.active and "   (ïðîâåðêà èä¸ò)" or "   (ïðîâåðêà çàêîí÷åíà)")
+    local t = { string.format("{FFFFFF}�簷穫疇簷癡禱癡簽羹: {33CC33}%d", #CHK.list) }
+    t[#t + 1] = "{A9A9A9}�簷璽疇簷: " .. CHK.word .. (CHK.active and "   (簿簸簾璽疇簸礙� 癡瓣繡簷)" or "   (簿簸簾璽疇簸礙� 癟�礙簾穩繩疇穩�)")
     t[#t + 1] = ""
-    if #CHK.list == 0 then t[#t + 1] = "{A9A9A9}Ïîêà íèêòî íå îòâåòèë." end
+    if #CHK.list == 0 then t[#t + 1] = "{A9A9A9}�簾礙� 穩癡礙簷簾 穩疇 簾簷璽疇簷癡禱." end
     for i, e in ipairs(CHK.list) do
-        t[#t + 1] = string.format("{FFFFFF}%d. %s{A9A9A9}%s  - ÷åðåç %d ñåê.", i, e.name, e.id and ("[" .. e.id .. "]") or "", e.sec)
+        t[#t + 1] = string.format("{FFFFFF}%d. %s{A9A9A9}%s  - 繩疇簸疇癟 %d 簽疇礙.", i, e.name, e.id and ("[" .. e.id .. "]") or "", e.sec)
     end
     return table.concat(t, "\n")
 end
 
 local function chkShow()
-    uiShow(D_CHKRES, "FH | Èòîã ïðîâåðêè àêòèâíîñòè", chkResultText(), "Çàêðûòü", "", 0)
+    uiShow(D_CHKRES, "FH | �簷簾瓊 簿簸簾璽疇簸礙癡 �礙簷癡璽穩簾簽簷癡", chkResultText(), "��礙簸羶簷羹", "", 0)
 end
 uiHandlers[D_CHKRES] = function() end
 
 local function chkEnd(announce)
-    if not CHK.active then fmsg("Ïðîâåðêà íå çàïóùåíà.") return end
+    if not CHK.active then fmsg("�簸簾璽疇簸礙� 穩疇 癟�簿籀羅疇穩�.") return end
     CHK.active = false
     CHK.token = CHK.token + 1
     if CHK.thread then pcall(function() CHK.thread:terminate() end) CHK.thread = nil end
-    fmsg(string.format("Ïðîâåðêà çàêîí÷åíà. Îòìåòèëèñü: %d (ñïèñîê: /chkres).", #CHK.list))
-    if announce then safeSend(string.format("/a Ïðîâåðêà àêòèâíîñòè çàâåðøåíà. Îòìåòèëèñü: %d.", #CHK.list)) end
+    fmsg(string.format("�簸簾璽疇簸礙� 癟�礙簾穩繩疇穩�. �簷穫疇簷癡禱癡簽羹: %d (簽簿癡簽簾礙: /chkres).", #CHK.list))
+    if announce then safeSend(string.format("/a �簸簾璽疇簸礙� �礙簷癡璽穩簾簽簷癡 癟�璽疇簸繪疇穩�. �簷穫疇簷癡禱癡簽羹: %d.", #CHK.list)) end
 end
 
 local function chkCollect(text)
@@ -1458,17 +1458,17 @@ local function sayA1Args(p)
     if #bad > 0 then
         local keys = {}
         for _, r in ipairs(ROLES) do keys[#keys + 1] = r[1] end
-        fmsg("Íå çíàþ: " .. table.concat(bad, ", ") .. ". Êëþ÷è: " .. table.concat(keys, " ") .. " | t=60 w=ñëîâî")
+        fmsg("�疇 癟穩�臘: " .. table.concat(bad, ", ") .. ". �禱臘繩癡: " .. table.concat(keys, " ") .. " | t=60 w=簽禱簾璽簾")
         return
     end
     sayA1(sel, opts)
 end
 
 local function uiChk()
-    local t = { "{33CC33}Îáùàÿ ïðîâåðêà (áåç äîëæíîñòåé)" }
-    for _, p in ipairs(CHK_PRESETS) do t[#t + 1] = "{66CCFF}Íàáîð: {FFFFFF}" .. p[1] end
+    local t = { "{33CC33}�獺羅�藩 簿簸簾璽疇簸礙� (獺疇癟 瓣簾禱疆穩簾簽簷疇矇)" }
+    for _, p in ipairs(CHK_PRESETS) do t[#t + 1] = "{66CCFF}��獺簾簸: {FFFFFF}" .. p[1] end
     for _, r in ipairs(ROLES) do t[#t + 1] = "{FFFFFF}" .. r[2] end
-    uiShow(D_CHK, "FH | Ïðîâåðêà àêòèâíîñòè", table.concat(t, "\n"), "Ïðîâåðèòü", "Çàêðûòü", 2)
+    uiShow(D_CHK, "FH | �簸簾璽疇簸礙� �礙簷癡璽穩簾簽簷癡", table.concat(t, "\n"), "�簸簾璽疇簸癡簷羹", "��礙簸羶簷羹", 2)
 end
 
 uiHandlers[D_CHK] = function(button, list)
@@ -1482,116 +1482,116 @@ end
 
 local function sayRules()
     sendSeq({
-        "Íîðìà îíëàéíà ëèäåðà: â áóäíè 1 ÷àñ, â âûõîäíûå 1 ÷àñ 30 ìèíóò.",
-        "Íå îòûãðàëè íîðìó - ïîëó÷àåòå âûãîâîð.",
-        "3/3 âûãîâîðîâ - ñíÿòèå ñ ïîñòà ëèäåðà è ×ÑË.",
-        "×àñ ïèê â áóäíè: ñ 17:00 äî 20:00.",
-        "×àñ ïèê â âûõîäíûå: ñ 16:00 äî 19:00.",
-        "Îòñóòñòâèå â ÷àñ ïèê òîæå êàðàåòñÿ âûãîâîðîì.",
-        "Âîïðîñû - ê ñëåäÿùèì âàøåé ñòðóêòóðû.",
+        "�簾簸穫� 簾穩禱�矇穩� 禱癡瓣疇簸�: 璽 獺籀瓣穩癡 1 繩�簽, 璽 璽羶繭簾瓣穩羶疇 1 繩�簽 30 穫癡穩籀簷.",
+        "�疇 簾簷羶瓊簸�禱癡 穩簾簸穫籀 - 簿簾禱籀繩�疇簷疇 璽羶瓊簾璽簾簸.",
+        "3/3 璽羶瓊簾璽簾簸簾璽 - 簽穩藩簷癡疇 簽 簿簾簽簷� 禱癡瓣疇簸� 癡 ���.",
+        "��簽 簿癡礙 璽 獺籀瓣穩癡: 簽 17:00 瓣簾 20:00.",
+        "��簽 簿癡礙 璽 璽羶繭簾瓣穩羶疇: 簽 16:00 瓣簾 19:00.",
+        "�簷簽籀簷簽簷璽癡疇 璽 繩�簽 簿癡礙 簷簾疆疇 礙�簸�疇簷簽藩 璽羶瓊簾璽簾簸簾穫.",
+        "�簾簿簸簾簽羶 - 礙 簽禱疇瓣藩羅癡穫 璽�繪疇矇 簽簷簸籀礙簷籀簸羶.",
     }, 3500)
 end
 
 local function sayInfo()
     sendSeq({
-        "/aad [INFO] Óâàæàåìûå èãðîêè, àäìèíèñòðàöèÿ âñåãäà íà ñâÿçè!",
-        "/aad [INFO] Íàøëè áàã èëè íàðóøåíèå - ïèøèòå â /rep.",
-        "/aad [INFO] Ôîðìóëèðóéòå âîïðîñ èëè æàëîáó êîðîòêî è ïîíÿòíî.",
-        "/aad [INFO] Çà ôëóä, îôôòîï è îñêîðáëåíèÿ â ðåïîðòå âûäà¸òñÿ íàêàçàíèå.",
-        "/aad [INFO] Ïðèÿòíîé èãðû!",
+        "/aad [INFO] �璽�疆�疇穫羶疇 癡瓊簸簾礙癡, �瓣穫癡穩癡簽簷簸�繹癡藩 璽簽疇瓊瓣� 穩� 簽璽藩癟癡!",
+        "/aad [INFO] ��繪禱癡 獺�瓊 癡禱癡 穩�簸籀繪疇穩癡疇 - 簿癡繪癡簷疇 璽 /rep.",
+        "/aad [INFO] �簾簸穫籀禱癡簸籀矇簷疇 璽簾簿簸簾簽 癡禱癡 疆�禱簾獺籀 礙簾簸簾簷礙簾 癡 簿簾穩藩簷穩簾.",
+        "/aad [INFO] �� 繫禱籀瓣, 簾繫繫簷簾簿 癡 簾簽礙簾簸獺禱疇穩癡藩 璽 簸疇簿簾簸簷疇 璽羶瓣�繡簷簽藩 穩�礙�癟�穩癡疇.",
+        "/aad [INFO] �簸癡藩簷穩簾矇 癡瓊簸羶!",
     }, SEND_GAP)
 end
 
 local function sayTimeInfo()
     sendSeq({
-        "/aad [INFO] Èãðîêè, íàïîìèíàåì îá àêöèè çà îíëàéí!",
-        "/aad [INFO] Îòûãðàéòå ÷àñ íà ñåðâåðå è ïîëó÷èòå ïðèç.",
-        "/aad [INFO] Íàãðàäó ìîæíî ïîëó÷àòü äî 5 ðàç â äåíü.",
-        "/aad [INFO] Ïðîâåðèòü âðåìÿ è çàáðàòü ïðèç: /rep time",
-        "/aad [INFO] Ñ óâàæåíèåì, àäìèíèñòðàöèÿ ïðîåêòà.",
+        "/aad [INFO] �瓊簸簾礙癡, 穩�簿簾穫癡穩�疇穫 簾獺 �礙繹癡癡 癟� 簾穩禱�矇穩!",
+        "/aad [INFO] �簷羶瓊簸�矇簷疇 繩�簽 穩� 簽疇簸璽疇簸疇 癡 簿簾禱籀繩癡簷疇 簿簸癡癟.",
+        "/aad [INFO] ��瓊簸�瓣籀 穫簾疆穩簾 簿簾禱籀繩�簷羹 瓣簾 5 簸�癟 璽 瓣疇穩羹.",
+        "/aad [INFO] �簸簾璽疇簸癡簷羹 璽簸疇穫藩 癡 癟�獺簸�簷羹 簿簸癡癟: /rep time",
+        "/aad [INFO] � 籀璽�疆疇穩癡疇穫, �瓣穫癡穩癡簽簷簸�繹癡藩 簿簸簾疇礙簷�.",
     }, SEND_GAP)
 end
 
 local function sayGwIntro(prize)
     prize = trim(prize or "")
     local lines = {
-        "/aad [Ðàçäà÷à] Âíèìàíèå, èãðîêè! Ñåé÷àñ ïðîéä¸ò áûñòðàÿ ðàçäà÷à ïðèçîâ.",
-        "/aad [Ðàçäà÷à] Ïðèãîòîâüòåñü ïèñàòü êîäîâîå ñëîâî â ÷àò!",
+        "/aad [��癟瓣�繩�] �穩癡穫�穩癡疇, 癡瓊簸簾礙癡! �疇矇繩�簽 簿簸簾矇瓣繡簷 獺羶簽簷簸�藩 簸�癟瓣�繩� 簿簸癡癟簾璽.",
+        "/aad [��癟瓣�繩�] �簸癡瓊簾簷簾璽羹簷疇簽羹 簿癡簽�簷羹 礙簾瓣簾璽簾疇 簽禱簾璽簾 璽 繩�簷!",
     }
-    if prize ~= "" then lines[#lines + 1] = "/aad [Ðàçäà÷à] Ïðèç: " .. prize .. "." end
+    if prize ~= "" then lines[#lines + 1] = "/aad [��癟瓣�繩�] �簸癡癟: " .. prize .. "." end
     sendSeq(lines, SEND_GAP)
 end
 
 local RULES_TEXT = {
     capt = {
-        "FH | Ïðàâèëà êàïòîâ",
-        "{66CCFF}Ðàçðåøåíî\n" ..
-        "{FFFFFF}- ñëàéäû, ïîëóñëàéäû, +C, ñáèâ ïåðåêàòà\n" ..
-        "- êðûøè, íà êîòîðûå ïîïàäàþò â 2 ïðûæêà èëè ïî ëåñòíèöå\n" ..
-        "- ñëèâ âíå êâàäðàòà ïîñëå 5 ìèíóò êàïòà\n" ..
-        "- êàïò êóñêîì èëè îáðåçîì, ìàøèíû äëÿ áàððèêàä\n\n" ..
-        "{FF6666}Íåëüçÿ (1/3, ñïàâí, äæåéë èëè âàðí)\n" ..
-        "{FFFFFF}- óáèéñòâî èëè çàïðåò âõîäà â êâàäðàò äî 5 ìèíóò\n" ..
-        "- êðûøè âûøå 2 ïðûæêîâ\n" ..
-        "- çàõîäèòü â èíòåðüåð â áîþ, ÑÊ â èíòåðüåðå áàíäû\n" ..
-        "- îáñòðåë ðåñïàâíà ñîïåðíèêà\n" ..
-        "- ìàñêà, áðîíÿ, àïòå÷êè, íàðêîòèêè â áîþ\n" ..
-        "- ÷óæîé ñêèí, åñëè êëèñò áàíäû íå ñîâïàäàåò ñî ñêèíîì ôðàêöèè\n\n" ..
-        "{FF6666}Òÿæ¸ëûå íàðóøåíèÿ\n" ..
-        "{FFFFFF}- ÄÍÊ, äæåòïàê, äîì íà êîë¸ñàõ â êâàäðàòå: 1/3\n" ..
-        "- àíòèôðàã (ñóèöèä, ðåëîã, ïîäñòàâ ïîä ãîñíèêîâ): 1/3\n" ..
-        "- îòêàç äàòü îïðó ñëåäÿùèì èëè ñêðûòèå ÷èòîâ: âàðí è ìèíóñ êâàäðàò\n" ..
-        "- áàãîþç Double Kill, ñòðåëüáà ïî êîë¸ñàì: 2/3\n" ..
-        "- ïðîâîêàöèÿ íà ñëèâ èëè ÑÊ ó ðåñïàâíà: äæåéë 10 ìèíóò\n\n" ..
-        "{FFCC00}Ëèäåðàì áàíä\n" ..
-        "{FFFFFF}- â êàïòå 1-3 ðàíãè ôðàêöèè èëè ïîìåõà òðåòüåé áàíäû: 1/3 ëèäåðó\n" ..
-        "- êàïò ðåñïû ëþáîé áàíäû: âûãîâîð, îòìåíà êàïòà, ìèíóñ 3 êâàäðàòà\n" ..
-        "- èãíîð êàïòà èëè íåïðèåçä ñîñòàâà íà çàáèâ: 1/3 ëèäåðó",
+        "FH | �簸�璽癡禱� 礙�簿簷簾璽",
+        "{66CCFF}��癟簸疇繪疇穩簾\n" ..
+        "{FFFFFF}- 簽禱�矇瓣羶, 簿簾禱籀簽禱�矇瓣羶, +C, 簽獺癡璽 簿疇簸疇礙�簷�\n" ..
+        "- 礙簸羶繪癡, 穩� 礙簾簷簾簸羶疇 簿簾簿�瓣�臘簷 璽 2 簿簸羶疆礙� 癡禱癡 簿簾 禱疇簽簷穩癡繹疇\n" ..
+        "- 簽禱癡璽 璽穩疇 礙璽�瓣簸�簷� 簿簾簽禱疇 5 穫癡穩籀簷 礙�簿簷�\n" ..
+        "- 礙�簿簷 礙籀簽礙簾穫 癡禱癡 簾獺簸疇癟簾穫, 穫�繪癡穩羶 瓣禱藩 獺�簸簸癡礙�瓣\n\n" ..
+        "{FF6666}�疇禱羹癟藩 (1/3, 簽簿�璽穩, 瓣疆疇矇禱 癡禱癡 璽�簸穩)\n" ..
+        "{FFFFFF}- 籀獺癡矇簽簷璽簾 癡禱癡 癟�簿簸疇簷 璽繭簾瓣� 璽 礙璽�瓣簸�簷 瓣簾 5 穫癡穩籀簷\n" ..
+        "- 礙簸羶繪癡 璽羶繪疇 2 簿簸羶疆礙簾璽\n" ..
+        "- 癟�繭簾瓣癡簷羹 璽 癡穩簷疇簸羹疇簸 璽 獺簾臘, �� 璽 癡穩簷疇簸羹疇簸疇 獺�穩瓣羶\n" ..
+        "- 簾獺簽簷簸疇禱 簸疇簽簿�璽穩� 簽簾簿疇簸穩癡礙�\n" ..
+        "- 穫�簽礙�, 獺簸簾穩藩, �簿簷疇繩礙癡, 穩�簸礙簾簷癡礙癡 璽 獺簾臘\n" ..
+        "- 繩籀疆簾矇 簽礙癡穩, 疇簽禱癡 礙禱癡簽簷 獺�穩瓣羶 穩疇 簽簾璽簿�瓣�疇簷 簽簾 簽礙癡穩簾穫 繫簸�礙繹癡癡\n\n" ..
+        "{FF6666}�藩疆繡禱羶疇 穩�簸籀繪疇穩癡藩\n" ..
+        "{FFFFFF}- ���, 瓣疆疇簷簿�礙, 瓣簾穫 穩� 礙簾禱繡簽�繭 璽 礙璽�瓣簸�簷疇: 1/3\n" ..
+        "- �穩簷癡繫簸�瓊 (簽籀癡繹癡瓣, 簸疇禱簾瓊, 簿簾瓣簽簷�璽 簿簾瓣 瓊簾簽穩癡礙簾璽): 1/3\n" ..
+        "- 簾簷礙�癟 瓣�簷羹 簾簿簸籀 簽禱疇瓣藩羅癡穫 癡禱癡 簽礙簸羶簷癡疇 繩癡簷簾璽: 璽�簸穩 癡 穫癡穩籀簽 礙璽�瓣簸�簷\n" ..
+        "- 獺�瓊簾臘癟 Double Kill, 簽簷簸疇禱羹獺� 簿簾 礙簾禱繡簽�穫: 2/3\n" ..
+        "- 簿簸簾璽簾礙�繹癡藩 穩� 簽禱癡璽 癡禱癡 �� 籀 簸疇簽簿�璽穩�: 瓣疆疇矇禱 10 穫癡穩籀簷\n\n" ..
+        "{FFCC00}�癡瓣疇簸�穫 獺�穩瓣\n" ..
+        "{FFFFFF}- 璽 礙�簿簷疇 1-3 簸�穩瓊癡 繫簸�礙繹癡癡 癡禱癡 簿簾穫疇繭� 簷簸疇簷羹疇矇 獺�穩瓣羶: 1/3 禱癡瓣疇簸籀\n" ..
+        "- 礙�簿簷 簸疇簽簿羶 禱臘獺簾矇 獺�穩瓣羶: 璽羶瓊簾璽簾簸, 簾簷穫疇穩� 礙�簿簷�, 穫癡穩籀簽 3 礙璽�瓣簸�簷�\n" ..
+        "- 癡瓊穩簾簸 礙�簿簷� 癡禱癡 穩疇簿簸癡疇癟瓣 簽簾簽簷�璽� 穩� 癟�獺癡璽: 1/3 禱癡瓣疇簸籀",
     },
     biz = {
-        "FH | Ïðàâèëà áèçâàðîâ",
-        "{66CCFF}Îáùåå\n" ..
-        "{FFFFFF}- çàáèâàòü ñòðåëó ìîãóò òîëüêî ëèäåð èëè çàìåñòèòåëü, çà 30+ ìèíóò ÷åðåç ÂÊ\n" ..
-        "- âðåìÿ ñòðåë: ñ 12:00 äî 22:00 ïî Ìîñêâå, ìèíèìóì 2 íà 2\n" ..
-        "- äëèòåëüíîñòü 10 ìèíóò, íóæíà îïðà îò ëèäåðà è çàìà, åñëè íåò ñëåäÿùèõ\n" ..
-        "- 3/3 ó ìàôèè: ôðàêöèÿ òåðÿåò 1 áèçíåñ\n\n" ..
-        "{FF6666}Íåëüçÿ (1/3)\n" ..
-        "{FFFFFF}- êðûøè è ãîðû, ñòðåëüáà ïî ìàøèíå ïðè âúåçäå âðàãà\n" ..
-        "- òÿíóòü âðåìÿ âíå êâàäðàòà, êàòàòüñÿ â êâàäðàòå íà ìàøèíå äîëüøå 10 ñåêóíä (1/3 è ñïàâí)\n" ..
-        "- ÷óæîé ñêèí, ïîìîùü ïîñòîðîííèõ (ìàôèè ñðàçó 3/3)\n" ..
-        "- ÀÔÊ áîëüøå 30 ñåêóíä, âåðòîë¸ò èëè ëè÷íûé òðàíñïîðò, íå âïóñêàòü âðàãà â êâàäðàò\n" ..
-        "- âûõîä èç êâàäðàòà, ìàñêà, áðîíÿ, îðóæèå êðîìå Desert Eagle, M4, Shotgun, Rifle\n" ..
-        "- SK, DB, TK, ñëèâ èëè ñòðåëüáà âíå êâàäðàòà, èãíîð ñòðåëû è ñëåäÿùèõ\n" ..
-        "- àíòèôðàã: ïðûæîê ñ ìîñòà èëè ãîðû, ñóèöèä\n\n" ..
-        "{FF6666}Òÿæ¸ëûå íàðóøåíèÿ\n" ..
-        "{FFFFFF}- áàãè, ñáèâ àíèìàöèé â áîþ: 2/3\n" ..
-        "- ñòðåëüáà ñ ïàññàæèðñêîãî ñèäåíüÿ: 1/3 è äæåéë 10 ìèíóò\n" ..
-        "- ñòðåëà âíå 12:00-22:00: îñòàíîâêà ñòðåëû è âûãîâîð ëèäåðó",
+        "FH | �簸�璽癡禱� 獺癡癟璽�簸簾璽",
+        "{66CCFF}�獺羅疇疇\n" ..
+        "{FFFFFF}- 癟�獺癡璽�簷羹 簽簷簸疇禱籀 穫簾瓊籀簷 簷簾禱羹礙簾 禱癡瓣疇簸 癡禱癡 癟�穫疇簽簷癡簷疇禱羹, 癟� 30+ 穫癡穩籀簷 繩疇簸疇癟 ��\n" ..
+        "- 璽簸疇穫藩 簽簷簸疇禱: 簽 12:00 瓣簾 22:00 簿簾 �簾簽礙璽疇, 穫癡穩癡穫籀穫 2 穩� 2\n" ..
+        "- 瓣禱癡簷疇禱羹穩簾簽簷羹 10 穫癡穩籀簷, 穩籀疆穩� 簾簿簸� 簾簷 禱癡瓣疇簸� 癡 癟�穫�, 疇簽禱癡 穩疇簷 簽禱疇瓣藩羅癡繭\n" ..
+        "- 3/3 籀 穫�繫癡癡: 繫簸�礙繹癡藩 簷疇簸藩疇簷 1 獺癡癟穩疇簽\n\n" ..
+        "{FF6666}�疇禱羹癟藩 (1/3)\n" ..
+        "{FFFFFF}- 礙簸羶繪癡 癡 瓊簾簸羶, 簽簷簸疇禱羹獺� 簿簾 穫�繪癡穩疇 簿簸癡 璽繳疇癟瓣疇 璽簸�瓊�\n" ..
+        "- 簷藩穩籀簷羹 璽簸疇穫藩 璽穩疇 礙璽�瓣簸�簷�, 礙�簷�簷羹簽藩 璽 礙璽�瓣簸�簷疇 穩� 穫�繪癡穩疇 瓣簾禱羹繪疇 10 簽疇礙籀穩瓣 (1/3 癡 簽簿�璽穩)\n" ..
+        "- 繩籀疆簾矇 簽礙癡穩, 簿簾穫簾羅羹 簿簾簽簷簾簸簾穩穩癡繭 (穫�繫癡癡 簽簸�癟籀 3/3)\n" ..
+        "- ��� 獺簾禱羹繪疇 30 簽疇礙籀穩瓣, 璽疇簸簷簾禱繡簷 癡禱癡 禱癡繩穩羶矇 簷簸�穩簽簿簾簸簷, 穩疇 璽簿籀簽礙�簷羹 璽簸�瓊� 璽 礙璽�瓣簸�簷\n" ..
+        "- 璽羶繭簾瓣 癡癟 礙璽�瓣簸�簷�, 穫�簽礙�, 獺簸簾穩藩, 簾簸籀疆癡疇 礙簸簾穫疇 Desert Eagle, M4, Shotgun, Rifle\n" ..
+        "- SK, DB, TK, 簽禱癡璽 癡禱癡 簽簷簸疇禱羹獺� 璽穩疇 礙璽�瓣簸�簷�, 癡瓊穩簾簸 簽簷簸疇禱羶 癡 簽禱疇瓣藩羅癡繭\n" ..
+        "- �穩簷癡繫簸�瓊: 簿簸羶疆簾礙 簽 穫簾簽簷� 癡禱癡 瓊簾簸羶, 簽籀癡繹癡瓣\n\n" ..
+        "{FF6666}�藩疆繡禱羶疇 穩�簸籀繪疇穩癡藩\n" ..
+        "{FFFFFF}- 獺�瓊癡, 簽獺癡璽 �穩癡穫�繹癡矇 璽 獺簾臘: 2/3\n" ..
+        "- 簽簷簸疇禱羹獺� 簽 簿�簽簽�疆癡簸簽礙簾瓊簾 簽癡瓣疇穩羹藩: 1/3 癡 瓣疆疇矇禱 10 穫癡穩籀簷\n" ..
+        "- 簽簷簸疇禱� 璽穩疇 12:00-22:00: 簾簽簷�穩簾璽礙� 簽簷簸疇禱羶 癡 璽羶瓊簾璽簾簸 禱癡瓣疇簸籀",
     },
 }
 
 local function showRules(kind)
     local r = RULES_TEXT[kind]
-    if r then uiShow(D_RULES, r[1], r[2], "Çàêðûòü", "", 0) end
+    if r then uiShow(D_RULES, r[1], r[2], "��礙簸羶簷羹", "", 0) end
 end
 uiHandlers[D_RULES] = function() end
 
 local VOPROS = {
-    { "×òî òàêîå ×Ï?", "×Ï - ÷àñ ïèê, îáÿçàòåëüíîå âðåìÿ îíëàéíà ëèäåðîâ." },
-    { "Êàêàÿ íîðìà îíëàéíà ó ëèäåðà â áóäíè?", "Â áóäíè íîðìà - 1 ÷àñ." },
-    { "Êàêàÿ íîðìà îíëàéíà ó ëèäåðà â âûõîäíûå?", "Â âûõîäíûå íîðìà - 1 ÷àñ 30 ìèíóò." },
-    { "×òî îáÿçàí äåëàòü ëèäåð ôðàêöèè?", "Ñëåäèòü çà ôðàêöèåé, ôîðóìîì è ñîñòàâîì." },
-    { "×òî òàêîå áëàò?", "Áëàò - âûäà÷à âûñîêîé äîëæíîñòè áåç îò÷¸òîâ è îáçâîíà." },
-    { "Ñî ñêîëüêè äî ñêîëüêè ×Ï â áóäíè?", "Â áóäíè ×Ï ñ 17:00 äî 20:00." },
-    { "Ñî ñêîëüêè äî ñêîëüêè ×Ï â âûõîäíûå?", "Â âûõîäíûå ×Ï ñ 16:00 äî 19:00." },
+    { "�簷簾 簷�礙簾疇 ��?", "�� - 繩�簽 簿癡礙, 簾獺藩癟�簷疇禱羹穩簾疇 璽簸疇穫藩 簾穩禱�矇穩� 禱癡瓣疇簸簾璽." },
+    { "��礙�藩 穩簾簸穫� 簾穩禱�矇穩� 籀 禱癡瓣疇簸� 璽 獺籀瓣穩癡?", "� 獺籀瓣穩癡 穩簾簸穫� - 1 繩�簽." },
+    { "��礙�藩 穩簾簸穫� 簾穩禱�矇穩� 籀 禱癡瓣疇簸� 璽 璽羶繭簾瓣穩羶疇?", "� 璽羶繭簾瓣穩羶疇 穩簾簸穫� - 1 繩�簽 30 穫癡穩籀簷." },
+    { "�簷簾 簾獺藩癟�穩 瓣疇禱�簷羹 禱癡瓣疇簸 繫簸�礙繹癡癡?", "�禱疇瓣癡簷羹 癟� 繫簸�礙繹癡疇矇, 繫簾簸籀穫簾穫 癡 簽簾簽簷�璽簾穫." },
+    { "�簷簾 簷�礙簾疇 獺禱�簷?", "�禱�簷 - 璽羶瓣�繩� 璽羶簽簾礙簾矇 瓣簾禱疆穩簾簽簷癡 獺疇癟 簾簷繩繡簷簾璽 癡 簾獺癟璽簾穩�." },
+    { "�簾 簽礙簾禱羹礙癡 瓣簾 簽礙簾禱羹礙癡 �� 璽 獺籀瓣穩癡?", "� 獺籀瓣穩癡 �� 簽 17:00 瓣簾 20:00." },
+    { "�簾 簽礙簾禱羹礙癡 瓣簾 簽礙簾禱羹礙癡 �� 璽 璽羶繭簾瓣穩羶疇?", "� 璽羶繭簾瓣穩羶疇 �� 簽 16:00 瓣簾 19:00." },
 }
 
 local function askVopros(p)
     local n = tonumber((p or ""):match("^%d+"))
     local v = n and VOPROS[n]
-    if not v then fmsg("Èñïîëüçîâàíèå: /vopros 1-" .. #VOPROS .. " (âîïðîñ ëèäåðó â ÷àò, îòâåò ïîêàæó âàì).") return end
+    if not v then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /vopros 1-" .. #VOPROS .. " (璽簾簿簸簾簽 禱癡瓣疇簸籀 璽 繩�簷, 簾簷璽疇簷 簿簾礙�疆籀 璽�穫).") return end
     safeSend(v[1])
-    fmsg("Îòâåò: " .. v[2])
+    fmsg("�簷璽疇簷: " .. v[2])
 end
 
 local INFO = {
@@ -1601,10 +1601,10 @@ local INFO = {
 local vrThread
 
 local function dvTimer(spawn)
-    if vrThread then fmsg("Òàéìåð óæå èä¸ò (îñòàíîâèòü: /vrstop).") return end
+    if vrThread then fmsg("��矇穫疇簸 籀疆疇 癡瓣繡簷 (簾簽簷�穩簾璽癡簷羹: /vrstop).") return end
     vrThread = lua_thread.create(function()
         pcall(function()
-            safeSend("/a ×åðåç 15 ñåêóíä àäìèí-òðàíñïîðò áóäåò óäàë¸í" .. (spawn and " è âåñü òðàíñïîðò ñåðâåðà âîçâðàù¸í íà ìåñòà!" or "!"))
+            safeSend("/a �疇簸疇癟 15 簽疇礙籀穩瓣 �瓣穫癡穩-簷簸�穩簽簿簾簸簷 獺籀瓣疇簷 籀瓣�禱繡穩" .. (spawn and " 癡 璽疇簽羹 簷簸�穩簽簿簾簸簷 簽疇簸璽疇簸� 璽簾癟璽簸�羅繡穩 穩� 穫疇簽簷�!" or "!"))
             wait(15000)
             safeSend("/dvall")
             if spawn then wait(1500) safeSend("/spawncars") end
@@ -1616,12 +1616,12 @@ local function registerExtra(reg)
     reg("ev", function(p)
         local key, arg = p:match("^(%S+)%s*(.*)$")
         local e = key and eventByKey(key)
-        if e then announceEvent(e, arg) elseif key then fmsg("Íåò òàêîãî ÌÏ: " .. key .. ". Ñïèñîê: /ev") else uiEvents() end
+        if e then announceEvent(e, arg) elseif key then fmsg("�疇簷 簷�礙簾瓊簾 ��: " .. key .. ". �簿癡簽簾礙: /ev") else uiEvents() end
     end)
     local function byKey(cmd, fn)
         reg(cmd, function(p)
             local f = fractionByKey(trim(p))
-            if f then fn(f) else fmsg("Óêàæèòå ôðàêöèþ: /" .. cmd .. " êëþ÷ (ñïèñîê êëþ÷åé: /fr)") end
+            if f then fn(f) else fmsg("�礙�疆癡簷疇 繫簸�礙繹癡臘: /" .. cmd .. " 礙禱臘繩 (簽簿癡簽簾礙 礙禱臘繩疇矇: /fr)") end
         end)
     end
     byKey("nab", recruit) byKey("otb", tryoutAad) byKey("otbo", tryoutO) byKey("tlead", tempLeader)
@@ -1631,16 +1631,16 @@ local function registerExtra(reg)
         local sub, rest = p:match("^(%S+)%s*(.*)$")
         if sub == "add" then
             local title, text = rest:match("^(.-)%s*|%s*(.+)$")
-            if not title then fmsg("Èñïîëüçîâàíèå: /note add íàçâàíèå | òåêñò") return end
+            if not title then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /note add 穩�癟璽�穩癡疇 | 簷疇礙簽簷") return end
             local _, msg = noteAdd(title, text) fmsg(msg)
         elseif sub == "del" then
             local n, i = findNote(rest)
-            if not n then fmsg("Çàìåòêà íå íàéäåíà.") return end
-            table.remove(notes, i) saveNotes() fmsg("Çàìåòêà óäàëåíà.")
+            if not n then fmsg("��穫疇簷礙� 穩疇 穩�矇瓣疇穩�.") return end
+            table.remove(notes, i) saveNotes() fmsg("��穫疇簷礙� 籀瓣�禱疇穩�.")
         elseif sub == "show" then
             local n = findNote(rest)
-            if not n then fmsg("Çàìåòêà íå íàéäåíà.") return end
-            uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "Íàçàä", "Çàêðûòü", 0)
+            if not n then fmsg("��穫疇簷礙� 穩疇 穩�矇瓣疇穩�.") return end
+            uiShow(D_NOTE, n.title, table.concat(n.lines, "\n"), "��癟�瓣", "��礙簸羶簷羹", 0)
         else uiNotes() end
     end)
     reg("notes", uiNotes)
@@ -1649,10 +1649,10 @@ local function registerExtra(reg)
 
     reg("poll", function(p)
         local who = trim(p)
-        if who == "" then fmsg("Èñïîëüçîâàíèå: /poll äîëæíîñòü è íèê (íàïðèìåð: /poll ÃÀ Ivan_Ivanov)") return end
+        if who == "" then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /poll 瓣簾禱疆穩簾簽簷羹 癡 穩癡礙 (穩�簿簸癡穫疇簸: /poll �� Ivan_Ivanov)") return end
         sendSeq({
-            "/aad [Îïðîñ] Èãðîêè, óäåëèòå ìèíóòó!",
-            "/aad [Îïðîñ] Îöåíèòå ðàáîòó: " .. who .. ". Îòïðàâüòå â /rep öèôðó îò 1 äî 5.",
+            "/aad [�簿簸簾簽] �瓊簸簾礙癡, 籀瓣疇禱癡簷疇 穫癡穩籀簷籀!",
+            "/aad [�簿簸簾簽] �繹疇穩癡簷疇 簸�獺簾簷籀: " .. who .. ". �簷簿簸�璽羹簷疇 璽 /rep 繹癡繫簸籀 簾簷 1 瓣簾 5.",
         }, SEND_GAP)
     end)
 
@@ -1688,8 +1688,8 @@ local function registerExtra(reg)
         if vrThread then
             pcall(function() vrThread:terminate() end)
             vrThread = nil
-            fmsg("Òàéìåð ðåñïàâíà îñòàíîâëåí.")
-        else fmsg("Òàéìåð íå çàïóùåí.") end
+            fmsg("��矇穫疇簸 簸疇簽簿�璽穩� 簾簽簷�穩簾璽禱疇穩.")
+        else fmsg("��矇穫疇簸 穩疇 癟�簿籀羅疇穩.") end
     end)
 
     reg("tpl", function(p)
@@ -1698,10 +1698,10 @@ local function registerExtra(reg)
             local _, msg = tplAdd(rest) fmsg(msg)
         elseif sub == "del" then
             local n = tonumber(rest)
-            if n and templates[n] then table.remove(templates, n) saveTemplates() fmsg("Øàáëîí óäàë¸í.")
-            else fmsg("Èñïîëüçîâàíèå: /tpl del N") end
+            if n and templates[n] then table.remove(templates, n) saveTemplates() fmsg("��獺禱簾穩 籀瓣�禱繡穩.")
+            else fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /tpl del N") end
         else
-            fmsg("Øàáëîíû îòâåòîâ (îòïðàâèòü: /rt [ID] N; äîáàâèòü: /tpl add òåêñò; óäàëèòü: /tpl del N):")
+            fmsg("��獺禱簾穩羶 簾簷璽疇簷簾璽 (簾簷簿簸�璽癡簷羹: /rt [ID] N; 瓣簾獺�璽癡簷羹: /tpl add 簷疇礙簽簷; 籀瓣�禱癡簷羹: /tpl del N):")
             for i, t in ipairs(templates) do sampAddChatMessage(string.format("{FFFF00}%d. {FFFFFF}%s", i, t), -1) end
         end
     end)
@@ -1709,7 +1709,7 @@ local function registerExtra(reg)
         local id, n = p:match("^(%d+)%s+(%d+)$")
         if not id then n = p:match("^(%d+)$") id = watchedId end
         n = tonumber(n)
-        if not id or not n or not templates[n] then fmsg("Èñïîëüçîâàíèå: /rt [ID] íîìåð_øàáëîíà (ñïèñîê: /tpl)") return end
+        if not id or not n or not templates[n] then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /rt [ID] 穩簾穫疇簸_繪�獺禱簾穩� (簽簿癡簽簾礙: /tpl)") return end
         replyTo(id, templates[n])
     end)
     reg("mpa", function() armAutoMp(true) end)
@@ -1717,73 +1717,73 @@ local function registerExtra(reg)
         local k, v = p:match("^(%S+)%s+(%S+)$")
         if k == "automp" and (v == "on" or v == "off") then
             cfg.automp = (v == "on") saveCfg()
-            fmsg("Àâòî-/mp ïîñëå àíîíñà ÌÏ: " .. (cfg.automp and "âêëþ÷åíî" or "âûêëþ÷åíî"))
-        else fmsg("Èñïîëüçîâàíèå: /fhset automp on|off (ñåé÷àñ: " .. (cfg.automp and "on" or "off") .. ")") end
+            fmsg("�璽簷簾-/mp 簿簾簽禱疇 �穩簾穩簽� ��: " .. (cfg.automp and "璽礙禱臘繩疇穩簾" or "璽羶礙禱臘繩疇穩簾"))
+        else fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /fhset automp on|off (簽疇矇繩�簽: " .. (cfg.automp and "on" or "off") .. ")") end
     end)
     loadNotes()
 end
 
 local D_CMDS, D_CMDPAGE = 4130, 4131
 local CMD_PAGES = {
-    { "Ðàçäà÷è",
-      "{66CCFF}/gw ñëîâî | ïðèç {FFFFFF}- çàïóñòèòü ðàçäà÷ó\n" ..
-      "{66CCFF}/gwlast ñëîâî | ïðèç {FFFFFF}- ôèíàëüíûé ðàóíä, ñàì çàêðîåò ðàçäà÷ó\n" ..
-      "{66CCFF}/gwstop {FFFFFF}- îòìåíèòü ðàçäà÷ó\n\n" ..
-      "{A9A9A9}Ïðèç: òèï è ÷èñëî. Ïðèìåðû: {FFFF00}áàíê 500000{A9A9A9}, {FFFF00}ëâë 3{A9A9A9}, {FFFF00}#9 15{A9A9A9} (íîìåð ñòàòû).\n" ..
-      "Òèïû: áàíê, ëâë, ìàò, îïûò, çàêîí, ñèì, áîêñ, êóíã, êèê." },
-    { "Ðåïîðòû",
-      "{66CCFF}/reports {FFFFFF}- ïîñëåäíèå 15 ðåïîðòîâ, âûáðàëè - îòâåòèëè\n" ..
-      "{66CCFF}/rr [ID] òåêñò {FFFFFF}- îòâåò èãðîêó ÷åðåç /pm\n\n" ..
-      "{A9A9A9}Åñëè ID íå óêàçàí, áåð¸òñÿ èãðîê èç ïîñëåäíåé êîìàíäû /re." },
-    { "Áèíäåð",
-      "{66CCFF}/fbind {FFFFFF}- îêíî áèíäåðà\n" ..
-      "{66CCFF}/bnd add èìÿ òåêñò {FFFFFF}- ñîçäàòü áèíä / äîáàâèòü ñòðîêó (íåñêîëüêî ÷åðåç ;;)\n" ..
-      "{66CCFF}/bnd rm èìÿ N {FFFFFF}- óäàëèòü ñòðîêó\n" ..
-      "{66CCFF}/bnd del èìÿ {FFFFFF}- óäàëèòü áèíä\n" ..
-      "{66CCFF}/bnd delay èìÿ ìñ {FFFFFF}- ïàóçà ìåæäó ñòðîêàìè\n" ..
-      "{66CCFF}/bnd show èìÿ, /bnd list {FFFFFF}- ïðîñìîòð\n\n" ..
-      "{A9A9A9}Â òåêñòå: {FFFF00}{id}{A9A9A9} - ID èãðîêà, {FFFF00}{arg}{A9A9A9} - òåêñò ïîñëå êîìàíäû.\n" ..
-      "Ñòðîêà ñ / óõîäèò êàê êîìàíäà, îñòàëüíîå - â îáû÷íûé ÷àò." },
-    { "Ìåðîïðèÿòèÿ",
-      "{66CCFF}/ev {FFFFFF}- ñïèñîê ÌÏ, âûáðàëè - îáúÿâëåíèå óøëî â /aad\n" ..
-      "{66CCFF}/ev êëþ÷ {FFFFFF}- ñðàçó îáúÿâèòü (íàïðèìåð /ev svet). Äëÿ «infern»: /ev infern ID. Ïðèç: /ev svet 5êê èëè /ev infern ID 5êê\n\n" ..
-      "{A9A9A9}Êëþ÷è: svet poliv derbi pryat parkur rulet kovsh myaso dogon car parash digl sultan paint krug infern" },
-    { "Ôðàêöèè",
-      "{66CCFF}/fr {FFFFFF}- îêíî ôðàêöèé: íàáîð, îòáîð, âðåìåííàÿ ëèäåðêà\n" ..
-      "{66CCFF}/nab êëþ÷ {FFFFFF}- íàáîð â /o\n" ..
-      "{66CCFF}/otb êëþ÷ {FFFFFF}- îòáîð íà ëèäåðà â /aad (ïîòîì îòêðîåòñÿ ââîä /mp)\n" ..
-      "{66CCFF}/otbo êëþ÷ {FFFFFF}- îòáîð íà ëèäåðà â /o\n" ..
-      "{66CCFF}/tlead êëþ÷ {FFFFFF}- âçÿòü âðåìåííóþ ëèäåðêó (/templeader)\n\n" ..
-      "{A9A9A9}Êëþ÷è: rus jap ita fun out rif bal azt gro vag arm hos mer rad swt gov lsp fbi rcp sud" },
-    { "Íàêàçàíèÿ",
-      "{FFFFFF}Âñòàâëÿþò êîìàíäó ñ ID â ñòðîêó ââîäà: {66CCFF}/jj /mut /ww {A9A9A9}(jail, mute, warn)\n" ..
-      "{FFFFFF}Ñ ïàðàìåòðàìè: {66CCFF}/bb /uw /uj /unm /ub /ib /ip /bip /ofl /mkl /gzc /bp\n" ..
-      "{FFFFFF}Ïî ID èëè èç /re: {66CCFF}/gs /inv {A9A9A9}(getstats, checkinv)\n" ..
-      "{FFFFFF}Áåç ïàðàìåòðîâ: {66CCFF}/fuel /gh /wh\n\n" ..
-      "{A9A9A9}Ðàñøèôðîâêà: bb-ban, uw-unwarn, uj-unjail, unm-unmute, ub-unban, ib-iban, ip-pgetip,\nbip-banip, ofl-offleader, mkl-makeleader, gzc-gzcolor, bp-setbizprod, wh-warehouse." },
-    { "Ïðî÷åå",
-      "{66CCFF}/ar ID {FFFFFF}- îòâåò íà ðåïîðò: /pm èãðîêó + òåêñò æàëîáû â /a\n" ..
-      "{66CCFF}/poll äîëæíîñòü íèê {FFFFFF}- îïðîñ èãðîêîâ îá îöåíêå ðàáîòû àäìèíà\n" ..
-      "{66CCFF}/vr {FFFFFF}- ÷åðåç 15 ñåê óäàëèòü è âåðíóòü âåñü òðàíñïîðò, {66CCFF}/vrstop {FFFFFF}- îòìåíà\n" ..
-      "{66CCFF}/notes {FFFFFF}- øïàðãàëêè; {66CCFF}/note add íàçâàíèå | òåêñò{FFFFFF}, {66CCFF}/note del íàçâàíèå" },
-    { "Îáùåå",
-      "{66CCFF}/fh {FFFFFF}- ãëàâíîå ìåíþ\n" ..
-      "{66CCFF}/fcmd {FFFFFF}- ýòî îêíî ñî ñïèñêîì êîìàíä\n" ..
-      "{66CCFF}/binder {FFFFFF}- ñïðàâêà ïî áèíäåðó\n\n" ..
-      "{A9A9A9}Ñâîè ñîêðàùåíèÿ ñîçäàâàéòå â áèíäåðå, íàïðèìåð:\n{FFFF00}/bnd add jl /jail {id} {arg}" },
+    { "��癟瓣�繩癡",
+      "{66CCFF}/gw 簽禱簾璽簾 | 簿簸癡癟 {FFFFFF}- 癟�簿籀簽簷癡簷羹 簸�癟瓣�繩籀\n" ..
+      "{66CCFF}/gwlast 簽禱簾璽簾 | 簿簸癡癟 {FFFFFF}- 繫癡穩�禱羹穩羶矇 簸�籀穩瓣, 簽�穫 癟�礙簸簾疇簷 簸�癟瓣�繩籀\n" ..
+      "{66CCFF}/gwstop {FFFFFF}- 簾簷穫疇穩癡簷羹 簸�癟瓣�繩籀\n\n" ..
+      "{A9A9A9}�簸癡癟: 簷癡簿 癡 繩癡簽禱簾. �簸癡穫疇簸羶: {FFFF00}獺�穩礙 500000{A9A9A9}, {FFFF00}禱璽禱 3{A9A9A9}, {FFFF00}#9 15{A9A9A9} (穩簾穫疇簸 簽簷�簷羶).\n" ..
+      "�癡簿羶: 獺�穩礙, 禱璽禱, 穫�簷, 簾簿羶簷, 癟�礙簾穩, 簽癡穫, 獺簾礙簽, 礙籀穩瓊, 礙癡礙." },
+    { "�疇簿簾簸簷羶",
+      "{66CCFF}/reports {FFFFFF}- 簿簾簽禱疇瓣穩癡疇 15 簸疇簿簾簸簷簾璽, 璽羶獺簸�禱癡 - 簾簷璽疇簷癡禱癡\n" ..
+      "{66CCFF}/rr [ID] 簷疇礙簽簷 {FFFFFF}- 簾簷璽疇簷 癡瓊簸簾礙籀 繩疇簸疇癟 /pm\n\n" ..
+      "{A9A9A9}�簽禱癡 ID 穩疇 籀礙�癟�穩, 獺疇簸繡簷簽藩 癡瓊簸簾礙 癡癟 簿簾簽禱疇瓣穩疇矇 礙簾穫�穩瓣羶 /re." },
+    { "�癡穩瓣疇簸",
+      "{66CCFF}/fbind {FFFFFF}- 簾礙穩簾 獺癡穩瓣疇簸�\n" ..
+      "{66CCFF}/bnd add 癡穫藩 簷疇礙簽簷 {FFFFFF}- 簽簾癟瓣�簷羹 獺癡穩瓣 / 瓣簾獺�璽癡簷羹 簽簷簸簾礙籀 (穩疇簽礙簾禱羹礙簾 繩疇簸疇癟 ;;)\n" ..
+      "{66CCFF}/bnd rm 癡穫藩 N {FFFFFF}- 籀瓣�禱癡簷羹 簽簷簸簾礙籀\n" ..
+      "{66CCFF}/bnd del 癡穫藩 {FFFFFF}- 籀瓣�禱癡簷羹 獺癡穩瓣\n" ..
+      "{66CCFF}/bnd delay 癡穫藩 穫簽 {FFFFFF}- 簿�籀癟� 穫疇疆瓣籀 簽簷簸簾礙�穫癡\n" ..
+      "{66CCFF}/bnd show 癡穫藩, /bnd list {FFFFFF}- 簿簸簾簽穫簾簷簸\n\n" ..
+      "{A9A9A9}� 簷疇礙簽簷疇: {FFFF00}{id}{A9A9A9} - ID 癡瓊簸簾礙�, {FFFF00}{arg}{A9A9A9} - 簷疇礙簽簷 簿簾簽禱疇 礙簾穫�穩瓣羶.\n" ..
+      "�簷簸簾礙� 簽 / 籀繭簾瓣癡簷 礙�礙 礙簾穫�穩瓣�, 簾簽簷�禱羹穩簾疇 - 璽 簾獺羶繩穩羶矇 繩�簷." },
+    { "�疇簸簾簿簸癡藩簷癡藩",
+      "{66CCFF}/ev {FFFFFF}- 簽簿癡簽簾礙 ��, 璽羶獺簸�禱癡 - 簾獺繳藩璽禱疇穩癡疇 籀繪禱簾 璽 /aad\n" ..
+      "{66CCFF}/ev 礙禱臘繩 {FFFFFF}- 簽簸�癟籀 簾獺繳藩璽癡簷羹 (穩�簿簸癡穫疇簸 /ev svet). �禱藩 竄infern罈: /ev infern ID. �簸癡癟: /ev svet 5礙礙 癡禱癡 /ev infern ID 5礙礙\n\n" ..
+      "{A9A9A9}�禱臘繩癡: svet poliv derbi pryat parkur rulet kovsh myaso dogon car parash digl sultan paint krug infern" },
+    { "�簸�礙繹癡癡",
+      "{66CCFF}/fr {FFFFFF}- 簾礙穩簾 繫簸�礙繹癡矇: 穩�獺簾簸, 簾簷獺簾簸, 璽簸疇穫疇穩穩�藩 禱癡瓣疇簸礙�\n" ..
+      "{66CCFF}/nab 礙禱臘繩 {FFFFFF}- 穩�獺簾簸 璽 /o\n" ..
+      "{66CCFF}/otb 礙禱臘繩 {FFFFFF}- 簾簷獺簾簸 穩� 禱癡瓣疇簸� 璽 /aad (簿簾簷簾穫 簾簷礙簸簾疇簷簽藩 璽璽簾瓣 /mp)\n" ..
+      "{66CCFF}/otbo 礙禱臘繩 {FFFFFF}- 簾簷獺簾簸 穩� 禱癡瓣疇簸� 璽 /o\n" ..
+      "{66CCFF}/tlead 礙禱臘繩 {FFFFFF}- 璽癟藩簷羹 璽簸疇穫疇穩穩籀臘 禱癡瓣疇簸礙籀 (/templeader)\n\n" ..
+      "{A9A9A9}�禱臘繩癡: rus jap ita fun out rif bal azt gro vag arm hos mer rad swt gov lsp fbi rcp sud" },
+    { "��礙�癟�穩癡藩",
+      "{FFFFFF}�簽簷�璽禱藩臘簷 礙簾穫�穩瓣籀 簽 ID 璽 簽簷簸簾礙籀 璽璽簾瓣�: {66CCFF}/jj /mut /ww {A9A9A9}(jail, mute, warn)\n" ..
+      "{FFFFFF}� 簿�簸�穫疇簷簸�穫癡: {66CCFF}/bb /uw /uj /unm /ub /ib /ip /bip /ofl /mkl /gzc /bp\n" ..
+      "{FFFFFF}�簾 ID 癡禱癡 癡癟 /re: {66CCFF}/gs /inv {A9A9A9}(getstats, checkinv)\n" ..
+      "{FFFFFF}�疇癟 簿�簸�穫疇簷簸簾璽: {66CCFF}/fuel /gh /wh\n\n" ..
+      "{A9A9A9}��簽繪癡繫簸簾璽礙�: bb-ban, uw-unwarn, uj-unjail, unm-unmute, ub-unban, ib-iban, ip-pgetip,\nbip-banip, ofl-offleader, mkl-makeleader, gzc-gzcolor, bp-setbizprod, wh-warehouse." },
+    { "�簸簾繩疇疇",
+      "{66CCFF}/ar ID {FFFFFF}- 簾簷璽疇簷 穩� 簸疇簿簾簸簷: /pm 癡瓊簸簾礙籀 + 簷疇礙簽簷 疆�禱簾獺羶 璽 /a\n" ..
+      "{66CCFF}/poll 瓣簾禱疆穩簾簽簷羹 穩癡礙 {FFFFFF}- 簾簿簸簾簽 癡瓊簸簾礙簾璽 簾獺 簾繹疇穩礙疇 簸�獺簾簷羶 �瓣穫癡穩�\n" ..
+      "{66CCFF}/vr {FFFFFF}- 繩疇簸疇癟 15 簽疇礙 籀瓣�禱癡簷羹 癡 璽疇簸穩籀簷羹 璽疇簽羹 簷簸�穩簽簿簾簸簷, {66CCFF}/vrstop {FFFFFF}- 簾簷穫疇穩�\n" ..
+      "{66CCFF}/notes {FFFFFF}- 繪簿�簸瓊�禱礙癡; {66CCFF}/note add 穩�癟璽�穩癡疇 | 簷疇礙簽簷{FFFFFF}, {66CCFF}/note del 穩�癟璽�穩癡疇" },
+    { "�獺羅疇疇",
+      "{66CCFF}/fh {FFFFFF}- 瓊禱�璽穩簾疇 穫疇穩臘\n" ..
+      "{66CCFF}/fcmd {FFFFFF}- 羸簷簾 簾礙穩簾 簽簾 簽簿癡簽礙簾穫 礙簾穫�穩瓣\n" ..
+      "{66CCFF}/binder {FFFFFF}- 簽簿簸�璽礙� 簿簾 獺癡穩瓣疇簸籀\n\n" ..
+      "{A9A9A9}�璽簾癡 簽簾礙簸�羅疇穩癡藩 簽簾癟瓣�璽�矇簷疇 璽 獺癡穩瓣疇簸疇, 穩�簿簸癡穫疇簸:\n{FFFF00}/bnd add jl /jail {id} {arg}" },
 }
 
 local function uiCommands()
     local t = {}
     for i, p in ipairs(CMD_PAGES) do t[i] = "{FFFFFF}" .. p[1] end
-    uiShow(D_CMDS, "FH | Êîìàíäû", table.concat(t, "\n"), "Îòêðûòü", "Çàêðûòü", 2)
+    uiShow(D_CMDS, "FH | �簾穫�穩瓣羶", table.concat(t, "\n"), "�簷礙簸羶簷羹", "��礙簸羶簷羹", 2)
 end
 
 uiHandlers[D_CMDS] = function(button, list)
     if button == 0 then return end
     local p = CMD_PAGES[list + 1]
     if not p then return uiCommands() end
-    uiShow(D_CMDPAGE, "FH | " .. p[1], p[2], "Íàçàä", "Çàêðûòü", 0)
+    uiShow(D_CMDPAGE, "FH | " .. p[1], p[2], "��癟�瓣", "��礙簸羶簷羹", 0)
 end
 
 uiHandlers[D_CMDPAGE] = function(button)
@@ -1801,56 +1801,56 @@ end
 local function infoDo(kind, arg) local f = INFO[kind] if f then f(arg) end end
 
 local MENU_ROWS = {
-    { "#", "Ðàçäà÷è" },
-    { "/gw ñëîâî | ïðèç", "çàïóñòèòü ðàçäà÷ó (áàíê 500000, ëâë 3, #9 15)" },
-    { "/gwlast ñëîâî | ïðèç", "ôèíàëüíûé ðàóíä, ñàì çàêðîåò ðàçäà÷ó" },
-    { "/gwstop", "îòìåíèòü ðàçäà÷ó" },
-    { "#", "Ðåïîðòû" },
-    { "/reports", "ïîñëåäíèå 15 ðåïîðòîâ, áûñòðûé îòâåò" },
-    { "/rr [ID] òåêñò", "îòâåòèòü èãðîêó ÷åðåç /pm" },
-    { "/ai [ID]  /aiset  /aidiag", "ÈÈ-ïîäñêàçêà îòâåòà íà ðåïîðò; íàñòðîéêà API (/aiset url|key|model|prompt); /aidiag - ÷òî äîñòóïíî äëÿ çàïðîñîâ" },
-    { "/ar ID", "îòâåò + òåêñò æàëîáû â /a" },
-    { "/tpl  /rt [ID] N", "øàáëîíû îòâåòîâ: ñïèñîê, îòïðàâêà" },
-    { "#", "Ìåðîïðèÿòèÿ è îïðîñû" },
-    { "/ev [êëþ÷] [ID] [ïðèç]", "àíîíñ ÌÏ â /aad ñ ïðèçîì (ñïèñîê: /ev)" },
-    { "/poll äîëæíîñòü íèê", "îïðîñ îá îöåíêå ðàáîòû àäìèíà" },
-    { "#", "Ôðàêöèè" },
-    { "/fr", "îêíî: íàáîð, îòáîð, ëèäåðêà" },
-    { "/nab /otb /otbo /tlead êëþ÷", "íàáîð /o, îòáîð /aad, îòáîð /o, ëèäåðêà" },
+    { "#", "��癟瓣�繩癡" },
+    { "/gw 簽禱簾璽簾 | 簿簸癡癟", "癟�簿籀簽簷癡簷羹 簸�癟瓣�繩籀 (獺�穩礙 500000, 禱璽禱 3, #9 15)" },
+    { "/gwlast 簽禱簾璽簾 | 簿簸癡癟", "繫癡穩�禱羹穩羶矇 簸�籀穩瓣, 簽�穫 癟�礙簸簾疇簷 簸�癟瓣�繩籀" },
+    { "/gwstop", "簾簷穫疇穩癡簷羹 簸�癟瓣�繩籀" },
+    { "#", "�疇簿簾簸簷羶" },
+    { "/reports", "簿簾簽禱疇瓣穩癡疇 15 簸疇簿簾簸簷簾璽, 獺羶簽簷簸羶矇 簾簷璽疇簷" },
+    { "/rr [ID] 簷疇礙簽簷", "簾簷璽疇簷癡簷羹 癡瓊簸簾礙籀 繩疇簸疇癟 /pm" },
+    { "/ai [ID]  /aiset  /aidiag", "��-簿簾瓣簽礙�癟礙� 簾簷璽疇簷� 穩� 簸疇簿簾簸簷; 穩�簽簷簸簾矇礙� API (/aiset url|key|model|prompt); /aidiag - 繩簷簾 瓣簾簽簷籀簿穩簾 瓣禱藩 癟�簿簸簾簽簾璽" },
+    { "/ar ID", "簾簷璽疇簷 + 簷疇礙簽簷 疆�禱簾獺羶 璽 /a" },
+    { "/tpl  /rt [ID] N", "繪�獺禱簾穩羶 簾簷璽疇簷簾璽: 簽簿癡簽簾礙, 簾簷簿簸�璽礙�" },
+    { "#", "�疇簸簾簿簸癡藩簷癡藩 癡 簾簿簸簾簽羶" },
+    { "/ev [礙禱臘繩] [ID] [簿簸癡癟]", "�穩簾穩簽 �� 璽 /aad 簽 簿簸癡癟簾穫 (簽簿癡簽簾礙: /ev)" },
+    { "/poll 瓣簾禱疆穩簾簽簷羹 穩癡礙", "簾簿簸簾簽 簾獺 簾繹疇穩礙疇 簸�獺簾簷羶 �瓣穫癡穩�" },
+    { "#", "�簸�礙繹癡癡" },
+    { "/fr", "簾礙穩簾: 穩�獺簾簸, 簾簷獺簾簸, 禱癡瓣疇簸礙�" },
+    { "/nab /otb /otbo /tlead 礙禱臘繩", "穩�獺簾簸 /o, 簾簷獺簾簸 /aad, 簾簷獺簾簸 /o, 禱癡瓣疇簸礙�" },
     { "#", "\207\208\206\194\197\208\202\192 \192\202\210\200\194\205\206\209\210\200" },
-    { "/a1  /chk [èî çî gsg t=60 w=ñëîâî]", "ïðîâåðêà àêòèâíîñòè ïî äîëæíîñòÿì, òàéìåð è ñëîâî îòâåòà" },
-    { "/chkres  /chkend", "êòî îòìåòèëñÿ; çàêîí÷èòü è îáúÿâèòü èòîã â /a" },
+    { "/a1  /chk [癡簾 癟簾 gsg t=60 w=簽禱簾璽簾]", "簿簸簾璽疇簸礙� �礙簷癡璽穩簾簽簷癡 簿簾 瓣簾禱疆穩簾簽簷藩穫, 簷�矇穫疇簸 癡 簽禱簾璽簾 簾簷璽疇簷�" },
+    { "/chkres  /chkend", "礙簷簾 簾簷穫疇簷癡禱簽藩; 癟�礙簾穩繩癡簷羹 癡 簾獺繳藩璽癡簷羹 癡簷簾瓊 璽 /a" },
     { "#", "\206\193\218\223\194\203\197\205\200\223 \200 \209\207\208\192\194\202\192" },
-    { "/pravila", "íîðìû îíëàéíà è ÷àñ ïèê ëèäåðàì â ÷àò" },
-    { "/inf  /timeinfo", "èíôî äëÿ èãðîêîâ è àêöèÿ çà îíëàéí â /aad" },
-    { "/razdintro [ïðèç]", "âñòóïëåíèå ïåðåä ðàçäà÷åé â /aad" },
-    { "/captlist  /bizwarlist", "ïàìÿòêè ïî ïðàâèëàì êàïòîâ è áèçâàðîâ" },
-    { "/vopros 1-7", "âîïðîñ ëèäåðó â ÷àò, îòâåò ïîêàæåò âàì" },
-    { "#", "Íàêàçàíèÿ" },
-    { "/jj /mut /ww [ID]", "jail, mute, warn - âñòàâÿò êîìàíäó â ââîä" },
+    { "/pravila", "穩簾簸穫羶 簾穩禱�矇穩� 癡 繩�簽 簿癡礙 禱癡瓣疇簸�穫 璽 繩�簷" },
+    { "/inf  /timeinfo", "癡穩繫簾 瓣禱藩 癡瓊簸簾礙簾璽 癡 �礙繹癡藩 癟� 簾穩禱�矇穩 璽 /aad" },
+    { "/razdintro [簿簸癡癟]", "璽簽簷籀簿禱疇穩癡疇 簿疇簸疇瓣 簸�癟瓣�繩疇矇 璽 /aad" },
+    { "/captlist  /bizwarlist", "簿�穫藩簷礙癡 簿簾 簿簸�璽癡禱�穫 礙�簿簷簾璽 癡 獺癡癟璽�簸簾璽" },
+    { "/vopros 1-7", "璽簾簿簸簾簽 禱癡瓣疇簸籀 璽 繩�簷, 簾簷璽疇簷 簿簾礙�疆疇簷 璽�穫" },
+    { "#", "��礙�癟�穩癡藩" },
+    { "/jj /mut /ww [ID]", "jail, mute, warn - 璽簽簷�璽藩簷 礙簾穫�穩瓣籀 璽 璽璽簾瓣" },
     { "/bb /uw /uj /unm /ub", "ban, unwarn, unjail, unmute, unban" },
     { "/ib /ip /bip /ofl /mkl", "iban, pgetip, banip, offleader, makeleader" },
-    { "/admnorm /admcheck [íèê]", "íîðìà àäìèíîâ: îêíî (íëèñò èç ÂÊ), ïðîâåðêà ÷åðåç /getoffstats" },
-    { "/lds /ldrefresh /ldnorm [ghetto|mafia|gov|all]", "ëèäåðû: îêíî, îáíîâèòü èç /aleaders è /leaders, íîðìà â ôàéë (list - ïðîñòîé ñïèñîê, èíà÷å BBCode)" },
-    { "/gs /inv [ID]", "getstats, checkinv (ID èëè èç /re)" },
+    { "/admnorm /admcheck [穩癡礙]", "穩簾簸穫� �瓣穫癡穩簾璽: 簾礙穩簾 (穩禱癡簽簷 癡癟 ��), 簿簸簾璽疇簸礙� 繩疇簸疇癟 /getoffstats" },
+    { "/lds /ldrefresh /ldnorm [ghetto|mafia|gov|all]", "禱癡瓣疇簸羶: 簾礙穩簾, 簾獺穩簾璽癡簷羹 癡癟 /aleaders 癡 /leaders, 穩簾簸穫� 璽 繫�矇禱 (list - 簿簸簾簽簷簾矇 簽簿癡簽簾礙, 癡穩�繩疇 BBCode)" },
+    { "/gs /inv [ID]", "getstats, checkinv (ID 癡禱癡 癡癟 /re)" },
     { "/fuel /fc /gh /wh /gzc /bp", "fuelcars, ghetto, warehouse, gzcolor, setbizprod" },
-    { "/spc /dva /dvs", "spawncars; óäàëåíèå àäìèí-êàðîâ (òàéìåð 15 ñ â /a); òî æå + spawncars" },
-    { "/vr  /vrstop", "òî æå, ÷òî /dvs; îòìåíà òàéìåðà" },
-    { "#", "Ïðî÷åå" },
-    { "/z [êëþ÷]", "çàíÿòü çàäà÷ó: 3 ðàçà «z ...» â /a (ñïèñîê: /z)" },
-    { "/vr  /vrstop", "ðåñïàâí òðàíñïîðòà ÷åðåç 15 ñåê / îòìåíà" },
-    { "/mpa  /fhset automp on|off", "ââåñòè /mp è íàæàòü 1-þ ñòðîêó / àâòî-ðåæèì" },
-    { "/fbind  /bnd", "ñâîé áèíäåð: îêíî è êîìàíäû (ñïðàâêà /binder)" },
-    { "/notes", "øïàðãàëêè (ñâîè çàìåòêè)" },
+    { "/spc /dva /dvs", "spawncars; 籀瓣�禱疇穩癡疇 �瓣穫癡穩-礙�簸簾璽 (簷�矇穫疇簸 15 簽 璽 /a); 簷簾 疆疇 + spawncars" },
+    { "/vr  /vrstop", "簷簾 疆疇, 繩簷簾 /dvs; 簾簷穫疇穩� 簷�矇穫疇簸�" },
+    { "#", "�簸簾繩疇疇" },
+    { "/z [礙禱臘繩]", "癟�穩藩簷羹 癟�瓣�繩籀: 3 簸�癟� 竄z ...罈 璽 /a (簽簿癡簽簾礙: /z)" },
+    { "/vr  /vrstop", "簸疇簽簿�璽穩 簷簸�穩簽簿簾簸簷� 繩疇簸疇癟 15 簽疇礙 / 簾簷穫疇穩�" },
+    { "/mpa  /fhset automp on|off", "璽璽疇簽簷癡 /mp 癡 穩�疆�簷羹 1-臘 簽簷簸簾礙籀 / �璽簷簾-簸疇疆癡穫" },
+    { "/fbind  /bnd", "簽璽簾矇 獺癡穩瓣疇簸: 簾礙穩簾 癡 礙簾穫�穩瓣羶 (簽簿簸�璽礙� /binder)" },
+    { "/notes", "繪簿�簸瓊�禱礙癡 (簽璽簾癡 癟�穫疇簷礙癡)" },
 }
 
 local function uiMenu()
-    local t = { "{A9A9A9}Êîìàíäà\t{A9A9A9}×òî äåëàåò" }
+    local t = { "{A9A9A9}�簾穫�穩瓣�\t{A9A9A9}�簷簾 瓣疇禱�疇簷" }
     for _, r in ipairs(MENU_ROWS) do
         if r[1] == "#" then t[#t + 1] = "{66CCFF}" .. r[2] .. "\t"
         else t[#t + 1] = "{FFFF00}" .. r[1] .. "\t{FFFFFF}" .. r[2] end
     end
-    uiShow(D_MENU, "FH " .. VERSION .. " | Êîìàíäû", table.concat(t, "\n"), "Çàêðûòü", "", 5)
+    uiShow(D_MENU, "FH " .. VERSION .. " | �簾穫�穩瓣羶", table.concat(t, "\n"), "��礙簸羶簷羹", "", 5)
 end
 
 uiHandlers[D_MENU] = function() end
@@ -1903,7 +1903,7 @@ local function ldCat(fr)
     for _, g in ipairs(LD_GHETTO) do
         if low:find(g.key, 1, true) then return "ghetto" end
     end
-    if fr:find("àôèÿ", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
+    if fr:find("�繫癡藩", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
     return "gov"
 end
 
@@ -1916,7 +1916,7 @@ local function ldParse(text)
     text = fromGame(tostring(text or "")):gsub("{%x%x%x%x%x%x}", ""):gsub("\r", "")
     for line in (text .. "\n"):gmatch("(.-)\n") do
         line = trim(line:gsub("\t", " "))
-        local fr, nick, rest = line:match("^Ëèäåð%s+(.-):%s*([%w_%.%[%]]+)(.*)$")
+        local fr, nick, rest = line:match("^�癡瓣疇簸%s+(.-):%s*([%w_%.%[%]]+)(.*)$")
         if not fr then
             fr, nick, rest = line:match("^(.-):%s*([%a][%w%.%[%]]*_[%w_%.%[%]]+)(.*)$")
         end
@@ -1939,7 +1939,7 @@ function LD.capture(id, style, title, text)
     local body = fromGame(tostring(text or ""))
     if #list == 0 then
         local ttl = fromGame(tostring(title or ""))
-        if not (ttl:find("èäåð", 1, true) or body:find("èäåð", 1, true)) then return false end
+        if not (ttl:find("癡瓣疇簸", 1, true) or body:find("癡瓣疇簸", 1, true)) then return false end
         LD.rawMiss[LD.expect] = body
     else
         LD.raw[LD.expect] = body
@@ -1980,7 +1980,7 @@ function LD.saveRaw()
         local f = assert(io.open(ldDir() .. "/FilippHelper_leaders_raw.txt", "wb"))
         for _, k in ipairs { "all", "online" } do
             f:write("=== ", k == "all" and "/aleaders" or "/leaders", " ===\r\n")
-            f:write(((LD.raw[k] or LD.rawMiss[k] or "(äèàëîã íå ïðèø¸ë)"):gsub("\r?\n", "\r\n")), "\r\n")
+            f:write(((LD.raw[k] or LD.rawMiss[k] or "(瓣癡�禱簾瓊 穩疇 簿簸癡繪繡禱)"):gsub("\r?\n", "\r\n")), "\r\n")
         end
         f:close()
     end)
@@ -1989,7 +1989,7 @@ end
 function LD.refresh()
     if LD.busy then return end
     LD.busy = true
-    LD.status = "Çàïðàøèâàþ /aleaders..."
+    LD.status = "��簿簸�繪癡璽�臘 /aleaders..."
     LD.raw, LD.rawMiss = {}, {}
     lua_thread.create(function()
         local ok, err = pcall(function()
@@ -2002,7 +2002,7 @@ function LD.refresh()
                 return LD.got
             end
             ask("/aleaders", "all")
-            LD.status = "Çàïðàøèâàþ /leaders..."
+            LD.status = "��簿簸�繪癡璽�臘 /leaders..."
             wait(2000)
             ask("/leaders", "online")
             LD.merge()
@@ -2011,29 +2011,29 @@ function LD.refresh()
         LD.busy, LD.expect = false, nil
         if not ok then
             print("[FH] leaders error: " .. tostring(err))
-            LD.status = "Îøèáêà, ñìîòðèòå moonloader.log"
+            LD.status = "�繪癡獺礙�, 簽穫簾簷簸癡簷疇 moonloader.log"
             return
         end
         if #LD.rows == 0 then
-            LD.status = "Ëèäåðû íå íàéäåíû (ôîðìàò äèàëîãà íå ðàñïîçíàí)."
-            fmsg("{FF6666}Íå óäàëîñü ðàçîáðàòü äèàëîãè. Ñûðîé òåêñò ñîõðàí¸í: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
+            LD.status = "�癡瓣疇簸羶 穩疇 穩�矇瓣疇穩羶 (繫簾簸穫�簷 瓣癡�禱簾瓊� 穩疇 簸�簽簿簾癟穩�穩)."
+            fmsg("{FF6666}�疇 籀瓣�禱簾簽羹 簸�癟簾獺簸�簷羹 瓣癡�禱簾瓊癡. �羶簸簾矇 簷疇礙簽簷 簽簾繭簸�穩繡穩: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
         else
-            LD.status = string.format("Ëèäåðîâ: %d (â ñåòè: %d)", #LD.rows, #LD.online)
-            fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}Îêíî: {FFFF00}/lds")
+            LD.status = string.format("�癡瓣疇簸簾璽: %d (璽 簽疇簷癡: %d)", #LD.rows, #LD.online)
+            fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}�礙穩簾: {FFFF00}/lds")
         end
     end)
 end
 
 function LD.report(scope)
-    local out = { "[CENTER][SIZE=4][B][COLOR=#FFD700]ÎÍËÀÉÍ ÑÒÐÓÊÒÓÐ ÍÀ " .. os.date("%d.%m") .. "[/COLOR][/B][/SIZE][/CENTER]", "" }
+    local out = { "[CENTER][SIZE=4][B][COLOR=#FFD700]������ �������� �� " .. os.date("%d.%m") .. "[/COLOR][/B][/SIZE][/CENTER]", "" }
     local function block(name, color, items, cat)
         out[#out + 1] = string.format("[COLOR=#%s][B]%s:[/B][/COLOR]", color, name)
         if #items == 0 then
-            out[#out + 1] = "[COLOR=#C9D1D9]Ëèäåð: îòñóòñòâóåò[/COLOR]"
+            out[#out + 1] = "[COLOR=#C9D1D9]�癡瓣疇簸: 簾簷簽籀簷簽簷璽籀疇簷[/COLOR]"
         else
             for _, r in ipairs(items) do
-                out[#out + 1] = string.format("[COLOR=#C9D1D9]Ëèäåð: %s | Îíëàéí: %s | %s[/COLOR]", r.nick, ldHM(r.min),
-                    r.min >= LD.norm[cat] and "Âûïîëíåíî" or "Íå âûïîëíåíî")
+                out[#out + 1] = string.format("[COLOR=#C9D1D9]�癡瓣疇簸: %s | �穩禱�矇穩: %s | %s[/COLOR]", r.nick, ldHM(r.min),
+                    r.min >= LD.norm[cat] and "�羶簿簾禱穩疇穩簾" or "�疇 璽羶簿簾禱穩疇穩簾")
             end
         end
         out[#out + 1] = ""
@@ -2067,7 +2067,7 @@ function LD.plain(scope)
     local out = {}
     local function add(name, items)
         if #items == 0 then
-            out[#out + 1] = name .. ": îòñóòñòâóåò"
+            out[#out + 1] = name .. ": 簾簷簽籀簷簽簷璽籀疇簷"
         else
             for _, r in ipairs(items) do out[#out + 1] = string.format("%s: %s | %s", name, r.nick, ldHM(r.min)) end
         end
@@ -2142,22 +2142,22 @@ function LD.cmdNorm(p)
         if w == "list" or w == "struct" or w == "forum" then fmt = w
         elseif ({ ghetto = true, mafia = true, gov = true, all = true, lead = true })[w] then scope = w end
     end
-    if #LD.rows == 0 and not (fmt == "struct" and #AD.list > 0) then fmsg("Ñïèñîê ëèäåðîâ ïóñò. Ñíà÷àëà /ldrefresh.") return end
+    if #LD.rows == 0 and not (fmt == "struct" and #AD.list > 0) then fmsg("�簿癡簽簾礙 禱癡瓣疇簸簾璽 簿籀簽簷. �穩�繩�禱� /ldrefresh.") return end
     local text = LD.build(scope, fmt)
     if scope == "lead" then text = nrOut(text) end
     local path = LD.saveReport(text)
-    if path then fmsg("{66FF66}Íîðìà ñîõðàíåíà â ôàéë: {FFFFFF}" .. path)
-    else fmsg("{FF6666}Íå óäàëîñü ñîõðàíèòü ôàéë íîðìû.") end
+    if path then fmsg("{66FF66}�簾簸穫� 簽簾繭簸�穩疇穩� 璽 繫�矇禱: {FFFFFF}" .. path)
+    else fmsg("{FF6666}�疇 籀瓣�禱簾簽羹 簽簾繭簸�穩癡簷羹 繫�矇禱 穩簾簸穫羶.") end
 end
 
-local IS_UTF8 = ("ÿ"):byte(1) == 209
+local IS_UTF8 = ("藩"):byte(1) == 209
 local function lowAny(s)
     s = tostring(s or ""):lower()
     if IS_UTF8 then return lower1251(s) end
     return (s:gsub("[\192-\223]", function(c) return string.char(c:byte() + 32) end))
 end
 
-AD = { list = {}, res = {}, expect = nil, cap = nil, busy = false, status = "", norm = 120, key = "îíëàéí", pageIdx = 14 }
+AD = { list = {}, res = {}, expect = nil, cap = nil, busy = false, status = "", norm = 120, key = "簾穩禱�矇穩", pageIdx = 14 }
 
 function AD.parse(text)
     local out = {}
@@ -2247,7 +2247,7 @@ function AD.dialog(id, style, title, text)
     local body = fromGame(tostring(text or ""))
     local ttl = fromGame(tostring(title or ""))
     local nl = AD.expect:lower()
-    if not (body:lower():find(nl, 1, true) or ttl:lower():find(nl, 1, true) or lowAny(ttl):find("ñòàò", 1, true)) then return false end
+    if not (body:lower():find(nl, 1, true) or ttl:lower():find(nl, 1, true) or lowAny(ttl):find("簽簷�簷", 1, true)) then return false end
     body = body:gsub("{%x%x%x%x%x%x}", ""):gsub("\r", "")
     for line in (body .. "\n"):gmatch("(.-)\n") do
         line = trim(line:gsub("\t", " "))
@@ -2278,7 +2278,7 @@ function AD.extract(lines)
         local s, e = lowAny(ln):find(key, 1, true)
         if s then
             local tail = ln:sub(e + 1)
-            local h, m = tail:match("(%d+)%s*÷%D-(%d+)%s*ì")
+            local h, m = tail:match("(%d+)%s*繩%D-(%d+)%s*穫")
             if not h then h, m = tail:match("(%d+):(%d+)") end
             if h then return tonumber(h) * 60 + tonumber(m), ln end
             local n = tail:match("(%d+)")
@@ -2302,7 +2302,7 @@ function AD.saveRaw()
             local r = AD.res[a.nick:lower()]
             if r then
                 f:write("=== ", a.nick, " ===\r\n")
-                if #r.lines == 0 then f:write("(îòâåòà íå áûëî)\r\n") end
+                if #r.lines == 0 then f:write("(簾簷璽疇簷� 穩疇 獺羶禱簾)\r\n") end
                 for _, ln in ipairs(r.lines) do f:write(ln, "\r\n") end
             end
         end
@@ -2312,14 +2312,14 @@ end
 
 function AD.run(nicks)
     if AD.busy then return end
-    if #nicks == 0 then AD.status = "Ñïèñîê àäìèíîâ ïóñò." return end
+    if #nicks == 0 then AD.status = "�簿癡簽簾礙 �瓣穫癡穩簾璽 簿籀簽簷." return end
     local queue = {}
     for i, a in ipairs(nicks) do queue[i] = a end
     AD.busy = true
     lua_thread.create(function()
         local ok, err = pcall(function()
             for i, a in ipairs(queue) do
-                AD.status = string.format("Ïðîâåðêà %d/%d: %s", i, #queue, a.nick)
+                AD.status = string.format("�簸簾璽疇簸礙� %d/%d: %s", i, #queue, a.nick)
                 local cap = { lines = {}, last = nil, dialog = false }
                 AD.cap, AD.expect = cap, a.nick
                 safeSend("/getoffstats " .. a.nick)
@@ -2337,27 +2337,27 @@ function AD.run(nicks)
         AD.busy, AD.expect, AD.cap = false, nil, nil
         if not ok then
             print("[FH] AD.run error: " .. tostring(err))
-            AD.status = "Îøèáêà, ñìîòðèòå moonloader.log"
+            AD.status = "�繪癡獺礙�, 簽穫簾簷簸癡簷疇 moonloader.log"
         else
             local got = 0
             for _, a in ipairs(queue) do
                 local r = AD.res[a.nick:lower()]
                 if r and r.value then got = got + 1 end
             end
-            AD.status = string.format("Ïðîâåðåíî: %d, íîðìà íàéäåíà ó %d", #queue, got)
+            AD.status = string.format("�簸簾璽疇簸疇穩簾: %d, 穩簾簸穫� 穩�矇瓣疇穩� 籀 %d", #queue, got)
             pcall(AD.saveRaw)
-            fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}Îêíî: {FFFF00}/admnorm")
+            fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}�礙穩簾: {FFFF00}/admnorm")
         end
     end)
 end
 
 function AD.report()
-    local lines = { "Íîðìà àäìèíîâ (" .. AD.key .. " >= " .. AD.norm .. ")" }
+    local lines = { "�簾簸穫� �瓣穫癡穩簾璽 (" .. AD.key .. " >= " .. AD.norm .. ")" }
     for _, a in ipairs(AD.list) do
         local r = AD.res[a.nick:lower()]
         local st
-        if r and r.value then st = r.value .. " | " .. (r.value >= AD.norm and "Âûïîëíåíî" or "Íå âûïîëíåíî")
-        else st = "íåò äàííûõ" end
+        if r and r.value then st = r.value .. " | " .. (r.value >= AD.norm and "�羶簿簾禱穩疇穩簾" or "�疇 璽羶簿簾禱穩疇穩簾")
+        else st = "穩疇簷 瓣�穩穩羶繭" end
         lines[#lines + 1] = a.nick .. " | " .. a.role .. " | " .. st
     end
     return table.concat(lines, "\n")
@@ -2376,15 +2376,15 @@ end
 local NR_TAG = { ghetto = "#ghetto", mafia = "#mafia", gov = "#goss" }
 
 local function nrHM(min)
-    return string.format("%d÷ %dìèí", math.floor(min / 60), min % 60)
+    return string.format("%d繩 %d穫癡穩", math.floor(min / 60), min % 60)
 end
 
 function AD.cat(role)
     local low = lowAny(role)
-    if low:find("êóðàòîð", 1, true) then return nil end
-    if low:find("goss", 1, true) or low:find("gov", 1, true) or low:find("ãîññ", 1, true) then return "gov" end
-    if low:find("mafia", 1, true) or low:find("ìàôè", 1, true) then return "mafia" end
-    if low:find("ghetto", 1, true) or low:find("ãåòòî", 1, true) then return "ghetto" end
+    if low:find("礙籀簸�簷簾簸", 1, true) then return nil end
+    if low:find("goss", 1, true) or low:find("gov", 1, true) or low:find("瓊簾簽簽", 1, true) then return "gov" end
+    if low:find("mafia", 1, true) or low:find("穫�繫癡", 1, true) then return "mafia" end
+    if low:find("ghetto", 1, true) or low:find("瓊疇簷簷簾", 1, true) then return "ghetto" end
     return nil
 end
 
@@ -2394,18 +2394,18 @@ function LD.struct(scope)
         if scope == "all" or scope == cat then
             out[#out + 1] = NR_TAG[cat]
             out[#out + 1] = ""
-            out[#out + 1] = "Ñëåäÿùèå :"
+            out[#out + 1] = "�禱疇瓣藩羅癡疇 :"
             local n = 0
             for _, a in ipairs(AD.list) do
                 if AD.cat(a.role) == cat then
                     n = n + 1
                     local r = AD.res[a.nick:lower()]
-                    out[#out + 1] = string.format("%d. %s | %s | %s", n, a.nick, a.role, (r and r.value) and nrHM(r.value) or "íåò äàííûõ")
+                    out[#out + 1] = string.format("%d. %s | %s | %s", n, a.nick, a.role, (r and r.value) and nrHM(r.value) or "穩疇簷 瓣�穩穩羶繭")
                 end
             end
-            if n == 0 then out[#out + 1] = "îòñóòñòâóþò" end
+            if n == 0 then out[#out + 1] = "簾簷簽籀簷簽簷璽籀臘簷" end
             out[#out + 1] = ""
-            out[#out + 1] = "Ëèäåðû :"
+            out[#out + 1] = "�癡瓣疇簸羶 :"
             local m = 0
             for _, r in ipairs(LD.rows) do
                 if r.cat == cat then
@@ -2413,7 +2413,7 @@ function LD.struct(scope)
                     out[#out + 1] = string.format("%s | %s | %s", r.nick, r.fr, nrHM(r.min or 0))
                 end
             end
-            if m == 0 then out[#out + 1] = "îòñóòñòâóþò" end
+            if m == 0 then out[#out + 1] = "簾簷簽籀簷簽簷璽籀臘簷" end
             out[#out + 1] = ""
         end
     end
@@ -2438,44 +2438,44 @@ end
 
 function AD.rank(role)
     local low = " " .. lowAny(role) .. " "
-    if low:find("êóðàòîð", 1, true) and (low:find("ñåðâåð", 1, true) or low:find(" êñ ", 1, true)) or (low:find(" êñ ", 1, true) and low:find("çàì", 1, true)) then
-        if low:find("çàì", 1, true) then return "R", 2, "Çàìåñòèòåëü Êóðàòîðà Ñåðâåðà" end
-        return "R", 1, "Êóðàòîð Ñåðâåð"
+    if low:find("礙籀簸�簷簾簸", 1, true) and (low:find("簽疇簸璽疇簸", 1, true) or low:find(" 礙簽 ", 1, true)) or (low:find(" 礙簽 ", 1, true) and low:find("癟�穫", 1, true)) then
+        if low:find("癟�穫", 1, true) then return "R", 2, "��穫疇簽簷癡簷疇禱羹 �籀簸�簷簾簸� �疇簸璽疇簸�" end
+        return "R", 1, "�籀簸�簷簾簸 �疇簸璽疇簸"
     end
-    if low:find(" çãà ", 1, true) or (low:find("ãëàâí", 1, true) and low:find("àäìèíèñòðàòîð", 1, true) and low:find("çàì", 1, true)) then
-        return "L", 2, "Çàìåñòèòåëü Ãëàâíîãî Àäìèíèñòðàòîðà"
+    if low:find(" 癟瓊� ", 1, true) or (low:find("瓊禱�璽穩", 1, true) and low:find("�瓣穫癡穩癡簽簷簸�簷簾簸", 1, true) and low:find("癟�穫", 1, true)) then
+        return "L", 2, "��穫疇簽簷癡簷疇禱羹 �禱�璽穩簾瓊簾 �瓣穫癡穩癡簽簷簸�簷簾簸�"
     end
-    if low:find(" ãà ", 1, true) or (low:find("ãëàâí", 1, true) and low:find("àäìèíèñòðàòîð", 1, true)) then
-        return "L", 1, "Ãëàâíûé Àäìèíèñòðàòîð"
+    if low:find(" 瓊� ", 1, true) or (low:find("瓊禱�璽穩", 1, true) and low:find("�瓣穫癡穩癡簽簷簸�簷簾簸", 1, true)) then
+        return "L", 1, "�禱�璽穩羶矇 �瓣穫癡穩癡簽簷簸�簷簾簸"
     end
-    if low:find(" gs ", 1, true) or low:find(" ãñ ", 1, true) then
+    if low:find(" gs ", 1, true) or low:find(" 瓊簽 ", 1, true) then
         local c = AD.cat(role)
-        if c == "ghetto" then return "G", 1, "Ãëàâíûé Ñëåäÿùèé çà Íåëåãàëüíûìè Ãðóïïèðîâêàìè" end
-        if c == "gov" then return "G", 2, "Ãëàâíûé Ñëåäÿùèé çà Ãîñóäàðñòâåííûìè Ñòðóêòóðàìè" end
-        if c == "mafia" then return "G", 3, "Ãëàâíûé Ñëåäÿùèé çà Ïðåñòóïíûìè Ãðóïïèðîâêàìè" end
+        if c == "ghetto" then return "G", 1, "�禱�璽穩羶矇 �禱疇瓣藩羅癡矇 癟� �疇禱疇瓊�禱羹穩羶穫癡 �簸籀簿簿癡簸簾璽礙�穫癡" end
+        if c == "gov" then return "G", 2, "�禱�璽穩羶矇 �禱疇瓣藩羅癡矇 癟� �簾簽籀瓣�簸簽簷璽疇穩穩羶穫癡 �簷簸籀礙簷籀簸�穫癡" end
+        if c == "mafia" then return "G", 3, "�禱�璽穩羶矇 �禱疇瓣藩羅癡矇 癟� �簸疇簽簷籀簿穩羶穫癡 �簸籀簿簿癡簸簾璽礙�穫癡" end
     end
     return nil
 end
 
 function LD.lead()
     local date = os.date("%d.%m")
-    local out = { "íîðìà " .. date, "" }
-    for _, g in ipairs { { "R", "ÊÐÀÑÍÀß ÀÄÌÈÍÈÑÒÐÀÖÈß" }, { "L", "ÂÅÄÓÙÀß ÀÄÌÈÍÈÑÒÐÀÖÈß" }, { "G", "ÃËÀÂÍÛÅ ÑËÅÄßÙÈÅ" } } do
+    local out = { "穩簾簸穫� " .. date, "" }
+    for _, g in ipairs { { "R", "������� �������������" }, { "L", "������� �������������" }, { "G", "������� ��������" } } do
         local items = {}
         for i, a in ipairs(AD.list) do
             local k, ord, ttl = AD.rank(a.role)
             if k == g[1] then
                 local r = AD.res[a.nick:lower()]
-                local t = (r and r.value) and string.format("%d÷ %dì", math.floor(r.value / 60), r.value % 60) or "íåò äàííûõ"
-                items[#items + 1] = { ord = ord, i = i, line = string.format("<<%s>> %s  %s  %s", k, ttl, a.nick, t) }
+                local t = (r and r.value) and string.format("%d繩 %d穫", math.floor(r.value / 60), r.value % 60) or "穩疇簷 瓣�穩穩羶繭"
+                items[#items + 1] = { ord = ord, i = i, line = string.format("<<%s>> %s � %s � %s", k, ttl, a.nick, t) }
             end
         end
         table.sort(items, function(x, y) if x.ord ~= y.ord then return x.ord < y.ord end return x.i < y.i end)
         out[#out + 1] = "<<P>> " .. g[2] .. ":"
         out[#out + 1] = ""
-        if #items == 0 then out[#out + 1] = "îòñóòñòâóþò" out[#out + 1] = "" end
+        if #items == 0 then out[#out + 1] = "簾簷簽籀簷簽簷璽籀臘簷" out[#out + 1] = "" end
         for _, it in ipairs(items) do out[#out + 1] = it.line out[#out + 1] = "" end
-        out[#out + 1] = "#íîðìà " .. date
+        out[#out + 1] = "#穩簾簸穫� " .. date
         out[#out + 1] = ""
     end
     return table.concat(out, "\n")
@@ -2490,7 +2490,7 @@ local function setupGui()
 
     local sw, sh = 1280, 720
     pcall(function() sw, sh = getScreenResolution() end)
-    local fs = math.max(14, math.min(26, math.floor(sh / 55)))
+    local fs = math.max(14, math.min(26, math.floor(math.min(sh / 55, sw / 29))))
 
     local fontPath
     local candidates = {}
@@ -2507,7 +2507,7 @@ local function setupGui()
     end
     if not fontPath then return nil end
 
-    local G = { show = imgui.new.bool(false), page = 12, errors = 0, disabled = false, initFailed = false, fs = fs }
+    local G = { show = imgui.new.bool(false), page = 12, navOpen = false, errors = 0, disabled = false, initFailed = false, fs = fs }
     local ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
     local YEL = imgui.ImVec4(1, 0.85, 0.35, 1)
     local GRAY = imgui.ImVec4(0.62, 0.65, 0.70, 1)
@@ -2562,24 +2562,30 @@ local function setupGui()
         if pushed then imgui.PopFont() end
     end
     local function title(s, sub)
+        imgui.Spacing()
         bigText(s, ACC)
         if sub then imgui.TextColored(GRAY, U(sub)) end
-        imgui.Separator() imgui.Spacing()
+        imgui.Spacing()
+        imgui.PushStyleColor(imgui.Col.Separator, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.55))
+        imgui.Separator()
+        imgui.PopStyleColor()
+        imgui.Spacing()
     end
 
     local function primary(label, size)
-        imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.85, cfg.accent[2] * 0.85, cfg.accent[3] * 0.85, 0.85))
+        imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.74, cfg.accent[2] * 0.74, cfg.accent[3] * 0.74, 1))
+        imgui.PushStyleColor(imgui.Col.ButtonHovered, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1))
         local clicked = imgui.Button(U(label), size)
-        imgui.PopStyleColor()
+        imgui.PopStyleColor(2)
         return clicked
     end
-    local function hint(s) imgui.TextColored(GRAY, U(s)) end
 
+    local function hint(s) return imgui.TextColored(GRAY, U(s)) end
     local pages = {}
 
-    pages[1] = { "Êîìàíäû", function()
-        title("Âñå êîìàíäû")
-        imgui.Text(U("Ïîèñê")) imgui.SameLine()
+    pages[1] = { "�簾穫�穩瓣羶", function()
+        title("�簽疇 礙簾穫�穩瓣羶")
+        imgui.Text(U("�簾癡簽礙")) imgui.SameLine()
         imgui.PushItemWidth(fs * 16) imgui.InputText("##cmdsearch", B.search, 40) imgui.PopItemWidth()
         local q = lower1251(trim(getBuf(B.search)))
         local head
@@ -2594,36 +2600,36 @@ local function setupGui()
         end
     end }
 
-    pages[2] = { "Ðàçäà÷è", function()
-        title("Ðàçäà÷à ïðèçîâ")
-        imgui.Text(U("Êîäîâîå ñëîâî")) imgui.PushItemWidth(-1) imgui.InputText("##gwword", B.gwWord, 64) imgui.PopItemWidth()
-        imgui.Text(U("Ïðèç")) imgui.PushItemWidth(-1) imgui.InputText("##gwprize", B.gwPrize, 96) imgui.PopItemWidth()
-        hint("Ôîðìàò ïðèçà: òèï è ÷èñëî. Íàïðèìåð: áàíê 500000, ëâë 3, #9 15 (íîìåð ñòàòû).")
+    pages[2] = { "��癟瓣�繩癡", function()
+        title("��癟瓣�繩� 簿簸癡癟簾璽")
+        imgui.Text(U("�簾瓣簾璽簾疇 簽禱簾璽簾")) imgui.PushItemWidth(-1) imgui.InputText("##gwword", B.gwWord, 64) imgui.PopItemWidth()
+        imgui.Text(U("�簸癡癟")) imgui.PushItemWidth(-1) imgui.InputText("##gwprize", B.gwPrize, 96) imgui.PopItemWidth()
+        hint("�簾簸穫�簷 簿簸癡癟�: 簷癡簿 癡 繩癡簽禱簾. ��簿簸癡穫疇簸: 獺�穩礙 500000, 禱璽禱 3, #9 15 (穩簾穫疇簸 簽簷�簷羶).")
         imgui.Spacing()
         local function start(isLast)
             local w, p = getBuf(B.gwWord), getBuf(B.gwPrize)
             post(function() gwStart(w .. " | " .. p, isLast) end)
         end
-        if imgui.Button(U("Ñòàðò"), V2(fs * 7, fs * 2)) then start(false) end
+        if imgui.Button(U("�簷�簸簷"), V2(fs * 7, fs * 2)) then start(false) end
         imgui.SameLine()
-        if imgui.Button(U("Ôèíàëüíûé ðàóíä"), V2(fs * 10, fs * 2)) then start(true) end
+        if imgui.Button(U("�癡穩�禱羹穩羶矇 簸�籀穩瓣"), V2(fs * 10, fs * 2)) then start(true) end
         imgui.SameLine()
-        if imgui.Button(U("Ñòîï"), V2(fs * 6, fs * 2)) then post(function() gw.active = false gw.last = false fmsg("Ðàçäà÷à îòìåíåíà.") end) end
+        if imgui.Button(U("�簷簾簿"), V2(fs * 6, fs * 2)) then post(function() gw.active = false gw.last = false fmsg("��癟瓣�繩� 簾簷穫疇穩疇穩�.") end) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
         if gw.active then
-            imgui.TextColored(GREEN, U("Èä¸ò ðàçäà÷à"))
-            imgui.Text(U("Ñëîâî: " .. gw.word))
-            imgui.Text(U("Ïðèç: " .. gw.prize))
-            if not gw.stat then imgui.TextColored(RED, U("Òèï ïðèçà íå ðàñïîçíàí - âûäàâàòü âðó÷íóþ.")) end
+            imgui.TextColored(GREEN, U("�瓣繡簷 簸�癟瓣�繩�"))
+            imgui.Text(U("�禱簾璽簾: " .. gw.word))
+            imgui.Text(U("�簸癡癟: " .. gw.prize))
+            if not gw.stat then imgui.TextColored(RED, U("�癡簿 簿簸癡癟� 穩疇 簸�簽簿簾癟穩�穩 - 璽羶瓣�璽�簷羹 璽簸籀繩穩籀臘.")) end
         else
-            imgui.TextColored(GRAY, U("Ðàçäà÷à íå çàïóùåíà."))
+            imgui.TextColored(GRAY, U("��癟瓣�繩� 穩疇 癟�簿籀羅疇穩�."))
         end
     end }
 
-    pages[3] = { "Ðåïîðòû", function()
-        title("Ïîñëåäíèå ðåïîðòû")
+    pages[3] = { "�疇簿簾簸簷羶", function()
+        title("�簾簽禱疇瓣穩癡疇 簸疇簿簾簸簷羶")
         if #reports == 0 then
-            hint("Ðåïîðòîâ ïîêà íåò.")
+            hint("�疇簿簾簸簷簾璽 簿簾礙� 穩疇簷.")
         else
             imgui.BeginChild("##replist", V2(0, fs * 9), true)
             for i, r in ipairs(reports) do
@@ -2638,25 +2644,25 @@ local function setupGui()
             end
             if r then
                 imgui.Spacing()
-                imgui.PushItemWidth(-1) imgui.InputTextWithHint("##reply", U("Îòâåò èãðîêó (óéä¸ò ÷åðåç /pm)"), B.reply, 512) imgui.PopItemWidth()
-                if imgui.Button(U("Îòâåòèòü"), V2(fs * 8, fs * 2)) then
+                imgui.PushItemWidth(-1) imgui.InputTextWithHint("##reply", U("�簷璽疇簷 癡瓊簸簾礙籀 (籀矇瓣繡簷 繩疇簸疇癟 /pm)"), B.reply, 512) imgui.PopItemWidth()
+                if imgui.Button(U("�簷璽疇簷癡簷羹"), V2(fs * 8, fs * 2)) then
                     local text, id = getBuf(B.reply), r.id
                     post(function() if replyTo(id, text) then clearBuf(B.reply) end end)
                 end
                 imgui.SameLine()
-                if imgui.Button(U("Ïðèíÿòü â /a"), V2(fs * 9, fs * 2)) then
+                if imgui.Button(U("�簸癡穩藩簷羹 璽 /a"), V2(fs * 9, fs * 2)) then
                     local id = r.id
                     post(function() cmdAr(id) end)
                 end
                 imgui.SameLine()
-                if primary("ÈÈ îòâåò##aibtn", V2(fs * 8, fs * 2)) then
+                if primary("�� 簾簷璽疇簷##aibtn", V2(fs * 8, fs * 2)) then
                     local rr = r
                     post(function() AI.suggest(rr, function() end) end)
                 end
                 if AI.status ~= "" then imgui.TextColored(GRAY, toUi(AI.status)) end
-            else hint("Âûáåðèòå ðåïîðò èç ñïèñêà.") end
+            else hint("�羶獺疇簸癡簷疇 簸疇簿簾簸簷 癡癟 簽簿癡簽礙�.") end
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Øàáëîíû îòâåòîâ (íàæìèòå - òåêñò ïîïàä¸ò â ïîëå îòâåòà)"))
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("��獺禱簾穩羶 簾簷璽疇簷簾璽 (穩�疆穫癡簷疇 - 簷疇礙簽簷 簿簾簿�瓣繡簷 璽 簿簾禱疇 簾簷璽疇簷�)"))
         for i, t in ipairs(templates) do
             if imgui.SmallButton(U("x") .. "##td" .. i) then
                 local idx = i
@@ -2665,9 +2671,9 @@ local function setupGui()
             imgui.SameLine()
             if imgui.Selectable(toUi(t) .. "##tp" .. i, false) then ffi.copy(B.reply, toUi(t):sub(1, 500)) end
         end
-        imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##tplnew", U("íîâûé øàáëîí"), B.tpl, 160) imgui.PopItemWidth()
+        imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##tplnew", U("穩簾璽羶矇 繪�獺禱簾穩"), B.tpl, 160) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Äîáàâèòü øàáëîí"), V2(fs * 8, 0)) then
+        if imgui.Button(U("�簾獺�璽癡簷羹 繪�獺禱簾穩"), V2(fs * 8, 0)) then
             local text = getBuf(B.tpl)
             post(function()
                 local ok, msg = tplAdd(text)
@@ -2677,11 +2683,11 @@ local function setupGui()
         end
     end }
 
-    pages[4] = { "Ìåðîïðèÿòèÿ", function()
-        title("Àíîíñû ÌÏ â /aad")
-        imgui.Text(U("ID âåäóùåãî (äëÿ «Äîãîíè Èíôåðíóñ»)")) imgui.SameLine()
+    pages[4] = { "�疇簸簾簿簸癡藩簷癡藩", function()
+        title("�穩簾穩簽羶 �� 璽 /aad")
+        imgui.Text(U("ID 璽疇瓣籀羅疇瓊簾 (瓣禱藩 竄�簾瓊簾穩癡 �穩繫疇簸穩籀簽罈)")) imgui.SameLine()
         imgui.PushItemWidth(fs * 5) imgui.InputText("##evid", B.evId, 12) imgui.PopItemWidth()
-        imgui.Text(U("Ïðèç (íåîáÿçàòåëüíî)")) imgui.SameLine()
+        imgui.Text(U("�簸癡癟 (穩疇簾獺藩癟�簷疇禱羹穩簾)")) imgui.SameLine()
         imgui.PushItemWidth(fs * 14) imgui.InputText("##evprize", B.evPrize, 90) imgui.PopItemWidth()
         imgui.Spacing()
         for i, e in ipairs(EVENTS) do
@@ -2693,19 +2699,19 @@ local function setupGui()
         end
     end }
 
-    pages[10] = { "Òðàíñïîðò", function()
-        title("Òðàíñïîðò ñåðâåðà")
+    pages[10] = { "�簸�穩簽簿簾簸簷", function()
+        title("�簸�穩簽簿簾簸簷 簽疇簸璽疇簸�")
         local bw = V2(fs * 14, fs * 2)
-        if imgui.Button(U("Çàñïàâíèòü êàðû ñåðâåðà") .. "##cs", bw) then post(function() carsDo("spawn") end) end
+        if imgui.Button(U("��簽簿�璽穩癡簷羹 礙�簸羶 簽疇簸璽疇簸�") .. "##cs", bw) then post(function() carsDo("spawn") end) end
         imgui.SameLine()
-        if imgui.Button(U("Óäàëèòü àäìèí-êàðû") .. "##cd", bw) then post(function() carsDo("dv") end) end
-        if imgui.Button(U("Óäàëèòü + çàñïàâíèòü") .. "##cds", bw) then post(function() carsDo("dvs") end) end
+        if imgui.Button(U("�瓣�禱癡簷羹 �瓣穫癡穩-礙�簸羶") .. "##cd", bw) then post(function() carsDo("dv") end) end
+        if imgui.Button(U("�瓣�禱癡簷羹 + 癟�簽簿�璽穩癡簷羹") .. "##cds", bw) then post(function() carsDo("dvs") end) end
         imgui.SameLine()
-        if imgui.Button(U("Çàïðàâèòü êàðû") .. "##cf", bw) then post(function() carsDo("fuel") end) end
+        if imgui.Button(U("��簿簸�璽癡簷羹 礙�簸羶") .. "##cf", bw) then post(function() carsDo("fuel") end) end
         imgui.Spacing()
         imgui.Spacing()
-        hint("Óäàëåíèå àäìèí-êàðîâ: ñíà÷àëà ïðåäóïðåæäåíèå â /a, ÷åðåç 15 ñåêóíä /dvall.")
-        if imgui.Button(U("Îòìåíèòü óäàëåíèå") .. "##cvs", bw) then post(function() pcall(sampProcessChatInput, "/vrstop") end) end
+        hint("�瓣�禱疇穩癡疇 �瓣穫癡穩-礙�簸簾璽: 簽穩�繩�禱� 簿簸疇瓣籀簿簸疇疆瓣疇穩癡疇 璽 /a, 繩疇簸疇癟 15 簽疇礙籀穩瓣 /dvall.")
+        if imgui.Button(U("�簷穫疇穩癡簷羹 籀瓣�禱疇穩癡疇") .. "##cvs", bw) then post(function() pcall(sampProcessChatInput, "/vrstop") end) end
     end }
 
     local function selNames()
@@ -2714,46 +2720,54 @@ local function setupGui()
         return names
     end
 
-    pages[12] = { "Ãëàâíàÿ", function()
-        title("Ãëàâíàÿ", "Áûñòðûå äåéñòâèÿ è ñîñòîÿíèå")
+    pages[12] = { "\195\235\224\226\237\224\255", function()
+        title("\208\224\225\238\247\232\233 \241\242\238\235", "\209\226\238\228\234\224 \241\238\241\242\238\255\237\232\255 \232 \225\251\241\242\240\251\233 \228\238\241\242\243\239 \234 \244\243\237\234\246\232\255\236")
         local active = CHK and CHK.active
-        local function tile(id, label, value, color)
-            imgui.BeginChild("##tile" .. id, V2(fs * 8.6, fs * 4.2), true)
-            imgui.TextColored(GRAY, U(label))
-            bigText(value, color)
+        local cardW = math.max(fs * 8, math.min(fs * 18, (sw - fs * 8) / 2))
+        local function metric(id, label, value, color)
+            imgui.BeginChild("##metric" .. id, V2(cardW, fs * 4.8), true)
+            hint(label)
+            bigText(value, color or ACC)
             imgui.EndChild()
         end
-        tile(1, "Ðåïîðòîâ â ñïèñêå", tostring(#reports), ACC) imgui.SameLine()
-        tile(2, "Àâòî-/mp", cfg.automp and "âêë" or "âûêë", cfg.automp and GREEN or GRAY) imgui.SameLine()
-        tile(3, "Ïðîâåðêà àêòèâíîñòè", active and ("èä¸ò: " .. #CHK.list) or "íåò", active and GREEN or GRAY) imgui.SameLine()
-        tile(4, "ID èç /re", tostring(watchedId or "-"), YEL)
+        metric(1, "\208\197\207\206\208\210\219 \194 \209\207\200\209\202\197", tostring(#reports), ACC) imgui.SameLine()
+        metric(2, "\192\194\210\206 /mp", cfg.automp and "\194\202\203\222\215\197\205\206" or "\194\219\202\203\222\215\197\205\206", cfg.automp and GREEN or GRAY)
+        metric(3, "\207\208\206\194\197\208\202\192 \192\202\210\200\194\205\206\209\210\200", active and ("\200\196\168\210: " .. #CHK.list) or "\205\197 \192\202\210\200\194\205\192", active and GREEN or GRAY) imgui.SameLine()
+        metric(4, "\207\206\209\203\197\196\205\200\201 ID \200\199 /re", tostring(watchedId or "-"), YEL)
+
         imgui.Spacing()
-        local bw = V2(fs * 12.5, fs * 2.4)
-        local function btn(label, id, fn, same, prim)
+        imgui.Separator()
+        imgui.TextColored(ACC, U("\193\219\209\210\208\219\201 \196\206\209\210\211\207"))
+        local actionW = cardW
+        local function jump(id, label, page, primaryAction)
             local clicked
-            if prim then clicked = primary(label .. "##h" .. id, bw) else clicked = imgui.Button(U(label) .. "##h" .. id, bw) end
-            if clicked then post(fn) end
-            if same then imgui.SameLine() end
+            if primaryAction then clicked = primary(label .. "##home" .. id, V2(actionW, fs * 2.4))
+            else clicked = imgui.Button(U(label) .. "##home" .. id, V2(actionW, fs * 2.4)) end
+            if clicked then G.page = page end
         end
-        imgui.TextColored(ACC, U("ÏÐÎÂÅÐÊÈ È ÐÅÏÎÐÒÛ"))
-        btn("Ïðîâåðêà àêòèâíîñòè", 1, function() INFO.a1(selNames()) end, true, true)
-        btn("Ñïèñîê ðåïîðòîâ", 2, function() G.page = 3 end, true)
-        btn("Ðàçäà÷à ïðèçîâ", 3, function() G.page = 2 end, false)
-        imgui.Spacing() imgui.TextColored(ACC, U("ÒÐÀÍÑÏÎÐÒ"))
-        btn("Çàïðàâèòü êàðû", 4, function() carsDo("fuel") end, true)
-        btn("Çàñïàâíèòü êàðû", 5, function() carsDo("spawn") end, true)
-        btn("Óäàëèòü àäì-êàðû (15 ñ)", 6, function() carsDo("dv") end, false)
-        imgui.Spacing() imgui.TextColored(ACC, U("ÌÅÐÎÏÐÈßÒÈß È ÎÁÚßÂËÅÍÈß"))
-        btn("Íàæàòü /mp", 7, function() armAutoMp(true) end, true)
-        btn("Ïðàâèëà ëèäåðàì", 8, function() INFO.rules() end, true)
-        btn("Èíôî èãðîêàì", 9, function() INFO.inf() end, false)
+        jump(1, "\207\240\238\226\229\240\234\224 \224\234\242\232\226\237\238\241\242\232", 13, true) imgui.SameLine()
+        jump(2, "\206\242\234\240\251\242\252 \240\229\239\238\240\242\251", 3, false)
+        jump(3, "\206\242\234\240\251\242\252 \240\224\231\228\224\247\232", 2, false) imgui.SameLine()
+        jump(4, "\204\229\240\238\239\240\232\255\242\232\255", 4, false)
+        jump(5, "\210\240\224\237\241\239\238\240\242", 10, false) imgui.SameLine()
+        if imgui.Button(U("\205\224\241\242\240\238\233\234\232") .. "##homeSettings", V2(actionW, fs * 2.4)) then G.page = 8 end
+
         imgui.Spacing()
-        hint("Îñòàëüíîå - â ìåíþ ñëåâà. Âñå êîìàíäû è ïîèñê ïî íèì: ñòðàíèöà «Êîìàíäû».")
+        imgui.Separator()
+        imgui.TextColored(ACC, U("\196\197\201\209\210\194\200\223"))
+        local function action(id, label, fn)
+            if imgui.Button(U(label) .. "##homeAction" .. id, V2(actionW, fs * 2.4)) then post(fn) end
+        end
+        action(1, "\205\224\230\224\242\252 /mp", function() armAutoMp(true) end) imgui.SameLine()
+        action(2, "\207\240\224\226\232\235\224 \235\232\228\229\240\224\236", function() INFO.rules() end)
+        action(3, "\200\237\244\238\240\236\224\246\232\255 \232\227\240\238\234\224\236", function() INFO.inf() end)
+        imgui.Spacing()
+        hint("\194\241\229 \234\238\236\224\237\228\251 \232 \239\238\232\241\234 \239\238 \237\232\236 \237\224\245\238\228\255\242\241\255 \226 \240\224\231\228\229\235\229 \171\202\238\236\224\237\228\251\187.")
     end }
 
-    pages[13] = { "Ïðîâåðêà", function()
-        title("Ïðîâåðêà àêòèâíîñòè")
-        hint("Âûáåðèòå äîëæíîñòè èëè íàáîð. Åñëè íèêîãî íå âûáðàòü - îáùàÿ ïðîâåðêà.")
+    pages[13] = { "�簸簾璽疇簸礙�", function()
+        title("�簸簾璽疇簸礙� �礙簷癡璽穩簾簽簷癡")
+        hint("�羶獺疇簸癡簷疇 瓣簾禱疆穩簾簽簷癡 癡禱癡 穩�獺簾簸. �簽禱癡 穩癡礙簾瓊簾 穩疇 璽羶獺簸�簷羹 - 簾獺羅�藩 簿簸簾璽疇簸礙�.")
         for i, p in ipairs(CHK_PRESETS) do
             if imgui.Button(U(p[1]) .. "##pre" .. i, V2(fs * 9, fs * 1.8)) then
                 sel.roles = {}
@@ -2763,58 +2777,58 @@ local function setupGui()
             end
             imgui.SameLine()
         end
-        if imgui.Button(U("Ñáðîñèòü") .. "##prer", V2(fs * 7, fs * 1.8)) then sel.roles = {} end
+        if imgui.Button(U("�獺簸簾簽癡簷羹") .. "##prer", V2(fs * 7, fs * 1.8)) then sel.roles = {} end
         imgui.Spacing()
         local function roleBtn(i)
             if imgui.Selectable(U(ROLES[i][2]) .. "##crole" .. i, sel.roles[i] == true, 0, V2(fs * 6, fs * 1.4)) then sel.roles[i] = not sel.roles[i] end
         end
-        imgui.TextColored(ACC, U("Ðóêîâîäÿùèå"))
+        imgui.TextColored(ACC, U("�籀礙簾璽簾瓣藩羅癡疇"))
         for i = 1, 7 do
             roleBtn(i)
             if i ~= 4 and i < 7 then imgui.SameLine() end
         end
-        imgui.Spacing() imgui.TextColored(ACC, U("Ñëåäÿùèå (ÃÑ, ÇÃÑ, ÏÃÑ ïî ñòðóêòóðàì)"))
+        imgui.Spacing() imgui.TextColored(ACC, U("�禱疇瓣藩羅癡疇 (��, ���, ��� 簿簾 簽簷簸籀礙簷籀簸�穫)"))
         for i = 8, #ROLES do
             roleBtn(i)
             if (i - 7) % 3 ~= 0 and i < #ROLES then imgui.SameLine() end
         end
         imgui.Spacing()
-        imgui.Text(U("Îòâåò")) imgui.SameLine()
+        imgui.Text(U("�簷璽疇簷")) imgui.SameLine()
         imgui.PushItemWidth(fs * 6) imgui.InputText("##chkword", B.chkWord, 20) imgui.PopItemWidth()
-        imgui.SameLine() imgui.Text(U("Ñåêóíä")) imgui.SameLine()
+        imgui.SameLine() imgui.Text(U("�疇礙籀穩瓣")) imgui.SameLine()
         imgui.PushItemWidth(fs * 4) imgui.InputText("##chksecs", B.chkSecs, 6) imgui.PopItemWidth()
-        imgui.SameLine() hint("(0 - áåç òàéìåðà)")
+        imgui.SameLine() hint("(0 - 獺疇癟 簷�矇穫疇簸�)")
         local word = trim(getBuf(B.chkWord))
         local secs = tonumber(getBuf(B.chkSecs)) or 0
         imgui.Spacing()
-        imgui.TextColored(YEL, U("×òî óéä¸ò â /a:"))
+        imgui.TextColored(YEL, U("�簷簾 籀矇瓣繡簷 璽 /a:"))
         local lines = chkLines(selNames(), word, secs)
         for _, l in ipairs(lines) do imgui.TextWrapped(U(l)) end
         imgui.Spacing()
         local bw = V2(fs * 11, fs * 2.2)
-        if primary("Íà÷àòü ïðîâåðêó##chkgo", bw) then
+        if primary("��繩�簷羹 簿簸簾璽疇簸礙籀##chkgo", bw) then
             local names = selNames()
             post(function() sayA1(names, { word = word, seconds = secs }) end)
         end
         imgui.SameLine()
-        if imgui.Button(U("Çàâåðøèòü è îáúÿâèòü") .. "##chkfin", bw) then post(function() chkEnd(true) end) end
+        if imgui.Button(U("��璽疇簸繪癡簷羹 癡 簾獺繳藩璽癡簷羹") .. "##chkfin", bw) then post(function() chkEnd(true) end) end
         imgui.SameLine()
-        if imgui.Button(U("Èòîã îêíîì") .. "##chkres", bw) then post(chkShow) end
+        if imgui.Button(U("�簷簾瓊 簾礙穩簾穫") .. "##chkres", bw) then post(chkShow) end
         imgui.Spacing()
-        if CHK.active then imgui.TextColored(GREEN, U("Èä¸ò ïðîâåðêà. Îòìåòèëèñü: " .. #CHK.list))
-        else imgui.TextColored(GRAY, U("Ïðîâåðêà íå èä¸ò. Ïîñëåäíèé ðåçóëüòàò: " .. #CHK.list)) end
+        if CHK.active then imgui.TextColored(GREEN, U("�瓣繡簷 簿簸簾璽疇簸礙�. �簷穫疇簷癡禱癡簽羹: " .. #CHK.list))
+        else imgui.TextColored(GRAY, U("�簸簾璽疇簸礙� 穩疇 癡瓣繡簷. �簾簽禱疇瓣穩癡矇 簸疇癟籀禱羹簷�簷: " .. #CHK.list)) end
         imgui.BeginChild("##chkans", V2(0, fs * 7), true)
-        if #CHK.list == 0 then hint("Ïîêà íèêòî íå îòâåòèë.") end
+        if #CHK.list == 0 then hint("�簾礙� 穩癡礙簷簾 穩疇 簾簷璽疇簷癡禱.") end
         for i, e in ipairs(CHK.list) do
             imgui.Text(U(i .. ". " .. e.name .. (e.id and ("[" .. e.id .. "]") or "")))
-            imgui.SameLine(fs * 16) imgui.TextColored(GRAY, U("÷åðåç " .. e.sec .. " ñåê."))
+            imgui.SameLine(fs * 16) imgui.TextColored(GRAY, U("繩疇簸疇癟 " .. e.sec .. " 簽疇礙."))
         end
         imgui.EndChild()
     end }
 
     pages[11] = { "\200\237\244\238\240\236\224\246\232\255", function()
         title("\200\237\244\238\240\236\224\246\232\255", "\206\225\250\255\226\235\229\237\232\255, \239\240\224\226\232\235\224 \232 \238\242\226\229\242\251 \235\232\228\229\240\224\236")
-        local bw = V2(fs * 14, fs * 2)
+        local bw = V2(fs * 14, fs * 2.2)
         local function action(id, label, fn)
             if imgui.Button(U(label) .. "##info" .. id, bw) then post(fn) end
         end
@@ -2847,8 +2861,8 @@ local function setupGui()
         end
     end }
 
-    pages[5] = { "Ôðàêöèè", function()
-        title("Íàáîðû, îòáîðû, ëèäåðêè")
+    pages[5] = { "�簸�礙繹癡癡", function()
+        title("��獺簾簸羶, 簾簷獺簾簸羶, 禱癡瓣疇簸礙癡")
         imgui.BeginChild("##frlist", V2(0, fs * 11), true)
         for i, f in ipairs(FRACTIONS) do
             if imgui.Selectable(U(f[2]) .. "##f" .. i, sel.fraction == i) then sel.fraction = i end
@@ -2856,18 +2870,18 @@ local function setupGui()
         imgui.EndChild()
         local f = FRACTIONS[sel.fraction]
         imgui.Spacing()
-        if not f then hint("Âûáåðèòå ôðàêöèþ.") return end
+        if not f then hint("�羶獺疇簸癡簷疇 繫簸�礙繹癡臘.") return end
         imgui.TextColored(YEL, U(f[2]))
-        if imgui.Button(U("Íàáîð (/o)"), V2(fs * 9, fs * 2)) then post(function() recruit(f) end) end
+        if imgui.Button(U("��獺簾簸 (/o)"), V2(fs * 9, fs * 2)) then post(function() recruit(f) end) end
         imgui.SameLine()
-        if imgui.Button(U("Îòáîð (/aad)"), V2(fs * 9, fs * 2)) then post(function() tryoutAad(f) end) end
+        if imgui.Button(U("�簷獺簾簸 (/aad)"), V2(fs * 9, fs * 2)) then post(function() tryoutAad(f) end) end
         imgui.SameLine()
-        if imgui.Button(U("Îòáîð (/o)"), V2(fs * 9, fs * 2)) then post(function() tryoutO(f) end) end
-        if imgui.Button(U("Âçÿòü ëèäåðêó"), V2(fs * 9, fs * 2)) then post(function() tempLeader(f) end) end
+        if imgui.Button(U("�簷獺簾簸 (/o)"), V2(fs * 9, fs * 2)) then post(function() tryoutO(f) end) end
+        if imgui.Button(U("�癟藩簷羹 禱癡瓣疇簸礙籀"), V2(fs * 9, fs * 2)) then post(function() tempLeader(f) end) end
     end }
 
-    pages[6] = { "Áèíäåð", function()
-        title("Ñâîè áèíäû")
+    pages[6] = { "�癡穩瓣疇簸", function()
+        title("�璽簾癡 獺癡穩瓣羶")
         local names = sortedBindNames()
         imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
         for _, n in ipairs(names) do
@@ -2878,21 +2892,21 @@ local function setupGui()
         imgui.BeginChild("##bindinfo", V2(0, fs * 10), true)
         local b = binds[sel.bind]
         if b then
-            imgui.TextColored(YEL, U("/" .. sel.bind .. "  (ïàóçà " .. b.delay .. " ìñ)"))
+            imgui.TextColored(YEL, U("/" .. sel.bind .. "  (簿�籀癟� " .. b.delay .. " 穫簽)"))
             for i, l in ipairs(b.lines) do imgui.TextWrapped(toUi(i .. ". " .. l)) end
-        else hint("Âûáåðèòå áèíä ñëåâà èëè ñîçäàéòå íîâûé íèæå.") end
+        else hint("�羶獺疇簸癡簷疇 獺癡穩瓣 簽禱疇璽� 癡禱癡 簽簾癟瓣�矇簷疇 穩簾璽羶矇 穩癡疆疇.") end
         imgui.EndChild()
         if b then
             local name = sel.bind
-            if imgui.Button(U("Çàïóñòèòü"), V2(fs * 8, fs * 2)) then post(function() runBind(name, "") end) end
+            if imgui.Button(U("��簿籀簽簷癡簷羹"), V2(fs * 8, fs * 2)) then post(function() runBind(name, "") end) end
             imgui.SameLine()
-            if imgui.Button(U("Óäàëèòü áèíä"), V2(fs * 9, fs * 2)) then post(function() bindDelete(name) sel.bind = "" end) end
+            if imgui.Button(U("�瓣�禱癡簷羹 獺癡穩瓣"), V2(fs * 9, fs * 2)) then post(function() bindDelete(name) sel.bind = "" end) end
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Íîâûé áèíä / äîáàâèòü ñòðîêó"))
-        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U("èìÿ"), B.bindName, 24) imgui.PopItemWidth()
-        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U("òåêñò; íåñêîëüêî ñòðîê ÷åðåç ;;"), B.bindText, 256) imgui.PopItemWidth()
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("�簾璽羶矇 獺癡穩瓣 / 瓣簾獺�璽癡簷羹 簽簷簸簾礙籀"))
+        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U("癡穫藩"), B.bindName, 24) imgui.PopItemWidth()
+        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U("簷疇礙簽簷; 穩疇簽礙簾禱羹礙簾 簽簷簸簾礙 繩疇簸疇癟 ;;"), B.bindText, 256) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Äîáàâèòü"), V2(fs * 6, 0)) then
+        if imgui.Button(U("�簾獺�璽癡簷羹"), V2(fs * 6, 0)) then
             local name, text = trim(getBuf(B.bindName)):lower(), getBuf(B.bindText)
             post(function()
                 local ok, msg, n2 = bindAdd(name, text)
@@ -2902,8 +2916,8 @@ local function setupGui()
         end
     end }
 
-    pages[7] = { "Øïàðãàëêè", function()
-        title("Ñâîè çàìåòêè")
+    pages[7] = { "�簿�簸瓊�禱礙癡", function()
+        title("�璽簾癡 癟�穫疇簷礙癡")
         imgui.BeginChild("##notelist", V2(fs * 12, fs * 10), true)
         for i, n in ipairs(notes) do
             if imgui.Selectable(toUi(n.title) .. "##n" .. i, sel.note == i) then sel.note = i end
@@ -2913,17 +2927,17 @@ local function setupGui()
         imgui.BeginChild("##noteinfo", V2(0, fs * 10), true)
         local n = notes[sel.note]
         if n then for _, l in ipairs(n.lines) do imgui.TextWrapped(toUi(l)) end
-        else hint("Âûáåðèòå çàìåòêó ñëåâà èëè ñîçäàéòå íîâóþ íèæå.") end
+        else hint("�羶獺疇簸癡簷疇 癟�穫疇簷礙籀 簽禱疇璽� 癡禱癡 簽簾癟瓣�矇簷疇 穩簾璽籀臘 穩癡疆疇.") end
         imgui.EndChild()
-        if n and imgui.Button(U("Óäàëèòü çàìåòêó"), V2(fs * 10, fs * 2)) then
+        if n and imgui.Button(U("�瓣�禱癡簷羹 癟�穫疇簷礙籀"), V2(fs * 10, fs * 2)) then
             local idx = sel.note
             post(function() table.remove(notes, idx) saveNotes() sel.note = 0 end)
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Íîâàÿ çàìåòêà / äîáàâèòü ñòðîêó"))
-        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##ntitle", U("íàçâàíèå"), B.noteTitle, 48) imgui.PopItemWidth()
-        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##ntext", U("òåêñò; íåñêîëüêî ñòðîê ÷åðåç ;;"), B.noteText, 256) imgui.PopItemWidth()
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("�簾璽�藩 癟�穫疇簷礙� / 瓣簾獺�璽癡簷羹 簽簷簸簾礙籀"))
+        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##ntitle", U("穩�癟璽�穩癡疇"), B.noteTitle, 48) imgui.PopItemWidth()
+        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##ntext", U("簷疇礙簽簷; 穩疇簽礙簾禱羹礙簾 簽簷簸簾礙 繩疇簸疇癟 ;;"), B.noteText, 256) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Ñîõðàíèòü"), V2(fs * 6, 0)) then
+        if imgui.Button(U("�簾繭簸�穩癡簷羹"), V2(fs * 6, 0)) then
             local t, x = getBuf(B.noteTitle), getBuf(B.noteText)
             post(function()
                 local ok, msg = noteAdd(t, x)
@@ -2942,22 +2956,22 @@ local function setupGui()
         post(saveCfg)
     end
     local PRESETS = {
-        { "Ñèíÿÿ", 0.26, 0.62, 0.96 }, { "Êðàñíàÿ", 0.92, 0.30, 0.30 }, { "Çåë¸íàÿ", 0.30, 0.78, 0.45 },
-        { "Ôèîëåòîâàÿ", 0.62, 0.40, 0.95 }, { "Îðàíæåâàÿ", 0.98, 0.58, 0.20 },
+        { "�癡穩藩藩", 0.26, 0.62, 0.96 }, { "�簸�簽穩�藩", 0.92, 0.30, 0.30 }, { "�疇禱繡穩�藩", 0.30, 0.78, 0.45 },
+        { "�癡簾禱疇簷簾璽�藩", 0.62, 0.40, 0.95 }, { "�簸�穩疆疇璽�藩", 0.98, 0.58, 0.20 },
     }
 
-    pages[8] = { "Íàñòðîéêè", function()
-        title("Îôîðìëåíèå îêíà")
-        imgui.Text(U("Öâåò àêöåíòà")) imgui.PushItemWidth(fs * 16)
+    pages[8] = { "��簽簷簸簾矇礙癡", function()
+        title("�繫簾簸穫禱疇穩癡疇 簾礙穩�")
+        imgui.Text(U("�璽疇簷 �礙繹疇穩簷�")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##acc", accBuf) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Text(U("Öâåò ôîíà")) imgui.PushItemWidth(fs * 16)
+        imgui.Text(U("�璽疇簷 繫簾穩�")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##bg", bgBuf) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Text(U("Ïðîçðà÷íîñòü ôîíà")) imgui.PushItemWidth(fs * 16)
+        imgui.Text(U("�簸簾癟簸�繩穩簾簽簷羹 繫簾穩�")) imgui.PushItemWidth(fs * 16)
         if imgui.SliderFloat("##alpha", alphaBuf, 0.5, 1.0) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Spacing() imgui.Text(U("Ãîòîâûå öâåòà àêöåíòà:"))
+        imgui.Spacing() imgui.Text(U("�簾簷簾璽羶疇 繹璽疇簷� �礙繹疇穩簷�:"))
         for i, p in ipairs(PRESETS) do
             if imgui.Button(U(p[1]) .. "##pr" .. i, V2(fs * 8, fs * 1.8)) then
                 accBuf[0], accBuf[1], accBuf[2] = p[2], p[3], p[4]
@@ -2965,51 +2979,51 @@ local function setupGui()
             end
             if i < #PRESETS then imgui.SameLine() end
         end
-        if imgui.Button(U("Ñáðîñèòü öâåòà"), V2(fs * 10, fs * 1.8)) then
+        if imgui.Button(U("�獺簸簾簽癡簷羹 繹璽疇簷�"), V2(fs * 10, fs * 1.8)) then
             accBuf[0], accBuf[1], accBuf[2] = 0.26, 0.62, 0.96
             bgBuf[0], bgBuf[1], bgBuf[2] = 0.07, 0.08, 0.10
             alphaBuf[0] = 0.97
             applyColors()
         end
         imgui.Spacing()
-        if imgui.Checkbox(U("Ë¸ãêèé ðåæèì (åñëè îêíî ëàãàåò)"), liteBuf) then
+        if imgui.Checkbox(U("�繡瓊礙癡矇 簸疇疆癡穫 (疇簽禱癡 簾礙穩簾 禱�瓊�疇簷)"), liteBuf) then
             cfg.lite = liteBuf[0] and true or false
             applyStyle()
             post(saveCfg)
         end
-        hint("Óáèðàåò áëèêè è ïðîçðà÷íîñòü îêíà - çàìåòíî ìåíüøå íàãðóçêà íà òåëåôîíå.")
+        hint("�獺癡簸�疇簷 獺禱癡礙癡 癡 簿簸簾癟簸�繩穩簾簽簷羹 簾礙穩� - 癟�穫疇簷穩簾 穫疇穩羹繪疇 穩�瓊簸籀癟礙� 穩� 簷疇禱疇繫簾穩疇.")
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("Ìåðîïðèÿòèÿ")
-        if imgui.Checkbox(U("Ïîñëå àíîíñà ÌÏ ââîäèòü /mp è íàæèìàòü 1-þ ñòðîêó"), autoBuf) then
+        title("�疇簸簾簿簸癡藩簷癡藩")
+        if imgui.Checkbox(U("�簾簽禱疇 �穩簾穩簽� �� 璽璽簾瓣癡簷羹 /mp 癡 穩�疆癡穫�簷羹 1-臘 簽簷簸簾礙籀"), autoBuf) then
             cfg.automp = autoBuf[0] and true or false
             post(saveCfg)
         end
-        hint("Òî æå âðó÷íóþ: /mpa. Ïåðåêëþ÷àòåëü êîìàíäîé: /fhset automp on|off.")
+        hint("�簾 疆疇 璽簸籀繩穩籀臘: /mpa. �疇簸疇礙禱臘繩�簷疇禱羹 礙簾穫�穩瓣簾矇: /fhset automp on|off.")
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("ÈÈ-îòâåòû íà ðåïîðòû")
-        hint("Ëþáîé ñåðâèñ ñ OpenAI-ñîâìåñòèìûì API (chat/completions). Íóæíû áèáëèîòåêè effil è requests.")
-        hint("Êëþ÷ õðàíèòñÿ â moonloader/config/FilippHelper_settings.txt - íå âûêëàäûâàéòå ýòîò ôàéë.")
+        title("��-簾簷璽疇簷羶 穩� 簸疇簿簾簸簷羶")
+        hint("�臘獺簾矇 簽疇簸璽癡簽 簽 OpenAI-簽簾璽穫疇簽簷癡穫羶穫 API (chat/completions). �籀疆穩羶 獺癡獺禱癡簾簷疇礙癡 effil 癡 requests.")
+        hint("�禱臘繩 繭簸�穩癡簷簽藩 璽 moonloader/config/FilippHelper_settings.txt - 穩疇 璽羶礙禱�瓣羶璽�矇簷疇 羸簷簾簷 繫�矇禱.")
         local pw = (imgui.InputTextFlags and imgui.InputTextFlags.Password) or 0
-        imgui.Text(U("Àäðåñ API")) imgui.PushItemWidth(-1) imgui.InputText("##aiurl", B.aiUrl, 200) imgui.PopItemWidth()
-        imgui.Text(U("Êëþ÷ API")) imgui.PushItemWidth(-1) imgui.InputText("##aikey", B.aiKey, 200, pw) imgui.PopItemWidth()
-        imgui.Text(U("Ìîäåëü")) imgui.PushItemWidth(-1) imgui.InputText("##aimodel", B.aiModel, 60) imgui.PopItemWidth()
-        imgui.Text(U("Èíñòðóêöèÿ äëÿ ÈÈ (ïðàâèëà âàøåãî ñåðâåðà, ñòèëü îòâåòà)"))
+        imgui.Text(U("�瓣簸疇簽 API")) imgui.PushItemWidth(-1) imgui.InputText("##aiurl", B.aiUrl, 200) imgui.PopItemWidth()
+        imgui.Text(U("�禱臘繩 API")) imgui.PushItemWidth(-1) imgui.InputText("##aikey", B.aiKey, 200, pw) imgui.PopItemWidth()
+        imgui.Text(U("�簾瓣疇禱羹")) imgui.PushItemWidth(-1) imgui.InputText("##aimodel", B.aiModel, 60) imgui.PopItemWidth()
+        imgui.Text(U("�穩簽簷簸籀礙繹癡藩 瓣禱藩 �� (簿簸�璽癡禱� 璽�繪疇瓊簾 簽疇簸璽疇簸�, 簽簷癡禱羹 簾簷璽疇簷�)"))
         imgui.PushItemWidth(-1) imgui.InputText("##aiprompt", B.aiPrompt, 690) imgui.PopItemWidth()
-        if imgui.Button(U("Ñîõðàíèòü") .. "##aisave", V2(fs * 9, fs * 2)) then post(function() saveAi() fmsg("Íàñòðîéêè ÈÈ ñîõðàíåíû.") end) end
+        if imgui.Button(U("�簾繭簸�穩癡簷羹") .. "##aisave", V2(fs * 9, fs * 2)) then post(function() saveAi() fmsg("��簽簷簸簾矇礙癡 �� 簽簾繭簸�穩疇穩羶.") end) end
         imgui.SameLine()
-        if imgui.Button(U("Ñîõðàíèòü è ïðîâåðèòü") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
+        if imgui.Button(U("�簾繭簸�穩癡簷羹 癡 簿簸簾璽疇簸癡簷羹") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
         if AI.status ~= "" then imgui.TextWrapped(toUi(AI.status)) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("Î ñêðèïòå")
-        imgui.Text(U("FilippHelper - êðóòîé ïîìîùíèê àäìèíèñòðàòîðà: ðåïîðòû, ðàçäà÷è, ïðîâåðêè,"))
-        imgui.Text(U("áèíäåð, íîðìà ëèäåðîâ è ñëåäÿùèõ. Âåðñèÿ " .. VERSION .. "."))
+        title("� 簽礙簸癡簿簷疇")
+        imgui.Text(U("FilippHelper - 礙簸籀簷簾矇 簿簾穫簾羅穩癡礙 �瓣穫癡穩癡簽簷簸�簷簾簸�: 簸疇簿簾簸簷羶, 簸�癟瓣�繩癡, 簿簸簾璽疇簸礙癡,"))
+        imgui.Text(U("獺癡穩瓣疇簸, 穩簾簸穫� 禱癡瓣疇簸簾璽 癡 簽禱疇瓣藩羅癡繭. �疇簸簽癡藩 " .. VERSION .. "."))
         imgui.Spacing()
         imgui.Text("Author: ByFilipp")
     end }
 
-    pages[9] = { "Çàíÿòü", function()
-        title("Çàíÿòü çàäà÷ó")
-        hint("Íàæìèòå êíîïêó - â /a òðè ðàçà ïîäðÿä óéä¸ò «z ...».")
+    pages[9] = { "��穩藩簷羹", function()
+        title("��穩藩簷羹 癟�瓣�繩籀")
+        hint("��疆穫癡簷疇 礙穩簾簿礙籀 - 璽 /a 簷簸癡 簸�癟� 簿簾瓣簸藩瓣 籀矇瓣繡簷 竄z ...罈.")
         imgui.Spacing()
         for i, c in ipairs(CLAIMS) do
             if imgui.Button(toUi("z " .. c[2]) .. "##z" .. i, V2(fs * 11, fs * 2)) then
@@ -3019,10 +3033,10 @@ local function setupGui()
             if i % 3 ~= 0 then imgui.SameLine() end
         end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        imgui.Text(U("Ñâîé òåêñò (ïîñëå «z »)"))
+        imgui.Text(U("�璽簾矇 簷疇礙簽簷 (簿簾簽禱疇 竄z 罈)"))
         imgui.PushItemWidth(-fs * 7) imgui.InputText("##claimtext", B.claim, 64) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Çàíÿòü") .. "##claimgo", V2(fs * 6, 0)) then
+        if imgui.Button(U("��穩藩簷羹") .. "##claimgo", V2(fs * 6, 0)) then
             local txt = getBuf(B.claim)
             post(function() claim(txt) end)
         end
@@ -3039,17 +3053,17 @@ local function setupGui()
 
     local ldBuf = { ghetto = imgui.new.int(LD.norm.ghetto), mafia = imgui.new.int(LD.norm.mafia), gov = imgui.new.int(LD.norm.gov) }
     local ldScope, ldFmt = "all", "struct"
-    local LD_SCOPES = { { "all", "Âñå" }, { "ghetto", "Ãåòòî" }, { "mafia", "Ìàôèè" }, { "gov", "Ãîññ (ÒÄ)" }, { "lead", "Âåäóùèå" } }
+    local LD_SCOPES = { { "all", "�簽疇" }, { "ghetto", "�疇簷簷簾" }, { "mafia", "��繫癡癡" }, { "gov", "�簾簽簽 (��)" }, { "lead", "�疇瓣籀羅癡疇" } }
     local adNorm = imgui.new.int(AD.norm)
     local adKey = buf(40)
     ffi.copy(adKey, cutUtf8(toUi(AD.key), 39))
     local adPaste = buf(8192)
 
     local function nrSettings()
-        hint("Íîðìà ëèäåðîâ, ìèíóò îíëàéí:")
+        hint("�簾簸穫� 禱癡瓣疇簸簾璽, 穫癡穩籀簷 簾穩禱�矇穩:")
         for i, k in ipairs { "ghetto", "mafia", "gov" } do
             if i > 1 then imgui.SameLine() end
-            imgui.Text(U(k == "ghetto" and "Ãåòòî" or (k == "mafia" and "Ìàôèè" or "Ãîññ")))
+            imgui.Text(U(k == "ghetto" and "�疇簷簷簾" or (k == "mafia" and "��繫癡癡" or "�簾簽簽")))
             imgui.SameLine() imgui.PushItemWidth(fs * 5)
             if imgui.InputInt("##ldn" .. k, ldBuf[k], 0) then
                 LD.norm[k] = math.max(0, math.min(1440, ldBuf[k][0]))
@@ -3058,14 +3072,14 @@ local function setupGui()
             imgui.PopItemWidth()
         end
         imgui.Spacing()
-        hint("Íîðìà ñëåäÿùèõ: ñëîâî èç îòâåòà /getoffstats è ìèíèìóì:")
+        hint("�簾簸穫� 簽禱疇瓣藩羅癡繭: 簽禱簾璽簾 癡癟 簾簷璽疇簷� /getoffstats 癡 穫癡穩癡穫籀穫:")
         imgui.PushItemWidth(fs * 10)
         if imgui.InputText("##adkey", adKey, 40) then
             AD.key = getBuf(adKey)
             post(function() AD.recalc() AD.saveCfg() end)
         end
         imgui.PopItemWidth()
-        imgui.SameLine() imgui.Text(U("ìèíèìóì"))
+        imgui.SameLine() imgui.Text(U("穫癡穩癡穫籀穫"))
         imgui.SameLine() imgui.PushItemWidth(fs * 5)
         if imgui.InputInt("##adnorm", adNorm, 0) then
             AD.norm = math.max(0, math.min(100000, adNorm[0]))
@@ -3073,36 +3087,36 @@ local function setupGui()
         end
         imgui.PopItemWidth()
         imgui.Spacing()
-        hint("Âñòàâüòå íëèñò èç ÂÊ (áåðóòñÿ òîëüêî íèê è äîëæíîñòü):")
+        hint("�簽簷�璽羹簷疇 穩禱癡簽簷 癡癟 �� (獺疇簸籀簷簽藩 簷簾禱羹礙簾 穩癡礙 癡 瓣簾禱疆穩簾簽簷羹):")
         imgui.InputTextMultiline("##adpaste", adPaste, 8192, V2(-1, fs * 6))
-        if imgui.Button(U("Äîáàâèòü èç ïîëÿ") .. "##adaddf", V2(fs * 10, fs * 1.9)) then
+        if imgui.Button(U("�簾獺�璽癡簷羹 癡癟 簿簾禱藩") .. "##adaddf", V2(fs * 10, fs * 1.9)) then
             local text = getBuf(adPaste)
             post(function()
                 local a, u = AD.add(text)
-                AD.status = string.format("Äîáàâëåíî: %d, îáíîâëåíî: %d, âñåãî: %d", a, u, #AD.list)
+                AD.status = string.format("�簾獺�璽禱疇穩簾: %d, 簾獺穩簾璽禱疇穩簾: %d, 璽簽疇瓊簾: %d", a, u, #AD.list)
                 ffi.fill(adPaste, ffi.sizeof(adPaste), 0)
             end)
         end
         imgui.SameLine()
-        if imgui.Button(U("Äîáàâèòü èç áóôåðà") .. "##adaddc", V2(fs * 11, fs * 1.9)) then
+        if imgui.Button(U("�簾獺�璽癡簷羹 癡癟 獺籀繫疇簸�") .. "##adaddc", V2(fs * 11, fs * 1.9)) then
             local okc, clip = pcall(function() return ffi.string(imgui.GetClipboardText()) end)
             if okc and clip then
                 clip = fromUi(clip)
                 post(function()
                     local a, u = AD.add(clip)
-                    AD.status = string.format("Äîáàâëåíî: %d, îáíîâëåíî: %d, âñåãî: %d", a, u, #AD.list)
+                    AD.status = string.format("�簾獺�璽禱疇穩簾: %d, 簾獺穩簾璽禱疇穩簾: %d, 璽簽疇瓊簾: %d", a, u, #AD.list)
                 end)
             else
-                AD.status = "Áóôåð îáìåíà ïóñò."
+                AD.status = "�籀繫疇簸 簾獺穫疇穩� 簿籀簽簷."
             end
         end
         imgui.SameLine()
         local armedClr = AD.armClear and os.clock() - AD.armClear < 5
         if armedClr then imgui.PushStyleColor(imgui.Col.Button, RED) end
-        if imgui.Button(U(armedClr and "Òî÷íî?" or "Î÷èñòèòü ñïèñîê") .. "##adclr", V2(fs * 9, fs * 1.9)) then
+        if imgui.Button(U(armedClr and "�簾繩穩簾?" or "�繩癡簽簷癡簷羹 簽簿癡簽簾礙") .. "##adclr", V2(fs * 9, fs * 1.9)) then
             if armedClr then
                 AD.armClear = nil
-                post(function() AD.list, AD.res = {}, {} AD.save() AD.status = "Ñïèñîê ñëåäÿùèõ î÷èùåí." end)
+                post(function() AD.list, AD.res = {}, {} AD.save() AD.status = "�簿癡簽簾礙 簽禱疇瓣藩羅癡繭 簾繩癡羅疇穩." end)
             else
                 AD.armClear = os.clock()
             end
@@ -3110,12 +3124,12 @@ local function setupGui()
         if armedClr then imgui.PopStyleColor() end
     end
 
-    pages[14] = { "Íîðìà", function()
-        title("Íîðìà", "Ëèäåðû (/aleaders, /leaders) è ñëåäÿùèå (íëèñò, /getoffstats) ïî ñòðóêòóðàì")
-        if primary("Îáíîâèòü âñ¸##nrall", V2(fs * 9, fs * 2)) then post(LD.updateAll) end
+    pages[14] = { "�簾簸穫�", function()
+        title("�簾簸穫�", "�癡瓣疇簸羶 (/aleaders, /leaders) 癡 簽禱疇瓣藩羅癡疇 (穩禱癡簽簷, /getoffstats) 簿簾 簽簷簸籀礙簷籀簸�穫")
+        if primary("�獺穩簾璽癡簷羹 璽簽繡##nrall", V2(fs * 9, fs * 2)) then post(LD.updateAll) end
         imgui.SameLine()
         local st = (AD.busy and AD.status) or (LD.busy and LD.status) or (AD.status ~= "" and AD.status) or LD.status
-        imgui.TextColored((AD.busy or LD.busy) and YEL or GRAY, EU(st ~= "" and st or "Íàæìèòå «Îáíîâèòü âñ¸»."))
+        imgui.TextColored((AD.busy or LD.busy) and YEL or GRAY, EU(st ~= "" and st or "��疆穫癡簷疇 竄�獺穩簾璽癡簷羹 璽簽繡罈."))
         imgui.Spacing()
         for i, sc in ipairs(LD_SCOPES) do
             if i > 1 then imgui.SameLine() end
@@ -3125,7 +3139,7 @@ local function setupGui()
             if act then imgui.PopStyleColor() end
         end
         imgui.Spacing()
-        for i, f in ipairs { { "struct", "Ñòðóêòóðû" }, { "forum", "Äëÿ ôîðóìà" }, { "list", "Ïðîñòîé ñïèñîê" } } do
+        for i, f in ipairs { { "struct", "�簷簸籀礙簷籀簸羶" }, { "forum", "�禱藩 繫簾簸籀穫�" }, { "list", "�簸簾簽簷簾矇 簽簿癡簽簾礙" } } do
             if i > 1 then imgui.SameLine() end
             local act = ldFmt == f[1]
             if act then imgui.PushStyleColor(imgui.Col.Button, ACC) end
@@ -3133,11 +3147,11 @@ local function setupGui()
             if act then imgui.PopStyleColor() end
         end
         imgui.Spacing()
-        if imgui.CollapsingHeader(U("Íàñòðîéêè íîðìû è ñïèñîê ñëåäÿùèõ") .. "##nrset") then nrSettings() end
+        if imgui.CollapsingHeader(U("��簽簷簸簾矇礙癡 穩簾簸穫羶 癡 簽簿癡簽簾礙 簽禱疇瓣藩羅癡繭") .. "##nrset") then nrSettings() end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
 
         if ldScope ~= "lead" then
-            imgui.TextColored(ACC, U("Ëèäåðû"))
+            imgui.TextColored(ACC, U("�癡瓣疇簸羶"))
             imgui.Spacing()
             local shown = 0
             for i, r in ipairs(LD.rows) do
@@ -3148,11 +3162,11 @@ local function setupGui()
                     imgui.TextColored(GRAY, EU(r.fr))
                     imgui.SameLine(w * 0.30) imgui.Text(EU(r.nick))
                     imgui.SameLine(w * 0.58) imgui.TextColored(r.online and GREEN or GRAY, U(ldHM(r.min)))
-                    imgui.SameLine(w * 0.70) imgui.TextColored(done and GREEN or RED, U(done and "Âûïîëíåíî" or "Íå âûïîëíåíî"))
+                    imgui.SameLine(w * 0.70) imgui.TextColored(done and GREEN or RED, U(done and "�羶簿簾禱穩疇穩簾" or "�疇 璽羶簿簾禱穩疇穩簾"))
                     imgui.Indent(fs * 1.5)
                     local armed = LD.arm and LD.arm.nick == r.nick and os.clock() - LD.arm.t < 5
                     if armed then imgui.PushStyleColor(imgui.Col.Button, RED) end
-                    local clicked = imgui.Button(U(armed and "Òî÷íî?" or "Ñíÿòü") .. "##ldoff" .. i, V2(fs * 5, 0))
+                    local clicked = imgui.Button(U(armed and "�簾繩穩簾?" or "�穩藩簷羹") .. "##ldoff" .. i, V2(fs * 5, 0))
                     if armed then imgui.PopStyleColor() end
                     if clicked then
                         if armed then
@@ -3167,12 +3181,12 @@ local function setupGui()
                     imgui.Spacing()
                 end
             end
-            if shown == 0 then hint("Ëèäåðîâ íåò. Íàæìèòå «Îáíîâèòü âñ¸».") end
+            if shown == 0 then hint("�癡瓣疇簸簾璽 穩疇簷. ��疆穫癡簷疇 竄�獺穩簾璽癡簷羹 璽簽繡罈.") end
             imgui.Spacing() imgui.Separator() imgui.Spacing()
         end
 
         if ldFmt ~= "forum" or ldScope == "lead" then
-            imgui.TextColored(ACC, U("Ñëåäÿùèå"))
+            imgui.TextColored(ACC, U("�禱疇瓣藩羅癡疇"))
             imgui.Spacing()
             local shownA = 0
             for i, a in ipairs(AD.list) do
@@ -3185,17 +3199,17 @@ local function setupGui()
                     imgui.SameLine(w * 0.64)
                     if r and r.value then
                         local done = r.value >= AD.norm
-                        imgui.TextColored(done and GREEN or RED, U(nrHM(r.value) .. "  " .. (done and "Âûïîëíåíî" or "Íå âûïîëíåíî")))
+                        imgui.TextColored(done and GREEN or RED, U(nrHM(r.value) .. "  " .. (done and "�羶簿簾禱穩疇穩簾" or "�疇 璽羶簿簾禱穩疇穩簾")))
                     else
-                        imgui.TextColored(GRAY, U(r and "íåò äàííûõ" or "íå ïðîâåðåí"))
+                        imgui.TextColored(GRAY, U(r and "穩疇簷 瓣�穩穩羶繭" or "穩疇 簿簸簾璽疇簸疇穩"))
                     end
                     imgui.Indent(fs * 1.5)
-                    if imgui.Button(U("Ïðîâåðèòü") .. "##adck" .. i, V2(fs * 6, 0)) then
+                    if imgui.Button(U("�簸簾璽疇簸癡簷羹") .. "##adck" .. i, V2(fs * 6, 0)) then
                         local one = { a }
                         post(function() AD.run(one) end)
                     end
                     imgui.SameLine()
-                    if imgui.Button(U("Óáðàòü") .. "##addel" .. i, V2(fs * 5, 0)) then
+                    if imgui.Button(U("�獺簸�簷羹") .. "##addel" .. i, V2(fs * 5, 0)) then
                         local nk = a.nick
                         post(function() AD.remove(nk) end)
                     end
@@ -3203,92 +3217,157 @@ local function setupGui()
                     imgui.Spacing()
                 end
             end
-            if shownA == 0 then hint("Ñëåäÿùèõ íåò. Äîáàâüòå íëèñò â íàñòðîéêàõ âûøå.") end
+            if shownA == 0 then hint("�禱疇瓣藩羅癡繭 穩疇簷. �簾獺�璽羹簷疇 穩禱癡簽簷 璽 穩�簽簷簸簾矇礙�繭 璽羶繪疇.") end
             imgui.Spacing() imgui.Separator() imgui.Spacing()
         end
 
-        if primary("Ñêîïèðîâàòü íîðìó##ldcopy", V2(fs * 11, fs * 2)) then
+        if primary("�礙簾簿癡簸簾璽�簷羹 穩簾簸穫籀##ldcopy", V2(fs * 11, fs * 2)) then
             imgui.SetClipboardText(nrOut(LD.build(ldScope, ldFmt)))
-            LD.status = "Íîðìà ñêîïèðîâàíà â áóôåð."
+            LD.status = "�簾簸穫� 簽礙簾簿癡簸簾璽�穩� 璽 獺籀繫疇簸."
         end
         imgui.SameLine()
-        if imgui.Button(U("Ñîõðàíèòü â ôàéë") .. "##ldsave", V2(fs * 11, fs * 2)) then
+        if imgui.Button(U("�簾繭簸�穩癡簷羹 璽 繫�矇禱") .. "##ldsave", V2(fs * 11, fs * 2)) then
             post(function() LD.cmdNorm(ldScope .. " " .. ldFmt) end)
         end
-        hint("«Ñíÿòü» (/offleader): íàæìèòå, çàòåì «Òî÷íî?» â òå÷åíèå 5 ñåêóíä. Îòâåò /getoffstats ñîõðàíÿåòñÿ â config/FilippHelper_getoffstats_raw.txt.")
+        hint("竄�穩藩簷羹罈 (/offleader): 穩�疆穫癡簷疇, 癟�簷疇穫 竄�簾繩穩簾?罈 璽 簷疇繩疇穩癡疇 5 簽疇礙籀穩瓣. �簷璽疇簷 /getoffstats 簽簾繭簸�穩藩疇簷簽藩 璽 config/FilippHelper_getoffstats_raw.txt.")
     end }
 
     local function drawBody()
+        local compact = sw < 900 or sw < sh * 0.9
+        local groups = {
+            { "\208\192\193\206\215\200\201 \209\210\206\203", { 12, 3, 13, 14 } },
+            { "\192\196\204\200\205\200\209\210\208\200\208\206\194\192\205\200\197", { 5, 9, 10 } },
+            { "\209\206\193\219\210\200\223", { 2, 4 } },
+            { "\209\207\208\192\194\206\215\205\200\202", { 11, 1 } },
+            { "\200\205\209\210\208\211\204\197\205\210\219", { 6, 7 } }
+        }
 
-        imgui.BeginChild("##side", V2(fs * 10, 0), true)
-        guarded(function()
+        local function drawNavButton(index, width)
+            local page = pages[index]
+            if not page then return end
+            local active = G.page == index
+            if active then
+                imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.72, cfg.accent[2] * 0.72, cfg.accent[3] * 0.72, 1))
+            end
+            local clicked = imgui.Button(U(page[1]) .. "##nav" .. index, V2(width, fs * 2.25))
+            if active then imgui.PopStyleColor() end
+            if clicked then G.page = index G.navOpen = false end
+        end
+
+        local function drawSidebar()
+            local sideW = math.min(math.max(fs * 12, sw * 0.19), fs * 16)
+            imgui.BeginChild("##sidebar", V2(sideW, 0), true)
             bigText("FilippHelper", ACC)
-            imgui.TextColored(GRAY, U("by ByFilipp  ·  v" .. VERSION))
-            imgui.Separator() imgui.Spacing()
-
-            local groups = {
-                { "\208\192\193\206\215\200\201 \209\210\206\203", { "\195\235\224\226\237\224\255", "\208\229\239\238\240\242\251", "\207\240\238\226\229\240\234\224", "\205\238\240\236\224" } },
-                { "\192\196\204\200\205\200\209\210\208\200\208\206\194\192\205\200\197", { "\204\238\228\229\240\224\246\232\255", "\212\240\224\234\246\232\232", "\199\224\237\255\242\252", "\210\240\224\237\241\239\238\240\242" } },
-                { "\209\206\193\219\210\200\223", { "\208\224\231\228\224\247\232", "\204\229\240\238\239\240\232\255\242\232\255" } },
-                { "\209\207\208\192\194\206\215\205\200\202", { "\200\237\244\238\240\236\224\246\232\255", "\202\238\236\224\237\228\251" } },
-                { "\200\205\209\210\208\211\204\197\205\210\219", { "\200\200", "\193\232\237\228\229\240", "\216\239\224\240\227\224\235\234\232" } },
-            }
-            local byName, used = {}, {}
-            for i, p in ipairs(pages) do byName[p[1]] = i end
-            local function drawBtn(i)
-                local p = pages[i]
-                used[i] = true
-                local active = G.page == i
-                if active then imgui.PushStyleColor(imgui.Col.Button, ACC) end
-                local clicked = imgui.Button(U(p[1]) .. "##p" .. i, V2(-1, fs * 2.1))
-                if active then imgui.PopStyleColor() end
-                if clicked then G.page = i end
-            end
-            for gi, g in ipairs(groups) do
-                imgui.Spacing() imgui.TextColored(GRAY, U(g[1]))
-                for _, name in ipairs(g[2]) do
-                    local i = byName[name]
-                    if i then drawBtn(i) end
-                end
-                if gi == #groups then
-                    for i, p in ipairs(pages) do
-                        if not used[i] and p[1] ~= "Íàñòðîéêè" then drawBtn(i) end
-                    end
+            hint("ADMIN PANEL  /  v" .. VERSION)
+            imgui.Separator()
+            for _, group in ipairs(groups) do
+                imgui.Spacing()
+                imgui.TextColored(GRAY, U(group[1]))
+                for _, index in ipairs(group[2]) do
+                    drawNavButton(index, -1)
                 end
             end
-            local si = byName["Íàñòðîéêè"]
-            if si then imgui.Separator() imgui.Spacing() drawBtn(si) end
-            imgui.Spacing() imgui.TextColored(GRAY, U("Ïîääåðæêà: @ByFilipp123"))
-        end)
-        imgui.EndChild()
-        imgui.SameLine()
+            imgui.Spacing()
+            imgui.Separator()
+            drawNavButton(8, -1)
+            imgui.Spacing()
+            hint("BYFILIPP  �  INFERNO HELPER")
+            imgui.EndChild()
+        end
 
-        imgui.BeginChild("##content", V2(0, 0), true)
-        guarded(function() pages[G.page][2]() end)
-        imgui.EndChild()
+        local function drawMobileNav()
+            local navH = math.min(sh * 0.48, fs * 24)
+            local navW = math.max(fs * 7, (sw - fs * 4) * 0.47)
+            imgui.BeginChild("##mobileNav", V2(0, navH), true)
+            for _, group in ipairs(groups) do
+                imgui.Spacing()
+                imgui.TextColored(GRAY, U(group[1]))
+                local count = 0
+                for _, index in ipairs(group[2]) do
+                    drawNavButton(index, navW)
+                    count = count + 1
+                    if count % 2 == 1 then imgui.SameLine() end
+                end
+            end
+            imgui.Separator()
+            drawNavButton(8, -1)
+            imgui.EndChild()
+        end
+
+        local function drawWorkspace()
+            imgui.BeginChild("##workspace", V2(0, 0), true)
+            imgui.BeginChild("##workspaceHead", V2(0, fs * 3.8), false)
+            bigText("FilippHelper", ACC)
+            imgui.SameLine()
+            hint("v" .. VERSION)
+            imgui.SameLine()
+            if CHK and CHK.active then
+                imgui.TextColored(GREEN, U("\207\208\206\194\197\208\202\192 \192\202\210\200\194\205\192"))
+            else
+                imgui.TextColored(GRAY, U("\195\206\210\206\194 \202 \208\192\193\206\210\197"))
+            end
+            imgui.EndChild()
+            imgui.Separator()
+            imgui.BeginChild("##workspacePage", V2(0, 0), false)
+            local page = pages[G.page] or pages[12]
+            guarded(function() page[2]() end)
+            imgui.EndChild()
+            imgui.EndChild()
+        end
+
+        if compact then
+            imgui.BeginChild("##mobileHeader", V2(0, fs * 3.8), true)
+            if imgui.Button(U("\208\192\199\196\197\203\219") .. "##navToggle", V2(fs * 8.5, fs * 2.25)) then
+                G.navOpen = not G.navOpen
+            end
+            imgui.SameLine()
+            bigText("FilippHelper", ACC)
+            imgui.EndChild()
+            if G.navOpen then drawMobileNav() end
+            drawWorkspace()
+        else
+            drawSidebar()
+            imgui.SameLine()
+            drawWorkspace()
+        end
     end
 
     applyStyle = function()
         local st = imgui.GetStyle()
         local c, Col = st.Colors, imgui.Col
-        local function set(k, r, g, b, a) c[Col[k]] = imgui.ImVec4(r, g, b, a or 1) end
+        local function set(k, r, g, b, a)
+            c[Col[k]] = imgui.ImVec4(r, g, b, a or 1)
+        end
         local ar, ag, ab = cfg.accent[1], cfg.accent[2], cfg.accent[3]
         local br, bg_, bb = cfg.bg[1], cfg.bg[2], cfg.bg[3]
         local function lift(v, d) return math.max(0, math.min(1, v + d)) end
-        st.WindowPadding, st.FramePadding, st.ItemSpacing = V2(12, 12), V2(8, 6), V2(8, 8)
-            st.WindowRounding, st.ChildRounding, st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 10, 8, 6, 6, 8
-            st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 0
-            set("WindowBg", br, bg_, bb, cfg.lite and 1 or cfg.alpha)
-            set("ChildBg", lift(br, 0.03), lift(bg_, 0.03), lift(bb, 0.04))
-            set("Border", lift(br, 0.13), lift(bg_, 0.14), lift(bb, 0.18)) set("Text", 0.92, 0.93, 0.95)
-            set("FrameBg", lift(br, 0.07), lift(bg_, 0.08), lift(bb, 0.10))
-            set("FrameBgHovered", lift(br, 0.11), lift(bg_, 0.13), lift(bb, 0.17)) set("FrameBgActive", lift(br, 0.13), lift(bg_, 0.16), lift(bb, 0.21))
-            set("TitleBg", lift(br, 0.02), lift(bg_, 0.02), lift(bb, 0.03)) set("TitleBgActive", lift(br, 0.04), lift(bg_, 0.05), lift(bb, 0.08))
-            set("Button", lift(br, 0.09), lift(bg_, 0.10), lift(bb, 0.14))
-            set("ButtonHovered", ar * 0.85, ag * 0.85, ab * 0.85) set("ButtonActive", ar * 0.7, ag * 0.7, ab * 0.7)
-            set("Header", ar * 0.75, ag * 0.75, ab * 0.75, 0.6) set("HeaderHovered", ar, ag, ab, 0.7) set("HeaderActive", ar, ag, ab)
-            set("CheckMark", ar, ag, ab) set("SliderGrab", ar, ag, ab) set("SliderGrabActive", ar * 0.8, ag * 0.8, ab * 0.8)
-            set("Separator", lift(br, 0.15), lift(bg_, 0.17), lift(bb, 0.22))
+        st.WindowPadding = V2(10, 10)
+        st.FramePadding = V2(9, 7)
+        st.ItemSpacing = V2(8, 7)
+        st.WindowRounding, st.ChildRounding = 12, 10
+        st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 8, 7, 8
+        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 0
+        set("WindowBg", br, bg_, bb, cfg.lite and 1 or cfg.alpha)
+        set("ChildBg", lift(br, 0.025), lift(bg_, 0.03), lift(bb, 0.04))
+        set("PopupBg", lift(br, 0.06), lift(bg_, 0.07), lift(bb, 0.09), 0.98)
+        set("Border", lift(br, 0.15), lift(bg_, 0.16), lift(bb, 0.19))
+        set("Text", 0.93, 0.94, 0.96)
+        set("TextDisabled", 0.56, 0.59, 0.64)
+        set("FrameBg", lift(br, 0.08), lift(bg_, 0.09), lift(bb, 0.12))
+        set("FrameBgHovered", lift(br, 0.13), lift(bg_, 0.14), lift(bb, 0.18))
+        set("FrameBgActive", lift(br, 0.16), lift(bg_, 0.18), lift(bb, 0.22))
+        set("TitleBg", lift(br, 0.02), lift(bg_, 0.02), lift(bb, 0.03))
+        set("TitleBgActive", lift(br, 0.05), lift(bg_, 0.06), lift(bb, 0.08))
+        set("Button", lift(br, 0.10), lift(bg_, 0.11), lift(bb, 0.15))
+        set("ButtonHovered", ar * 0.85, ag * 0.85, ab * 0.85)
+        set("ButtonActive", ar * 0.70, ag * 0.70, ab * 0.70)
+        set("Header", ar * 0.60, ag * 0.60, ab * 0.60, 0.42)
+        set("HeaderHovered", ar, ag, ab, 0.58)
+        set("HeaderActive", ar, ag, ab, 0.76)
+        set("CheckMark", ar, ag, ab)
+        set("SliderGrab", ar, ag, ab)
+        set("SliderGrabActive", ar * 0.8, ag * 0.8, ab * 0.8)
+        set("Separator", lift(br, 0.18), lift(bg_, 0.19), lift(bb, 0.23))
     end
 
     imgui.OnInitialize(function()
@@ -3306,7 +3385,7 @@ local function setupGui()
         return on
     end, function(self)
         self.HideCursor = false
-        imgui.SetNextWindowSize(V2(fs * 50, fs * 30), imgui.Cond.FirstUseEver)
+        imgui.SetNextWindowSize(V2(math.min(sw * 0.96, fs * 60), math.min(sh * 0.92, fs * 45)), imgui.Cond.FirstUseEver)
         imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
         if imgui.Begin("FilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
             guarded(drawBody)
@@ -3327,12 +3406,12 @@ local function onServerMessageImpl(color, text)
     text = fromGame(text)
     pcall(chkCollect, text)
     if AD.expect then pcall(AD.chat, text) end
-    if not text:find("Ðåïîðò", 1, true) then return end
+    if not text:find("�疇簿簾簸簷", 1, true) then return end
 
     local clean = text:gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
-    local name, id, body = clean:match("Ðåïîðò îò ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
+    local name, id, body = clean:match("�疇簿簾簸簷 簾簷 ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
     if not name then return end
-    body = body:gsub("%s*|%s*Óæå%s*%d+%s*ðåïîðò[^|]*$", "")
+    body = body:gsub("%s*|%s*�疆疇%s*%d+%s*簸疇簿簾簸簷[^|]*$", "")
 
     table.insert(reports, 1, { name = name, id = id, text = body })
     if #reports > MAX_REPORTS then table.remove(reports) end
@@ -3364,7 +3443,7 @@ local function registerCommands(reg)
         if guiState and guiState.ready() then guiState.page = LD.pageIdx guiState.show[0] = true else LD.cmdNorm("all") end
     end)
     reg("admnorm", function()
-        if guiState and guiState.ready() then guiState.page = AD.pageIdx guiState.show[0] = true else fmsg("Îêíî íåäîñòóïíî.") end
+        if guiState and guiState.ready() then guiState.page = AD.pageIdx guiState.show[0] = true else fmsg("�礙穩簾 穩疇瓣簾簽簷籀簿穩簾.") end
     end)
     reg("admcheck", function(p)
         p = trim(p or "")
@@ -3374,7 +3453,7 @@ local function registerCommands(reg)
         end
         AD.run({ { nick = p, role = "" } })
     end)
-    reg("fstop", function() bindStop = true bmsg("Áèíä îñòàíîâëåí.") end)
+    reg("fstop", function() bindStop = true bmsg("�癡穩瓣 簾簽簷�穩簾璽禱疇穩.") end)
     reg("fh", function()
         if guiState and guiState.ready() then guiState.toggle() else uiMenu() end
     end)
@@ -3383,13 +3462,13 @@ local function registerCommands(reg)
     reg("gw", function(p) gwStart(p, false) end)
     reg("gwlast", function(p) gwStart(p, true) end)
     reg("gwstop", function()
-        if gw.active then gw.active = false gw.last = false fmsg("Ðàçäà÷à îòìåíåíà.")
-        else fmsg("Ñåé÷àñ íåò àêòèâíîé ðàçäà÷è.") end
+        if gw.active then gw.active = false gw.last = false fmsg("��癟瓣�繩� 簾簷穫疇穩疇穩�.")
+        else fmsg("�疇矇繩�簽 穩疇簷 �礙簷癡璽穩簾矇 簸�癟瓣�繩癡.") end
     end)
     reg("rr", function(p)
         local id, text = p:match("^(%d+)%s+(.+)$")
         if not id then id, text = watchedId, p end
-        if not id or not replyTo(id, text) then fmsg("Èñïîëüçîâàíèå: /rr [ID] òåêñò") end
+        if not id or not replyTo(id, text) then fmsg("�簽簿簾禱羹癟簾璽�穩癡疇: /rr [ID] 簷疇礙簽簷") end
     end)
 end
 
@@ -3416,7 +3495,7 @@ function main()
             local ok, err = pcall(fn, type(arg) == "string" and fromGame(arg) or "")
             if not ok then
                 print("[FH] command /" .. name .. " error: " .. tostring(err))
-                fmsg("{FF3333}Îøèáêà â êîìàíäå /" .. name .. ", ïîäðîáíîñòè â moonloader.log")
+                fmsg("{FF3333}�繪癡獺礙� 璽 礙簾穫�穩瓣疇 /" .. name .. ", 簿簾瓣簸簾獺穩簾簽簷癡 璽 moonloader.log")
             end
         end)
     end
@@ -3428,8 +3507,8 @@ function main()
     local okB, errB = pcall(setupBinder, builtin, guardedReg)
     if not okB then print("[FH] binder setup error: " .. tostring(errB)) end
 
-    fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- çàãðóæåí")
-    fmsg("{A9A9A9}Ìåíþ: {FFFF00}/fh {A9A9A9}| êîìàíäû: {FFFF00}/fcmd {A9A9A9}| ïîääåðæêà: {FFFF00}@ByFilipp123")
+    fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- 癟�瓊簸籀疆疇穩")
+    fmsg("{A9A9A9}�疇穩臘: {FFFF00}/fh {A9A9A9}| 礙簾穫�穩瓣羶: {FFFF00}/fcmd {A9A9A9}| 簿簾瓣瓣疇簸疆礙�: {FFFF00}@ByFilipp123")
 
     while true do
         wait(100)
