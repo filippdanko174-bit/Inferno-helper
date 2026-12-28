@@ -3469,6 +3469,19 @@ local function setupGui()
         return ok and result ~= nil
     end
 
+    local diagnosticChecks
+    local function refreshDiagnostics()
+        diagnosticChecks = {
+            { "mimgui", pcall(require, "mimgui") },
+            { "ffi", pcall(require, "ffi") },
+            { "samp.events", okEv },
+            { "encoding", encOk },
+            { "requests", pcall(require, "requests") },
+            { "effil", pcall(require, "effil") }
+        }
+        return diagnosticChecks
+    end
+
     pages[15] = { "Журнал действий", function()
         title("Журнал действий", "История событий помощника, команд и репортов")
         imgui.Text("Поиск")
@@ -3520,12 +3533,12 @@ local function setupGui()
         title("Модули и диагностика", "Состояние компонентов и доступных библиотек")
         imgui.BeginChild("##fhmodules", V2(0, fs * 9), true)
         imgui.TextColored(ACC, "АВТОМАТИЗАЦИЯ")
-        imgui.Text("Авто /mp:" .. (cfg.automp and "Включено" or "Выключено"))
-        imgui.Text("Проверка активности:" .. (CHK.active and "Активна" or "Не запущена"))
-        imgui.Text("Биндер:" .. tostring(#sortedBindNames()) .. " команд")
-        imgui.Text("ИИ-помощник:" .. (AI.ready() and "Настроен" or "Не настроен"))
-        imgui.Text("Репортов за сессию:" .. tostring(FH_CTRL.data.reports))
-        imgui.Text("Ответов за сессию:" .. tostring(FH_CTRL.data.replies))
+        imgui.Text("Авто /mp: " .. (cfg.automp and "Включено" or "Выключено"))
+        imgui.Text("Проверка активности: " .. (CHK.active and "Активна" or "Не запущена"))
+        imgui.Text("Биндер: " .. tostring(#sortedBindNames()) .. " команд")
+        imgui.Text("ИИ-помощник: " .. (AI.ready() and "Настроен" or "Не настроен"))
+        imgui.Text("Репортов за сессию: " .. tostring(FH_CTRL.data.reports))
+        imgui.Text("Ответов за сессию: " .. tostring(FH_CTRL.data.replies))
         imgui.EndChild()
         imgui.Spacing()
         imgui.TextColored(ACC, "ПРОВЕРКА СРЕДЫ")
@@ -3539,19 +3552,13 @@ local function setupGui()
         if imgui.Checkbox("Биндер", binderBuf) then FH_CTRL.prefs.binder = binderBuf[0] FH_CTRL.savePrefs() end
         if imgui.Checkbox("ИИ-помощник", aiBuf) then FH_CTRL.prefs.ai = aiBuf[0] FH_CTRL.savePrefs() end
         imgui.Spacing()
-        local checks = {
-            { "mimgui", pcall(require, "mimgui") },
-            { "ffi", pcall(require, "ffi") },
-            { "samp.events", okEv },
-            { "encoding", encOk },
-            { "requests", pcall(require, "requests") },
-            { "effil", pcall(require, "effil") }
-        }
+        local checks = diagnosticChecks or refreshDiagnostics()
         for _, c in ipairs(checks) do
             imgui.TextColored(c[2] and GREEN or RED, (c[2] and "[OK] " or "[--] ") .. c[1])
         end
         imgui.Spacing()
         if imgui.Button("Обновить диагностику", V2(fs * 15, fs * 2)) then
+            checks = refreshDiagnostics()
             FH_CTRL.record("Диагностика", "Пользователь запустил повторную проверку")
         end
         hint("Диагностика проверяет наличие библиотек. Она не заменяет тестирование в игре.")
