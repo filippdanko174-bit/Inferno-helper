@@ -3342,7 +3342,7 @@ local function setupGui()
             bigText("INFERNO HELPER", ACC)
             imgui.SameLine()
             hint("CONTROL PANEL  /  v" .. VERSION)
-            hint("\208\192\199\196\197\203" .. "  /  " .. U(getCurrentGroup()))
+            hint("\208\192\199\196\197\203" .. "  /  " .. getCurrentGroup())
             if CHK and CHK.active then
                 imgui.SameLine()
                 imgui.TextColored(GREEN, U("\207\208\206\194\197\208\202\192 \192\202\210\200\194\205\192"))
