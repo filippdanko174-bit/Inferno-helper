@@ -2836,12 +2836,14 @@ local function setupGui()
             imgui.EndChild()
         end
 
-        metric(1, "\208\197\207\206\208\210\219 \194 \209\207\200\209\202\197", tostring(#reports), ACC)
+        metric(1, "\208\197\207\206\208\210\219 \194 \209\207\200\209\202\197", tostring(FH_CTRL.data.reports), ACC)
         if twoColumns then imgui.SameLine() end
         metric(2, "\192\194\210\206 /mp", cfg.automp and "\194\202\203\222\215\197\205\206" or "\194\219\202\203\222\215\197\205\206", cfg.automp and GREEN or GRAY)
         metric(3, "\207\208\206\194\197\208\202\192 \192\202\210\200\194\205\206\209\210\200", active and ("\200\196\168\210: " .. tostring(checkedCount)) or "\205\197 \199\192\207\211\217\197\205\192", active and GREEN or GRAY)
         if twoColumns then imgui.SameLine() end
         metric(4, "\207\206\209\203\197\196\205\200\201 ID /re", tostring(watchedId or "-"), YEL)
+        if twoColumns then imgui.SameLine() end
+        metric(5, "\206\242\226\229\242\238\226 \231\224 \241\229\241\241\232\254", tostring(FH_CTRL.data.replies), GREEN)
 
         imgui.Spacing()
         imgui.TextColored(ACC, U("\193\219\209\210\208\219\201 \196\206\209\210\211\207"))
