@@ -1,0 +1,15 @@
+# Local MoonLoader / MonetLoader data
+moonloader/config/
+monetloader/config/
+
+# Runtime logs and temporary files
+*.log
+*.log.*
+*.tmp
+*.bak
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
