@@ -427,12 +427,8 @@ local cfg = {
     accent = { 0.26, 0.62, 0.96 },  -- цвет акцента окна
     bg = { 0.07, 0.08, 0.10 },      -- цвет фона окна
     alpha = 0.97,                   -- прозрачность фона
-    glass = false,                   -- стиль Liquid Glass (стекло)
-    tagmode = 1,                    -- метка над игроком: 0 - imgui, 1 - render (запасной)
     autoupd = false,                 -- проверять обновления при запуске
     reptoast = true,                -- овальное уведомление о репорте
-    intro = false,                   -- анимация открытия окна (только при первом запуске)
-    introDone = false,              -- анимация уже показана
     lite = true,            -- лёгкий режим: без бликов и прозрачности (меньше лагов)
     aiUrl = "https://api.openai.com/v1/chat/completions",
     aiKey = "",
@@ -459,7 +455,7 @@ local function saveCfg()
         f:write(string.format("accent=%.3f,%.3f,%.3f\r\n", cfg.accent[1], cfg.accent[2], cfg.accent[3]))
         f:write(string.format("bg=%.3f,%.3f,%.3f\r\n", cfg.bg[1], cfg.bg[2], cfg.bg[3]))
         f:write(string.format("alpha=%.3f\r\n", cfg.alpha))
-        f:write("glass=", cfg.glass and "1" or "0", "\r\n", "lite=", cfg.lite and "1" or "0", "\r\n", "tagmode=", tostring(cfg.tagmode), "\r\n", "intro=", cfg.intro and "1" or "0", "\r\n", "reptoast=", cfg.reptoast and "1" or "0", "\r\n", "introdone=", cfg.introDone and "1" or "0", "\r\n", "autoupd=", cfg.autoupd and "1" or "0", "\r\n")
+        f:write("lite=", cfg.lite and "1" or "0", "\r\n", "reptoast=", cfg.reptoast and "1" or "0", "\r\n", "autoupd=", cfg.autoupd and "1" or "0", "\r\n")
         f:write("aiurl=", cfg.aiUrl, "\r\n", "aikey=", cfg.aiKey, "\r\n", "aimodel=", cfg.aiModel, "\r\n")
         f:write("aiprompt=", (cfg.aiPrompt:gsub("[\r\n]+", " ")), "\r\n")
         f:close()
@@ -474,12 +470,8 @@ local function loadCfg()
             line = line:gsub("\r$", "")
             local k, v = line:match("^(%w+)=(.+)$")
             if k == "automp" then cfg.automp = (v == "1")
-            elseif k == "glass" then cfg.glass = (v == "1")
             elseif k == "lite" then cfg.lite = (v == "1")
-            elseif k == "tagmode" then cfg.tagmode = (tonumber(v) == 1) and 1 or 0
-            elseif k == "intro" then cfg.intro = (v == "1")
             elseif k == "reptoast" then cfg.reptoast = (v == "1")
-            elseif k == "introdone" then cfg.introDone = (v == "1")
             elseif k == "autoupd" then cfg.autoupd = (v == "1")
             elseif k == "aiurl" then cfg.aiUrl = v
             elseif k == "aikey" then cfg.aiKey = v
@@ -1916,8 +1908,6 @@ local function registerExtra(reg)
         local g = guiState and guiState.diag()
         fmsg("\202\238\228\232\240\238\226\234\224: " .. (enc8 and "\225\232\225\235\232\238\242\229\234\224 encoding" or "\231\224\239\224\241\237\224\255 (encoding \237\229 \237\224\233\228\229\237\224)"))
         fmsg("\206\234\237\238 /fh: " .. (g and (g.disabled and "\238\242\234\235\254\247\229\237\238 \232\231-\231\224 \238\248\232\225\238\234" or g.init and "\237\229 \231\224\239\243\241\242\232\235\238\241\252" or "\227\238\242\238\226\238") or "\237\229\228\238\241\242\243\239\237\238 (\237\229\242 mimgui)"))
-        local ti = guiState and guiState.tagInfo()
-        fmsg("\204\229\242\234\224 \237\224\228 \232\227\240\238\234\238\236: " .. (ti and ((ti.off and ("\238\248\232\225\234\224: " .. tostring(ti.err))) or ("\241\239\238\241\238\225 " .. (ti.mode == 0 and "imgui" or "render") .. (ti.id and (", \232\227\240\238\234 \237\224\233\228\229\237 (ID " .. ti.id .. ")") or ", \232\227\240\238\234 \237\229 \237\224\233\228\229\237"))) or "\237\229\228\238\241\242\243\239\237\224"))
         fmsg("\211\226\229\228\238\236\235\229\237\232\229 \238 \240\229\239\238\240\242\229: " .. (not cfg.reptoast and "\226\251\234\235\254\247\229\237\238 \226 \237\224\241\242\240\238\233\234\224\245" or (g and g.off) and ("\241\235\238\236\224\235\238\241\252: " .. tostring(g.err)) or "\226\234\235\254\247\229\237\238") ..
             ". \208\229\239\238\240\242\238\226 \239\238\235\243\247\229\237\238: " .. #reports)
     end)
@@ -2067,7 +2057,6 @@ local MENU_ROWS = {
     { "#", "\208\229\239\238\240\242\251" },
     { "/reports", "\239\238\241\235\229\228\237\232\229 15 \240\229\239\238\240\242\238\226, \225\251\241\242\240\251\233 \238\242\226\229\242" },
     { "/rpl", "\238\225\237\238\226\232\242\252 \241\239\232\241\238\234 \240\229\239\238\240\242\238\226 \232\231 /define" },
-    { "/tagmode", "\239\229\240\229\234\235\254\247\232\242\252 \241\239\238\241\238\225 \240\232\241\238\226\224\237\232\255 \236\229\242\234\232 \237\224\228 \232\227\240\238\234\238\236 (\229\241\235\232 \237\229 \226\232\228\237\224)" },
     { "/rr [ID] \242\229\234\241\242", "\238\242\226\229\242\232\242\252 \232\227\240\238\234\243 \247\229\240\229\231 /pm" },
     { "/reptest  /fhdiag", "\239\240\238\226\229\240\234\224 \238\226\224\235\252\237\238\227\238 \243\226\229\228\238\236\235\229\237\232\255 \238 \240\229\239\238\240\242\229; \228\232\224\227\237\238\241\242\232\234\224 \234\238\228\232\240\238\226\234\232 \232 \238\234\237\224" },
     { "/fhupd [install]", "\239\240\238\226\229\240\234\224 \238\225\237\238\226\235\229\237\232\233 \237\224 GitHub; install - \241\234\224\247\224\242\252 \232 \243\241\242\224\237\238\226\232\242\252" },
@@ -2119,8 +2108,6 @@ uiHandlers[D_MENU] = function() end
 -- ОКНО MIMGUI: /fh -- меню слева, страницы справа
 -- Если mimgui/шрифт с кириллицей недоступны, /fh откроет обычное диалоговое окно.
 ----------------------------------------------------------------------
--- Ограниченная FIFO-очередь GUI-действий: не выполняем весь накопившийся
--- пакет за один кадр и не используем table.remove(1) на каждом элементе.
 local postedActions = {}
 local postedHead, postedTail = 1, 0
 local POSTED_MAX, POSTED_PER_TICK = 256, 16
@@ -2128,7 +2115,7 @@ local POSTED_MAX, POSTED_PER_TICK = 256, 16
 local function post(fn)
     if type(fn) ~= "function" then return false end
     if postedTail - postedHead + 1 >= POSTED_MAX then
-        print("[FH] gui action queue is full; action skipped")
+        print("[FH] gui action queue full; action skipped")
         return false
     end
     postedTail = postedTail + 1
@@ -2200,7 +2187,6 @@ local function setupGui()
     local bgBuf = imgui.new.float[3](cfg.bg[1], cfg.bg[2], cfg.bg[3])
     local alphaBuf = imgui.new.float(cfg.alpha)
     local autoBuf = imgui.new.bool(cfg.automp)
-    local glassBuf = imgui.new.bool(cfg.glass)
     local liteBuf = imgui.new.bool(cfg.lite)
     local updBuf = imgui.new.bool(cfg.autoupd)
     local repBuf = imgui.new.bool(cfg.reptoast)
@@ -2752,23 +2738,12 @@ local function setupGui()
             applyColors()
         end
         imgui.Spacing()
-        if imgui.Checkbox(U("\209\242\232\235\252 Liquid Glass (\241\242\229\234\235\238)"), glassBuf) then
-            cfg.glass = glassBuf[0] and true or false
-            applyStyle()
-            post(saveCfg)
-        end
-        hint("\207\238\235\243\239\240\238\231\240\224\247\237\251\229 \239\224\237\229\235\232 \232 \246\226\229\242\237\251\229 \225\235\232\234\232. \207\240\238\231\240\224\247\237\238\241\242\252 \240\229\227\243\235\232\240\243\229\242\241\255 \239\238\235\231\243\237\234\238\236 \226\251\248\229.")
         if imgui.Checkbox(U("\203\184\227\234\232\233 \240\229\230\232\236 (\229\241\235\232 \238\234\237\238 \235\224\227\224\229\242)"), liteBuf) then
             cfg.lite = liteBuf[0] and true or false
             applyStyle()
             post(saveCfg)
         end
         hint("\211\225\232\240\224\229\242 \225\235\232\234\232 \232 \239\240\238\231\240\224\247\237\238\241\242\252 \238\234\237\224 - \231\224\236\229\242\237\238 \236\229\237\252\248\229 \237\224\227\240\243\231\234\224 \237\224 \242\229\235\229\244\238\237\229.")
-        if imgui.Button(U("\207\238\234\224\231\224\242\252 \224\237\232\236\224\246\232\254 \238\242\234\240\251\242\232\255 \241\237\238\226\224") .. "##introagain", V2(fs * 16, fs * 2)) then
-            cfg.introDone = false
-            G.t0 = nil
-            post(saveCfg)
-        end
         hint("\192\237\232\236\224\246\232\255 \239\238\234\224\231\251\226\224\229\242\241\255 \242\238\235\252\234\238 \239\240\232 \239\229\240\226\238\236 \231\224\239\243\241\234\229.")
         if imgui.Checkbox(U("\206\226\224\235\252\237\238\229 \243\226\229\228\238\236\235\229\237\232\229 \238 \237\238\226\238\236 \240\229\239\238\240\242\229 (\226\237\232\231\243 \253\234\240\224\237\224)"), repBuf) then
             cfg.reptoast = repBuf[0] and true or false
@@ -2893,22 +2868,6 @@ local function setupGui()
         local br, bg_, bb = cfg.bg[1], cfg.bg[2], cfg.bg[3]
         local function lift(v, d) return math.max(0, math.min(1, v + d)) end
         st.WindowPadding, st.FramePadding, st.ItemSpacing = V2(12, 12), V2(8, 6), V2(8, 8)
-        if cfg.glass then
-            -- Liquid Glass: полупрозрачные панели, светлые тонкие границы, большие скругления
-            st.WindowRounding, st.ChildRounding, st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 22, 16, 12, 10, 12
-            st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 1
-            set("WindowBg", br, bg_, bb, cfg.lite and 1 or cfg.alpha * 0.6)
-            set("ChildBg", 1, 1, 1, 0.06)
-            set("Border", 1, 1, 1, 0.28)
-            set("Text", 0.96, 0.97, 1.0)
-            set("FrameBg", 1, 1, 1, 0.08) set("FrameBgHovered", 1, 1, 1, 0.15) set("FrameBgActive", 1, 1, 1, 0.20)
-            set("TitleBg", br, bg_, bb, 0.35) set("TitleBgActive", br, bg_, bb, 0.55) set("TitleBgCollapsed", br, bg_, bb, 0.35)
-            set("Button", 1, 1, 1, 0.10) set("ButtonHovered", ar, ag, ab, 0.55) set("ButtonActive", ar, ag, ab, 0.75)
-            set("Header", ar, ag, ab, 0.35) set("HeaderHovered", ar, ag, ab, 0.50) set("HeaderActive", ar, ag, ab, 0.65)
-            set("CheckMark", ar, ag, ab) set("SliderGrab", ar, ag, ab) set("SliderGrabActive", ar * 0.8, ag * 0.8, ab * 0.8)
-            set("Separator", 1, 1, 1, 0.18)
-            set("ScrollbarBg", 0, 0, 0, 0) set("ScrollbarGrab", 1, 1, 1, 0.25)
-        else
             st.WindowRounding, st.ChildRounding, st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 10, 8, 6, 6, 8
             st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 0
             set("WindowBg", br, bg_, bb, cfg.lite and 1 or cfg.alpha)
@@ -2922,75 +2881,9 @@ local function setupGui()
             set("Header", ar * 0.75, ag * 0.75, ab * 0.75, 0.6) set("HeaderHovered", ar, ag, ab, 0.7) set("HeaderActive", ar, ag, ab)
             set("CheckMark", ar, ag, ab) set("SliderGrab", ar, ag, ab) set("SliderGrabActive", ar * 0.8, ag * 0.8, ab * 0.8)
             set("Separator", lift(br, 0.15), lift(bg_, 0.17), lift(bb, 0.22))
-        end
     end
 
     -- декор стекла: мягкие цветные блики за панелями и световая полоса сверху
-    local function drawGlass()
-        if not cfg.glass or cfg.lite or G.noDeco then return end
-        local ok, err = pcall(function()
-            local dl = imgui.GetWindowDrawList()
-            local p, sz = imgui.GetWindowPos(), imgui.GetWindowSize()
-            local w, h = sz.x, sz.y
-            local function col(r, g, b, a) return imgui.ColorConvertFloat4ToU32(imgui.ImVec4(r, g, b, a)) end
-            local ar, ag, ab = cfg.accent[1], cfg.accent[2], cfg.accent[3]
-            local blobs = {
-                { 0.78, 0.15, ar, ag, ab }, { 0.25, 0.90, ab, ar, ag },
-            }
-            local R = h * 0.35
-            for _, b in ipairs(blobs) do
-                for k = 0, 3 do
-                    dl:AddCircleFilled(V2(p.x + w * b[1], p.y + h * b[2]), R * (1 - k * 0.22), col(b[3], b[4], b[5], 0.05), 48)
-                end
-            end
-            local top, bot = col(1, 1, 1, 0.14), col(1, 1, 1, 0)
-            dl:AddRectFilledMultiColor(V2(p.x + 22, p.y + 2), V2(p.x + w - 22, p.y + h * 0.10), top, top, bot, bot)
-        end)
-        if not ok then
-            G.noDeco = true
-            print("[FH] glass decoration disabled: " .. tostring(err))
-        end
-    end
-
-    -- анимация открытия: вращающаяся искра, печатающееся название и надпись «ByFilipp & Claude»
-    local INTRO_T = 2.3
-    local function drawIntro(age)
-        local dl = imgui.GetWindowDrawList()
-        local p, sz = imgui.GetWindowPos(), imgui.GetWindowSize()
-        local ar, ag, ab = cfg.accent[1], cfg.accent[2], cfg.accent[3]
-        local function col(r, g, b, a) return imgui.ColorConvertFloat4ToU32(imgui.ImVec4(r, g, b, a)) end
-        local k = math.min(1, age / 0.7)
-        local ease = 1 - (1 - k) ^ 3
-        local fade = age > INTRO_T - 0.45 and math.max(0, (INTRO_T - age) / 0.45) or 1
-        local a = ease * fade
-        local cx, cy = p.x + sz.x / 2, p.y + sz.y / 2 - fs * 2.2
-        local R = fs * 3.4 * ease
-        for i = 0, 15 do
-            local ang = age * 1.6 + i * math.pi / 8
-            local len = R * (i % 2 == 0 and 1 or 0.55) * (0.85 + 0.15 * math.sin(age * 5 + i))
-            dl:AddLine(V2(cx, cy), V2(cx + math.cos(ang) * len, cy + math.sin(ang) * len), col(ar, ag, ab, a * 0.9), 3)
-        end
-        dl:AddCircleFilled(V2(cx, cy), fs * 0.7 * ease, col(1, 1, 1, a), 24)
-        dl:AddCircle(V2(cx, cy), R * 1.12, col(ar, ag, ab, a * 0.35), 48, 2)
-        local function centered(str, y, c, big)
-            if big then pcall(imgui.SetWindowFontScale, 1.45) end
-            local w = imgui.CalcTextSize(U(str)).x
-            imgui.SetCursorPos(V2((sz.x - w) / 2, y))
-            imgui.TextColored(c, U(str))
-            if big then pcall(imgui.SetWindowFontScale, 1) end
-        end
-        local full = "FilippHelper"
-        local n = math.max(0, math.min(#full, math.floor((age - 0.35) / 0.08)))
-        centered(full:sub(1, n), sz.y / 2 + fs * 1.8, imgui.ImVec4(1, 1, 1, fade), true)
-        local sa = math.max(0, math.min(1, (age - 1.1) / 0.5)) * fade
-        centered("by ByFilipp  &  Claude", sz.y / 2 + fs * 4.4, imgui.ImVec4(ar, ag, ab, sa), false)
-        -- полоса загрузки
-        local bw, by = sz.x * 0.28, p.y + sz.y / 2 + fs * 6.6
-        local bx = cx - bw / 2
-        dl:AddRectFilled(V2(bx, by), V2(bx + bw, by + 4), col(1, 1, 1, 0.12 * fade), 2)
-        dl:AddRectFilled(V2(bx, by), V2(bx + bw * math.min(1, age / (INTRO_T - 0.4)), by + 4), col(ar, ag, ab, 0.9 * fade), 2)
-    end
-
     imgui.OnInitialize(function()
         local ok, err = pcall(function()
             local io = imgui.GetIO()
@@ -3001,106 +2894,6 @@ local function setupGui()
         if not ok then G.initFailed = true print("[FH] gui init error: " .. tostring(err)) end
     end)
 
-    -- метка «крутой разраб скрипта» над головой игрока Filipp_Evans (всегда включена,
-    -- видна всем, у кого стоит скрипт). Рисуется через imgui; запасной способ - render-функции MoonLoader (/tagmode).
-    local DEV_NICK, DEV_TEXT = "Filipp_Evans", "ByFilipp"
-    local devState = { id = nil, t = -10 }
-    local function devScreenPos()
-        -- пока SAMP не подключён к серверу, его функции вызывать нельзя (исключение в опкоде)
-        if isSampAvailable and not isSampAvailable() then return end
-        if sampGetGamestate then
-            local okG, gs = pcall(sampGetGamestate)
-            if not okG or gs ~= 3 then return end
-        end
-        local now = os.clock()
-        local okMe, myId = sampGetPlayerIdByCharHandle(PLAYER_PED)
-        if now - devState.t > 2 then          -- раз в 2 секунды ищем нужного игрока
-            devState.t, devState.id = now, nil
-            if okMe and sampGetPlayerNickname(myId) == DEV_NICK then devState.id = myId
-            else
-                for id = 0, sampGetMaxPlayerId(false) do
-                    if sampIsPlayerConnected(id) and sampGetPlayerNickname(id) == DEV_NICK then devState.id = id break end
-                end
-            end
-        end
-        local id = devState.id
-        if not id then return end
-        local ped = PLAYER_PED
-        if not (okMe and id == myId) then
-            local okP, h = sampGetCharHandleBySampPlayerId(id)
-            if not okP then return end
-            ped = h
-        end
-        if not doesCharExist(ped) then return end
-        local x, y, z = getCharCoordinates(ped)
-        local px, py, pz = getCharCoordinates(PLAYER_PED)
-        local dx, dy, dz = x - px, y - py, z - pz
-        if dx * dx + dy * dy + dz * dz > 70 * 70 then return end
-        if isPointOnScreen and not isPointOnScreen(x, y, z + 1.4, 1) then return end
-        local sx, sy = convert3DCoordsToScreen(x, y, z + 1.45)
-        if not sx or sx < 0 or sy < 0 or sx > sw or sy > sh then return end
-        return sx, sy
-    end
-
-    imgui.OnFrame(function() return cfg.tagmode == 0 and not G.noTag and not G.disabled and not G.initFailed end, function(self)
-        self.HideCursor = true
-        if G.tagPause and os.clock() < G.tagPause then return end
-        local ok, err = pcall(function()
-            local sx, sy = devScreenPos()
-            if not sx then return end
-            G.tagFails = 0
-            local dl = (imgui.GetBackgroundDrawList or imgui.GetForegroundDrawList)()
-            local t = os.clock()
-            local txt = DEV_TEXT
-            local total = imgui.CalcTextSize(txt).x
-            local x = sx - total / 2
-            local y = sy - fs * 1.6
-            for i = 1, #txt do
-                local ch = txt:sub(i, i)
-                local k = 0.5 + 0.5 * math.sin(t * 3 - i * 0.7)          -- бегущая волна яркости
-                local col = imgui.ColorConvertFloat4ToU32(imgui.ImVec4(0.1 + 0.25 * k, 0.55 + 0.45 * k, 0.2 + 0.2 * k, 1))
-                local shadow = imgui.ColorConvertFloat4ToU32(imgui.ImVec4(0, 0, 0, 0.8))
-                dl:AddText(V2(x + 1, y + 1), shadow, ch)
-                dl:AddText(V2(x, y), col, ch)
-                x = x + imgui.CalcTextSize(ch).x
-            end
-        end)
-        if not ok then
-            -- ошибка не должна убивать скрипт: в чат из кадра не пишем, делаем паузу и пробуем снова
-            G.tagErr = tostring(err)
-            G.tagFails = (G.tagFails or 0) + 1
-            G.tagPause = os.clock() + 8
-            print("[FH] dev tag error: " .. tostring(err))
-            if G.tagFails >= 6 then G.noTag, cfg.tagmode = true, 1 end
-        end
-    end)
-
-    -- запасной способ: render-функции MoonLoader (если есть), рисует независимо от imgui
-    if renderCreateFont and renderFontDrawText then
-        lua_thread.create(function()
-            local font = renderCreateFont("Arial", 10, 5)
-            local text = toGame(DEV_TEXT)
-            while true do
-                if cfg.tagmode == 1 then
-                    wait(0)
-                    local ok, sx, sy = pcall(devScreenPos)
-                    if ok and sx then
-                        pcall(function()
-                            local w = renderGetFontDrawTextLength(font, text)
-                            local k = 0.5 + 0.5 * math.sin(os.clock() * 3)
-                            renderFontDrawText(font, text, sx - w / 2, sy - 24, 0xFF000000 + math.floor(140 + 115 * k) * 256 + math.floor(40 + 40 * k))
-                        end)
-                    end
-                else
-                    wait(300)
-                end
-            end
-        end)
-    end
-
-    function G.tagInfo() return { id = devState.id, mode = cfg.tagmode, off = G.noTag, err = G.tagErr } end
-
-    -- овальное уведомление о новом репорте (низ экрана по центру, цвет от акцента /fh)
     local REP_T = 6
     imgui.OnFrame(function()
         if G.rep and (os.clock() - G.rep.t0 >= REP_T) then G.rep = nil end
@@ -3171,31 +2964,13 @@ local function setupGui()
 
     imgui.OnFrame(function()
         local on = G.show[0] and not G.disabled and not G.initFailed
-        if not on then G.t0 = nil end
         return on
     end, function(self)
         self.HideCursor = false
         imgui.SetNextWindowSize(V2(fs * 50, fs * 30), imgui.Cond.FirstUseEver)
         imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
         if imgui.Begin("FilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
-            drawGlass()
-            if not G.t0 then G.t0 = os.clock() end
-            local age = os.clock() - G.t0
-            if cfg.intro and not cfg.introDone and not G.noIntro and age < INTRO_T then
-                local okI, errI = pcall(drawIntro, age)
-                if not okI then
-                    G.noIntro = true
-                    print("[FH] intro disabled: " .. tostring(errI))
-                end
-                local okC, clicked = pcall(imgui.IsMouseClicked, 0)
-                if okC and clicked then G.t0 = os.clock() - INTRO_T end
-            else
-                if cfg.intro and not cfg.introDone then   -- первый показ закончился: больше не повторяем
-                    cfg.introDone = true
-                    post(saveCfg)
-                end
-                guarded(drawBody)
-            end
+            guarded(drawBody)
         end
         imgui.End()
     end)
@@ -3322,11 +3097,6 @@ local function registerCommands(reg)
     end)
     reg("reports", uiReports)
     reg("rpl", function() DEF.refresh() end)
-    reg("tagmode", function()
-        cfg.tagmode = (cfg.tagmode == 0) and 1 or 0
-        saveCfg()
-        fmsg("\204\229\242\234\224 \237\224\228 \232\227\240\238\234\238\236: \241\239\238\241\238\225 " .. (cfg.tagmode == 0 and "imgui (\238\241\237\238\226\237\238\233)" or "render (\231\224\239\224\241\237\238\233)") .. ".")
-    end)
     reg("fcmd", uiMenu)
     reg("gw", function(p) gwStart(p, false) end)
     reg("gwlast", function(p) gwStart(p, true) end)
@@ -3387,7 +3157,6 @@ function main()
     end
     wait(1500)
     fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- \231\224\227\240\243\230\229\237")
-    fmsg("{A9A9A9}\192\226\242\238\240 \232 \240\224\231\240\224\225\238\242\247\232\234: {66CCFF}ByFilipp {A9A9A9}| \239\240\232 \243\247\224\241\242\232\232 {66CCFF}Claude {A9A9A9}(Anthropic)")
     fmsg("{A9A9A9}\208\224\231\228\224\247\232, \240\229\239\238\240\242\251, \236\229\240\238\239\240\232\255\242\232\255, \239\240\238\226\229\240\234\224 \224\234\242\232\226\237\238\241\242\232, \242\240\224\237\241\239\238\240\242, \225\232\237\228\229\240 \232 \200\200-\238\242\226\229\242\251 - \226 \238\228\237\238\236 \238\234\237\229")
     fmsg("{A9A9A9}\206\234\237\238 \243\239\240\224\226\235\229\237\232\255: {FFFF00}/fh {A9A9A9}| \226\241\229 \234\238\236\224\237\228\251: {FFFF00}/fcmd {A9A9A9}| \225\232\237\228\229\240: {FFFF00}/fbind")
     fmsg("{A9A9A9}\206\225\237\238\226\235\229\237\232\255: {FFFF00}/fhupd {A9A9A9}| \228\232\224\227\237\238\241\242\232\234\224: {FFFF00}/fhdiag {A9A9A9}| \239\240\238\226\229\240\234\224 \243\226\229\228\238\236\235\229\237\232\255: {FFFF00}/reptest")
