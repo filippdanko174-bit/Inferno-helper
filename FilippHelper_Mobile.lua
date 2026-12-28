@@ -3346,7 +3346,7 @@ local function setupGui()
             bigText("INFERNO HELPER", ACC)
             imgui.SameLine()
             hint("CONTROL PANEL  /  v" .. VERSION)
-            hint("РАЗДЕЛ" .. "  /  " .. U(getCurrentGroup()))
+            hint("РАЗДЕЛ" .. "  /  " .. getCurrentGroup())
             if CHK and CHK.active then
                 imgui.SameLine()
                 imgui.TextColored(GREEN, U("ПРОВЕРКА АКТИВНА"))
