@@ -56,6 +56,26 @@ end
 
 
 FH_CTRL = { data = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true } }
+
+function FH_CTRL.loadPrefs()
+    pcall(function()
+        local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_control.txt", "rb")
+        if not f then return end
+        for line in f:lines() do
+            local k, v = line:match("^(%w+)=(%d)$")
+            if k and FH_CTRL.prefs[k] ~= nil then FH_CTRL.prefs[k] = v == "1" end
+        end
+        f:close()
+    end)
+end
+function FH_CTRL.savePrefs()
+    pcall(function()
+        local f = assert(io.open(FH_CTRL.dataDir() .. "/FilippHelper_control.txt", "wb"))
+        for k, v in pairs(FH_CTRL.prefs) do f:write(k, "=", v and "1" or "0", "\r\n") end
+        f:close()
+    end)
+end
+FH_CTRL.loadPrefs()
 function FH_CTRL.dataDir()
     local d = getWorkingDirectory() .. "/config"
     pcall(createDirectory, d)
@@ -101,6 +121,7 @@ function FH_CTRL.loadHistory()
         f:close()
         for i = math.max(1, #rows - FH_CTRL.max + 1), #rows do
             table.insert(FH_CTRL.data.activity, 1, rows[i])
+            table.insert(FH_CTRL.data.notifications, 1, rows[i])
             table.insert(FH_CTRL.data.notifications, 1, rows[i])
         end
     end)
@@ -1439,7 +1460,7 @@ end
 
 local function chkResultText()
     local t = { string.format("{FFFFFF}\206\242\236\229\242\232\235\232\241\252: {33CC33}%d", #CHK.list) }
-    t[#t + 1] = "{A9A9A9}\206\242\226\229\242: " .. CHK.word .. (CHK.active and "   (\239\240\238\226\229\240\234\224 \232\228\184\242)" or "   (\239\240\238\226\229\240\234\224 \231\224\234\238\237\247\229\237\224)")
+    t[#t + 1] = "{A9A9A9}\206\242\226\229\242: " .. CHK.word .. ((CHK and CHK.active) and "   (\239\240\238\226\229\240\234\224 \232\228\184\242)" or "   (\239\240\238\226\229\240\234\224 \231\224\234\238\237\247\229\237\224)")
     t[#t + 1] = ""
     if #CHK.list == 0 then t[#t + 1] = "{A9A9A9}\207\238\234\224 \237\232\234\242\238 \237\229 \238\242\226\229\242\232\235." end
     for i, e in ipairs(CHK.list) do
