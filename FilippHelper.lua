@@ -149,7 +149,7 @@ function FH_CTRL.loadHistory()
             local f = io.open(FH_CTRL.dataDir() .. "/" .. fileName, "rb")
             if f then
                 for line in f:lines() do
-                    local t, k, v = line:match("^([^\\t]+)\\t([^\\t]+)\\t(.*)$")
+                    local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
                     if t then
                         rows[#rows + 1] = { time = t, kind = k, text = v }
                         if #rows > FH_CTRL.max then table.remove(rows, 1) end
@@ -170,33 +170,6 @@ function FH_CTRL.loadHistory()
             table.insert(FH_CTRL.data.notifications, notices[i])
         end
         FH_CTRL.loadUnread(#notices)
-    end)
-end
-    pcall(function()
-        local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_activity.log", "rb")
-        if not f then return end
-        local rows = {}
-        for line in f:lines() do
-            local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
-            if t then rows[#rows + 1] = { time = t, kind = k, text = v } end
-        end
-        f:close()
-        for i = math.max(1, #rows - FH_CTRL.max + 1), #rows do
-            table.insert(FH_CTRL.data.activity, 1, rows[i])
-        end
-        local nf = io.open(FH_CTRL.dataDir() .. "/FilippHelper_notifications.log", "rb")
-        if nf then
-            local notices = {}
-            for line in nf:lines() do
-                local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
-                if t then notices[#notices + 1] = { time = t, kind = k, text = v } end
-            end
-            nf:close()
-            FH_CTRL.data.notifications = {}
-            for i = math.max(1, #notices - FH_CTRL.max + 1), #notices do
-                table.insert(FH_CTRL.data.notifications, 1, notices[i])
-            end
-        end
     end)
 end
 FH_CTRL.loadHistory()
