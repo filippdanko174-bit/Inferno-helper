@@ -2624,7 +2624,7 @@ local function setupGui()
     local function buf(n) return imgui.new.char[n]() end
     local B = {
         gwWord = buf(64), gwPrize = buf(96), reply = buf(512), evId = buf(12),
-        bindName = buf(24), bindText = buf(256), noteTitle = buf(48), noteText = buf(256), tpl = buf(160), claim = buf(64), evPrize = buf(96), chkWord = buf(24), chkSecs = buf(8), search = buf(48),
+        bindName = buf(24), bindText = buf(256), bindLine = buf(256), noteTitle = buf(48), noteText = buf(256), tpl = buf(160), claim = buf(64), evPrize = buf(96), chkWord = buf(24), chkSecs = buf(8), search = buf(48),
         aiUrl = buf(200), aiKey = buf(200), aiModel = buf(64), aiPrompt = buf(700),
     }
     local accBuf = imgui.new.float[3](cfg.accent[1], cfg.accent[2], cfg.accent[3])
@@ -2652,7 +2652,7 @@ local function setupGui()
         saveCfg()
     end
     local function clearBuf(b) ffi.fill(b, ffi.sizeof(b), 0) end
-    local sel = { report = 0, fraction = 0, bind = "", note = 0, roles = {} }
+    local sel = { report = 0, fraction = 0, bind = "", bindLine = 0, note = 0, roles = {} }
 
     local ucache = {}
     local function U(s)
@@ -3022,7 +3022,7 @@ local function setupGui()
         imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
         for _, n in ipairs(names) do
             if bq == "" or lower1251(n):find(bq, 1, true) then
-                if imgui.Selectable(U("/" .. n) .. "##b" .. n, sel.bind == n) then sel.bind = n end
+                if imgui.Selectable(U("/" .. n) .. "##b" .. n, sel.bind == n) then sel.bind = n sel.bindLine = 0 end
             end
         end
         imgui.EndChild()
@@ -3031,9 +3031,40 @@ local function setupGui()
         local b = binds[sel.bind]
         if b then
             imgui.TextColored(YEL, U("/" .. sel.bind .. "  (\239\224\243\231\224 " .. b.delay .. " \236\241)"))
-            for i, l in ipairs(b.lines) do imgui.TextWrapped(toUi(i .. ". " .. l)) end
+            for i, l in ipairs(b.lines) do
+                if imgui.Selectable(toUi(i .. ". " .. l) .. "##bindline" .. i, sel.bindLine == i) then
+                    sel.bindLine = i
+                    ffi.copy(B.bindLine, cutUtf8(toUi(l), 255))
+                end
+            end
         else hint("\194\251\225\229\240\232\242\229 \225\232\237\228 \241\235\229\226\224 \232\235\232 \241\238\231\228\224\233\242\229 \237\238\226\251\233 \237\232\230\229.") end
         imgui.EndChild()
+        if b and sel.bindLine > 0 and b.lines[sel.bindLine] then
+            local name = sel.bind
+            imgui.PushItemWidth(-fs * 10) imgui.InputText("##bindlineedit", B.bindLine, 256) imgui.PopItemWidth()
+            imgui.SameLine()
+            if imgui.Button(U("\209\238\245\240\224\237\232\242\252\032\241\242\240\238\234\243") .. "##savebindline") then
+                local idx, value = sel.bindLine, trim(getBuf(B.bindLine))
+                if value ~= "" then post(function()
+                    if binds[name] and binds[name].lines[idx] then
+                        binds[name].lines[idx] = value
+                        saveBinds()
+                        FH_CTRL.record("Биндер", "Изменена строка /" .. name)
+                    end
+                end) end
+            end
+            imgui.SameLine()
+            if imgui.Button(U("\211\228\224\235\232\242\252\032\241\242\240\238\234\243") .. "##delbindline") then
+                local idx = sel.bindLine
+                post(function()
+                    if binds[name] and binds[name].lines[idx] then
+                        table.remove(binds[name].lines, idx)
+                        if #binds[name].lines == 0 then bindDelete(name) sel.bind = "" else saveBinds() end
+                        sel.bindLine = 0
+                    end
+                end)
+            end
+        end
         if b then
             local name = sel.bind
             if imgui.Button(U("\199\224\239\243\241\242\232\242\252"), V2(fs * 8, fs * 2)) then post(function() runBind(name, "") end) end
