@@ -3449,6 +3449,7 @@ local function setupGui()
 
     local bindSearch = buf(64)
     local profileName = buf(32)
+    local logSearch = buf(48)
     local function profileRead(path)
         local f = io.open(path, "rb")
         if not f then return nil end
@@ -3492,8 +3493,8 @@ local function setupGui()
         title("\198\243\240\237\224\235\032\228\229\233\241\242\226\232\233", "\200\241\242\238\240\232\255\032\241\238\225\251\242\232\233\032\239\238\236\238\249\237\232\234\224\044\032\234\238\236\224\237\228\032\232\032\240\229\239\238\240\242\238\226")
         imgui.Text(U("\207\238\232\241\234"))
         imgui.SameLine()
-        imgui.PushItemWidth(-1) imgui.InputText("##fhlogsearch", B.search, 48) imgui.PopItemWidth()
-        local q = lower1251(trim(getBuf(B.search)))
+        imgui.PushItemWidth(-1) imgui.InputText("##fhlogsearch", logSearch, 48) imgui.PopItemWidth()
+        local q = lower1251(trim(getBuf(logSearch)))
         imgui.BeginChild("##fhactivity", V2(0, fs * 22), true)
         local shown = 0
         for _, e in ipairs(FH_CTRL.data.activity) do
