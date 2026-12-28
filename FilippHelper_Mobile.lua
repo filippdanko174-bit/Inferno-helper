@@ -3453,6 +3453,7 @@ local function setupGui()
 
     local bindSearch = buf(64)
     local profileName = buf(32)
+    local logSearch = buf(48)
     local function profileRead(path)
         local f = io.open(path, "rb")
         if not f then return nil end
@@ -3486,8 +3487,8 @@ local function setupGui()
         title("Журнал действий", "История событий помощника, команд и репортов")
         imgui.Text("Поиск")
         imgui.SameLine()
-        imgui.PushItemWidth(-1) imgui.InputText("##fhlogsearch", B.search, 48) imgui.PopItemWidth()
-        local q = lower1251(trim(getBuf(B.search)))
+        imgui.PushItemWidth(-1) imgui.InputText("##fhlogsearch", logSearch, 48) imgui.PopItemWidth()
+        local q = lower1251(trim(getBuf(logSearch)))
         imgui.BeginChild("##fhactivity", V2(0, fs * 22), true)
         local shown = 0
         for _, e in ipairs(FH_CTRL.data.activity) do
