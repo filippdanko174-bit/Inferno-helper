@@ -1,0 +1,35 @@
+name: Lua syntax check
+
+on:
+  push:
+    branches: [main, 'maintenance/**', 'fix/**']
+    paths:
+      - '**.lua'
+      - '.github/workflows/lua-check.yml'
+  pull_request:
+    paths:
+      - '**.lua'
+      - '.github/workflows/lua-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    name: Lua 5.1 syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install Lua 5.1
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes lua5.1
+      - name: Parse all script variants
+        run: |
+          set -eu
+          for file in FilippHelper.lua FilippHelper_Mobile.lua FilippHelper_Rework.lua; do
+            echo "Checking $file"
+            luac5.1 -p "$file"
+          done
