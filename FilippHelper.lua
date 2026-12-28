@@ -92,6 +92,27 @@ function FH_CTRL.backupFile(path)
         if dst then dst:write(data) dst:close() end
     end)
 end
+function FH_CTRL.saveUnread()
+    pcall(function()
+        local count = math.max(0, math.floor(tonumber(FH_CTRL.data.unread) or 0))
+        local f = assert(io.open(FH_CTRL.dataDir() .. "/FilippHelper_notifications_state.txt", "wb"))
+        f:write(tostring(count), "\r\n")
+        f:close()
+    end)
+end
+function FH_CTRL.loadUnread(fallback)
+    local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_notifications_state.txt", "rb")
+    if f then
+        local value = tonumber(f:read("*l") or "")
+        f:close()
+        if value then
+            FH_CTRL.data.unread = math.max(0, math.floor(value))
+            return
+        end
+    end
+    FH_CTRL.data.unread = math.max(0, math.floor(tonumber(fallback) or 0))
+    FH_CTRL.saveUnread()
+end
 function FH_CTRL.append(fileName, line)
     pcall(function()
         local f = io.open(FH_CTRL.dataDir() .. "/" .. fileName, "ab")
@@ -116,11 +137,41 @@ function FH_CTRL.record(kind, message)
         table.insert(FH_CTRL.data.notifications, 1, entry)
         if #FH_CTRL.data.notifications > FH_CTRL.max then table.remove(FH_CTRL.data.notifications) end
         FH_CTRL.data.unread = FH_CTRL.data.unread + 1
+        FH_CTRL.saveUnread()
         FH_CTRL.append("FilippHelper_notifications.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
     end
     FH_CTRL.append("FilippHelper_activity.log", stamp .. "\t" .. entry.kind .. "\t" .. entry.text)
 end
 function FH_CTRL.loadHistory()
+    pcall(function()
+        local function readRows(fileName)
+            local rows = {}
+            local f = io.open(FH_CTRL.dataDir() .. "/" .. fileName, "rb")
+            if f then
+                for line in f:lines() do
+                    local t, k, v = line:match("^([^\\t]+)\\t([^\\t]+)\\t(.*)$")
+                    if t then
+                        rows[#rows + 1] = { time = t, kind = k, text = v }
+                        if #rows > FH_CTRL.max then table.remove(rows, 1) end
+                    end
+                end
+                f:close()
+            end
+            return rows
+        end
+        local activity = readRows("FilippHelper_activity.log")
+        FH_CTRL.data.activity = {}
+        for i = #activity, 1, -1 do
+            table.insert(FH_CTRL.data.activity, activity[i])
+        end
+        local notices = readRows("FilippHelper_notifications.log")
+        FH_CTRL.data.notifications = {}
+        for i = #notices, 1, -1 do
+            table.insert(FH_CTRL.data.notifications, notices[i])
+        end
+        FH_CTRL.loadUnread(#notices)
+    end)
+end
     pcall(function()
         local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_activity.log", "rb")
         if not f then return end
