@@ -857,6 +857,7 @@ local cfg = {
     bg = { 0.035, 0.042, 0.075 },
     alpha = 0.97,
     lite = LITE_DEFAULT,
+    compactUi = false,
     aiUrl = "https://api.openai.com/v1/chat/completions",
     aiKey = "",
     aiModel = "gpt-4o-mini",
@@ -884,6 +885,7 @@ local function saveCfg()
         f:write(string.format("bg=%.3f,%.3f,%.3f\r\n", cfg.bg[1], cfg.bg[2], cfg.bg[3]))
         f:write(string.format("alpha=%.3f\r\n", cfg.alpha))
         f:write("lite=", cfg.lite and "1" or "0", "\r\n")
+        f:write("compact=", cfg.compactUi and "1" or "0", "\r\n")
         f:write("aiurl=", cfg.aiUrl, "\r\n", "aikey=", cfg.aiKey, "\r\n", "aimodel=", cfg.aiModel, "\r\n")
         f:write("aiprompt=", (cfg.aiPrompt:gsub("[\r\n]+", " ")), "\r\n")
         f:close()
@@ -899,6 +901,7 @@ local function loadCfg()
             local k, v = line:match("^(%w+)=(.+)$")
             if k == "automp" then cfg.automp = (v == "1")
             elseif k == "lite" then cfg.lite = (v == "1")
+            elseif k == "compact" then cfg.compactUi = (v == "1")
             elseif k == "aiurl" then cfg.aiUrl = v
             elseif k == "aikey" then cfg.aiKey = v
             elseif k == "aimodel" then cfg.aiModel = v
@@ -2987,6 +2990,9 @@ local function setupGui()
     local alphaBuf = imgui.new.float(cfg.alpha)
     local autoBuf = imgui.new.bool(cfg.automp)
     local liteBuf = imgui.new.bool(cfg.lite)
+    local compactBuf = imgui.new.bool(cfg.compactUi)
+    local toastBuf = imgui.new.bool(FH_CTRL.prefs.toast)
+    local toastDurationBuf = imgui.new.int(FH_CTRL.prefs.toastDuration or 4)
     local applyStyle
 
     local function getBuf(b) return fromUi(ffi.string(b)) end
@@ -3211,7 +3217,7 @@ local function setupGui()
         local checkedCount = (CHK and CHK.list and #CHK.list) or 0
 
         imgui.BeginChild("##dashHero", V2(0, fs * 6.6), true)
-        hint(fromUi("INFERNO  /  CONTROL CENTER"))
+        hint(fromUi("BYFILIPP  /  CONTROL CENTER"))
         bigText(fromUi(active and "ПРОВЕРКА АКТИВНА" or "ПАНЕЛЬ УПРАВЛЕНИЯ ГОТОВА"), active and GREEN or ACC)
         hint(fromUi("Все административные инструменты, события и настройки собраны в одном окне."))
         imgui.Spacing()
@@ -3586,7 +3592,31 @@ local function setupGui()
         if imgui.Button(U("Сохранить и проверить") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
         if AI.status ~= "" then imgui.TextWrapped(toUi(AI.status)) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("О скрипте")
+        
+        imgui.Spacing() imgui.Separator() imgui.Spacing()
+        title("Персонализация и уведомления")
+        if imgui.Checkbox(U("Компактная навигация"), compactBuf) then
+            cfg.compactUi = compactBuf[0] and true or false
+            post(saveCfg)
+        end
+        if imgui.Checkbox(U("Всплывающие уведомления"), toastBuf) then
+            FH_CTRL.prefs.toast = toastBuf[0] and true or false
+            FH_CTRL.savePrefs()
+        end
+        imgui.Text(U("Длительность уведомления (2-8 сек)"))
+        imgui.PushItemWidth(fs * 10)
+        if imgui.InputInt("##toastDuration", toastDurationBuf, 0) then
+            FH_CTRL.prefs.toastDuration = math.max(2, math.min(8, tonumber(toastDurationBuf[0]) or 4))
+            toastDurationBuf[0] = FH_CTRL.prefs.toastDuration
+            FH_CTRL.savePrefs()
+        end
+        imgui.PopItemWidth()
+        if imgui.Button(U("Сменить положение уведомлений"), V2(fs * 15, fs * 1.8)) then
+            FH_CTRL.prefs.toastPosition = (FH_CTRL.prefs.toastPosition == 1) and 2 or 1
+            FH_CTRL.savePrefs()
+            FH_CTRL.toast("ByFilippHelper", FH_CTRL.prefs.toastPosition == 1 and "Уведомления справа" or "Уведомления по центру", "success")
+        end
+title("О скрипте")
         imgui.Text(U("FilippHelper - крутой помощник администратора: репорты, раздачи, проверки,"))
         imgui.Text(U("биндер, норма лидеров и следящих. Версия " .. VERSION .. "."))
         imgui.Spacing()
@@ -3853,8 +3883,11 @@ local function setupGui()
             { "ffi", pcall(require, "ffi") },
             { "samp.events", okEv },
             { "encoding", encOk },
-            { "requests", pcall(require, "requests") },
-            { "effil", pcall(require, "effil") }
+            { "sampSendChat", type(sampSendChat) == "function" },
+            { "lua_thread.create", type(lua_thread) == "table" and type(lua_thread.create) == "function" },
+            { "io.open", type(io) == "table" and type(io.open) == "function" },
+            { "requests (optional)", pcall(require, "requests") },
+            { "effil (optional)", pcall(require, "effil") }
         }
         return diagnosticChecks
     end
@@ -3933,6 +3966,17 @@ local function setupGui()
         if imgui.Button("Обновить диагностику", V2(fs * 15, fs * 2)) then
             checks = refreshDiagnostics()
             FH_CTRL.record("Диагностика", "Пользователь запустил повторную проверку")
+        end
+
+        imgui.Text(U("Ошибок за сессию: " .. tostring(FH_CTRL.data.errorCount or 0)))
+        if imgui.Button(U("Сохранить отчёт"), V2(fs * 11, fs * 2)) then
+            local currentChecks = diagnosticChecks or refreshDiagnostics()
+            local reportOk, reportPath = FH_CTRL.writeDiagnosticReport(currentChecks, VERSION)
+            if reportOk then
+                fmsg("Отчёт сохранён: " .. tostring(reportPath))
+            else
+                fmsg("Не удалось сохранить диагностический отчёт.")
+            end
         end
         hint("Диагностика проверяет наличие библиотек. Она не заменяет тестирование в игре.")
     end }
@@ -4055,7 +4099,7 @@ local function setupGui()
         [18] = fromUi("профиль резервная копия восстановление")
     }
     local function drawBody()
-        local compact = sw < 900 or (sw / math.max(sh, 1)) < 1.15
+        local compact = cfg.compactUi or sw < 900 or (sw / math.max(sh, 1)) < 1.15
         local groups = {
             { fromUi("РАБОЧИЙ СТОЛ"), { 12, 3, 13, 14 } },
             { fromUi("АДМИНИСТРИРОВАНИЕ"), { 5, 9, 10 } },
@@ -4118,7 +4162,7 @@ local function setupGui()
             imgui.BeginChild("##sidebar", V2(sideW, 0), true)
 
             imgui.BeginChild("##brandBlock", V2(0, fs * 5.0), true)
-            bigText("INFERNO", ACC)
+            bigText("BYFILIPP", ACC)
             hint("CONTROL CENTER  /  v" .. VERSION)
             hint(fromUi("АДМИНИСТРАТИВНЫЙ ПОМОЩНИК"))
             imgui.EndChild()
@@ -4153,7 +4197,7 @@ local function setupGui()
             local navH = math.min(sh * 0.42, fs * 18)
             local navW = math.max(fs * 7.2, (sw - fs * 4) * 0.46)
             imgui.BeginChild("##mobileNav", V2(0, navH), true)
-            bigText("INFERNO  /  " .. U(fromUi("РАЗДЕЛЫ")), ACC)
+            bigText("BYFILIPP  /  " .. U(fromUi("РАЗДЕЛЫ")), ACC)
             imgui.PushItemWidth(-1)
             imgui.InputTextWithHint("##fhnavsearchMobile", U(fromUi("Поиск раздела...")), navSearch, 64)
             imgui.PopItemWidth()
@@ -4184,7 +4228,7 @@ local function setupGui()
                 end
                 imgui.SameLine()
             end
-            bigText("INFERNO", ACC)
+            bigText("BYFILIPP", ACC)
             imgui.SameLine()
             hint("CONTROL CENTER  /  v" .. VERSION)
             imgui.TextColored(GRAY, U(fromUi("ТЕКУЩИЙ РАЗДЕЛ  /  ") .. page[1]))
@@ -4276,10 +4320,53 @@ local function setupGui()
         self.HideCursor = false
         imgui.SetNextWindowSize(V2(math.min(sw * 0.98, fs * 44), math.min(sh * 0.94, fs * 60)), imgui.Cond.FirstUseEver)
         imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
-        if imgui.Begin("FilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
+        if imgui.Begin("ByFilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
             guarded(drawBody)
         end
         imgui.End()
+    end)
+
+
+    local toastWindows = { imgui.new.bool(true), imgui.new.bool(true), imgui.new.bool(true), imgui.new.bool(true) }
+    local toastFlags = 0
+    for _, flagName in ipairs({ "NoTitleBar", "NoResize", "NoMove", "NoScrollbar", "AlwaysAutoResize", "NoSavedSettings", "NoFocusOnAppearing", "NoInputs" }) do
+        local flagValue = imgui.WindowFlags and imgui.WindowFlags[flagName]
+        if type(flagValue) == "number" then toastFlags = toastFlags + flagValue end
+    end
+    imgui.OnFrame(function()
+        return FH_CTRL.data.toasts and #FH_CTRL.data.toasts > 0
+    end, function()
+        local okToast, toastErr = pcall(function()
+            local queue = FH_CTRL.data.toasts or {}
+            local now = os.clock()
+            for i = #queue, 1, -1 do
+                if now >= (queue[i].expires or 0) then table.remove(queue, i) end
+            end
+            local count = math.min(4, #queue)
+            for i = 1, count do
+                local item = queue[i]
+                local narrow = sw < sh
+                local centered = narrow or FH_CTRL.prefs.toastPosition == 2
+                local x = centered and (sw * 0.5) or (sw - 14)
+                local pivot = centered and V2(0.5, 0) or V2(1, 0)
+                imgui.SetNextWindowPos(V2(x, sh * 0.045 + (i - 1) * fs * 5.0), imgui.Cond.Always, pivot)
+                imgui.SetNextWindowSize(V2(math.max(fs * 12, math.min(sw - fs * 2, fs * 22)), 0), imgui.Cond.Always)
+                imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(0.055, 0.060, 0.095, 0.96))
+                imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.90))
+                if imgui.Begin("##ByFilippToast" .. i, toastWindows[i], toastFlags) then
+                    local tint = ACC
+                    if item.kind == "error" then tint = RED
+                    elseif item.kind == "success" then tint = GREEN
+                    elseif item.kind == "warning" then tint = YEL end
+                    imgui.TextColored(tint, U(item.title or "ByFilippHelper"))
+                    imgui.Separator()
+                    imgui.TextWrapped(U(item.message or ""))
+                end
+                imgui.End()
+                imgui.PopStyleColor(2)
+            end
+        end)
+        if not okToast then print("[ByFilippHelper] toast overlay error: " .. tostring(toastErr)) end
     end)
 
     function G.ready() return not G.disabled and not G.initFailed end
@@ -4403,7 +4490,7 @@ function main()
     end)
     if not okFh then print("[FH] GUI launcher registration error: " .. tostring(errFh)) end
 
-    fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- загружен")
+    fmsg("{FFD700}ByFilippHelper v" .. VERSION .. " {FFFFFF}- загружен")
     fmsg("{A9A9A9}Окно: {FFFF00}/fh {A9A9A9}| управление кнопками {A9A9A9}| поддержка: {FFFF00}@ByFilipp123")
 
     while true do
