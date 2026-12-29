@@ -80,7 +80,7 @@ SENDQ.pump = function()
                     SENDQ.dispatching = false
                     if not okSend or not didSend then error("chat dispatch failed at line " .. tostring(i)) end
                     sent = sent + 1
-                    if i < #job.lines and job.gap > 0 then wait(job.gap) end
+                    if (i < #job.lines or job.onDone) and job.gap > 0 then wait(job.gap) end
                 end
             end)
             if not okRun then print("[FH] send queue error: " .. tostring(runErr)) end
