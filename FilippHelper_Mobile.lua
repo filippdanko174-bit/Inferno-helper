@@ -109,7 +109,7 @@ sendSeq = function(lines, gap, onDone, startDelay)
     for i = 1, #lines do
         local line = tostring(lines[i] or "")
         if line ~= "" then
-            if #line > MAX_CHAT_LEN then line = line:sub(1, MAX_CHAT_LEN) end
+            -- safeSend applies the limit after platform-specific encoding.
             safeLines[#safeLines + 1] = line
         end
     end
@@ -3704,8 +3704,8 @@ local function setupGui()
         local f = io.open(temp, "wb")
         if not f then return false end
         local okWrite, result = pcall(function() return f:write(data) end)
-        local okClose = pcall(function() f:close() end)
-        if not okWrite or result == nil or not okClose then
+        local okClose, closeResult = pcall(function() return f:close() end)
+        if not okWrite or result == nil or not okClose or closeResult == nil then
             pcall(os.remove, temp)
             return false
         end
@@ -3824,16 +3824,20 @@ local function setupGui()
         local dir = FH_CTRL.dataDir() .. "/FilippHelper_profiles"
         local settingsPath = FH_CTRL.dataDir() .. "/FilippHelper_settings.txt"
         local controlPath = FH_CTRL.dataDir() .. "/FilippHelper_control.txt"
+        local favoritesPath = FH_CTRL.dataDir() .. "/FilippHelper_favorites.txt"
 
         if imgui.Button(U("Сохранить профиль"), V2(fs * 13, fs * 2)) then
             if name ~= "" then
                 pcall(createDirectory, dir)
                 FH_CTRL.savePrefs()
+                FH_CTRL.saveFavorites()
                 local settingsData = profileRead(settingsPath)
                 local controlData = profileRead(controlPath)
-                local saved = settingsData and controlData
+                local favoritesData = profileRead(favoritesPath)
+                local saved = settingsData and controlData and favoritesData
                     and profileWrite(dir .. "/" .. name .. ".ini", settingsData)
                     and profileWrite(dir .. "/" .. name .. ".control", controlData)
+                    and profileWrite(dir .. "/" .. name .. ".favorites", favoritesData)
                 if saved then
                     FH_CTRL.record("Профиль", "Сохранён: " .. name)
                 else
@@ -3849,15 +3853,22 @@ local function setupGui()
             if name ~= "" then
                 local profileSettings = profileRead(dir .. "/" .. name .. ".ini")
                 local profileControl = profileRead(dir .. "/" .. name .. ".control")
+                local profileFavorites = profileRead(dir .. "/" .. name .. ".favorites")
                 if profileSettings then
                     FH_CTRL.backupFile(settingsPath)
                     local settingsSaved = profileWrite(settingsPath, profileSettings)
+                    local favoritesSaved = true
+                    if profileFavorites then
+                        FH_CTRL.backupFile(favoritesPath)
+                        favoritesSaved = profileWrite(favoritesPath, profileFavorites)
+                    end
                     local controlSaved = true
                     if profileControl then
                         FH_CTRL.backupFile(controlPath)
                         controlSaved = profileWrite(controlPath, profileControl)
                     end
-                    if settingsSaved and controlSaved then
+                    if settingsSaved and controlSaved and favoritesSaved then
+                        if profileFavorites then FH_CTRL.loadFavorites() end
                         if profileControl then
                             FH_CTRL.loadPrefs()
                             notifyBuf[0] = FH_CTRL.prefs.notifications and true or false
@@ -3884,7 +3895,7 @@ local function setupGui()
             pcall(createDirectory, backupRoot)
             pcall(createDirectory, backupDir)
             local copied, failed = 0, 0
-            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log", "FilippHelper_notifications_state.txt" }) do
+            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log", "FilippHelper_notifications_state.txt", "FilippHelper_favorites.txt" }) do
                 local data = profileRead(FH_CTRL.dataDir() .. "/" .. file)
                 if data then
                     local target = backupDir .. "/" .. file
