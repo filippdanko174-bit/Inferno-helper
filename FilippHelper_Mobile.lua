@@ -2692,6 +2692,7 @@ local function setupGui()
         saveCfg()
     end
     local function clearBuf(b) ffi.fill(b, ffi.sizeof(b), 0) end
+    local bindSearch = buf(64)
     local sel = { report = 0, fraction = 0, bind = "", bindLine = 0, note = 0, roles = {} }
 
     local ucache = {}
@@ -3451,7 +3452,6 @@ local function setupGui()
     end }
 
 
-    local bindSearch = buf(64)
     local profileName = buf(32)
     local logSearch = buf(48)
     local function profileRead(path)
