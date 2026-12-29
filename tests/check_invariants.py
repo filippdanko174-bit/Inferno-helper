@@ -78,6 +78,9 @@ def check_script(path: Path) -> None:
     if "local function readRows(fileName)" not in loader or "size - 524288" not in loader:
         fail(f"{path.name}: history loader is not using bounded tail reads")
 
+    if 'line:match("^([^\\t]+)\\t([^\\t]+)\\t(.*)$")' not in source:
+        fail(f"{path.name}: history parser uses an invalid escaped tab pattern")
+
     safe_start = source.index("local function safeSend(text)")
     safe_end = source.index("\nSENDQ.pump = function()", safe_start)
     safe_send = source[safe_start:safe_end]
