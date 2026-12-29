@@ -853,6 +853,7 @@ local cfg = {
     bg = { 0.035, 0.042, 0.075 },
     alpha = 0.97,
     lite = LITE_DEFAULT,
+    compactUi = false,
     aiUrl = "https://api.openai.com/v1/chat/completions",
     aiKey = "",
     aiModel = "gpt-4o-mini",
@@ -880,6 +881,7 @@ local function saveCfg()
         f:write(string.format("bg=%.3f,%.3f,%.3f\r\n", cfg.bg[1], cfg.bg[2], cfg.bg[3]))
         f:write(string.format("alpha=%.3f\r\n", cfg.alpha))
         f:write("lite=", cfg.lite and "1" or "0", "\r\n")
+        f:write("compact=", cfg.compactUi and "1" or "0", "\r\n")
         f:write("aiurl=", cfg.aiUrl, "\r\n", "aikey=", cfg.aiKey, "\r\n", "aimodel=", cfg.aiModel, "\r\n")
         f:write("aiprompt=", (cfg.aiPrompt:gsub("[\r\n]+", " ")), "\r\n")
         f:close()
@@ -895,6 +897,7 @@ local function loadCfg()
             local k, v = line:match("^(%w+)=(.+)$")
             if k == "automp" then cfg.automp = (v == "1")
             elseif k == "lite" then cfg.lite = (v == "1")
+            elseif k == "compact" then cfg.compactUi = (v == "1")
             elseif k == "aiurl" then cfg.aiUrl = v
             elseif k == "aikey" then cfg.aiKey = v
             elseif k == "aimodel" then cfg.aiModel = v
@@ -2983,6 +2986,9 @@ local function setupGui()
     local alphaBuf = imgui.new.float(cfg.alpha)
     local autoBuf = imgui.new.bool(cfg.automp)
     local liteBuf = imgui.new.bool(cfg.lite)
+    local compactBuf = imgui.new.bool(cfg.compactUi)
+    local toastBuf = imgui.new.bool(FH_CTRL.prefs.toast)
+    local toastDurationBuf = imgui.new.int(FH_CTRL.prefs.toastDuration or 4)
     local applyStyle
 
     local function getBuf(b) return fromUi(ffi.string(b)) end
@@ -3207,7 +3213,7 @@ local function setupGui()
         local checkedCount = (CHK and CHK.list and #CHK.list) or 0
 
         imgui.BeginChild("##dashHero", V2(0, fs * 6.6), true)
-        hint(fromUi("INFERNO  /  CONTROL CENTER"))
+        hint(fromUi("BYFILIPP  /  CONTROL CENTER"))
         bigText(fromUi(active and "ПРОВЕРКА АКТИВНА" or "ПАНЕЛЬ УПРАВЛЕНИЯ ГОТОВА"), active and GREEN or ACC)
         hint(fromUi("Все административные инструменты, события и настройки собраны в одном окне."))
         imgui.Spacing()
@@ -3582,7 +3588,31 @@ local function setupGui()
         if imgui.Button(U("\209\238\245\240\224\237\232\242\252 \232 \239\240\238\226\229\240\232\242\252") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
         if AI.status ~= "" then imgui.TextWrapped(toUi(AI.status)) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        title("\206 \241\234\240\232\239\242\229")
+        
+        imgui.Spacing() imgui.Separator() imgui.Spacing()
+        title("\207\229\240\241\238\237\224\235\232\231\224\246\232\255\032\232\032\243\226\229\228\238\236\235\229\237\232\255")
+        if imgui.Checkbox(U("\202\238\236\239\224\234\242\237\224\255\032\237\224\226\232\227\224\246\232\255"), compactBuf) then
+            cfg.compactUi = compactBuf[0] and true or false
+            post(saveCfg)
+        end
+        if imgui.Checkbox(U("\194\241\239\235\251\226\224\254\249\232\229\032\243\226\229\228\238\236\235\229\237\232\255"), toastBuf) then
+            FH_CTRL.prefs.toast = toastBuf[0] and true or false
+            FH_CTRL.savePrefs()
+        end
+        imgui.Text(U("\196\235\232\242\229\235\252\237\238\241\242\252\032\243\226\229\228\238\236\235\229\237\232\255\032\040\050\045\056\032\241\229\234\041"))
+        imgui.PushItemWidth(fs * 10)
+        if imgui.InputInt("##toastDuration", toastDurationBuf, 0) then
+            FH_CTRL.prefs.toastDuration = math.max(2, math.min(8, tonumber(toastDurationBuf[0]) or 4))
+            toastDurationBuf[0] = FH_CTRL.prefs.toastDuration
+            FH_CTRL.savePrefs()
+        end
+        imgui.PopItemWidth()
+        if imgui.Button(U("\209\236\229\237\232\242\252\032\239\238\235\238\230\229\237\232\229\032\243\226\229\228\238\236\235\229\237\232\233"), V2(fs * 15, fs * 1.8)) then
+            FH_CTRL.prefs.toastPosition = (FH_CTRL.prefs.toastPosition == 1) and 2 or 1
+            FH_CTRL.savePrefs()
+            FH_CTRL.toast("ByFilippHelper", FH_CTRL.prefs.toastPosition == 1 and "\211\226\229\228\238\236\235\229\237\232\255\032\241\239\240\224\226\224" or "\211\226\229\228\238\236\235\229\237\232\255\032\239\238\032\246\229\237\242\240\243", "success")
+        end
+title("\206 \241\234\240\232\239\242\229")
         imgui.Text(U("FilippHelper - \234\240\243\242\238\233 \239\238\236\238\249\237\232\234 \224\228\236\232\237\232\241\242\240\224\242\238\240\224: \240\229\239\238\240\242\251, \240\224\231\228\224\247\232, \239\240\238\226\229\240\234\232,"))
         imgui.Text(U("\225\232\237\228\229\240, \237\238\240\236\224 \235\232\228\229\240\238\226 \232 \241\235\229\228\255\249\232\245. \194\229\240\241\232\255 " .. VERSION .. "."))
         imgui.Spacing()
@@ -3859,8 +3889,11 @@ local function setupGui()
             { "ffi", pcall(require, "ffi") },
             { "samp.events", okEv },
             { "encoding", encOk },
-            { "requests", pcall(require, "requests") },
-            { "effil", pcall(require, "effil") }
+            { "sampSendChat", type(sampSendChat) == "function" },
+            { "lua_thread.create", type(lua_thread) == "table" and type(lua_thread.create) == "function" },
+            { "io.open", type(io) == "table" and type(io.open) == "function" },
+            { "requests (optional)", pcall(require, "requests") },
+            { "effil (optional)", pcall(require, "effil") }
         }
         return diagnosticChecks
     end
@@ -3945,6 +3978,17 @@ local function setupGui()
         if imgui.Button(U("\206\225\237\238\226\232\242\252\032\228\232\224\227\237\238\241\242\232\234\243"), V2(fs * 15, fs * 2)) then
             checks = refreshDiagnostics()
             FH_CTRL.record("\196\232\224\227\237\238\241\242\232\234\224", "\207\238\235\252\231\238\226\224\242\229\235\252\032\231\224\239\243\241\242\232\235\032\239\238\226\242\238\240\237\243\254\032\239\240\238\226\229\240\234\243")
+        end
+
+        imgui.Text(U("\206\248\232\225\238\234\032\231\224\032\241\229\241\241\232\254\058\032" .. tostring(FH_CTRL.data.errorCount or 0)))
+        if imgui.Button(U("\209\238\245\240\224\237\232\242\252\032\238\242\247\184\242"), V2(fs * 11, fs * 2)) then
+            local currentChecks = diagnosticChecks or refreshDiagnostics()
+            local reportOk, reportPath = FH_CTRL.writeDiagnosticReport(currentChecks, VERSION)
+            if reportOk then
+                fmsg("\206\242\247\184\242\032\241\238\245\240\224\237\184\237\058\032" .. tostring(reportPath))
+            else
+                fmsg("\205\229\032\243\228\224\235\238\241\252\032\241\238\245\240\224\237\232\242\252\032\228\232\224\227\237\238\241\242\232\247\229\241\234\232\233\032\238\242\247\184\242\046")
+            end
         end
         hint("\196\232\224\227\237\238\241\242\232\234\224\032\239\240\238\226\229\240\255\229\242\032\237\224\235\232\247\232\229\032\225\232\225\235\232\238\242\229\234\046\032\206\237\224\032\237\229\032\231\224\236\229\237\255\229\242\032\242\229\241\242\232\240\238\226\224\237\232\229\032\226\032\232\227\240\229\046")
     end }
@@ -4068,7 +4112,7 @@ local function setupGui()
         [18] = fromUi("профиль резервная копия восстановление")
     }
     local function drawBody()
-        local compact = sw < 900 or (sw / math.max(sh, 1)) < 1.15
+        local compact = cfg.compactUi or sw < 900 or (sw / math.max(sh, 1)) < 1.15
         local groups = {
             { fromUi("РАБОЧИЙ СТОЛ"), { 12, 3, 13, 14 } },
             { fromUi("АДМИНИСТРИРОВАНИЕ"), { 5, 9, 10 } },
@@ -4131,7 +4175,7 @@ local function setupGui()
             imgui.BeginChild("##sidebar", V2(sideW, 0), true)
 
             imgui.BeginChild("##brandBlock", V2(0, fs * 5.0), true)
-            bigText("INFERNO", ACC)
+            bigText("BYFILIPP", ACC)
             hint("CONTROL CENTER  /  v" .. VERSION)
             hint(fromUi("АДМИНИСТРАТИВНЫЙ ПОМОЩНИК"))
             imgui.EndChild()
@@ -4166,7 +4210,7 @@ local function setupGui()
             local navH = math.min(sh * 0.48, fs * 22)
             local navW = math.max(fs * 7.2, (sw - fs * 4) * 0.46)
             imgui.BeginChild("##mobileNav", V2(0, navH), true)
-            bigText("INFERNO  /  " .. U(fromUi("РАЗДЕЛЫ")), ACC)
+            bigText("BYFILIPP  /  " .. U(fromUi("РАЗДЕЛЫ")), ACC)
             imgui.PushItemWidth(-1)
             imgui.InputTextWithHint("##fhnavsearchMobile", U(fromUi("Поиск раздела...")), navSearch, 64)
             imgui.PopItemWidth()
@@ -4197,7 +4241,7 @@ local function setupGui()
                 end
                 imgui.SameLine()
             end
-            bigText("INFERNO", ACC)
+            bigText("BYFILIPP", ACC)
             imgui.SameLine()
             hint("CONTROL CENTER  /  v" .. VERSION)
             imgui.TextColored(GRAY, U(fromUi("ТЕКУЩИЙ РАЗДЕЛ  /  ") .. page[1]))
@@ -4289,10 +4333,53 @@ local function setupGui()
         self.HideCursor = false
         imgui.SetNextWindowSize(V2(math.min(sw * 0.96, fs * 60), math.min(sh * 0.92, fs * 45)), imgui.Cond.FirstUseEver)
         imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
-        if imgui.Begin("FilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
+        if imgui.Begin("ByFilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
             guarded(drawBody)
         end
         imgui.End()
+    end)
+
+
+    local toastWindows = { imgui.new.bool(true), imgui.new.bool(true), imgui.new.bool(true), imgui.new.bool(true) }
+    local toastFlags = 0
+    for _, flagName in ipairs({ "NoTitleBar", "NoResize", "NoMove", "NoScrollbar", "AlwaysAutoResize", "NoSavedSettings", "NoFocusOnAppearing", "NoInputs" }) do
+        local flagValue = imgui.WindowFlags and imgui.WindowFlags[flagName]
+        if type(flagValue) == "number" then toastFlags = toastFlags + flagValue end
+    end
+    imgui.OnFrame(function()
+        return FH_CTRL.data.toasts and #FH_CTRL.data.toasts > 0
+    end, function()
+        local okToast, toastErr = pcall(function()
+            local queue = FH_CTRL.data.toasts or {}
+            local now = os.clock()
+            for i = #queue, 1, -1 do
+                if now >= (queue[i].expires or 0) then table.remove(queue, i) end
+            end
+            local count = math.min(4, #queue)
+            for i = 1, count do
+                local item = queue[i]
+                local narrow = sw < sh
+                local centered = narrow or FH_CTRL.prefs.toastPosition == 2
+                local x = centered and (sw * 0.5) or (sw - 14)
+                local pivot = centered and V2(0.5, 0) or V2(1, 0)
+                imgui.SetNextWindowPos(V2(x, sh * 0.045 + (i - 1) * fs * 5.0), imgui.Cond.Always, pivot)
+                imgui.SetNextWindowSize(V2(math.max(fs * 12, math.min(sw - fs * 2, fs * 22)), 0), imgui.Cond.Always)
+                imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(0.055, 0.060, 0.095, 0.96))
+                imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.90))
+                if imgui.Begin("##ByFilippToast" .. i, toastWindows[i], toastFlags) then
+                    local tint = ACC
+                    if item.kind == "error" then tint = RED
+                    elseif item.kind == "success" then tint = GREEN
+                    elseif item.kind == "warning" then tint = YEL end
+                    imgui.TextColored(tint, U(item.title or "ByFilippHelper"))
+                    imgui.Separator()
+                    imgui.TextWrapped(U(item.message or ""))
+                end
+                imgui.End()
+                imgui.PopStyleColor(2)
+            end
+        end)
+        if not okToast then print("[ByFilippHelper] toast overlay error: " .. tostring(toastErr)) end
     end)
 
     function G.ready() return not G.disabled and not G.initFailed end
@@ -4416,7 +4503,7 @@ function main()
     end)
     if not okFh then print("[FH] GUI launcher registration error: " .. tostring(errFh)) end
 
-    fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- \231\224\227\240\243\230\229\237")
+    fmsg("{FFD700}ByFilippHelper v" .. VERSION .. " {FFFFFF}- \231\224\227\240\243\230\229\237")
     fmsg("{A9A9A9}\206\234\237\238: {FFFF00}/fh {A9A9A9}| \243\239\240\224\226\235\229\237\232\229\32\234\237\238\239\234\224\236\232 {A9A9A9}| \239\238\228\228\229\240\230\234\224: {FFFF00}@ByFilipp123")
 
     while true do
