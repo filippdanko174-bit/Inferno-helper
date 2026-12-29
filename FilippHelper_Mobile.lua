@@ -35,12 +35,16 @@ local function lower1251(s) return (s:lower():gsub("\208[\129\144-\175]", lowerC
 
 local function trim(s) return s:match("^%s*(.-)%s*$") end
 
-local SENDQ = { items = {}, head = 1, tail = 0, busy = false, limit = 12 }
+local SENDQ = { items = {}, head = 1, tail = 0, busy = false, dispatching = false, limit = 12 }
 local sendSeq
 
 local function safeSend(text)
-    text = toGame(tostring(text or "")):gsub("%c", " ")
-    if text == "" then return false end
+    local rawText = tostring(text or "")
+    if rawText == "" then return false end
+    if SENDQ.busy and not SENDQ.dispatching and type(sendSeq) == "function" then
+        return sendSeq({ rawText }, 0)
+    end
+    text = toGame(rawText):gsub("%c", " ")
     if #text > MAX_CHAT_LEN then text = text:sub(1, MAX_CHAT_LEN) end
     if type(sampSendChat) ~= "function" then return false end
     if type(isSampAvailable) == "function" then
@@ -75,7 +79,10 @@ SENDQ.pump = function()
             local okRun, runErr = pcall(function()
                 if job.startDelay > 0 then wait(job.startDelay) end
                 for i = 1, #job.lines do
-                    if not safeSend(job.lines[i]) then error("chat dispatch failed at line " .. tostring(i)) end
+                    SENDQ.dispatching = true
+                    local okSend, didSend = pcall(safeSend, job.lines[i])
+                    SENDQ.dispatching = false
+                    if not okSend or not didSend then error("chat dispatch failed at line " .. tostring(i)) end
                     sent = sent + 1
                     if i < #job.lines and job.gap > 0 then wait(job.gap) end
                 end
