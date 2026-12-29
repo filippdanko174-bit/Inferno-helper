@@ -565,7 +565,7 @@ local function runBind(name, arg)
             end
         end)
         bindRunning = false
-        if not ok then FH_CTRL.captureError("Automation", err)
+        if not ok then FH_CTRL.captureError("Automation", err) end
     end)
 end
 
