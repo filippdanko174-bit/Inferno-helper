@@ -57,6 +57,7 @@ local window = imgui.new.bool(false)
 local enabled = imgui.new.bool(false)
 
 local mode = imgui.new.int(config.delay.mode)
+local randomMode = imgui.new.bool(config.delay.mode == 1)
 local exactMs = imgui.new.int(config.delay.exact_ms)
 local minMs = imgui.new.int(config.delay.min_ms)
 local maxMs = imgui.new.int(config.delay.max_ms)
@@ -208,13 +209,8 @@ imgui.OnFrame(
         imgui.Separator()
         imgui.Text('Режим задержки')
 
-        if imgui.RadioButton('Точная задержка', mode[0] == 0) then
-            mode[0] = 0
-        end
-        imgui.SameLine()
-        if imgui.RadioButton('Случайный диапазон', mode[0] == 1) then
-            mode[0] = 1
-        end
+        imgui.Checkbox('Случайный диапазон', randomMode)
+        mode[0] = randomMode[0] and 1 or 0
 
         if mode[0] == 0 then
             imgui.PushItemWidth(180)
