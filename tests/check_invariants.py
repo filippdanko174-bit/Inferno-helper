@@ -90,7 +90,7 @@ def check_script(path: Path) -> None:
         "sendQueueBusy = true",
         "sendQueueBusy = false",
         "if not safeSend(job.lines[i]) then",
-        "job.onDone, okRun",
+        "pcall(job.onDone, okRun",
     )
     for marker in queue_required:
         if marker not in source:
