@@ -241,6 +241,15 @@ end
 
 local bindStop = false
 
+function FH_CTRL.stopBind()
+    bindStop = true
+end
+
+function FH_CTRL.isBinderRunning()
+    return bindRunning
+end
+
+
 local function bindTags(line, arg, param)
     local myId, myNick = "", ""
     local okI, id = pcall(function() local _, i = sampGetPlayerIdByCharHandle(PLAYER_PED) return i end)
@@ -1206,7 +1215,7 @@ local function announceEvent(e, arg)
 end
 
 
-local function announceMpWinner(name, prize)
+function FH_CTRL.announceMpWinner(name, prize)
     name = trim(tostring(name or ""))
     prize = trim(tostring(prize or "")):gsub("[%c]", " "):gsub("%s+", " ")
     if not name:match("^[%w_]+$") or #name > 24 then
@@ -2878,7 +2887,7 @@ local function setupGui()
         if primary(fromUi("Объявить победителя в /aad"), V2(0, fs * 2.2)) then
             local winner, prize = getBuf(B.evWinner), getBuf(B.evWinnerPrize)
             post(function()
-                if announceMpWinner(winner, prize) then clearBuf(B.evWinner) clearBuf(B.evWinnerPrize) end
+                if FH_CTRL.announceMpWinner(winner, prize) then clearBuf(B.evWinner) clearBuf(B.evWinnerPrize) end
             end)
         end
     end }
@@ -3156,8 +3165,8 @@ local function setupGui()
         end
         if b then
             local name = sel.bind
-            if bindRunning then
-                if primary(fromUi("Остановить выполнение"), V2(fs * 13, fs * 2)) then post(function() bindStop = true end) end
+            if FH_CTRL.isBinderRunning() then
+                if primary(fromUi("Остановить выполнение"), V2(fs * 13, fs * 2)) then post(function() FH_CTRL.stopBind() end) end
             else
                 if primary(fromUi("Запустить выбранный бинд"), V2(fs * 13, fs * 2)) then post(function() runBind(name, "") end) end
             end
