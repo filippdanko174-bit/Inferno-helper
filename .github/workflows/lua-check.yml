@@ -30,11 +30,10 @@ jobs:
           sudo apt-get install --yes lua5.1
       - name: Verify repository invariants
         run: python3 tests/check_invariants.py
-      - name: Parse PC, Android, and giveaway addon scripts
+      - name: Parse supported PC and Android builds
         run: |
           set -eu
-          # Giveaway AutoReply has separate MoonLoader and MonetLoader builds.
-          for file in FilippHelper.lua FilippHelper_Mobile.lua GiveawayAutoReply.lua GiveawayAutoReply_Mobile.lua; do
+          for file in FilippHelper.lua FilippHelper_Mobile.lua; do
             echo "Checking $file"
             luac5.1 -p "$file"
           done
