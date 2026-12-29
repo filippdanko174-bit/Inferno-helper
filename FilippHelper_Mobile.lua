@@ -4487,9 +4487,11 @@ local function registerCommands(reg)
 end
 
 function main()
-    if isSampLoaded and not isSampLoaded() then return end
-    if isSampfuncsLoaded and not isSampfuncsLoaded() then return end
-    while isSampAvailable and not isSampAvailable() do wait(100) end
+    if type(isSampAvailable) ~= "function" then
+        print("[ByFilippHelper] SA-MP API is unavailable; script stopped.")
+        return
+    end
+    while not isSampAvailable() do wait(100) end
 
     local rawAdd, rawDialog, rawReg, rawInput = sampAddChatMessage, sampShowDialog, sampRegisterChatCommand, sampSetChatInputText
     sampAddChatMessage = function(t, c)
