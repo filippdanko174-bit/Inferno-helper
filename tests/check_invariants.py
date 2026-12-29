@@ -79,7 +79,7 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: history loader is not using bounded tail reads")
 
     safe_start = source.index("local function safeSend(text)")
-    safe_end = source.index("\npumpSendQueue = function()", safe_start)
+    safe_end = source.index("\nSENDQ.pump = function()", safe_start)
     safe_send = source[safe_start:safe_end]
     send_call = safe_send.find("pcall(sampSendChat, text)")
     record_call = safe_send.find("FH_CTRL.record")
