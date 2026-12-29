@@ -136,7 +136,7 @@ sendSeq = function(lines, gap, onDone, startDelay)
     return SENDQ.pump()
 end
 
-FH_CTRL = { data = { activity = {}, notifications = {}, favorites = {}, errors = {}, toasts = {}, errorCount = 0, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true, toast = true, toastDuration = 4, toastPosition = 1 } }
+FH_CTRL = { secret = "", data = { activity = {}, notifications = {}, favorites = {}, errors = {}, toasts = {}, errorCount = 0, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true, toast = true, toastDuration = 4, toastPosition = 1 } }
 
 function FH_CTRL.toast(title, message, kind)
     if not FH_CTRL.prefs.toast then return false end
@@ -154,6 +154,14 @@ function FH_CTRL.captureError(source, err)
     local stamp = os.date("%Y-%m-%d %H:%M:%S")
     local where = FH_CTRL.cleanText(source or "Unknown")
     local message = FH_CTRL.cleanText(err or "Unknown error")
+    local secret = FH_CTRL.secret
+    if type(secret) == "string" and secret ~= "" then
+        local at = message:find(secret, 1, true)
+        while at do
+            message = message:sub(1, at - 1) .. "[REDACTED]" .. message:sub(at + #secret)
+            at = message:find(secret, at + 10, true)
+        end
+    end
     FH_CTRL.data.errorCount = (FH_CTRL.data.errorCount or 0) + 1
     table.insert(FH_CTRL.data.errors, 1, { time = stamp, source = where, message = message })
     while #FH_CTRL.data.errors > 30 do table.remove(FH_CTRL.data.errors) end
@@ -877,6 +885,7 @@ local function clamp01(v, default)
 end
 
 local function saveCfg()
+    FH_CTRL.secret = cfg.aiKey or ""
     pcall(function()
         FH_CTRL.backupFile(configDir() .. "/FilippHelper_settings.txt")
         local f = assert(io.open(configDir() .. "/FilippHelper_settings.txt", "wb"))
@@ -996,6 +1005,7 @@ function ev.onShowDialog(id, style, title, b1, b2, text)
 end
 
 loadCfg()
+FH_CTRL.secret = cfg.aiKey or ""
 if cfg.accent[1] > 0.90 and cfg.accent[2] < 0.45 and cfg.accent[3] < 0.25 then
     cfg.accent = { 0.72, 0.31, 0.94 }
 end
@@ -3447,7 +3457,7 @@ local function setupGui()
                     if binds[selectedName] then
                         binds[selectedName].delay = updatedDelay
                         saveBinds()
-                        FH_CTRL.record("Автоматизация", "Изменена пауза: " .. selectedName)
+                        FH_CTRL.record(fromUi("Автоматизация"), fromUi("Изменена пауза: ") .. selectedName)
                     end
                 end)
             end
@@ -3635,10 +3645,10 @@ local function setupGui()
         if imgui.Button(U("Сменить положение уведомлений"), V2(fs * 15, fs * 1.8)) then
             FH_CTRL.prefs.toastPosition = (FH_CTRL.prefs.toastPosition == 1) and 2 or 1
             FH_CTRL.savePrefs()
-            FH_CTRL.toast("ByFilippHelper", FH_CTRL.prefs.toastPosition == 1 and "Уведомления справа" or "Уведомления по центру", "success")
+            FH_CTRL.toast("ByFilippHelper", FH_CTRL.prefs.toastPosition == 1 and fromUi("Уведомления справа") or fromUi("Уведомления по центру"), "success")
         end
-title("О скрипте")
-        imgui.Text(U("FilippHelper - крутой помощник администратора: репорты, раздачи, проверки,"))
+        title("О скрипте")
+        imgui.Text(U("ByFilippHelper - крутой помощник администратора: репорты, раздачи, проверки,"))
         imgui.Text(U("биндер, норма лидеров и следящих. Версия " .. VERSION .. "."))
         imgui.Spacing()
         imgui.Text("Author: ByFilipp")
@@ -3994,9 +4004,9 @@ title("О скрипте")
             local currentChecks = diagnosticChecks or refreshDiagnostics()
             local reportOk, reportPath = FH_CTRL.writeDiagnosticReport(currentChecks, VERSION)
             if reportOk then
-                fmsg("Отчёт сохранён: " .. tostring(reportPath))
+                fmsg(fromUi("Отчёт сохранён: ") .. tostring(reportPath))
             else
-                fmsg("Не удалось сохранить диагностический отчёт.")
+                fmsg(fromUi("Не удалось сохранить диагностический отчёт."))
             end
         end
         hint("Диагностика проверяет наличие библиотек. Она не заменяет тестирование в игре.")
