@@ -33,8 +33,8 @@ jobs:
       - name: Parse PC, Android, and giveaway addon scripts
         run: |
           set -eu
-          # GiveawayAutoReply is an optional desktop MoonLoader addon.
-          for file in FilippHelper.lua FilippHelper_Mobile.lua GiveawayAutoReply.lua; do
+          # Giveaway AutoReply has separate MoonLoader and MonetLoader builds.
+          for file in FilippHelper.lua FilippHelper_Mobile.lua GiveawayAutoReply.lua GiveawayAutoReply_Mobile.lua; do
             echo "Checking $file"
             luac5.1 -p "$file"
           done
