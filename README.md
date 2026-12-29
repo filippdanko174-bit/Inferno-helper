@@ -24,7 +24,7 @@
 
 ## 📌 Содержание
 
-- [✨ Что такое ByFilippHelper](#-что-такое-filipphelper)
+- [✨ Что такое ByFilippHelper](#-что-такое-byfilipphelper)
 - [🚀 Почему он удобен](#-почему-он-удобен)
 - [🧭 Разделы панели](#-разделы-панели)
 - [🏆 Объявление победителя МП](#-объявление-победителя-мп)
@@ -220,7 +220,7 @@ ByFilippHelper позволяет настроить внешний вид по�
 <details>
 <summary><b>🖥️ Windows / PC — MoonLoader</b></summary>
 
-Основной файл: `ByFilippHelper.lua`
+Основной файл: `FilippHelper.lua`
 
 - Загрузчик: MoonLoader.
 - Формат файла: Lua.
@@ -247,7 +247,7 @@ ByFilippHelper позволяет настроить внешний вид по�
 
 1. Установи и настрой GTA: San Andreas и SA-MP.
 2. Убедись, что MoonLoader установлен и запускается.
-3. Скачай файл [ByFilippHelper.lua](ByFilippHelper.lua).
+3. Скачай файл [FilippHelper.lua](FilippHelper.lua).
 4. Помести его в папку `moonloader`.
 5. Проверь наличие необходимых библиотек из таблицы ниже.
 6. Запусти игру и открой помощник командой `/fh`.
@@ -266,7 +266,7 @@ Android-файл использует UTF-8. Не заменяй его PC-ве�
 
 ### ⬇️ Скачать файлы
 
-- 🖥️ [ByFilippHelper.lua — версия для ПК](ByFilippHelper.lua)
+- 🖥️ [FilippHelper.lua — версия для ПК](FilippHelper.lua)
 - 📱 [FilippHelper_Mobile.lua — версия для Android](FilippHelper_Mobile.lua)
 - 📦 [Все файлы проекта](https://github.com/filippdanko174-bit/Inferno-helper)
 - 🧾 [История изменений и коммиты](https://github.com/filippdanko174-bit/Inferno-helper/commits/main)
