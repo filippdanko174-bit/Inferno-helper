@@ -259,7 +259,7 @@ function FH_CTRL.loadHistory()
                     f:seek("set", 0)
                 end
                 for line in f:lines() do
-                    local t, k, v = line:match("^([^\\t]+)\\t([^\\t]+)\\t(.*)$")
+                    local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
                     if t then
                         rows[#rows + 1] = { time = t, kind = FH_CTRL.cleanText(k), text = FH_CTRL.cleanText(v) }
                         if #rows > FH_CTRL.max then table.remove(rows, 1) end
