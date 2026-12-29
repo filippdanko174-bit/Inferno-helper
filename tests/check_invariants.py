@@ -167,6 +167,9 @@ def check_script(path: Path) -> None:
         'FH_CTRL.prefs.toastDuration = math.max(2, math.min(8, tonumber(toastDurationBuf[0]) or 4))',
         "ByFilippHelper_diagnostic_",
         "FilippHelper_errors.log",
+        'pcall(FH_CTRL.captureError, "GUI action", err)',
+        'pcall(FH_CTRL.captureError, "Server message callback", err)',
+        'pcall(FH_CTRL.captureError, "Main tick", errT)',
     )
     for marker in stability_required:
         if marker not in source:
