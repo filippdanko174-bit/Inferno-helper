@@ -96,6 +96,7 @@ def check_script(path: Path) -> None:
         "SENDQ.dispatching = true",
         "if SENDQ.busy and not SENDQ.dispatching and type(sendSeq) == \"function\" then",
         "pcall(job.onDone, okRun",
+        "if (i < #job.lines or job.onDone) and job.gap > 0 then wait(job.gap) end",
     )
     for marker in queue_required:
         if marker not in source:
