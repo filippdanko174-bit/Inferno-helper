@@ -153,6 +153,24 @@ def check_script(path: Path) -> None:
     if 'name .. ".control"' not in profile_page or "FH_CTRL.backupFile(settingsPath)" not in profile_page:
         fail(f"{path.name}: profiles do not preserve and back up module preferences")
 
+    stability_required = (
+        "function FH_CTRL.toast(title, message, kind)",
+        "function FH_CTRL.captureError(source, err)",
+        "function FH_CTRL.writeDiagnosticReport(checks, version)",
+        "while #queue > 4 do table.remove(queue) end",
+        "while #FH_CTRL.data.errors > 30 do table.remove(FH_CTRL.data.errors) end",
+        'local toastWindows = { imgui.new.bool(true)',
+        'imgui.Begin("##ByFilippToast" .. i',
+        "local bindDelayBuf = imgui.new.int(SEND_GAP)",
+        "##automationDelay",
+        "cfg.compactUi or sw < 900",
+        'FH_CTRL.prefs.toastDuration = math.max(2, math.min(8, tonumber(toastDurationBuf[0]) or 4))',
+        "ByFilippHelper_diagnostic_",
+        "FilippHelper_errors.log",
+    )
+    for marker in stability_required:
+        if marker not in source:
+            fail(f"{path.name}: missing stability-suite invariant: {marker}")
     print(f"[OK] {path.name}: GUI-only mode, Binder, MP winner, history, profiles, send flow and diagnostics")
 
 for name in SCRIPTS:
