@@ -61,6 +61,7 @@ def check_script(path: Path) -> None:
         "local function profileRead(path)",
         "local function profileWrite(path, data)",
         'name .. ".control"',
+        'name .. ".favorites"',
         "local function refreshDiagnostics()",
         "local checks = diagnosticChecks or refreshDiagnostics()",
         "if not safeSend(string.format(\"/pm %s %s\", id, text)) then return false end",
@@ -74,8 +75,8 @@ def check_script(path: Path) -> None:
     loader = source[start:end]
     if "if not f then return end" in loader:
         fail(f"{path.name}: notification loading still depends on activity log")
-    if "local function readRows(fileName)" not in loader:
-        fail(f"{path.name}: history loader is not using bounded row loading")
+    if "local function readRows(fileName)" not in loader or "size - 524288" not in loader:
+        fail(f"{path.name}: history loader is not using bounded tail reads")
 
     safe_start = source.index("local function safeSend(text)")
     safe_end = source.index("\npumpSendQueue = function()", safe_start)
