@@ -49,7 +49,7 @@ local function safeSend(text)
     end
     local ok, err = pcall(sampSendChat, text)
     if not ok then
-        print("[FH] sampSendChat error: " .. tostring(err))
+        if FH_CTRL and FH_CTRL.captureError then pcall(FH_CTRL.captureError, "sampSendChat", err) else print("[FH] sampSendChat error: " .. tostring(err)) end
         return false
     end
     if FH_CTRL and FH_CTRL.record then pcall(FH_CTRL.record, "Command", text) end
@@ -83,14 +83,14 @@ SENDQ.pump = function()
                     if (i < #job.lines or job.onDone) and job.gap > 0 then wait(job.gap) end
                 end
             end)
-            if not okRun then print("[FH] send queue error: " .. tostring(runErr)) end
+            if not okRun then FH_CTRL.captureError("Send queue", runErr) end
             if job.onDone then pcall(job.onDone, okRun and sent == #job.lines, sent, #job.lines) end
             SENDQ.busy = false
             SENDQ.pump()
         end)
     end)
     if not okCreate or not thread then
-        print("[FH] could not create send thread: " .. tostring(createErr))
+        FH_CTRL.captureError("Send thread", createErr)
         if job.onDone then pcall(job.onDone, false, 0, #job.lines) end
         SENDQ.busy = false
         SENDQ.pump()
@@ -132,15 +132,126 @@ sendSeq = function(lines, gap, onDone, startDelay)
     return SENDQ.pump()
 end
 
-FH_CTRL = { data = { activity = {}, notifications = {}, favorites = {}, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true } }
+FH_CTRL = { data = { activity = {}, notifications = {}, favorites = {}, errors = {}, toasts = {}, errorCount = 0, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true, toast = true, toastDuration = 4, toastPosition = 1 } }
+
+function FH_CTRL.toast(title, message, kind)
+    if not FH_CTRL.prefs.toast then return false end
+    local now = os.clock()
+    local duration = math.max(2, math.min(8, tonumber(FH_CTRL.prefs.toastDuration) or 4))
+    local item = { title = FH_CTRL.cleanText(title or "ByFilippHelper"), message = FH_CTRL.cleanText(message or ""), kind = kind or "info", created = now, expires = now + duration }
+    if item.message == "" then return false end
+    local queue = FH_CTRL.data.toasts
+    table.insert(queue, 1, item)
+    while #queue > 4 do table.remove(queue) end
+    return true
+end
+
+function FH_CTRL.captureError(source, err)
+    local stamp = os.date("%Y-%m-%d %H:%M:%S")
+    local where = FH_CTRL.cleanText(source or "Unknown")
+    local message = FH_CTRL.cleanText(err or "Unknown error")
+    FH_CTRL.data.errorCount = (FH_CTRL.data.errorCount or 0) + 1
+    table.insert(FH_CTRL.data.errors, 1, { time = stamp, source = where, message = message })
+    while #FH_CTRL.data.errors > 30 do table.remove(FH_CTRL.data.errors) end
+    pcall(FH_CTRL.append, "FilippHelper_errors.log", stamp .. "\t" .. where .. "\t" .. message)
+    pcall(FH_CTRL.toast, "ByFilippHelper / Error", where .. ": " .. message, "error")
+    print("[ByFilippHelper] " .. where .. ": " .. message)
+end
+
+function FH_CTRL.writeDiagnosticReport(checks, version)
+    local ok, success, resultPath = pcall(function()
+        local stamp = os.date("%Y%m%d_%H%M%S")
+        local path = FH_CTRL.dataDir() .. "/ByFilippHelper_diagnostic_" .. stamp .. ".txt"
+        local temp = path .. ".tmp"
+        local rows = {
+            "ByFilippHelper diagnostic report",
+            "Date: " .. os.date("%Y-%m-%d %H:%M:%S"),
+            "Version: " .. tostring(version or "unknown"),
+            "Lua: " .. tostring(_VERSION),
+            "Platform: " .. "PC / MoonLoader",
+            "Session seconds: " .. tostring(math.max(0, os.time() - (FH_CTRL.data.started or os.time()))),
+            "Reports: " .. tostring(FH_CTRL.data.reports or 0),
+            "Replies: " .. tostring(FH_CTRL.data.replies or 0),
+            "Captured errors: " .. tostring(FH_CTRL.data.errorCount or 0),
+            "Send queue pending: " .. tostring(math.max(0, SENDQ.tail - SENDQ.head + 1)),
+            "Send queue busy: " .. tostring(SENDQ.busy and true or false),
+            "Binder running: " .. tostring(FH_CTRL.isBinderRunning and FH_CTRL.isBinderRunning() or false),
+            "", "Environment checks:"
+        }
+        for _, check in ipairs(checks or {}) do
+            rows[#rows + 1] = (check[2] and "[OK] " or "[MISSING] ") .. tostring(check[1])
+        end
+        rows[#rows + 1] = ""
+        rows[#rows + 1] = "Recent captured errors:"
+        for i = 1, math.min(15, #(FH_CTRL.data.errors or {})) do
+            local e = FH_CTRL.data.errors[i]
+            rows[#rows + 1] = tostring(e.time) .. " [" .. tostring(e.source) .. "] " .. tostring(e.message)
+        end
+        local data = table.concat(rows, "\r\n") .. "\r\n"
+        local f = io.open(temp, "wb")
+        if not f then return false, path end
+        local writeOk, writeResult = pcall(function()
+            local a = f:write(data)
+            local b = f:close()
+            return a ~= nil and b ~= nil
+        end)
+        if not writeOk or not writeResult then
+            pcall(os.remove, temp)
+            return false, path
+        end
+        local verify = io.open(temp, "rb")
+        local verified = verify and verify:read("*a") or nil
+        if verify then verify:close() end
+        if verified ~= data then
+            pcall(os.remove, temp)
+            return false, path
+        end
+        local movedOk, moved = pcall(os.rename, temp, path)
+        if not movedOk or not moved then
+            local src = io.open(temp, "rb")
+            local copyData = src and src:read("*a") or nil
+            if src then src:close() end
+            local dst = io.open(path, "wb")
+            if not copyData or not dst then
+                if dst then dst:close() end
+                pcall(os.remove, temp)
+                return false, path
+            end
+            local copiedOk, copied = pcall(function()
+                local a = dst:write(copyData)
+                local b = dst:close()
+                return a ~= nil and b ~= nil
+            end)
+            pcall(os.remove, temp)
+            if not copiedOk or not copied then return false, path end
+        end
+        local final = io.open(path, "rb")
+        local finalData = final and final:read("*a") or nil
+        if final then final:close() end
+        return finalData == data, path
+    end)
+    if not ok then
+        pcall(FH_CTRL.captureError, "Diagnostic report", success)
+        return false, tostring(success)
+    end
+    return success, resultPath
+end
 
 function FH_CTRL.loadPrefs()
     pcall(function()
         local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_control.txt", "rb")
         if not f then return end
         for line in f:lines() do
-            local k, v = line:match("^(%w+)=(%d)$")
-            if k and FH_CTRL.prefs[k] ~= nil then FH_CTRL.prefs[k] = v == "1" end
+            local k, v = line:match("^(%w+)=([^\r\n]+)$")
+            if k and FH_CTRL.prefs[k] ~= nil then
+                if type(FH_CTRL.prefs[k]) == "boolean" then
+                    FH_CTRL.prefs[k] = v == "1"
+                elseif k == "toastDuration" then
+                    FH_CTRL.prefs[k] = math.max(2, math.min(8, tonumber(v) or 4))
+                elseif k == "toastPosition" then
+                    FH_CTRL.prefs[k] = (tonumber(v) == 2) and 2 or 1
+                end
+            end
         end
         f:close()
     end)
@@ -148,7 +259,10 @@ end
 function FH_CTRL.savePrefs()
     pcall(function()
         local f = assert(io.open(FH_CTRL.dataDir() .. "/FilippHelper_control.txt", "wb"))
-        for k, v in pairs(FH_CTRL.prefs) do f:write(k, "=", v and "1" or "0", "\r\n") end
+        for k, v in pairs(FH_CTRL.prefs) do
+            local value = type(v) == "boolean" and (v and "1" or "0") or tostring(v)
+            f:write(k, "=", value, "\r\n")
+        end
         f:close()
     end)
 end
@@ -233,6 +347,7 @@ function FH_CTRL.record(kind, message)
     end
     FH_CTRL.data.lastEventAt = os.time()
     local entry = { time = stamp, kind = eventKind, text = eventText, count = 1 }
+    if lower1251(eventKind):find("репорт", 1, true) then FH_CTRL.toast(eventKind, eventText, "info") end
     table.insert(FH_CTRL.data.activity, 1, entry)
     if #FH_CTRL.data.activity > FH_CTRL.max then table.remove(FH_CTRL.data.activity) end
     if FH_CTRL.prefs.notifications then
@@ -350,6 +465,7 @@ FH_CTRL.loadFavorites()
 
 local function fmsg(text)
     FH_CTRL.record("\207\238\236\238\249\237\232\234", text)
+    FH_CTRL.toast("ByFilippHelper", text, "info")
     sampAddChatMessage("{66CCFF}[FH] {FFFFFF}" .. text, -1)
 end
 
@@ -364,6 +480,7 @@ for n in ("a o aad pm re rep report me do b s w g c pay mp setstat ban kick jail
 
 local function bmsg(text)
     FH_CTRL.record("\193\232\237\228\229\240", text)
+    FH_CTRL.toast("ByFilippHelper / Automation", text, "info")
     sampAddChatMessage("{66CCFF}[Binder] {FFFFFF}" .. text, -1)
 end
 
@@ -448,7 +565,7 @@ local function runBind(name, arg)
             end
         end)
         bindRunning = false
-        if not ok then print("[FH] bind error: " .. tostring(err)) end
+        if not ok then FH_CTRL.captureError("Automation", err)
     end)
 end
 
