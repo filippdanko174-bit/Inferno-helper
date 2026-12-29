@@ -3623,8 +3623,6 @@ local function setupGui()
         if imgui.Button(U("Сохранить и проверить") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
         if AI.status ~= "" then imgui.TextWrapped(toUi(AI.status)) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        
-        imgui.Spacing() imgui.Separator() imgui.Spacing()
         title("Персонализация и уведомления")
         if imgui.Checkbox(U("Компактная навигация"), compactBuf) then
             cfg.compactUi = compactBuf[0] and true or false
@@ -3648,7 +3646,7 @@ local function setupGui()
             FH_CTRL.toast("ByFilippHelper", FH_CTRL.prefs.toastPosition == 1 and fromUi("Уведомления справа") or fromUi("Уведомления по центру"), "success")
         end
         title("О скрипте")
-        imgui.Text(U("ByByFilippHelper - крутой помощник администратора: репорты, раздачи, проверки,"))
+        imgui.Text(U("ByFilippHelper - крутой помощник администратора: репорты, раздачи, проверки,"))
         imgui.Text(U("биндер, норма лидеров и следящих. Версия " .. VERSION .. "."))
         imgui.Spacing()
         imgui.Text("Author: ByFilipp")
