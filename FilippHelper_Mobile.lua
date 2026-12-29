@@ -87,14 +87,14 @@ SENDQ.pump = function()
                     if (i < #job.lines or job.onDone) and job.gap > 0 then wait(job.gap) end
                 end
             end)
-            if not okRun then FH_CTRL.captureError("Send queue", runErr) end
+            if not okRun then pcall(FH_CTRL.captureError, "Send queue", runErr) end
             if job.onDone then pcall(job.onDone, okRun and sent == #job.lines, sent, #job.lines) end
             SENDQ.busy = false
             SENDQ.pump()
         end)
     end)
     if not okCreate or not thread then
-        FH_CTRL.captureError("Send thread", createErr)
+        pcall(FH_CTRL.captureError, "Send thread", createErr)
         if job.onDone then pcall(job.onDone, false, 0, #job.lines) end
         SENDQ.busy = false
         SENDQ.pump()
@@ -571,13 +571,15 @@ local function runBind(name, arg)
                 if w then wait(math.min(30000, tonumber(w) or 0)) end
                 if bindStop then break end
                 if line ~= "" then
-                    safeSend(line)
+                    if not safeSend(line) then
+                        error("chat dispatch rejected at automation step " .. tostring(i))
+                    end
                     if i < n then wait(delay) end
                 end
             end
         end)
         bindRunning = false
-        if not ok then FH_CTRL.captureError("Automation", err) end
+        if not ok then pcall(FH_CTRL.captureError, "Automation", err) end
     end)
 end
 
@@ -3630,6 +3632,7 @@ local function setupGui()
         end
         if imgui.Checkbox(U("Всплывающие уведомления"), toastBuf) then
             FH_CTRL.prefs.toast = toastBuf[0] and true or false
+            if not FH_CTRL.prefs.toast then FH_CTRL.data.toasts = {} end
             FH_CTRL.savePrefs()
         end
         imgui.Text(U("Длительность уведомления (2-8 сек)"))
@@ -4022,6 +4025,7 @@ local function setupGui()
         if imgui.Button(U("Сохранить профиль"), V2(fs * 13, fs * 2)) then
             if name ~= "" then
                 pcall(createDirectory, dir)
+                saveCfg()
                 FH_CTRL.savePrefs()
                 FH_CTRL.saveFavorites()
                 local settingsData = profileRead(settingsPath)
@@ -4068,6 +4072,9 @@ local function setupGui()
                             smartBuf[0] = FH_CTRL.prefs.smart and true or false
                             binderBuf[0] = FH_CTRL.prefs.binder and true or false
                             aiBuf[0] = FH_CTRL.prefs.ai and true or false
+                            toastBuf[0] = FH_CTRL.prefs.toast and true or false
+                            toastDurationBuf[0] = FH_CTRL.prefs.toastDuration or 4
+                            if not FH_CTRL.prefs.toast then FH_CTRL.data.toasts = {} end
                         end
                         FH_CTRL.record("Профиль", "Загружен: " .. name)
                         fmsg("Профиль загружен. Перезапусти скрипт для применения настроек.")
@@ -4363,7 +4370,7 @@ local function setupGui()
         if type(flagValue) == "number" then toastFlags = toastFlags + flagValue end
     end
     imgui.OnFrame(function()
-        return FH_CTRL.data.toasts and #FH_CTRL.data.toasts > 0
+        return FH_CTRL.prefs.toast and FH_CTRL.data.toasts and #FH_CTRL.data.toasts > 0
     end, function()
         local okToast, toastErr = pcall(function()
             local queue = FH_CTRL.data.toasts or {}
