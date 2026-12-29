@@ -98,6 +98,10 @@ local status = 'Ловля выключена. Включи её кнопкой 
 local requestSerial = 0
 local lastSeenCode = ''
 local lastSeenAt = 0
+local recentCodes = {}
+local recentCodeSet = {}
+local MAX_RECENT_CODES = 20
+local detectedCount = 0
 
 -- Session statistics. They reset when the script is restarted.
 local caughtCount = 0
@@ -157,17 +161,51 @@ local function isGiveawayMessage(text)
 end
 
 local function extractAnswer(text)
-    local answer = text:match('/rep%s+"([^"]+)"')
-    if not answer then
-        answer = text:match("/rep%s+'([^']+)'")
-    end
-    if not answer then
-        answer = text:match('/rep%s+([^%s]+)')
-    end
+    if type(text) ~= 'string' then return nil end
+
+    -- Find /rep without depending on command capitalization.
+    local commandStart = text:lower():find('/rep', 1, true)
+    if not commandStart then return nil end
+
+    -- Reject lookalikes such as /replace.
+    local afterCommand = text:sub(commandStart + 4, commandStart + 4)
+    if afterCommand ~= '' and not afterCommand:match('%s') then return nil end
+
+    local tail = text:sub(commandStart + 4):gsub('^%s+', '')
+    if tail == '' then return nil end
+
+    local answer = tail:match('^"([^"]+)"')
+        or tail:match("^'([^']+)'")
+        or tail:match('^([^%s]+)')
 
     if not answer or answer == '' or #answer > 64 then return nil end
-    if answer:find('[\r\n]') then return nil end
+    if answer:find('[\\r\\n]') then return nil end
+    -- Codes are single safe tokens, not additional chat commands or free-form text.
+    if not answer:match('^[%w_%-А-Яа-яЁё]+$') then return nil end
     return answer
+end
+
+local function wasRecentlySeen(answer)
+    return recentCodeSet[answer] == true
+end
+
+local function rememberCode(answer)
+    if recentCodeSet[answer] then return end
+    recentCodes[#recentCodes + 1] = answer
+    recentCodeSet[answer] = true
+    if #recentCodes > MAX_RECENT_CODES then
+        local expired = table.remove(recentCodes, 1)
+        recentCodeSet[expired] = nil
+    end
+end
+
+local function getRecentCodesText()
+    if #recentCodes == 0 then return 'Пока нет обнаруженных кодов' end
+    local items = {}
+    for i = #recentCodes, 1, -1 do
+        items[#items + 1] = recentCodes[i]
+    end
+    return table.concat(items, ', ')
 end
 
 local function toGameText(value)
@@ -263,13 +301,14 @@ local function onServerMessageImpl(color, text)
     local answer = extractAnswer(text)
     if not answer then return end
 
-    local now = os.time()
-    if answer == lastSeenCode and (now - lastSeenAt) < 3 then
-        return
-    end
+    -- Rolling history blocks repeated server echoes from queuing the same code.
+    if wasRecentlySeen(answer) then return end
 
+    local now = os.time()
     lastSeenCode = answer
     lastSeenAt = now
+    rememberCode(answer)
+    detectedCount = detectedCount + 1
     scheduleReply(answer)
 end
 
@@ -303,12 +342,14 @@ imgui.OnFrame(
 
         imgui.Separator()
         imgui.Text('Статистика за текущую сессию')
+        imgui.Text('Обнаружено раздач: ' .. tostring(detectedCount))
         imgui.Text('Поймано и отправлено кодов: ' .. tostring(caughtCount))
         imgui.Text('Успешно отправлено /rep: ' .. tostring(sentCount))
         imgui.Text('Отменено ожидающих отправок: ' .. tostring(cancelledCount))
         imgui.Text('Ожидает отправки: ' .. (pendingReply and 'Да' or 'Нет'))
         imgui.TextWrapped('Последний пойманный код: ' ..
             toUtf8(lastCaughtCode ~= '' and lastCaughtCode or 'Пока нет'))
+        imgui.TextWrapped('История кодов (до 20): ' .. toUtf8(getRecentCodesText()))
 
         imgui.Separator()
         imgui.Text('Режим задержки')
