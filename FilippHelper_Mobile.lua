@@ -241,6 +241,15 @@ end
 
 local bindStop = false
 
+function FH_CTRL.stopBind()
+    bindStop = true
+end
+
+function FH_CTRL.isBinderRunning()
+    return bindRunning
+end
+
+
 local function bindTags(line, arg, param)
     local myId, myNick = "", ""
     local okI, id = pcall(function() local _, i = sampGetPlayerIdByCharHandle(PLAYER_PED) return i end)
@@ -363,7 +372,6 @@ end
 
 local function bindDelete(name)
     binds[name] = nil
-    pcall(sampUnregisterChatCommand, name)
     saveBinds()
 end
 
@@ -1206,6 +1214,21 @@ local function announceEvent(e, arg)
     sendSeq(lines, SEND_GAP, cfg.automp and function() armAutoMp() end or nil)
 end
 
+
+function FH_CTRL.announceMpWinner(name, prize)
+    name = trim(tostring(name or ""))
+    prize = trim(tostring(prize or "")):gsub("[%c]", " "):gsub("%s+", " ")
+    if not name:match("^[%w_]+$") or #name > 24 then
+        fmsg("Укажи ник победителя: латиница, цифры и _.")
+        return false
+    end
+    prize = prize:sub(1, 80)
+    local lines = { string.format("/aad [МП] Победитель: %s! Поздравляем!", name) }
+    if prize ~= "" then lines[#lines + 1] = "/aad [МП] Приз победителю: " .. prize .. "." end
+    sendSeq(lines, SEND_GAP)
+    FH_CTRL.record("Мероприятия", "Объявлен победитель МП: " .. name)
+    return true
+end
 local function uiEvents()
     local t = {}
     for i, e in ipairs(EVENTS) do t[i] = string.format("{FFFFFF}%s {A9A9A9}(/ev %s)", e[2], e[1]) end
@@ -2664,7 +2687,7 @@ local function setupGui()
     local function buf(n) return imgui.new.char[n]() end
     local B = {
         gwWord = buf(64), gwPrize = buf(96), reply = buf(512), evId = buf(12),
-        bindName = buf(24), bindText = buf(256), bindLine = buf(256), noteTitle = buf(48), noteText = buf(256), tpl = buf(160), claim = buf(64), evPrize = buf(96), chkWord = buf(24), chkSecs = buf(8), search = buf(48),
+        bindName = buf(24), bindText = buf(256), bindLine = buf(256), noteTitle = buf(48), noteText = buf(256), tpl = buf(160), claim = buf(64), evPrize = buf(96), evWinner = buf(32), evWinnerPrize = buf(96), chkWord = buf(24), chkSecs = buf(8), search = buf(48),
         aiUrl = buf(200), aiKey = buf(200), aiModel = buf(64), aiPrompt = buf(700),
     }
     local accBuf = imgui.new.float[3](cfg.accent[1], cfg.accent[2], cfg.accent[3])
@@ -2730,20 +2753,27 @@ local function setupGui()
     local function hint(s) return imgui.TextColored(GRAY, U(s)) end
     local pages = {}
 
-    pages[1] = { "Команды", function()
-        title("Все команды")
-        imgui.Text(U("Поиск")) imgui.SameLine()
-        imgui.PushItemWidth(fs * 16) imgui.InputText("##cmdsearch", B.search, 40) imgui.PopItemWidth()
-        local q = lower1251(trim(getBuf(B.search)))
-        local head
-        for _, r in ipairs(MENU_ROWS) do
-            if r[1] == "#" then
-                head = r[2]
-                if q == "" then imgui.Spacing() imgui.TextColored(ACC, U(r[2])) head = nil end
-            elseif q == "" or lower1251(r[1]):find(q, 1, true) or lower1251(r[2]):find(q, 1, true) then
-                if head then imgui.Spacing() imgui.TextColored(ACC, U(head)) head = nil end
-                imgui.TextColored(YEL, U(r[1])) imgui.SameLine(fs * 15) imgui.TextWrapped(U(r[2]))
-            end
+    pages[1] = { fromUi("Справка"), function()
+        title(fromUi("Управление через интерфейс"), fromUi("Все действия помощника собраны в разделах и кнопках."))
+        imgui.BeginChild("##uiOnlyHelp", V2(0, fs * 7.5), true)
+        bigText(fromUi("Только кнопки, без команд хелпера"), ACC)
+        imgui.Spacing()
+        hint(fromUi("Для открытия окна используется /fh. Другие команды помощника в чат не регистрируются."))
+        hint(fromUi("Команды игрового сервера отправляются самим скриптом после нажатия кнопок."))
+        hint(fromUi("Пользовательские бинды запускаются из библиотеки биндера, а не вводом их имени в чат."))
+        imgui.EndChild()
+        imgui.Spacing()
+        bigText(fromUi("Быстрый переход"), ACC)
+        local shortcuts = {
+            { "Репорты", 3 }, { "Мероприятия", 4 },
+            { "Биндер", 6 }, { "Проверка активности", 13 },
+            { "Настройки", 8 }, { "Профили и резервные копии", 18 }
+        }
+        local width = imgui.GetContentRegionAvail().x
+        local buttonW = (width - fs) / 2
+        for i, item in ipairs(shortcuts) do
+            if imgui.Button(U(fromUi(item[1])) .. "##uiHelpJump" .. i, V2(buttonW, fs * 2)) then G.page = item[2] end
+            if i % 2 == 1 then imgui.SameLine() end
         end
     end }
 
@@ -2830,11 +2860,11 @@ local function setupGui()
         end
     end }
 
-    pages[4] = { "Мероприятия", function()
-        title("Анонсы МП в /aad")
-        imgui.Text(U("ID ведущего (для «Догони Инфернус»)")) imgui.SameLine()
+    pages[4] = { fromUi("Мероприятия"), function()
+        title(fromUi("Анонсы мероприятий"), fromUi("Готовые объявления отправляются кнопками через /aad."))
+        imgui.Text(U(fromUi("ID ведущего (для «Догони Инфернус»)"))) imgui.SameLine()
         imgui.PushItemWidth(fs * 5) imgui.InputText("##evid", B.evId, 12) imgui.PopItemWidth()
-        imgui.Text(U("Приз (необязательно)")) imgui.SameLine()
+        imgui.Text(U(fromUi("Приз для анонса (необязательно)"))) imgui.SameLine()
         imgui.PushItemWidth(fs * 14) imgui.InputText("##evprize", B.evPrize, 90) imgui.PopItemWidth()
         imgui.Spacing()
         for i, e in ipairs(EVENTS) do
@@ -2843,6 +2873,22 @@ local function setupGui()
                 post(function() announceEvent(key, arg) end)
             end
             if i % 3 ~= 0 then imgui.SameLine() end
+        end
+        imgui.Spacing()
+        imgui.Separator()
+        bigText(fromUi("Объявить победителя МП"), ACC)
+        hint(fromUi("Укажи игровой ник победителя. Объявление будет отправлено в /aad."))
+        imgui.PushItemWidth(math.max(fs * 14, imgui.GetContentRegionAvail().x))
+        imgui.InputTextWithHint("##evwinner", U(fromUi("Ник победителя")), B.evWinner, 32)
+        imgui.PopItemWidth()
+        imgui.PushItemWidth(math.max(fs * 14, imgui.GetContentRegionAvail().x))
+        imgui.InputTextWithHint("##evwinnerprize", U(fromUi("Приз победителю (необязательно)")), B.evWinnerPrize, 96)
+        imgui.PopItemWidth()
+        if primary(fromUi("Объявить победителя в /aad"), V2(0, fs * 2.2)) then
+            local winner, prize = getBuf(B.evWinner), getBuf(B.evWinnerPrize)
+            post(function()
+                if FH_CTRL.announceMpWinner(winner, prize) then clearBuf(B.evWinner) clearBuf(B.evWinnerPrize) end
+            end)
         end
     end }
 
@@ -3058,16 +3104,17 @@ local function setupGui()
         if imgui.Button(U("Взять лидерку"), V2(fs * 9, fs * 2)) then post(function() tempLeader(f) end) end
     end }
 
-    pages[6] = { "Биндер", function()
-        title("Свои бинды")
-        imgui.Text("Поиск бинда")
+    pages[6] = { fromUi("Биндер"), function()
+        title(fromUi("Библиотека биндера"), fromUi("Выбирай запись и запускай её кнопкой."))
+        hint(fromUi("Вызов пользовательских биндов командами в чат отключён."))
+        imgui.Text(U(fromUi("Поиск бинда")))
         imgui.PushItemWidth(-1) imgui.InputText("##bindsearch", bindSearch, 64) imgui.PopItemWidth()
         local bq = lower1251(trim(getBuf(bindSearch)))
         local names = sortedBindNames()
         imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
         for _, n in ipairs(names) do
             if bq == "" or lower1251(n):find(bq, 1, true) then
-                if imgui.Selectable(U("/" .. n) .. "##b" .. n, sel.bind == n) then sel.bind = n sel.bindLine = 0 end
+                if imgui.Selectable(U(n) .. "##b" .. n, sel.bind == n) then sel.bind = n sel.bindLine = 0 end
             end
         end
         imgui.EndChild()
@@ -3075,57 +3122,64 @@ local function setupGui()
         imgui.BeginChild("##bindinfo", V2(0, fs * 10), true)
         local b = binds[sel.bind]
         if b then
-            imgui.TextColored(YEL, U("/" .. sel.bind .. "  (пауза " .. b.delay .. " мс)"))
-            local category = "Пользовательские"
-            if sel.bind:match("^ban") or sel.bind:match("^kick") or sel.bind:match("^mute") or sel.bind:match("^jail") or sel.bind:match("^warn") then category = "Модерация"
-            elseif sel.bind:match("^info") or sel.bind:match("^rule") or sel.bind:match("^help") then category = "Справка"
-            elseif sel.bind:match("^gw") or sel.bind:match("^ev") or sel.bind:match("^event") then category = "События" end
-            imgui.TextColored(GRAY, U("Категория: " .. category))
+            imgui.TextColored(YEL, U(sel.bind .. "  (" .. fromUi("пауза") .. " " .. b.delay .. " мс)"))
+            local category = fromUi("Пользовательские")
+            if sel.bind:match("^ban") or sel.bind:match("^kick") or sel.bind:match("^mute") or sel.bind:match("^jail") or sel.bind:match("^warn") then category = fromUi("Модерация")
+            elseif sel.bind:match("^info") or sel.bind:match("^rule") or sel.bind:match("^help") then category = fromUi("Справка")
+            elseif sel.bind:match("^gw") or sel.bind:match("^ev") or sel.bind:match("^event") then category = fromUi("События") end
+            imgui.TextColored(GRAY, U(fromUi("Категория: ") .. category))
             for i, l in ipairs(b.lines) do
                 if imgui.Selectable(toUi(i .. ". " .. l) .. "##bindline" .. i, sel.bindLine == i) then
                     sel.bindLine = i
                     ffi.copy(B.bindLine, cutUtf8(toUi(l), 255))
                 end
             end
-        else hint("Выберите бинд слева или создайте новый ниже.") end
+        else hint(fromUi("Выбери бинд слева или создай новый ниже.")) end
         imgui.EndChild()
         if b and sel.bindLine > 0 and b.lines[sel.bindLine] then
             local name = sel.bind
             imgui.PushItemWidth(-fs * 10) imgui.InputText("##bindlineedit", B.bindLine, 256) imgui.PopItemWidth()
             imgui.SameLine()
-            if imgui.Button(U("Сохранить строку") .. "##savebindline") then
+            if imgui.Button(U(fromUi("Сохранить строку")) .. "##savebindline") then
                 local idx, value = sel.bindLine, trim(getBuf(B.bindLine))
                 if value ~= "" then post(function()
                     if binds[name] and binds[name].lines[idx] then
                         binds[name].lines[idx] = value
                         saveBinds()
-                        FH_CTRL.record("Биндер", "Изменена строка /" .. name)
+                        FH_CTRL.record(fromUi("Биндер"), fromUi("Изменена строка: ") .. name)
                     end
                 end) end
             end
             imgui.SameLine()
-            if imgui.Button(U("Удалить строку") .. "##delbindline") then
+            if imgui.Button(U(fromUi("Удалить строку")) .. "##delbindline") then
                 local idx = sel.bindLine
                 post(function()
                     if binds[name] and binds[name].lines[idx] then
                         table.remove(binds[name].lines, idx)
                         if #binds[name].lines == 0 then bindDelete(name) sel.bind = "" else saveBinds() end
                         sel.bindLine = 0
+                        clearBuf(B.bindLine)
                     end
                 end)
             end
         end
         if b then
             local name = sel.bind
-            if imgui.Button(U("Запустить"), V2(fs * 8, fs * 2)) then post(function() runBind(name, "") end) end
-            imgui.SameLine()
-            if imgui.Button(U("Удалить бинд"), V2(fs * 9, fs * 2)) then post(function() bindDelete(name) sel.bind = "" end) end
+            if FH_CTRL.isBinderRunning() then
+                if primary(fromUi("Остановить выполнение"), V2(fs * 13, fs * 2)) then post(function() FH_CTRL.stopBind() end) end
+            else
+                if primary(fromUi("Запустить выбранный бинд"), V2(fs * 13, fs * 2)) then post(function() runBind(name, "") end) end
+            end
+            if not bindRunning then
+                imgui.SameLine()
+                if imgui.Button(U(fromUi("Удалить бинд")), V2(fs * 9, fs * 2)) then post(function() bindDelete(name) sel.bind = "" end) end
+            end
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Новый бинд / добавить строку"))
-        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U("имя"), B.bindName, 24) imgui.PopItemWidth()
-        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U("текст; несколько строк через ;;"), B.bindText, 256) imgui.PopItemWidth()
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U(fromUi("Новый бинд / добавить строки")))
+        imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U(fromUi("название")), B.bindName, 24) imgui.PopItemWidth()
+        imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U(fromUi("текст; строки через ;;")), B.bindText, 256) imgui.PopItemWidth()
         imgui.SameLine()
-        if imgui.Button(U("Добавить"), V2(fs * 6, 0)) then
+        if imgui.Button(U(fromUi("Добавить")), V2(fs * 6, 0)) then
             local name, text = trim(getBuf(B.bindName)):lower(), getBuf(B.bindText)
             post(function()
                 local ok, msg, n2 = bindAdd(name, text)
@@ -3943,15 +3997,20 @@ function main()
         end)
     end
 
-    local builtin = {}
-    local function trackedReg(n, f) builtin[n] = true return guardedReg(n, f) end
-    local okReg, errReg = pcall(registerCommands, trackedReg)
-    if not okReg then print("[FH] register error: " .. tostring(errReg)) end
-    local okB, errB = pcall(setupBinder, builtin, guardedReg)
-    if not okB then print("[FH] binder setup error: " .. tostring(errB)) end
+    local builtin = { fh = true }
+    bindBuiltin = builtin
+    bindReg = function() end -- пользовательские бинды запускаются только кнопкой в GUI
+
+    local okB, errB = pcall(loadBinds)
+    if not okB then print("[FH] binder data load error: " .. tostring(errB)) end
+
+    local okFh, errFh = pcall(guardedReg, "fh", function()
+        if guiState and guiState.ready() then guiState.toggle() else uiMenu() end
+    end)
+    if not okFh then print("[FH] GUI launcher registration error: " .. tostring(errFh)) end
 
     fmsg("{FFD700}FilippHelper v" .. VERSION .. " {FFFFFF}- загружен")
-    fmsg("{A9A9A9}Меню: {FFFF00}/fh {A9A9A9}| команды: {FFFF00}/fcmd {A9A9A9}| поддержка: {FFFF00}@ByFilipp123")
+    fmsg("{A9A9A9}Окно: {FFFF00}/fh {A9A9A9}| управление кнопками {A9A9A9}| поддержка: {FFFF00}@ByFilipp123")
 
     while true do
         wait(100)
