@@ -151,7 +151,14 @@ local function extractAnswer(text)
     if not answer or answer == '' or #answer > 64 then return nil end
     if answer:find('[\\r\\n]') then return nil end
     -- Codes are single safe tokens, not additional chat commands or free-form text.
-    if not answer:match('^[%w_%-А-Яа-яЁё]+$') then return nil end
+    for i = 1, #answer do
+        local byte = answer:byte(i)
+        local asciiSafe = (byte >= 48 and byte <= 57)
+            or (byte >= 65 and byte <= 90)
+            or (byte >= 97 and byte <= 122)
+            or byte == 95 or byte == 45
+        if byte < 128 and not asciiSafe then return nil end
+    end
     return answer
 end
 
