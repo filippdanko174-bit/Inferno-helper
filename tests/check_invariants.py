@@ -87,7 +87,7 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: command is logged before dispatch success")
 
     queue_required = (
-        "local SENDQ = { items = {}, head = 1, tail = 0, busy = false, limit = 12 },
+        "local SENDQ = { items = {}, head = 1, tail = 0, busy = false, limit = 12 }",
         "SENDQ.busy = true",
         "SENDQ.busy = false",
         "if not safeSend(job.lines[i]) then",
