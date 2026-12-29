@@ -174,7 +174,7 @@ function sampev.onServerMessage(color, text)
     local answer = extractAnswer(text)
     if not answer then return end
 
-    local now = os.clock()
+    local now = os.time()
     if answer == lastSeenCode and (now - lastSeenAt) < 3 then
         return
     end
