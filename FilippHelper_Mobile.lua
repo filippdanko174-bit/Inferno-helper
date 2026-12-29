@@ -35,36 +35,108 @@ local function lower1251(s) return (s:lower():gsub("\208[\129\144-\175]", lowerC
 
 local function trim(s) return s:match("^%s*(.-)%s*$") end
 
+local SENDQ = { items = {}, head = 1, tail = 0, busy = false, dispatching = false, limit = 12 }
+local sendSeq
+
 local function safeSend(text)
-    text = toGame(tostring(text or "")):gsub("%c", " ")
-    if text == "" then return false end
+    local rawText = tostring(text or "")
+    if rawText == "" then return false end
+    if SENDQ.busy and not SENDQ.dispatching and type(sendSeq) == "function" then
+        return sendSeq({ rawText }, 0)
+    end
+    text = toGame(rawText):gsub("%c", " ")
     if #text > MAX_CHAT_LEN then text = text:sub(1, MAX_CHAT_LEN) end
+    if type(sampSendChat) ~= "function" then return false end
+    if type(isSampAvailable) == "function" then
+        local okReady, ready = pcall(isSampAvailable)
+        if not okReady or not ready then return false end
+    end
     local ok, err = pcall(sampSendChat, text)
     if not ok then
         print("[FH] sampSendChat error: " .. tostring(err))
         return false
     end
-    if FH_CTRL and FH_CTRL.record then FH_CTRL.record("Команда", text) end
+    if FH_CTRL and FH_CTRL.record then pcall(FH_CTRL.record, "Command", text) end
     return true
 end
 
-local function sendSeq(lines, gap, onDone, startDelay)
-    return lua_thread.create(function()
-        local ok, err = pcall(function()
-            if startDelay then wait(startDelay) end
-            local n = #lines
-            for i = 1, n do
-                safeSend(lines[i])
-                if i < n or onDone then wait(gap or SEND_GAP) end
-            end
+SENDQ.pump = function()
+    if SENDQ.busy then return true end
+    if SENDQ.head > SENDQ.tail then
+        SENDQ.items = {}
+        SENDQ.head, SENDQ.tail = 1, 0
+        return true
+    end
+    local job = SENDQ.items[SENDQ.head]
+    SENDQ.items[SENDQ.head] = nil
+    SENDQ.head = SENDQ.head + 1
+    SENDQ.busy = true
+
+    local thread
+    local okCreate, createErr = pcall(function()
+        thread = lua_thread.create(function()
+            local sent = 0
+            local okRun, runErr = pcall(function()
+                if job.startDelay > 0 then wait(job.startDelay) end
+                for i = 1, #job.lines do
+                    SENDQ.dispatching = true
+                    local okSend, didSend = pcall(safeSend, job.lines[i])
+                    SENDQ.dispatching = false
+                    if not okSend or not didSend then error("chat dispatch failed at line " .. tostring(i)) end
+                    sent = sent + 1
+                    if (i < #job.lines or job.onDone) and job.gap > 0 then wait(job.gap) end
+                end
+            end)
+            if not okRun then print("[FH] send queue error: " .. tostring(runErr)) end
+            if job.onDone then pcall(job.onDone, okRun and sent == #job.lines, sent, #job.lines) end
+            SENDQ.busy = false
+            SENDQ.pump()
         end)
-        if not ok then print("[FH] sendSeq error: " .. tostring(err)) end
-        if onDone then pcall(onDone) end
     end)
+    if not okCreate or not thread then
+        print("[FH] could not create send thread: " .. tostring(createErr))
+        if job.onDone then pcall(job.onDone, false, 0, #job.lines) end
+        SENDQ.busy = false
+        SENDQ.pump()
+        return false
+    end
+    return true
 end
 
+sendSeq = function(lines, gap, onDone, startDelay)
+    if type(lines) ~= "table" then
+        if onDone then pcall(onDone, false, 0, 0) end
+        return false
+    end
+    local safeLines = {}
+    for i = 1, #lines do
+        local line = tostring(lines[i] or "")
+        if line ~= "" then
+            -- safeSend applies the limit after platform-specific encoding.
+            safeLines[#safeLines + 1] = line
+        end
+    end
+    if #safeLines == 0 then
+        if onDone then pcall(onDone, true, 0, 0) end
+        return true
+    end
+    local pending = SENDQ.tail - SENDQ.head + 1
+    if pending >= SENDQ.limit then
+        print("[FH] send queue full; sequence rejected")
+        if onDone then pcall(onDone, false, 0, #safeLines) end
+        return false
+    end
+    SENDQ.tail = SENDQ.tail + 1
+    SENDQ.items[SENDQ.tail] = {
+        lines = safeLines,
+        gap = math.max(0, math.min(10000, math.floor(tonumber(gap) or SEND_GAP))),
+        startDelay = math.max(0, math.min(60000, math.floor(tonumber(startDelay) or 0))),
+        onDone = type(onDone) == "function" and onDone or nil
+    }
+    return SENDQ.pump()
+end
 
-FH_CTRL = { data = { activity = {}, notifications = {}, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true } }
+FH_CTRL = { data = { activity = {}, notifications = {}, favorites = {}, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true } }
 
 function FH_CTRL.loadPrefs()
     pcall(function()
@@ -123,8 +195,25 @@ function FH_CTRL.loadUnread(fallback)
 end
 function FH_CTRL.append(fileName, line)
     pcall(function()
-        local f = io.open(FH_CTRL.dataDir() .. "/" .. fileName, "ab")
-        if f then f:write(line, "\r\n") f:close() end
+        local path = FH_CTRL.dataDir() .. "/" .. fileName
+        local f = io.open(path, "ab")
+        if not f then return end
+        local size = f:seek("end") or 0
+        if size > 524288 then
+            f:close()
+            local oldPath = path .. ".old"
+            pcall(os.remove, oldPath)
+            local okRename, renamed = pcall(os.rename, path, oldPath)
+            if not okRename or not renamed then
+                local trunc = io.open(path, "wb")
+                if trunc then trunc:close() end
+            end
+            f = io.open(path, "ab")
+        end
+        if f then
+            f:write(tostring(line or ""), "\r\n")
+            f:close()
+        end
     end)
 end
 function FH_CTRL.cleanText(value)
@@ -165,6 +254,14 @@ function FH_CTRL.loadHistory()
             local rows = {}
             local f = io.open(FH_CTRL.dataDir() .. "/" .. fileName, "rb")
             if f then
+                local size = f:seek("end") or 0
+                local startAt = math.max(0, size - 524288)
+                if startAt > 0 then
+                    f:seek("set", startAt)
+                    f:read("*l") -- discard the partial first row
+                else
+                    f:seek("set", 0)
+                end
                 for line in f:lines() do
                     local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
                     if t then
@@ -190,6 +287,70 @@ function FH_CTRL.loadHistory()
     end)
 end
 FH_CTRL.loadHistory()
+
+function FH_CTRL.loadFavorites()
+    local favorites, seen = {}, {}
+    pcall(function()
+        local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_favorites.txt", "rb")
+        if not f then return end
+        for line in f:lines() do
+            local id = tonumber(line:match("^(%d+)$"))
+            if id and id >= 1 and id <= 18 and not seen[id] then
+                seen[id] = true
+                favorites[#favorites + 1] = id
+            end
+        end
+        f:close()
+    end)
+    table.sort(favorites)
+    FH_CTRL.data.favorites = favorites
+end
+
+function FH_CTRL.saveFavorites()
+    return pcall(function()
+        local path = FH_CTRL.dataDir() .. "/FilippHelper_favorites.txt"
+        local temp = path .. ".tmp"
+        local f = assert(io.open(temp, "wb"))
+        for _, id in ipairs(FH_CTRL.data.favorites or {}) do f:write(tostring(id), "\r\n") end
+        f:close()
+        local okRename, renamed = pcall(os.rename, temp, path)
+        if not okRename or not renamed then
+            local src = assert(io.open(temp, "rb"))
+            local data = src:read("*a") or ""
+            src:close()
+            local dst = assert(io.open(path, "wb"))
+            dst:write(data)
+            dst:close()
+            os.remove(temp)
+        end
+    end)
+end
+
+function FH_CTRL.isFavorite(index)
+    for _, id in ipairs(FH_CTRL.data.favorites or {}) do
+        if id == index then return true end
+    end
+    return false
+end
+
+function FH_CTRL.toggleFavorite(index)
+    index = math.floor(tonumber(index) or 0)
+    if index < 1 or index > 18 then return false end
+    FH_CTRL.data.favorites = FH_CTRL.data.favorites or {}
+    for i, id in ipairs(FH_CTRL.data.favorites) do
+        if id == index then
+            table.remove(FH_CTRL.data.favorites, i)
+            FH_CTRL.saveFavorites()
+            return false
+        end
+    end
+    FH_CTRL.data.favorites[#FH_CTRL.data.favorites + 1] = index
+    table.sort(FH_CTRL.data.favorites)
+    FH_CTRL.saveFavorites()
+    return true
+end
+
+FH_CTRL.loadFavorites()
 
 local function fmsg(text)
     FH_CTRL.record("Помощник", text)
@@ -1214,7 +1375,7 @@ local function announceEvent(e, arg)
     if prize ~= "" then lines[#lines + 1] = "/aad [МП] Приз победителю: " .. prize .. "." end
     lines[#lines + 1] = "/aad [МП] Участие свободное для всех. Ждите открытия телепорта."
     lines[#lines + 1] = "/aad [МП] Нарушители правил МП будут удалены без права на приз."
-    sendSeq(lines, SEND_GAP, cfg.automp and function() armAutoMp() end or nil)
+    sendSeq(lines, SEND_GAP, cfg.automp and function(success) if success then armAutoMp() end end or nil)
 end
 
 
@@ -1228,9 +1389,13 @@ function FH_CTRL.announceMpWinner(name, prize)
     prize = prize:sub(1, 80)
     local lines = { string.format("/aad [МП] Победитель: %s! Поздравляем!", name) }
     if prize ~= "" then lines[#lines + 1] = "/aad [МП] Приз победителю: " .. prize .. "." end
-    sendSeq(lines, SEND_GAP)
-    FH_CTRL.record("Мероприятия", "Объявлен победитель МП: " .. name)
-    return true
+    return sendSeq(lines, SEND_GAP, function(success)
+        if success then
+            FH_CTRL.record("Мероприятия", "Объявлен победитель МП: " .. name)
+        else
+            fmsg("[FH] Winner announcement could not be sent.")
+        end
+    end)
 end
 local function uiEvents()
     local t = {}
@@ -1284,7 +1449,8 @@ local function tryoutAad(f)
         "/aad [Отбор] Внимание! Проходит отбор на пост лидера: " .. f[2] .. ".",
         "/aad [Отбор] Требования: возраст 13+, связь ВК, знание " .. RULES_BY_KIND[f[4]] .. ".",
         "/aad [Отбор] Ждите открытия телепорта.",
-    }, SEND_GAP, function()
+    }, SEND_GAP, function(success)
+        if not success then return end
         if cfg.automp then armAutoMp() else sampSetChatInputText("/mp ") sampSetChatInputEnabled(true) end
     end)
 end
@@ -1294,7 +1460,8 @@ local function tryoutO(f)
         "/o [Отбор] Идёт отбор на пост лидера: " .. f[2] .. ".",
         "/o [Отбор] Нужно: 13+, связь ВК, знание " .. RULES_BY_KIND[f[4]] .. ".",
         "/o [Отбор] Желающие - пишите /gomp.",
-    }, 2500, function()
+    }, 2500, function(success)
+        if not success then return end
         if cfg.automp then armAutoMp() else sampSetChatInputText("/mp ") sampSetChatInputEnabled(true) end
     end)
 end
@@ -1594,8 +1761,13 @@ local function sayA1(sel, opts)
     if CHK.thread then pcall(function() CHK.thread:terminate() end) CHK.thread = nil end
     CHK.token = CHK.token + 1
     local my = CHK.token
-    sendSeq(lines, SEND_GAP, function()
+    sendSeq(lines, SEND_GAP, function(success)
         if CHK.token ~= my then return end
+        if not success then
+            CHK.active = false
+            fmsg("[FH] Activity check announcement failed; check the game chat.")
+            return
+        end
         CHK.active, CHK.t0 = true, os.clock()
         if secs > 0 then
             CHK.thread = lua_thread.create(function()
@@ -2662,7 +2834,7 @@ local function setupGui()
 
     local sw, sh = 1280, 720
     pcall(function() sw, sh = getScreenResolution() end)
-    local fs = math.max(14, math.min(26, math.floor(math.min(sh / 55, sw / 29))))
+    local fs = math.max(12, math.min(20, math.floor(math.min(sh / 68, sw / 34))))
 
     local fontPath
     local candidates = {}
@@ -3048,7 +3220,7 @@ local function setupGui()
         imgui.SameLine()
         if imgui.Button(U("Итог окном") .. "##chkres", bw) then post(chkShow) end
         imgui.Spacing()
-        if CHK.active then imgui.TextColored(GREEN, U("Идёт проверка. Отметились: " .. #CHK.list))
+        if CHK and CHK.active then imgui.TextColored(GREEN, U("Идёт проверка. Отметились: " .. #CHK.list))
         else imgui.TextColored(GRAY, U("Проверка не идёт. Последний результат: " .. #CHK.list)) end
         imgui.BeginChild("##chkans", V2(0, fs * 7), true)
         if #CHK.list == 0 then hint("Пока никто не ответил.") end
@@ -3338,6 +3510,10 @@ local function setupGui()
     local ldScope, ldFmt = "all", "struct"
     local LD_SCOPES = { { "all", "Все" }, { "ghetto", "Гетто" }, { "mafia", "Мафии" }, { "gov", "Госс (ТД)" }, { "lead", "Ведущие" } }
     local adNorm = imgui.new.int(AD.norm)
+    local notifyBuf = imgui.new.bool(FH_CTRL.prefs.notifications)
+    local smartBuf = imgui.new.bool(FH_CTRL.prefs.smart)
+    local binderBuf = imgui.new.bool(FH_CTRL.prefs.binder)
+    local aiBuf = imgui.new.bool(FH_CTRL.prefs.ai)
     local adKey = buf(40)
     ffi.copy(adKey, cutUtf8(toUi(AD.key), 39))
     local adPaste = buf(8192)
@@ -3527,11 +3703,30 @@ local function setupGui()
         return nil
     end
     local function profileWrite(path, data)
-        local f = io.open(path, "wb")
+        local temp = path .. ".tmp"
+        local f = io.open(temp, "wb")
         if not f then return false end
-        local ok, result = pcall(function() return f:write(data) end)
-        pcall(function() f:close() end)
-        return ok and result ~= nil
+        local okWrite, result = pcall(function() return f:write(data) end)
+        local okClose, closeResult = pcall(function() return f:close() end)
+        if not okWrite or result == nil or not okClose or closeResult == nil then
+            pcall(os.remove, temp)
+            return false
+        end
+        local okRename, renamed = pcall(os.rename, temp, path)
+        if okRename and renamed then return true end
+        local existing = io.open(path, "rb")
+        if existing then existing:close() end
+        local rollback = path .. ".write.bak"
+        if existing then
+            pcall(os.remove, rollback)
+            local okMove, moved = pcall(os.rename, path, rollback)
+            if not okMove or not moved then pcall(os.remove, temp) return false end
+        end
+        local okFinal, final = pcall(os.rename, temp, path)
+        if okFinal and final then return true end
+        if existing then pcall(os.rename, rollback, path) end
+        pcall(os.remove, temp)
+        return false
     end
 
     local diagnosticChecks
@@ -3608,10 +3803,6 @@ local function setupGui()
         imgui.Spacing()
         imgui.TextColored(ACC, "ПРОВЕРКА СРЕДЫ")
         imgui.TextColored(ACC, "УПРАВЛЕНИЕ МОДУЛЯМИ")
-        local notifyBuf = imgui.new.bool(FH_CTRL.prefs.notifications)
-        local smartBuf = imgui.new.bool(FH_CTRL.prefs.smart)
-        local binderBuf = imgui.new.bool(FH_CTRL.prefs.binder)
-        local aiBuf = imgui.new.bool(FH_CTRL.prefs.ai)
         if imgui.Checkbox("Центр уведомлений", notifyBuf) then FH_CTRL.prefs.notifications = notifyBuf[0] FH_CTRL.savePrefs() end
         if imgui.Checkbox("Объединять повторы", smartBuf) then FH_CTRL.prefs.smart = smartBuf[0] FH_CTRL.savePrefs() end
         if imgui.Checkbox("Биндер", binderBuf) then FH_CTRL.prefs.binder = binderBuf[0] FH_CTRL.savePrefs() end
@@ -3636,16 +3827,20 @@ local function setupGui()
         local dir = FH_CTRL.dataDir() .. "/FilippHelper_profiles"
         local settingsPath = FH_CTRL.dataDir() .. "/FilippHelper_settings.txt"
         local controlPath = FH_CTRL.dataDir() .. "/FilippHelper_control.txt"
+        local favoritesPath = FH_CTRL.dataDir() .. "/FilippHelper_favorites.txt"
 
         if imgui.Button(U("Сохранить профиль"), V2(fs * 13, fs * 2)) then
             if name ~= "" then
                 pcall(createDirectory, dir)
                 FH_CTRL.savePrefs()
+                FH_CTRL.saveFavorites()
                 local settingsData = profileRead(settingsPath)
                 local controlData = profileRead(controlPath)
-                local saved = settingsData and controlData
+                local favoritesData = profileRead(favoritesPath)
+                local saved = settingsData and controlData and favoritesData
                     and profileWrite(dir .. "/" .. name .. ".ini", settingsData)
                     and profileWrite(dir .. "/" .. name .. ".control", controlData)
+                    and profileWrite(dir .. "/" .. name .. ".favorites", favoritesData)
                 if saved then
                     FH_CTRL.record("Профиль", "Сохранён: " .. name)
                 else
@@ -3661,16 +3856,29 @@ local function setupGui()
             if name ~= "" then
                 local profileSettings = profileRead(dir .. "/" .. name .. ".ini")
                 local profileControl = profileRead(dir .. "/" .. name .. ".control")
+                local profileFavorites = profileRead(dir .. "/" .. name .. ".favorites")
                 if profileSettings then
                     FH_CTRL.backupFile(settingsPath)
                     local settingsSaved = profileWrite(settingsPath, profileSettings)
+                    local favoritesSaved = true
+                    if profileFavorites then
+                        FH_CTRL.backupFile(favoritesPath)
+                        favoritesSaved = profileWrite(favoritesPath, profileFavorites)
+                    end
                     local controlSaved = true
                     if profileControl then
                         FH_CTRL.backupFile(controlPath)
                         controlSaved = profileWrite(controlPath, profileControl)
                     end
-                    if settingsSaved and controlSaved then
-                        if profileControl then FH_CTRL.loadPrefs() end
+                    if settingsSaved and controlSaved and favoritesSaved then
+                        if profileFavorites then FH_CTRL.loadFavorites() end
+                        if profileControl then
+                            FH_CTRL.loadPrefs()
+                            notifyBuf[0] = FH_CTRL.prefs.notifications and true or false
+                            smartBuf[0] = FH_CTRL.prefs.smart and true or false
+                            binderBuf[0] = FH_CTRL.prefs.binder and true or false
+                            aiBuf[0] = FH_CTRL.prefs.ai and true or false
+                        end
                         FH_CTRL.record("Профиль", "Загружен: " .. name)
                         fmsg("Профиль загружен. Перезапусти скрипт для применения настроек.")
                     else
@@ -3690,10 +3898,13 @@ local function setupGui()
             pcall(createDirectory, backupRoot)
             pcall(createDirectory, backupDir)
             local copied, failed = 0, 0
-            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log", "FilippHelper_notifications_state.txt" }) do
+            for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log", "FilippHelper_notifications_state.txt", "FilippHelper_favorites.txt" }) do
                 local data = profileRead(FH_CTRL.dataDir() .. "/" .. file)
                 if data then
-                    if profileWrite(backupDir .. "/" .. file, data) then copied = copied + 1 else failed = failed + 1 end
+                    local target = backupDir .. "/" .. file
+                    local written = profileWrite(target, data)
+                    local verified = written and profileRead(target)
+                    if verified == data then copied = copied + 1 else failed = failed + 1 end
                 end
             end
             FH_CTRL.record("Резервная копия", "Сохранено файлов: " .. copied .. " (" .. stamp .. ")")
@@ -3706,6 +3917,26 @@ local function setupGui()
         hint("Профили сохраняют основные настройки и переключатели модулей. Резервные копии находятся в папке config.")
     end }
     local navSearch = buf(64)
+    local PAGE_SEARCH_TERMS = {
+        [1] = fromUi("помощь справка инструкции"),
+        [2] = fromUi("кодовое слово приз раздача конкурс"),
+        [3] = fromUi("жалоба игрок ответ личное сообщение"),
+        [4] = fromUi("анонс победитель мероприятие /aad"),
+        [5] = fromUi("фракция лидер администрация"),
+        [6] = fromUi("бинд кнопка последовательность"),
+        [7] = fromUi("шпаргалка заметка шаблон"),
+        [8] = fromUi("цвет тема прозрачность настройки"),
+        [9] = fromUi("занять место claim"),
+        [10] = fromUi("машина транспорт spawn fuel"),
+        [11] = fromUi("информация правила сервер"),
+        [12] = fromUi("главная статистика сводка dashboard"),
+        [13] = fromUi("проверка активности состав"),
+        [14] = fromUi("норма лидера онлайн getoffstats"),
+        [15] = fromUi("журнал история лог события"),
+        [16] = fromUi("уведомления непрочитанные"),
+        [17] = fromUi("модули диагностика библиотеки"),
+        [18] = fromUi("профиль резервная копия восстановление")
+    }
     local function drawBody()
         local compact = sw < 900 or (sw / math.max(sh, 1)) < 1.15
         local groups = {
@@ -3733,6 +3964,14 @@ local function setupGui()
             if clicked then G.page = index G.navOpen = false end
         end
 
+        local function drawFavorites(width)
+            local favorites = FH_CTRL.data.favorites or {}
+            if #favorites == 0 then return end
+            imgui.Spacing()
+            imgui.TextColored(ACC, U(fromUi("ИЗБРАННОЕ")))
+            for _, index in ipairs(favorites) do drawNavButton(index, width) end
+        end
+
         local function drawNavEntries(width, horizontal)
             local query = lower1251(trim(getBuf(navSearch)))
             for _, group in ipairs(groups) do
@@ -3740,7 +3979,8 @@ local function setupGui()
                 local groupMatch = query ~= "" and lower1251(group[1]):find(query, 1, true) ~= nil
                 for _, index in ipairs(group[2]) do
                     local page = pages[index]
-                    if page and (query == "" or groupMatch or lower1251(page[1]):find(query, 1, true)) then
+                    local searchable = page and lower1251(page[1] .. " " .. (PAGE_SEARCH_TERMS[index] or ""))
+                    if page and (query == "" or groupMatch or searchable:find(query, 1, true)) then
                         visible[#visible + 1] = index
                     end
                 end
@@ -3782,6 +4022,7 @@ local function setupGui()
             imgui.PushItemWidth(-1)
             imgui.InputTextWithHint("##fhnavsearch", U(fromUi("Поиск раздела...")), navSearch, 64)
             imgui.PopItemWidth()
+            drawFavorites(-1)
             drawNavEntries(-1, false)
 
             imgui.Spacing()
@@ -3792,13 +4033,14 @@ local function setupGui()
         end
 
         local function drawMobileNav()
-            local navH = math.min(sh * 0.48, fs * 22)
+            local navH = math.min(sh * 0.42, fs * 18)
             local navW = math.max(fs * 7.2, (sw - fs * 4) * 0.46)
             imgui.BeginChild("##mobileNav", V2(0, navH), true)
             bigText("INFERNO  /  " .. U(fromUi("РАЗДЕЛЫ")), ACC)
             imgui.PushItemWidth(-1)
             imgui.InputTextWithHint("##fhnavsearchMobile", U(fromUi("Поиск раздела...")), navSearch, 64)
             imgui.PopItemWidth()
+            drawFavorites(navW)
             drawNavEntries(navW, true)
             imgui.Spacing()
             drawNavButton(8, -1)
@@ -3829,6 +4071,15 @@ local function setupGui()
             imgui.SameLine()
             hint("CONTROL CENTER  /  v" .. VERSION)
             imgui.TextColored(GRAY, U(fromUi("ТЕКУЩИЙ РАЗДЕЛ  /  ") .. page[1]))
+            imgui.SameLine()
+            local favoriteLabel = FH_CTRL.isFavorite(G.page) and "[*]" or "[+]"
+            if imgui.Button(U(favoriteLabel) .. "##currentFavorite", V2(fs * 3.2, fs * 1.45)) then
+                local pageIndex = G.page
+                post(function()
+                    local added = FH_CTRL.toggleFavorite(pageIndex)
+                    fmsg(added and fromUi("Раздел добавлен в избранное.") or fromUi("Раздел убран из избранного."))
+                end)
+            end
             imgui.SameLine()
             if CHK and CHK.active then
                 imgui.TextColored(GREEN, U(fromUi("● ПРОВЕРКА АКТИВНА")))
@@ -3906,7 +4157,7 @@ local function setupGui()
         return on
     end, function(self)
         self.HideCursor = false
-        imgui.SetNextWindowSize(V2(math.min(sw * 0.96, fs * 60), math.min(sh * 0.92, fs * 45)), imgui.Cond.FirstUseEver)
+        imgui.SetNextWindowSize(V2(math.min(sw * 0.98, fs * 44), math.min(sh * 0.94, fs * 60)), imgui.Cond.FirstUseEver)
         imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
         if imgui.Begin("FilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
             guarded(drawBody)
