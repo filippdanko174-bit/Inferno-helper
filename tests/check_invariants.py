@@ -29,13 +29,13 @@ def check_script(path: Path) -> None:
     events_page = source[page4_start:page10_start]
     if "B.evWinner" not in events_page or "B.evWinnerPrize" not in events_page or "announceMpWinner" not in events_page:
         fail(f"{path.name}: manual MP winner announcement is missing from the GUI")
-    if "local function announceMpWinner(name, prize)" not in source or '"/aad' not in source:
+    if "function FH_CTRL.announceMpWinner(name, prize)" not in source or '"/aad' not in source:
         fail(f"{path.name}: MP winner /aad sender is missing")
 
     binder_start = source.index("pages[6] =")
     binder_end = source.index("pages[7] =", binder_start)
     binder_page = source[binder_start:binder_end]
-    if "bindStop = true" not in binder_page:
+    if "FH_CTRL.stopBind()" not in binder_page or "FH_CTRL.isBinderRunning()" not in binder_page:
         fail(f"{path.name}: Binder stop button is not wired")
 
     main_body = source[source.index("function main()"):]
