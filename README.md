@@ -357,7 +357,7 @@ ByFilippHelper продолжает развиваться. Среди напр�
 **ByFilippHelper — проект ByFilipp**
 
 [![GitHub](https://img.shields.io/badge/GitHub-filippdanko174--bit-181717?style=for-the-badge&logo=github)](https://github.com/filippdanko174-bit)
-[![Repository](https://img.shields.io/badge/Repository-Inferno--helper-6C63FF?style=for-the-badge&logo=github)](https://github.com/filippdanko174-bit/Inferno-helper)
+[![Repository](https://img.shields.io/badge/Repository-ByFilippHelper-6C63FF?style=for-the-badge&logo=github)](https://github.com/filippdanko174-bit/Inferno-helper)
 
 **Спасибо, что используешь ByFilippHelper! ❤️**
 
