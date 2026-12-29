@@ -167,8 +167,9 @@ local function scheduleReply(answer)
     end)
 end
 
-function sampev.onServerMessage(color, text)
+local function onServerMessageImpl(color, text)
     if not enabled[0] then return end
+    if type(text) ~= 'string' then return end
     if not isGiveawayMessage(text) then return end
     if not text:find('/rep', 1, true) then return end
 
@@ -183,6 +184,13 @@ function sampev.onServerMessage(color, text)
     lastSeenCode = answer
     lastSeenAt = now
     scheduleReply(answer)
+end
+
+function sampev.onServerMessage(color, text)
+    local ok, err = pcall(onServerMessageImpl, color, text)
+    if not ok then
+        print('[ByFilipp Giveaway AutoReply] onServerMessage error: ' .. tostring(err))
+    end
 end
 
 imgui.OnFrame(
@@ -247,5 +255,12 @@ function main()
         window[0] = not window[0]
     end)
 
+    -- The script file is UTF-8, while the SA-MP chat expects the game's CP1251 encoding.
+    local startupText = u8:decode(
+        '{B47CFF}[ByFilipp] {FFFFFF}Giveaway AutoReply загружен. Команда: /bfg. Ловля выключена.'
+    )
+    sampAddChatMessage(startupText, -1)
+
+    print('[ByFilipp Giveaway AutoReply] Loaded. Capture is OFF by default.')
     wait(-1)
 end
