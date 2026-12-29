@@ -78,12 +78,48 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: history loader is not using bounded row loading")
 
     safe_start = source.index("local function safeSend(text)")
-    safe_end = source.index("\n\nlocal function sendSeq", safe_start)
+    safe_end = source.index("\npumpSendQueue = function()", safe_start)
     safe_send = source[safe_start:safe_end]
     send_call = safe_send.find("pcall(sampSendChat, text)")
-    record_call = safe_send.find("FH_CTRL.record(")
+    record_call = safe_send.find("FH_CTRL.record")
     if send_call < 0 or record_call < 0 or record_call < send_call:
         fail(f"{path.name}: command is logged before dispatch success")
+
+    queue_required = (
+        "local SEND_QUEUE_LIMIT = 12",
+        "sendQueueBusy = true",
+        "sendQueueBusy = false",
+        "if not safeSend(job.lines[i]) then",
+        "job.onDone, okRun",
+    )
+    for marker in queue_required:
+        if marker not in source:
+            fail(f"{path.name}: serialized send queue invariant missing: {marker}")
+    if "local function sendSeq(" in source:
+        fail(f"{path.name}: legacy concurrent sendSeq implementation remains")
+
+    reliability_required = (
+        "size - 524288",
+        "function FH_CTRL.toggleFavorite(index)",
+        "function FH_CTRL.isFavorite(index)",
+        "PAGE_SEARCH_TERMS",
+        '##currentFavorite',
+        'local temp = path .. ".tmp"',
+        'local rollback = path .. ".write.bak"',
+        "verified == data",
+    )
+    for marker in reliability_required:
+        if marker not in source:
+            fail(f"{path.name}: reliability feature missing: {marker}")
+
+    page17_start = source.index("pages[17] =")
+    page17_end = source.index("pages[18] =", page17_start)
+    page17 = source[page17_start:page17_end]
+    if "imgui.new.bool" in page17:
+        fail(f"{path.name}: diagnostics allocates ImGui buffers every frame")
+
+    if "text = text:sub(1, 800)" in source or 'tostring(line or ""):sub(1, 2048)' in source:
+        fail(f"{path.name}: log text is truncated by bytes and may corrupt Android UTF-8")
 
     nav = source[source.index("local function drawBody()"):]
     if "{ 15, 16, 17, 18 }" not in nav:
