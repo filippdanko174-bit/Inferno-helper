@@ -35,12 +35,8 @@ local function lower1251(s) return (s:lower():gsub("\208[\129\144-\175]", lowerC
 
 local function trim(s) return s:match("^%s*(.-)%s*$") end
 
-local sendQueue = {}
-local sendQueueHead, sendQueueTail = 1, 0
-local sendQueueBusy = false
-local SEND_QUEUE_LIMIT = 12
+local SENDQ = { items = {}, head = 1, tail = 0, busy = false, limit = 12 }
 local sendSeq
-local pumpSendQueue
 
 local function safeSend(text)
     text = toGame(tostring(text or "")):gsub("%c", " ")
@@ -60,17 +56,17 @@ local function safeSend(text)
     return true
 end
 
-pumpSendQueue = function()
-    if sendQueueBusy then return true end
-    if sendQueueHead > sendQueueTail then
-        sendQueue = {}
-        sendQueueHead, sendQueueTail = 1, 0
+SENDQ.pump = function()
+    if SENDQ.busy then return true end
+    if SENDQ.head > SENDQ.tail then
+        SENDQ.items = {}
+        SENDQ.head, SENDQ.tail = 1, 0
         return true
     end
-    local job = sendQueue[sendQueueHead]
-    sendQueue[sendQueueHead] = nil
-    sendQueueHead = sendQueueHead + 1
-    sendQueueBusy = true
+    local job = SENDQ.items[SENDQ.head]
+    SENDQ.items[SENDQ.head] = nil
+    SENDQ.head = SENDQ.head + 1
+    SENDQ.busy = true
 
     local thread
     local okCreate, createErr = pcall(function()
@@ -86,15 +82,15 @@ pumpSendQueue = function()
             end)
             if not okRun then print("[FH] send queue error: " .. tostring(runErr)) end
             if job.onDone then pcall(job.onDone, okRun and sent == #job.lines, sent, #job.lines) end
-            sendQueueBusy = false
-            pumpSendQueue()
+            SENDQ.busy = false
+            SENDQ.pump()
         end)
     end)
     if not okCreate or not thread then
         print("[FH] could not create send thread: " .. tostring(createErr))
         if job.onDone then pcall(job.onDone, false, 0, #job.lines) end
-        sendQueueBusy = false
-        pumpSendQueue()
+        SENDQ.busy = false
+        SENDQ.pump()
         return false
     end
     return true
@@ -117,20 +113,20 @@ sendSeq = function(lines, gap, onDone, startDelay)
         if onDone then pcall(onDone, true, 0, 0) end
         return true
     end
-    local pending = sendQueueTail - sendQueueHead + 1
-    if pending >= SEND_QUEUE_LIMIT then
+    local pending = SENDQ.tail - SENDQ.head + 1
+    if pending >= SENDQ.limit then
         print("[FH] send queue full; sequence rejected")
         if onDone then pcall(onDone, false, 0, #safeLines) end
         return false
     end
-    sendQueueTail = sendQueueTail + 1
-    sendQueue[sendQueueTail] = {
+    SENDQ.tail = SENDQ.tail + 1
+    SENDQ.items[SENDQ.tail] = {
         lines = safeLines,
         gap = math.max(0, math.min(10000, math.floor(tonumber(gap) or SEND_GAP))),
         startDelay = math.max(0, math.min(60000, math.floor(tonumber(startDelay) or 0))),
         onDone = type(onDone) == "function" and onDone or nil
     }
-    return pumpSendQueue()
+    return SENDQ.pump()
 end
 
 FH_CTRL = { data = { activity = {}, notifications = {}, favorites = {}, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true } }
