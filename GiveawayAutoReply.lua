@@ -63,10 +63,18 @@ local minMs = imgui.new.int(config.delay.min_ms)
 local maxMs = imgui.new.int(config.delay.max_ms)
 
 local lastCode = ''
+local lastCaughtCode = ''
 local status = 'Ловля выключена. Включи её кнопкой выше.'
 local requestSerial = 0
 local lastSeenCode = ''
 local lastSeenAt = 0
+
+-- Session statistics. They reset when the script is restarted.
+local caughtCount = 0
+local sentCount = 0
+local cancelledCount = 0
+local pendingReply = false
+local pendingCode = ''
 
 math.randomseed(os.time())
 math.random()
@@ -132,19 +140,47 @@ local function extractAnswer(text)
     return answer
 end
 
+local function toGameText(value)
+    if type(value) ~= 'string' or value == '' then return value or '' end
+    -- Convert UTF-8 announcement codes back to the game's CP1251 chat encoding.
+    if value:find('[\208\209][\128-\191]') then
+        return u8:decode(value)
+    end
+    return value
+end
+
+local function notifyCaught(answer, delay)
+    local prefix = u8:decode('{B47CFF}[ByFilipp] {FFFFFF}Поймал код: ')
+    local suffix = u8:decode(' {808080}| отправка через ') .. tostring(delay) .. ' мс'
+    pcall(sampAddChatMessage, prefix .. toGameText(answer) .. suffix, -1)
+end
+
 local function stopCapture()
     enabled[0] = false
     requestSerial = requestSerial + 1
+
+    if pendingReply then
+        cancelledCount = cancelledCount + 1
+    end
+    pendingReply = false
+    pendingCode = ''
     status = 'Ловля выключена. Ожидающие отправки отменены.'
 end
 
 local function scheduleReply(answer)
+    if pendingReply then
+        cancelledCount = cancelledCount + 1
+    end
+
     requestSerial = requestSerial + 1
     local thisRequest = requestSerial
     local delay = getDelay()
 
     lastCode = answer
+    pendingReply = true
+    pendingCode = answer
     status = string.format('Код найден. Отправка через %d мс.', delay)
+    notifyCaught(answer, delay)
 
     lua_thread.create(function()
         wait(delay)
@@ -153,17 +189,37 @@ local function scheduleReply(answer)
         if thisRequest ~= requestSerial or not enabled[0] then return end
 
         if not isSampAvailable() then
+            pendingReply = false
+            pendingCode = ''
             status = 'SA-MP недоступен. Ответ не отправлен.'
             return
         end
 
         if sampIsLocalPlayerSpawned and not sampIsLocalPlayerSpawned() then
+            pendingReply = false
+            pendingCode = ''
             status = 'Игрок ещё не появился. Ответ не отправлен.'
             return
         end
 
-        sampSendChat('/rep ' .. answer)
-        status = 'Отправлено: ' .. toUtf8(answer)
+        if type(sampSendChat) ~= 'function' then
+            pendingReply = false
+            pendingCode = ''
+            status = 'Функция отправки чата недоступна.'
+            return
+        end
+
+        local ok, err = pcall(sampSendChat, '/rep ' .. answer)
+        pendingReply = false
+        pendingCode = ''
+
+        if ok then
+            sentCount = sentCount + 1
+            status = 'Отправлено: ' .. toUtf8(answer)
+        else
+            status = 'Ошибка отправки: ' .. tostring(err)
+            print('[ByFilipp Giveaway AutoReply] send error: ' .. tostring(err))
+        end
     end)
 end
 
@@ -183,6 +239,8 @@ local function onServerMessageImpl(color, text)
 
     lastSeenCode = answer
     lastSeenAt = now
+    caughtCount = caughtCount + 1
+    lastCaughtCode = answer
     scheduleReply(answer)
 end
 
@@ -198,7 +256,7 @@ imgui.OnFrame(
         return window[0]
     end,
     function()
-        imgui.SetNextWindowSize(imgui.ImVec2(460, 315), imgui.Cond.FirstUseEver)
+        imgui.SetNextWindowSize(imgui.ImVec2(470, 425), imgui.Cond.FirstUseEver)
         imgui.Begin('ByFilipp | Giveaway AutoReply', window)
 
         imgui.Text(enabled[0] and 'Ловля: ВКЛЮЧЕНА' or 'Ловля: ВЫКЛЮЧЕНА')
@@ -213,6 +271,15 @@ imgui.OnFrame(
                 status = 'Ловля включена. Ожидание объявления о раздаче.'
             end
         end
+
+        imgui.Separator()
+        imgui.Text('Статистика за текущую сессию')
+        imgui.Text('Поймано кодов: ' .. tostring(caughtCount))
+        imgui.Text('Успешно отправлено /rep: ' .. tostring(sentCount))
+        imgui.Text('Отменено ожидающих отправок: ' .. tostring(cancelledCount))
+        imgui.Text('Ожидает отправки: ' .. (pendingReply and 'Да' or 'Нет'))
+        imgui.TextWrapped('Последний пойманный код: ' ..
+            toUtf8(lastCaughtCode ~= '' and lastCaughtCode or 'Пока нет'))
 
         imgui.Separator()
         imgui.Text('Режим задержки')
@@ -238,7 +305,7 @@ imgui.OnFrame(
         end
 
         imgui.Separator()
-        imgui.Text('Последний код:')
+        imgui.Text('Последний код в очереди / обработке:')
         imgui.TextWrapped(toUtf8(lastCode ~= '' and lastCode or 'Пока ничего не найдено'))
         imgui.Separator()
         imgui.TextWrapped('Статус: ' .. status)
