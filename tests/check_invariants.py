@@ -18,6 +18,12 @@ def check_script(path: Path) -> None:
     if len(page_ids) != len(set(page_ids)):
         fail(f"{path.name}: duplicate page declaration")
 
+    binder_page_start = source.index("pages[6] =")
+    bind_search_decl = source.find("local bindSearch = buf(64)")
+    bind_search_use = source.find('imgui.InputText("##bindsearch", bindSearch, 64)')
+    if bind_search_decl < 0 or bind_search_decl > binder_page_start or bind_search_use < binder_page_start:
+        fail(f"{path.name}: binder search buffer is not declared before the binder page closes over it")
+
     required = (
         "function FH_CTRL.saveUnread()",
         "function FH_CTRL.loadUnread(fallback)",
