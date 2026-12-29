@@ -2348,7 +2348,7 @@ local function runPosted()
         postedHead = postedHead + 1
         processed = processed + 1
         local ok, err = pcall(fn)
-        if not ok then print("[FH] gui action error: " .. tostring(err)) end
+        if not ok then pcall(FH_CTRL.captureError, "GUI action", err) end
     end
     if postedHead > postedTail then
         postedActions = {}
@@ -3673,7 +3673,7 @@ local function setupGui()
         local ok, err = pcall(fn)
         if not ok then
             G.errors = G.errors + 1
-            print("[FH] gui error: " .. tostring(err))
+            pcall(FH_CTRL.captureError, "GUI", err)
             if G.errors >= 3 then G.disabled = true G.show[0] = false end
         end
     end
@@ -4352,7 +4352,7 @@ local function setupGui()
             pcall(function() G.big = io.Fonts:AddFontFromFileTTF(fontPath, math.floor(fs * 1.45), nil, io.Fonts:GetGlyphRangesCyrillic()) end)
             applyStyle()
         end)
-        if not ok then G.initFailed = true print("[FH] gui init error: " .. tostring(err)) end
+        if not ok then G.initFailed = true pcall(FH_CTRL.captureError, "GUI initialization", err) end
     end)
 
     imgui.OnFrame(function()
@@ -4417,7 +4417,7 @@ local function setupGui()
 end
 
 local okG, gs = pcall(setupGui)
-if okG then guiState = gs else print("[FH] gui setup error: " .. tostring(gs)) end
+if okG then guiState = gs else pcall(FH_CTRL.captureError, "GUI setup", gs) end
 
 local function onServerMessageImpl(color, text)
     if type(text) ~= "string" then return end
@@ -4444,7 +4444,7 @@ end
 
 function ev.onServerMessage(color, text)
     local ok, err = pcall(onServerMessageImpl, color, text)
-    if not ok then print("[FH] onServerMessage error: " .. tostring(err)) end
+    if not ok then pcall(FH_CTRL.captureError, "Server message callback", err) end
 end
 
 function ev.onSendCommand(command)
@@ -4514,7 +4514,7 @@ function main()
         return rawReg(name, function(arg)
             local ok, err = pcall(fn, type(arg) == "string" and fromGame(arg) or "")
             if not ok then
-                print("[FH] command /" .. name .. " error: " .. tostring(err))
+                pcall(FH_CTRL.captureError, "Command /" .. name, err)
                 fmsg("{FF3333}\206\248\232\225\234\224 \226 \234\238\236\224\237\228\229 /" .. name .. ", \239\238\228\240\238\225\237\238\241\242\232 \226 moonloader.log")
             end
         end)
@@ -4539,6 +4539,6 @@ function main()
         wait(100)
         runPosted()
         local okT, errT = pcall(uiTick)
-        if not okT then print("[FH] tick error: " .. tostring(errT)) end
+        if not okT then pcall(FH_CTRL.captureError, "Main tick", errT) end
     end
 end
