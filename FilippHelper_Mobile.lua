@@ -208,7 +208,7 @@ function FH_CTRL.append(fileName, line)
             f = io.open(path, "ab")
         end
         if f then
-            f:write(tostring(line or ""):sub(1, 2048), "\r\n")
+            f:write(tostring(line or ""), "\r\n")
             f:close()
         end
     end)
@@ -219,7 +219,6 @@ function FH_CTRL.cleanText(value)
     text = text:gsub("{%x%x%x%x%x%x%x%x}", "")
     text = text:gsub("[%c]", " ")
     text = text:gsub("%s+", " ")
-    text = text:sub(1, 800)
     return (text:match("^%s*(.-)%s*$") or "")
 end
 
@@ -252,8 +251,16 @@ function FH_CTRL.loadHistory()
             local rows = {}
             local f = io.open(FH_CTRL.dataDir() .. "/" .. fileName, "rb")
             if f then
+                local size = f:seek("end") or 0
+                local startAt = math.max(0, size - 524288)
+                if startAt > 0 then
+                    f:seek("set", startAt)
+                    f:read("*l") -- discard the partial first row
+                else
+                    f:seek("set", 0)
+                end
                 for line in f:lines() do
-                    local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
+                    local t, k, v = line:match("^([^\\t]+)\\t([^\\t]+)\\t(.*)$")
                     if t then
                         rows[#rows + 1] = { time = t, kind = FH_CTRL.cleanText(k), text = FH_CTRL.cleanText(v) }
                         if #rows > FH_CTRL.max then table.remove(rows, 1) end
@@ -3851,7 +3858,13 @@ local function setupGui()
                         controlSaved = profileWrite(controlPath, profileControl)
                     end
                     if settingsSaved and controlSaved then
-                        if profileControl then FH_CTRL.loadPrefs() end
+                        if profileControl then
+                            FH_CTRL.loadPrefs()
+                            notifyBuf[0] = FH_CTRL.prefs.notifications and true or false
+                            smartBuf[0] = FH_CTRL.prefs.smart and true or false
+                            binderBuf[0] = FH_CTRL.prefs.binder and true or false
+                            aiBuf[0] = FH_CTRL.prefs.ai and true or false
+                        end
                         FH_CTRL.record("Профиль", "Загружен: " .. name)
                         fmsg("Профиль загружен. Перезапусти скрипт для применения настроек.")
                     else
@@ -3874,7 +3887,10 @@ local function setupGui()
             for _, file in ipairs({ "FilippHelper_settings.txt", "FilippHelper_control.txt", "FilippHelper_binds.txt", "FilippHelper_templates.txt", "FilippHelper_notes.txt", "FilippHelper_activity.log", "FilippHelper_notifications.log", "FilippHelper_notifications_state.txt" }) do
                 local data = profileRead(FH_CTRL.dataDir() .. "/" .. file)
                 if data then
-                    if profileWrite(backupDir .. "/" .. file, data) then copied = copied + 1 else failed = failed + 1 end
+                    local target = backupDir .. "/" .. file
+                    local written = profileWrite(target, data)
+                    local verified = written and profileRead(target)
+                    if verified == data then copied = copied + 1 else failed = failed + 1 end
                 end
             end
             FH_CTRL.record("Резервная копия", "Сохранено файлов: " .. copied .. " (" .. stamp .. ")")
