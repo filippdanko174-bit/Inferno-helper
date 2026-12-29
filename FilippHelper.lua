@@ -3404,9 +3404,10 @@ local function setupGui()
         if imgui.Button(U("\194\231\255\242\252 \235\232\228\229\240\234\243"), V2(fs * 9, fs * 2)) then post(function() tempLeader(f) end) end
     end }
 
-    pages[6] = { fromUi("Биндер"), function()
-        title(fromUi("Библиотека биндера"), fromUi("Выбирай запись и запускай её кнопкой."))
-        hint(fromUi("Вызов пользовательских биндов командами в чат отключён."))
+    local bindDelayBuf = imgui.new.int(SEND_GAP)
+    pages[6] = { fromUi("Автоматизация"), function()
+        title(fromUi("Конструктор сценариев"), fromUi("Собирай последовательности из шагов, настраивай паузы и запускай вручную."))
+        hint(fromUi("Запуск только кнопкой. Остановка доступна во время выполнения."))
         imgui.Text(U(fromUi("Поиск бинда")))
         imgui.PushItemWidth(-1) imgui.InputText("##bindsearch", bindSearch, 64) imgui.PopItemWidth()
         local bq = lower1251(trim(getBuf(bindSearch)))
@@ -3414,7 +3415,11 @@ local function setupGui()
         imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
         for _, n in ipairs(names) do
             if bq == "" or lower1251(n):find(bq, 1, true) then
-                if imgui.Selectable(U(n) .. "##b" .. n, sel.bind == n) then sel.bind = n sel.bindLine = 0 end
+                if imgui.Selectable(U(n) .. "##b" .. n, sel.bind == n) then
+                    sel.bind = n
+                    sel.bindLine = 0
+                    if binds[n] then bindDelayBuf[0] = binds[n].delay end
+                end
             end
         end
         imgui.EndChild()
@@ -3428,6 +3433,21 @@ local function setupGui()
             elseif sel.bind:match("^info") or sel.bind:match("^rule") or sel.bind:match("^help") then category = fromUi("Справка")
             elseif sel.bind:match("^gw") or sel.bind:match("^ev") or sel.bind:match("^event") then category = fromUi("События") end
             imgui.TextColored(GRAY, U(fromUi("Категория: ") .. category))
+            imgui.Text(U(fromUi("Пауза между шагами, мс")))
+            imgui.PushItemWidth(fs * 9)
+            if imgui.InputInt("##automationDelay", bindDelayBuf, 0) then
+                local updatedDelay = math.max(300, math.min(10000, tonumber(bindDelayBuf[0]) or SEND_GAP))
+                bindDelayBuf[0] = updatedDelay
+                local selectedName = sel.bind
+                post(function()
+                    if binds[selectedName] then
+                        binds[selectedName].delay = updatedDelay
+                        saveBinds()
+                        FH_CTRL.record("Автоматизация", "Изменена пауза: " .. selectedName)
+                    end
+                end)
+            end
+            imgui.PopItemWidth()
             for i, l in ipairs(b.lines) do
                 if imgui.Selectable(toUi(i .. ". " .. l) .. "##bindline" .. i, sel.bindLine == i) then
                     sel.bindLine = i
@@ -3468,13 +3488,14 @@ local function setupGui()
             if FH_CTRL.isBinderRunning() then
                 if primary(fromUi("Остановить выполнение"), V2(fs * 13, fs * 2)) then post(function() FH_CTRL.stopBind() end) end
             else
-                if primary(fromUi("Запустить выбранный бинд"), V2(fs * 13, fs * 2)) then post(function() runBind(name, "") end) end
+                if primary(fromUi("Запустить сценарий"), V2(fs * 13, fs * 2)) then post(function() runBind(name, "") end) end
             end
             if not bindRunning then
                 imgui.SameLine()
                 if imgui.Button(U(fromUi("Удалить бинд")), V2(fs * 9, fs * 2)) then post(function() bindDelete(name) sel.bind = "" end) end
             end
         end
+        hint(fromUi("Шаги разделяй через ;; или &. Для паузы перед шагом используй {wait(1500)}. Лимит: 20 шагов; остановка: кнопка выше."))
         imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U(fromUi("Новый бинд / добавить строки")))
         imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U(fromUi("название")), B.bindName, 24) imgui.PopItemWidth()
         imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U(fromUi("текст; строки через ;;")), B.bindText, 256) imgui.PopItemWidth()
@@ -4097,7 +4118,7 @@ title("\206 \241\234\240\232\239\242\229")
         [3] = fromUi("жалоба игрок ответ личное сообщение"),
         [4] = fromUi("анонс победитель мероприятие /aad"),
         [5] = fromUi("фракция лидер администрация"),
-        [6] = fromUi("бинд кнопка последовательность"),
+        [6] = fromUi("автоматизация конструктор сценарии бинд шаги паузы"),
         [7] = fromUi("шпаргалка заметка шаблон"),
         [8] = fromUi("цвет тема прозрачность настройки"),
         [9] = fromUi("занять место claim"),
