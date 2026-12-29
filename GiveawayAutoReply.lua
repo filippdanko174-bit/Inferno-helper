@@ -105,7 +105,7 @@ local function toUtf8(value)
     if type(value) ~= 'string' or value == '' then return value or '' end
     -- SAMP.Lua usually gives CP1251 text; don't convert it twice if it is already UTF-8.
     if value:find('[\208\209][\128-\191]') then return value end
-    return u8(value)
+    return u8:encode(value)
 end
 
 local markerCp1251 = '\208\224\231\228\224\247\224'
