@@ -1,0 +1,364 @@
+script_name('ByFilipp Giveaway AutoReply Mobile')
+script_author('ByFilipp')
+script_version('1.0-mobile')
+
+require 'lib.moonloader'
+
+local imgui = require 'mimgui'
+local inicfg = require 'inicfg'
+local encoding = require 'encoding'
+local sampev = require 'samp.events'
+
+encoding.default = 'CP1251'
+local u8 = encoding.UTF8
+
+-- MonetLoader mobile DPI and touch-friendly ImGui styling.
+local dpiScale = tonumber(rawget(_G, 'MONET_DPI_SCALE')) or 1.0
+if dpiScale <= 0 then dpiScale = 1.0 end
+
+imgui.OnInitialize(function()
+    imgui.SwitchContext()
+    local style = imgui.GetStyle()
+    style.WindowPadding = imgui.ImVec2(12 * dpiScale, 12 * dpiScale)
+    style.FramePadding = imgui.ImVec2(14 * dpiScale, 13 * dpiScale)
+    style.ItemSpacing = imgui.ImVec2(10 * dpiScale, 12 * dpiScale)
+    style.ItemInnerSpacing = imgui.ImVec2(8 * dpiScale, 8 * dpiScale)
+    style.TouchExtraPadding = imgui.ImVec2(5 * dpiScale, 5 * dpiScale)
+    style.ScrollbarSize = 20 * dpiScale
+    style.GrabMinSize = 22 * dpiScale
+    style.WindowRounding = 8
+    style.FrameRounding = 7
+    style.GrabRounding = 7
+    style.ButtonTextAlign = imgui.ImVec2(0.5, 0.5)
+end)
+
+local function getMobileWindowSize()
+    local screenW, screenH = getScreenResolution()
+    if not screenW or screenW <= 0 then screenW = 720 end
+    if not screenH or screenH <= 0 then screenH = 1280 end
+
+    local width = math.min(620 * dpiScale, screenW * 0.94)
+    local height = math.min(900 * dpiScale, screenH * 0.84)
+    return imgui.ImVec2(width, height)
+end
+
+local CONFIG_NAME = 'ByFilipp_GiveawayAutoReply_Mobile'
+local MAX_DELAY_MS = 600000
+
+local defaults = {
+    delay = {
+        mode = 0,       -- 0 = exact, 1 = random range
+        exact_ms = 1000,
+        min_ms = 500,
+        max_ms = 1500
+    }
+}
+
+local config = inicfg.load(defaults, CONFIG_NAME)
+if type(config) ~= 'table' then config = defaults end
+if type(config.delay) ~= 'table' then config.delay = {} end
+
+local function clampDelay(value, fallback)
+    local number = tonumber(value)
+    if not number then number = fallback end
+    number = math.floor(number)
+    if number < 0 then number = 0 end
+    if number > MAX_DELAY_MS then number = MAX_DELAY_MS end
+    return number
+end
+
+local function normalizeConfig()
+    config.delay.mode = tonumber(config.delay.mode) == 1 and 1 or 0
+    config.delay.exact_ms = clampDelay(config.delay.exact_ms, defaults.delay.exact_ms)
+    config.delay.min_ms = clampDelay(config.delay.min_ms, defaults.delay.min_ms)
+    config.delay.max_ms = clampDelay(config.delay.max_ms, defaults.delay.max_ms)
+
+    if config.delay.min_ms > config.delay.max_ms then
+        config.delay.min_ms, config.delay.max_ms =
+            config.delay.max_ms, config.delay.min_ms
+    end
+end
+
+normalizeConfig()
+inicfg.save(config, CONFIG_NAME)
+
+local window = imgui.new.bool(false)
+-- Intentionally not loaded from the config: auto-capture is OFF after every restart.
+local enabled = imgui.new.bool(false)
+
+local mode = imgui.new.int(config.delay.mode)
+local randomMode = imgui.new.bool(config.delay.mode == 1)
+local exactMs = imgui.new.int(config.delay.exact_ms)
+local minMs = imgui.new.int(config.delay.min_ms)
+local maxMs = imgui.new.int(config.delay.max_ms)
+
+local lastCode = ''
+local lastCaughtCode = ''
+local status = 'Ловля выключена. Включи её кнопкой выше.'
+local requestSerial = 0
+local lastSeenCode = ''
+local lastSeenAt = 0
+
+-- Session statistics. They reset when the script is restarted.
+local caughtCount = 0
+local sentCount = 0
+local cancelledCount = 0
+local pendingReply = false
+local pendingCode = ''
+
+math.randomseed(os.time())
+math.random()
+math.random()
+
+local function saveSettings()
+    config.delay.mode = mode[0] == 1 and 1 or 0
+    config.delay.exact_ms = clampDelay(exactMs[0], defaults.delay.exact_ms)
+    config.delay.min_ms = clampDelay(minMs[0], defaults.delay.min_ms)
+    config.delay.max_ms = clampDelay(maxMs[0], defaults.delay.max_ms)
+
+    if config.delay.min_ms > config.delay.max_ms then
+        config.delay.min_ms, config.delay.max_ms =
+            config.delay.max_ms, config.delay.min_ms
+    end
+
+    exactMs[0] = config.delay.exact_ms
+    minMs[0] = config.delay.min_ms
+    maxMs[0] = config.delay.max_ms
+
+    inicfg.save(config, CONFIG_NAME)
+end
+
+local function getDelay()
+    if mode[0] == 1 then
+        local low = clampDelay(minMs[0], defaults.delay.min_ms)
+        local high = clampDelay(maxMs[0], defaults.delay.max_ms)
+
+        if low > high then low, high = high, low end
+        return math.random(low, high)
+    end
+
+    return clampDelay(exactMs[0], defaults.delay.exact_ms)
+end
+
+local function toUtf8(value)
+    if type(value) ~= 'string' or value == '' then return value or '' end
+    -- SAMP.Lua usually gives CP1251 text; don't convert it twice if it is already UTF-8.
+    if value:find('[\208\209][\128-\191]') then return value end
+    return u8:encode(value)
+end
+
+local markerCp1251 = '\208\224\231\228\224\247\224'
+local markerUtf8 = '\208\160\208\176\208\183\208\180\208\176\209\135\208\176'
+
+local function isGiveawayMessage(text)
+    if type(text) ~= 'string' then return false end
+    return text:find(markerCp1251, 1, true) ~= nil
+        or text:find(markerUtf8, 1, true) ~= nil
+end
+
+local function extractAnswer(text)
+    local answer = text:match('/rep%s+"([^"]+)"')
+    if not answer then
+        answer = text:match("/rep%s+'([^']+)'")
+    end
+    if not answer then
+        answer = text:match('/rep%s+([^%s]+)')
+    end
+
+    if not answer or answer == '' or #answer > 64 then return nil end
+    if answer:find('[\r\n]') then return nil end
+    return answer
+end
+
+local function toGameText(value)
+    if type(value) ~= 'string' or value == '' then return value or '' end
+    -- Convert UTF-8 announcement codes back to the game's CP1251 chat encoding.
+    if value:find('[\208\209][\128-\191]') then
+        return u8:decode(value)
+    end
+    return value
+end
+
+local function notifyCaught(answer)
+    local prefix = u8:decode('{B47CFF}[ByFilipp] {FFFFFF}Поймал раздачу! Код: ')
+    pcall(sampAddChatMessage, prefix .. toGameText(answer), -1)
+end
+
+local function stopCapture()
+    enabled[0] = false
+    requestSerial = requestSerial + 1
+
+    if pendingReply then
+        cancelledCount = cancelledCount + 1
+    end
+    pendingReply = false
+    pendingCode = ''
+    status = 'Ловля выключена. Ожидающие отправки отменены.'
+end
+
+local function scheduleReply(answer)
+    if pendingReply then
+        cancelledCount = cancelledCount + 1
+    end
+
+    requestSerial = requestSerial + 1
+    local thisRequest = requestSerial
+    local delay = getDelay()
+
+    lastCode = answer
+    pendingReply = true
+    pendingCode = answer
+    status = string.format('Код найден. Отправка через %d мс.', delay)
+
+    lua_thread.create(function()
+        wait(delay)
+
+        -- A newer announcement or the OFF button cancels this queued reply.
+        if thisRequest ~= requestSerial or not enabled[0] then return end
+
+        if not isSampLoaded() then
+            pendingReply = false
+            pendingCode = ''
+            status = 'SA-MP недоступен. Ответ не отправлен.'
+            return
+        end
+
+        if sampIsLocalPlayerSpawned and not sampIsLocalPlayerSpawned() then
+            pendingReply = false
+            pendingCode = ''
+            status = 'Игрок ещё не появился. Ответ не отправлен.'
+            return
+        end
+
+        if type(sampSendChat) ~= 'function' then
+            pendingReply = false
+            pendingCode = ''
+            status = 'Функция отправки чата недоступна.'
+            return
+        end
+
+        local ok, err = pcall(sampSendChat, '/rep ' .. answer)
+        pendingReply = false
+        pendingCode = ''
+
+        if ok then
+            sentCount = sentCount + 1
+            caughtCount = caughtCount + 1
+            lastCaughtCode = answer
+            status = 'Отправлено: ' .. toUtf8(answer)
+            notifyCaught(answer)
+        else
+            status = 'Ошибка отправки: ' .. tostring(err)
+            print('[ByFilipp Giveaway AutoReply] send error: ' .. tostring(err))
+        end
+    end)
+end
+
+local function onServerMessageImpl(color, text)
+    if not enabled[0] then return end
+    if type(text) ~= 'string' then return end
+    if not isGiveawayMessage(text) then return end
+    if not text:find('/rep', 1, true) then return end
+
+    local answer = extractAnswer(text)
+    if not answer then return end
+
+    local now = os.time()
+    if answer == lastSeenCode and (now - lastSeenAt) < 3 then
+        return
+    end
+
+    lastSeenCode = answer
+    lastSeenAt = now
+    scheduleReply(answer)
+end
+
+function sampev.onServerMessage(color, text)
+    local ok, err = pcall(onServerMessageImpl, color, text)
+    if not ok then
+        print('[ByFilipp Giveaway AutoReply] onServerMessage error: ' .. tostring(err))
+    end
+end
+
+imgui.OnFrame(
+    function()
+        return window[0]
+    end,
+    function()
+        imgui.SetNextWindowSize(getMobileWindowSize(), imgui.Cond.FirstUseEver)
+        imgui.Begin('ByFilipp | Giveaway AutoReply Mobile', window)
+
+        imgui.Text(enabled[0] and 'Ловля: ВКЛЮЧЕНА' or 'Ловля: ВЫКЛЮЧЕНА')
+
+        if imgui.Button(enabled[0] and 'ВЫКЛЮЧИТЬ ЛОВЛЮ' or 'ВКЛЮЧИТЬ ЛОВЛЮ',
+            imgui.ImVec2(-1, 54 * dpiScale)) then
+            if enabled[0] then
+                stopCapture()
+            else
+                saveSettings()
+                enabled[0] = true
+                status = 'Ловля включена. Ожидание объявления о раздаче.'
+            end
+        end
+
+        imgui.Separator()
+        imgui.Text('Статистика за текущую сессию')
+        imgui.Text('Поймано и отправлено кодов: ' .. tostring(caughtCount))
+        imgui.Text('Успешно отправлено /rep: ' .. tostring(sentCount))
+        imgui.Text('Отменено ожидающих отправок: ' .. tostring(cancelledCount))
+        imgui.Text('Ожидает отправки: ' .. (pendingReply and 'Да' or 'Нет'))
+        imgui.TextWrapped('Последний пойманный код: ' ..
+            toUtf8(lastCaughtCode ~= '' and lastCaughtCode or 'Пока нет'))
+
+        imgui.Separator()
+        imgui.Text('Режим задержки')
+
+        imgui.Checkbox('Случайный диапазон', randomMode)
+        mode[0] = randomMode[0] and 1 or 0
+
+        if mode[0] == 0 then
+            imgui.PushItemWidth(-1)
+            imgui.InputInt('Задержка, мс', exactMs)
+            imgui.PopItemWidth()
+        else
+            imgui.PushItemWidth(-1)
+            imgui.InputInt('Минимум, мс', minMs)
+            imgui.InputInt('Максимум, мс', maxMs)
+            imgui.PopItemWidth()
+            imgui.Text('Задержка выбирается случайно внутри диапазона.')
+        end
+
+        if imgui.Button('СОХРАНИТЬ НАСТРОЙКИ', imgui.ImVec2(-1, 50 * dpiScale)) then
+            saveSettings()
+            status = 'Настройки сохранены.'
+        end
+
+        imgui.Separator()
+        imgui.Text('Последний отправленный код:')
+        imgui.TextWrapped(toUtf8(lastCaughtCode ~= '' and lastCaughtCode or 'Пока ничего не отправлено'))
+        imgui.Text('Текущий код в очереди:')
+        imgui.TextWrapped(toUtf8(pendingCode ~= '' and pendingCode or 'Очередь пуста'))
+        imgui.Separator()
+        imgui.TextWrapped('Статус: ' .. status)
+        imgui.TextDisabled('Команда открытия окна: /bfg')
+
+        imgui.End()
+    end
+)
+
+function main()
+    repeat wait(100) until isSampLoaded()
+
+    sampRegisterChatCommand('bfg', function()
+        window[0] = not window[0]
+    end)
+
+    -- The script file is UTF-8, while the SA-MP chat expects the game's CP1251 encoding.
+    local startupText = u8:decode(
+        '{B47CFF}[ByFilipp Mobile] {FFFFFF}Giveaway AutoReply загружен. Команда: /bfg. Ловля выключена.'
+    )
+    sampAddChatMessage(startupText, -1)
+
+    print('[ByFilipp Giveaway AutoReply Mobile] Loaded. Capture is OFF by default.')
+    wait(-1)
+end
