@@ -18,6 +18,34 @@ def check_script(path: Path) -> None:
     if len(page_ids) != len(set(page_ids)):
         fail(f"{path.name}: duplicate page declaration")
 
+    page1_start = source.index("pages[1] =")
+    page2_start = source.index("pages[2] =", page1_start)
+    help_page = source[page1_start:page2_start]
+    if "MENU_ROWS" in help_page or "Все команды" in help_page:
+        fail(f"{path.name}: command directory is still exposed in the GUI")
+
+    page4_start = source.index("pages[4] =")
+    page10_start = source.index("pages[10] =", page4_start)
+    events_page = source[page4_start:page10_start]
+    if "B.evWinner" not in events_page or "B.evWinnerPrize" not in events_page or "announceMpWinner" not in events_page:
+        fail(f"{path.name}: manual MP winner announcement is missing from the GUI")
+    if "local function announceMpWinner(name, prize)" not in source or '"/aad' not in source:
+        fail(f"{path.name}: MP winner /aad sender is missing")
+
+    binder_start = source.index("pages[6] =")
+    binder_end = source.index("pages[7] =", binder_start)
+    binder_page = source[binder_start:binder_end]
+    if "bindStop = true" not in binder_page:
+        fail(f"{path.name}: Binder stop button is not wired")
+
+    main_body = source[source.index("function main()"):]
+    if "registerCommands, trackedReg" in main_body or "setupBinder, builtin, guardedReg" in main_body:
+        fail(f"{path.name}: legacy helper chat commands are still registered")
+    if 'pcall(guardedReg, "fh"' not in main_body or "local builtin = { fh = true }" not in main_body:
+        fail(f"{path.name}: /fh should be the only registered helper command")
+    if "bindReg = function() end" not in main_body:
+        fail(f"{path.name}: user binds are still registered as chat commands")
+
     binder_page_start = source.index("pages[6] =")
     bind_search_decl = source.find("local bindSearch = buf(64)")
     bind_search_use = source.find('imgui.InputText("##bindsearch", bindSearch, 64)')
@@ -83,7 +111,7 @@ def check_script(path: Path) -> None:
     if 'name .. ".control"' not in profile_page or "FH_CTRL.backupFile(settingsPath)" not in profile_page:
         fail(f"{path.name}: profiles do not preserve and back up module preferences")
 
-    print(f"[OK] {path.name}: pages, history, notifications, profiles, send flow and diagnostics")
+    print(f"[OK] {path.name}: GUI-only mode, Binder, MP winner, history, profiles, send flow and diagnostics")
 
 for name in SCRIPTS:
     check_script(ROOT / name)
