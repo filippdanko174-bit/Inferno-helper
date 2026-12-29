@@ -149,10 +149,9 @@ local function toGameText(value)
     return value
 end
 
-local function notifyCaught(answer, delay)
-    local prefix = u8:decode('{B47CFF}[ByFilipp] {FFFFFF}Поймал код: ')
-    local suffix = u8:decode(' {808080}| отправка через ') .. tostring(delay) .. ' мс'
-    pcall(sampAddChatMessage, prefix .. toGameText(answer) .. suffix, -1)
+local function notifyCaught(answer)
+    local prefix = u8:decode('{B47CFF}[ByFilipp] {FFFFFF}Поймал раздачу! Код: ')
+    pcall(sampAddChatMessage, prefix .. toGameText(answer), -1)
 end
 
 local function stopCapture()
@@ -180,7 +179,6 @@ local function scheduleReply(answer)
     pendingReply = true
     pendingCode = answer
     status = string.format('Код найден. Отправка через %d мс.', delay)
-    notifyCaught(answer, delay)
 
     lua_thread.create(function()
         wait(delay)
@@ -215,7 +213,10 @@ local function scheduleReply(answer)
 
         if ok then
             sentCount = sentCount + 1
+            caughtCount = caughtCount + 1
+            lastCaughtCode = answer
             status = 'Отправлено: ' .. toUtf8(answer)
+            notifyCaught(answer)
         else
             status = 'Ошибка отправки: ' .. tostring(err)
             print('[ByFilipp Giveaway AutoReply] send error: ' .. tostring(err))
@@ -239,8 +240,6 @@ local function onServerMessageImpl(color, text)
 
     lastSeenCode = answer
     lastSeenAt = now
-    caughtCount = caughtCount + 1
-    lastCaughtCode = answer
     scheduleReply(answer)
 end
 
@@ -274,7 +273,7 @@ imgui.OnFrame(
 
         imgui.Separator()
         imgui.Text('Статистика за текущую сессию')
-        imgui.Text('Поймано кодов: ' .. tostring(caughtCount))
+        imgui.Text('Поймано и отправлено кодов: ' .. tostring(caughtCount))
         imgui.Text('Успешно отправлено /rep: ' .. tostring(sentCount))
         imgui.Text('Отменено ожидающих отправок: ' .. tostring(cancelledCount))
         imgui.Text('Ожидает отправки: ' .. (pendingReply and 'Да' or 'Нет'))
@@ -305,8 +304,10 @@ imgui.OnFrame(
         end
 
         imgui.Separator()
-        imgui.Text('Последний код в очереди / обработке:')
-        imgui.TextWrapped(toUtf8(lastCode ~= '' and lastCode or 'Пока ничего не найдено'))
+        imgui.Text('Последний отправленный код:')
+        imgui.TextWrapped(toUtf8(lastCaughtCode ~= '' and lastCaughtCode or 'Пока ничего не отправлено'))
+        imgui.Text('Текущий код в очереди:')
+        imgui.TextWrapped(toUtf8(pendingCode ~= '' and pendingCode or 'Очередь пуста'))
         imgui.Separator()
         imgui.TextWrapped('Статус: ' .. status)
         imgui.TextDisabled('Команда открытия окна: /bfg')
