@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🔥 FilippHelper
+# ByFilippHelper
 
 ### 🛡️ Административная панель SA-MP, где всё управление собрано в одном интерфейсе
 
@@ -364,3 +364,10 @@ FilippHelper продолжает развиваться. Среди напра�
 *Меньше рутины — больше контроля.*
 
 </div>
+
+
+## Stability suite
+
+The development branch adds in-game edge notifications, bounded runtime-error capture, diagnostic report export, a visual automation scenario editor, compact navigation and notification preferences. Diagnostic reports do not include the AI API key.
+
+Scenarios are started manually from the GUI and can be stopped while running. The toast queue is limited to four items and has a configurable display duration and position. CI checks Lua 5.1 syntax and repository invariants; actual MoonLoader and MonetLoader runtime testing is still required.
