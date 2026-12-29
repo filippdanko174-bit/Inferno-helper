@@ -154,6 +154,8 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: profiles do not preserve and back up module preferences")
 
     stability_required = (
+        'if type(isSampAvailable) ~= "function" then',
+        'while not isSampAvailable() do wait(100) end',
         'if not safeSend(line) then',
         'error("chat dispatch rejected at automation step " .. tostring(i))',
         'if not okRun then pcall(FH_CTRL.captureError, "Send queue", runErr) end',
@@ -189,6 +191,8 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: diagnostic report platform label is incorrect")
     if 'then FH_CTRL.captureError("Send queue"' in source or 'then FH_CTRL.captureError("Automation"' in source:
         fail(f"{path.name}: error reporter can throw outside a protected call")
+    if "isSampfuncsLoaded" in source:
+        fail(f"{path.name}: script must not require the unrelated SAMPFUNCS plugin")
     print(f"[OK] {path.name}: GUI-only mode, Binder, MP winner, history, profiles, send flow and diagnostics")
 
 def check_readme() -> None:
