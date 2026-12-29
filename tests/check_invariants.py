@@ -154,6 +154,16 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: profiles do not preserve and back up module preferences")
 
     stability_required = (
+        'if not safeSend(line) then',
+        'error("chat dispatch rejected at automation step " .. tostring(i))',
+        'if not okRun then pcall(FH_CTRL.captureError, "Send queue", runErr) end',
+        'pcall(FH_CTRL.captureError, "Send thread", createErr)',
+        'pcall(FH_CTRL.captureError, "Automation", err)',
+        'if not FH_CTRL.prefs.toast then FH_CTRL.data.toasts = {} end',
+        'return FH_CTRL.prefs.toast and FH_CTRL.data.toasts and #FH_CTRL.data.toasts > 0',
+        'toastBuf[0] = FH_CTRL.prefs.toast and true or false',
+        'toastDurationBuf[0] = FH_CTRL.prefs.toastDuration or 4',
+        'saveCfg()',
         "function FH_CTRL.toast(title, message, kind)",
         "function FH_CTRL.captureError(source, err)",
         "function FH_CTRL.writeDiagnosticReport(checks, version)",
@@ -174,9 +184,26 @@ def check_script(path: Path) -> None:
     for marker in stability_required:
         if marker not in source:
             fail(f"{path.name}: missing stability-suite invariant: {marker}")
+    expected_platform = "PC / MoonLoader" if path.name == "FilippHelper.lua" else "Android / MonetLoader"
+    if f'"Platform: " .. "{expected_platform}"' not in source:
+        fail(f"{path.name}: diagnostic report platform label is incorrect")
+    if 'then FH_CTRL.captureError("Send queue"' in source or 'then FH_CTRL.captureError("Automation"' in source:
+        fail(f"{path.name}: error reporter can throw outside a protected call")
     print(f"[OK] {path.name}: GUI-only mode, Binder, MP winner, history, profiles, send flow and diagnostics")
+
+def check_readme() -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for target in re.findall(r"\]\(([^)]+)\)", readme):
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        relative = target.split("#", 1)[0]
+        if relative and not (ROOT / relative).exists():
+            fail(f"README.md: broken local link: {target}")
+    if "[✨ Что такое ByFilippHelper](#-что-такое-byfilipphelper)" not in readme:
+        fail("README.md: table-of-contents anchor for ByFilippHelper is incorrect")
 
 for name in SCRIPTS:
     check_script(ROOT / name)
+check_readme()
 
 print("[OK] All repository invariants passed.")
