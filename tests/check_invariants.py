@@ -266,8 +266,11 @@ def check_script(path: Path) -> None:
     report_handler = source[handler_start:handler_end]
     if 'gsub("{%x%x%x%x%x%x%x%x}", "")' not in report_handler:
         fail(f"{path.name}: report parser does not strip 8-digit color tags")
-    if "st.ScrollbarSize = 0" not in source or "st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 0, 0" not in source:
-        fail(f"{path.name}: flat UI must hide scrollbars and nested child borders")
+    if "st.ScrollbarSize = 0" not in source or "st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 0, 0, 0" not in source:
+        fail(f"{path.name}: flat UI must hide scrollbars and all window/child/frame borders")
+    for marker in ("imgui.PushStyleColor(imgui.Col.ChildBg, sideBg)", "imgui.PushStyleColor(imgui.Col.ChildBg, workBg)", "math.max(16, fs * 1.25)"):
+        if marker not in nav:
+            fail(f"{path.name}: sidebar and workspace are not separate rounded panels")
     for child_id in ("##dashHero", "##dashMetric", "##dashModule", "##dashActivity"):
         line = next((line for line in source.splitlines() if child_id in line and "BeginChild" in line), "")
         if ", true" in line:
