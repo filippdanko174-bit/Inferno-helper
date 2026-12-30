@@ -2111,9 +2111,9 @@ local function askVopros(p)
     local n = tonumber((p or ""):match("^%d+"))
     local v = n and VOPROS[n]
     if not v then fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /vopros 1-" .. #VOPROS .. " (\226\238\239\240\238\241 \235\232\228\229\240\243 \226 \247\224\242, \238\242\226\229\242 \239\238\234\224\230\243 \226\224\236).") return end
-    if safeSend(v[1]) then
-    else
+    if not safeSend(v[1]) then
         fmsg(fromUi("Не удалось отправить ответ в чат."))
+        return
     end
     fmsg("\206\242\226\229\242: " .. v[2])
 end
