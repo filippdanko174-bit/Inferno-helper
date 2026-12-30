@@ -4527,7 +4527,7 @@ local function onServerMessageImpl(color, text)
     text = fromGame(text)
     pcall(chkCollect, text)
     if AD.expect then pcall(AD.chat, text) end
-    local clean = text:gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
+    local clean = text:gsub("{%x%x%x%x%x%x%x%x}", ""):gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
     if not clean:find("\208\229\239\238\240\242", 1, true) then return end
 
     local name, id, body = clean:match("\208\229\239\238\240\242 \238\242 ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
