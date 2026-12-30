@@ -1430,7 +1430,7 @@ end
 local function gwStart(param, isLast)
     local word, prize = gwParse(param)
     if not word then
-        fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /" .. (isLast and "gwlast" or "gw") .. " \241\235\238\226\238 | \239\240\232\231   (\237\224\239\240\232\236\229\240: /gw \234\238\242\232\234 | \225\224\237\234 500000)")
+        fmsg("\206\242\234\240\238\233\242\229 \236\229\237\254 \236\229\240\238\239\240\232\255\242\232\233 \232 \243\234\224\230\232\242\229 \241\235\238\226\238 \232 \239\240\232\231.")
         return
     end
     gw.word, gw.prize, gw.last = lower1251(word), prize, isLast
@@ -2343,7 +2343,7 @@ function LD.refresh()
             fmsg("{FF6666}\205\229 \243\228\224\235\238\241\252 \240\224\231\238\225\240\224\242\252 \228\232\224\235\238\227\232. \209\251\240\238\233 \242\229\234\241\242 \241\238\245\240\224\237\184\237: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
         else
             LD.status = string.format("\203\232\228\229\240\238\226: %d (\226 \241\229\242\232: %d)", #LD.rows, #LD.online)
-            fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}\206\234\237\238: {FFFF00}/lds")
+            fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}\206\242\234\240\238\233\242\229 \240\224\231\228\229\235 \171\203\232\228\229\240\251\187.")
         end
     end)
     if not refreshThread then
@@ -2491,7 +2491,7 @@ end
 AD = { list = {}, res = {}, expect = nil, cap = nil, busy = false, status = "", norm = 120, key = "\238\237\235\224\233\237", pageIdx = 14 }
 
 local function validAdminNick(nick)
-    return type(nick) == "string" and #nick <= 24 and nick:match("^[%w_]+$") ~= nil and nick:find("_", 1, true) ~= nil
+    return type(nick) == "string" and #nick <= 24 and nick:match("^[%w_%.%[%]]+$") ~= nil and nick:find("_", 1, true) ~= nil
 end
 
 function AD.parse(text)
@@ -2696,7 +2696,7 @@ function AD.run(nicks)
             end
             AD.status = string.format("\207\240\238\226\229\240\229\237\238: %d, \237\238\240\236\224 \237\224\233\228\229\237\224 \243 %d", #queue, got)
             pcall(AD.saveRaw)
-            fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}\206\234\237\238: {FFFF00}/admnorm")
+            fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}\206\242\234\240\238\233\242\229 \240\224\231\228\229\235 \171\205\238\240\236\251\187.")
         end
     end)
     if not adminThread then
