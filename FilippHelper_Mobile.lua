@@ -2313,6 +2313,7 @@ end
 
 function LD.refresh()
     if LD.busy then return false end
+    LD.requestOk = false
     LD.busy = true
     LD.status = "Запрашиваю /aleaders..."
     LD.raw, LD.rawMiss = {}, {}
@@ -2335,10 +2336,12 @@ function LD.refresh()
         end)
         LD.busy, LD.expect = false, nil
         if not ok then
+            LD.requestOk = false
             print("[FH] leaders error: " .. tostring(err))
             LD.status = "Ошибка, смотрите moonloader.log"
             return
         end
+        LD.requestOk = true
         if #LD.rows == 0 then
             LD.status = "Лидеры не найдены (формат диалога не распознан)."
             fmsg("{FF6666}Не удалось разобрать диалоги. Сырой текст сохранён: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
@@ -2784,6 +2787,7 @@ function LD.updateAll()
         local t0 = os.clock()
         while LD.busy and os.clock() - t0 < 25 do wait(200) end
         if LD.busy then fmsg("Leaders refresh timed out; admin checks were not started.") return end
+        if not LD.requestOk then fmsg("Leaders refresh failed; admin checks were not started.") return end
         wait(2500)
         AD.run(AD.list)
     end)
