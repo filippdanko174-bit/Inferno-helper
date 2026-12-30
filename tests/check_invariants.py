@@ -247,6 +247,29 @@ def check_script(path: Path) -> None:
     for marker in animation_required:
         if marker not in source:
             fail(f"{path.name}: missing visible UI animation invariant: {marker}")
+
+    report_sent_prefix = (
+        r'local reportSentPrefix = "\\194\\251\\032\\238\\225\\240\\224\\242\\232\\235\\232\\241\\252\\032\\226\\032\\240\\229\\239\\238\\240\\242"'
+        if path.name == "FilippHelper.lua"
+        else 'local reportSentPrefix = "Вы обратились в репорт"'
+    )
+    if report_sent_prefix not in source:
+        fail(f"{path.name}: own report confirmation is not detected")
+    report_toast_call = (
+        r'FH_CTRL.toast("\\208\\229\\239\\238\\240\\242\\032\\238\\242\\239\\240\\224\\226\\235\\229\\237"'
+        if path.name == "FilippHelper.lua"
+        else 'FH_CTRL.toast(fromUi("Репорт отправлен"),'
+    )
+    if report_toast_call not in source:
+        fail(f"{path.name}: successful report confirmation does not create a toast")
+    toast_position_required = (
+        "local centered = FH_CTRL.prefs.toastPosition == 2",
+        "local pivot = centered and V2(0.5, 1) or V2(1, 1)",
+        "imgui.SetNextWindowPos(V2(x, sh - 14 - (i - 1) * fs * 5.0), imgui.Cond.Always, pivot)",
+    )
+    for marker in toast_position_required:
+        if marker not in source:
+            fail(f"{path.name}: toast notifications are not anchored to the bottom edge")
     for slider_call in ("imgui.SliderFloat(", "imgui.SliderInt(", "imgui.VSliderFloat(", "imgui.VSliderInt(", "imgui.DragFloat(", "imgui.DragInt("):
         if slider_call in source:
             fail(f"{path.name}: unnecessary numeric sliders must not be present in the GUI")
