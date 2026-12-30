@@ -410,7 +410,7 @@ function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
     end
 
     local threadOk, thread = pcall(lua_thread.create, sendResponse)
-    if threadOk and thread then
+    if threadOk then
         return false -- suppress the dialog so it never flashes on screen
     end
 
