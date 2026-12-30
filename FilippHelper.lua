@@ -4156,6 +4156,7 @@ local function setupGui()
                         liteBuf[0] = cfg.lite and true or false
                         compactBuf[0] = cfg.compactUi and true or false
                         loadAiBufs()
+                        ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
                         if applyStyle then applyStyle() end
                         if profileFavorites then FH_CTRL.loadFavorites() end
                         if profileControl then
