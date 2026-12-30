@@ -258,11 +258,18 @@ def check_script(path: Path) -> None:
     for marker in curl_safety_required:
         if marker not in source:
             fail(f"{path.name}: unsafe curl fallback guard missing: {marker}")
-    if 'not url:find(\'[%c"\\\\%s]\')' in source:
+    if "not url:find" in source:
         fail(f"{path.name}: legacy shell-interpolation guard is too permissive")
 
     profile_page_for_restore = source[source.index("pages[18] ="):]
-    for marker in ("loadCfg()", "FH_CTRL.secret = cfg.aiKey or \\"\\"", "accBuf[0], accBuf[1], accBuf[2] = cfg.accent[1], cfg.accent[2], cfg.accent[3]", "loadAiBufs()", "ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)"):
+    profile_restore_required = (
+        'loadCfg()',
+        'FH_CTRL.secret = cfg.aiKey or ""',
+        "accBuf[0], accBuf[1], accBuf[2] = cfg.accent[1], cfg.accent[2], cfg.accent[3]",
+        "loadAiBufs()",
+        "ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)",
+    )
+    for marker in profile_restore_required:
         if marker not in profile_page_for_restore:
             fail(f"{path.name}: profile restore does not apply live setting: {marker}")
 
