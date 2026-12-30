@@ -2115,9 +2115,9 @@ local function askVopros(p)
     local n = tonumber((p or ""):match("^%d+"))
     local v = n and VOPROS[n]
     if not v then fmsg("Использование: /vopros 1-" .. #VOPROS .. " (вопрос лидеру в чат, ответ покажу вам).") return end
-    if safeSend(v[1]) then
-    else
+    if not safeSend(v[1]) then
         fmsg(fromUi("Не удалось отправить ответ в чат."))
+        return
     end
     fmsg("Ответ: " .. v[2])
 end
