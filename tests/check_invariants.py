@@ -250,6 +250,12 @@ def check_script(path: Path) -> None:
 
     if "Репорт отправлен" in source or "reportSentPrefix" in source:
         fail(f"{path.name}: outgoing report confirmation must not create a toast")
+    if "st.ScrollbarSize = 0" not in source or "st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 0, 0" not in source:
+        fail(f"{path.name}: flat UI must hide scrollbars and nested child borders")
+    for child_id in ("##dashHero", "##dashMetric", "##dashModule", "##dashActivity"):
+        line = next((line for line in source.splitlines() if child_id in line and "BeginChild" in line), "")
+        if ", true" in line:
+            fail(f"{path.name}: dashboard section {child_id} still draws a framed child")
     for marker in ('BYFILIPP HELPER', 'imgui.Col.WindowBg', 'imgui.Col.Border', 'imgui.TextWrapped(U(item.message or ""))'):
         if marker not in source:
             fail(f"{path.name}: Windows-style toast card is missing {marker}")
