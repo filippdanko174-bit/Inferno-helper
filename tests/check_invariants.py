@@ -158,7 +158,7 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: dashboard module cards are missing")
     else:
         module_start = dashboard.index("local modules = {")
-        module_end = dashboard.index("\\n        }", module_start)
+        module_end = dashboard.index("\n        }", module_start)
         module_block = dashboard[module_start:module_end]
         if module_block.index('"ПРОВЕРКА"') > module_block.index('"РЕПОРТЫ"') or module_block.index('"РЕПОРТЫ"') > module_block.index('"РАЗДАЧИ"'):
             fail(f"{path.name}: dashboard modules are not ordered by frequent use")
