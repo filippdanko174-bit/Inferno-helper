@@ -260,6 +260,26 @@ def check_script(path: Path) -> None:
             fail(f"{path.name}: unsafe curl fallback guard missing: {marker}")
     if "not url:find" in source:
         fail(f"{path.name}: legacy shell-interpolation guard is too permissive")
+    if 'if not safeSend("/mp") then' not in source:
+        fail(f"{path.name}: automatic MP can leave a stale dialog-response arm after a failed send")
+
+    vehicle_page_start = source.index("pages[10] =")
+    vehicle_page_end = source.index("pages[11] =", vehicle_page_start)
+    vehicle_page = source[vehicle_page_start:vehicle_page_end]
+    if "post(function() stopVehicleTimer() end)" not in vehicle_page:
+        fail(f"{path.name}: vehicle timer stop button is not wired to the timer")
+    if 'sampProcessChatInput, "/vrstop"' in source:
+        fail(f"{path.name}: vehicle timer cancellation still relies on an unregistered chat command")
+    vehicle_timer_required = (
+        "local vrToken = 0",
+        "local function stopVehicleTimer()",
+        'if vrToken ~= timerToken then return end',
+        'if not safeSend("/dvall") then error("vehicle delete dispatch failed") end',
+        'if not safeSend("/spawncars") then error("vehicle spawn dispatch failed") end',
+    )
+    for marker in vehicle_timer_required:
+        if marker not in source:
+            fail(f"{path.name}: vehicle timer reliability marker missing: {marker}")
 
     profile_page_for_restore = source[source.index("pages[18] ="):]
     profile_restore_required = (
