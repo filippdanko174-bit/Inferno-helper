@@ -355,7 +355,6 @@ function FH_CTRL.record(kind, message)
     end
     FH_CTRL.data.lastEventAt = os.time()
     local entry = { time = stamp, kind = eventKind, text = eventText, count = 1 }
-    if lower1251(eventKind):find("репорт", 1, true) then FH_CTRL.toast(eventKind, eventText, "info") end
     table.insert(FH_CTRL.data.activity, 1, entry)
     if #FH_CTRL.data.activity > FH_CTRL.max then table.remove(FH_CTRL.data.activity) end
     if FH_CTRL.prefs.notifications then
@@ -1873,7 +1872,7 @@ end
 
 local function chkCollect(text)
     if not CHK.active then return end
-    local clean = text:gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
+    local clean = text:gsub("{%x%x%x%x%x%x%x%x}", ""):gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
     local name, id, msg = clean:match("([%w_%.]+)%[(%d+)%]%s*:%s*(.-)%s*$")
     if not name then name, msg = clean:match("([%w_%.]+)%s*:%s*(.-)%s*$") end
     if not name or lower1251(msg) ~= lower1251(CHK.word) then return end
@@ -4537,6 +4536,7 @@ local function onServerMessageImpl(color, text)
 
     table.insert(reports, 1, { name = name, id = id, text = body })
     FH_CTRL.data.reports = FH_CTRL.data.reports + 1
+    FH_CTRL.toast("\205\238\226\251\233\032\240\229\239\238\240\242", name .. "[" .. id .. "]: " .. body, "info")
     FH_CTRL.record("\205\238\226\251\233\032\240\229\239\238\240\242", name .. "[" .. id .. "]: " .. body)
     if #reports > MAX_REPORTS then table.remove(reports) end
 
