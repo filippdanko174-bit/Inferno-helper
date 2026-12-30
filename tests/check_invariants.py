@@ -170,7 +170,7 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: frequent navigation items are not prioritized")
     if "roleColumns" not in check_page or "drawRoleRange(1, 7)" not in check_page or "drawRoleRange(8, #ROLES)" not in check_page:
         fail(f"{path.name}: responsive role grid is incomplete")
-    if "imgui.TextWrapped(U(i .. \". \" .. e.name" not in check_page or "imgui.SameLine(fs * 16)" in check_page:
+    if "imgui.TextWrapped(EU(i .. \". \" .. e.name" not in check_page or "imgui.SameLine(fs * 16)" in check_page:
         fail(f"{path.name}: check response IDs can be clipped by the fixed column")
 
     page17_start = source.index("pages[17] =")
