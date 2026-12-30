@@ -990,7 +990,18 @@ end
 
 local AI = { busy = false, status = "", result = nil }
 
-function AI.ready() return FH_CTRL.prefs.ai and trim(cfg.aiKey or "") ~= "" and trim(cfg.aiUrl or "") ~= "" end
+local function validApiUrl(value)
+    value = trim(tostring(value or ""))
+    if value:find("[%c%s]") then return false end
+    local host = value:match("^https://([^/%?#]+)")
+    if not host or host == "" or not host:match("^[%w%.%-]+$") then return false end
+    if host:sub(1, 1) == "." or host:sub(-1) == "." or host:find("%.%.") then return false end
+    return true
+end
+
+function AI.ready()
+    return FH_CTRL.prefs.ai and trim(cfg.aiKey or "") ~= "" and validApiUrl(cfg.aiUrl)
+end
 
 local function aiClean(text)
     text = tostring(text or ""):gsub("[\r\n]+", " "):gsub("%s+", " ")
@@ -998,6 +1009,7 @@ local function aiClean(text)
 end
 
 local function u8char(cp)
+    if type(cp) ~= "number" or cp < 0 or cp > 0x10FFFF or (cp >= 0xD800 and cp <= 0xDFFF) then error("invalid Unicode code point") end
     if cp < 0x80 then return string.char(cp)
     elseif cp < 0x800 then return string.char(0xC0 + math.floor(cp / 64), 0x80 + cp % 64)
     elseif cp < 0x10000 then return string.char(0xE0 + math.floor(cp / 4096), 0x80 + math.floor(cp / 64) % 64, 0x80 + cp % 64)
@@ -1005,11 +1017,13 @@ local function u8char(cp)
     return string.char(0xF0 + math.floor(cp / 262144), 0x80 + math.floor(cp / 4096) % 64, 0x80 + math.floor(cp / 64) % 64, 0x80 + cp % 64)
 end
 
+local JSON_NULL = {}
 local JSON_ESC = { ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\\n", ["\r"] = "\\r", ["\t"] = "\\t" }
 
 function AI.jsonEncode(v)
     local t = type(v)
-    if t == "string" then
+    if v == JSON_NULL then return "null"
+    elseif t == "string" then
         return '"' .. (v:gsub('[%c"\\]', function(c) return JSON_ESC[c] or string.format("\\u%04x", c:byte()) end)) .. '"'
     elseif t == "number" or t == "boolean" then return tostring(v)
     elseif t == "table" then
@@ -1025,149 +1039,189 @@ function AI.jsonEncode(v)
 end
 
 function AI.jsonDecode(s)
-    local pos = 1
-    local function ws() pos = s:find("[^ \t\r\n]", pos) or (#s + 1) end
-    local val
-    local function str()
-        local out, i = {}, pos + 1
-        while true do
-            local j = s:find('["\\]', i)
-            if not j then error("bad json string") end
-            out[#out + 1] = s:sub(i, j - 1)
-            if s:sub(j, j) == '"' then pos = j + 1 return table.concat(out) end
-            local e = s:sub(j + 1, j + 1)
-            if e == "u" then
-                local cp = tonumber(s:sub(j + 2, j + 5), 16) or error("bad json escape")
-                i = j + 6
-                if cp >= 0xD800 and cp <= 0xDBFF and s:sub(i, i + 1) == "\\u" then
-                    local lo = tonumber(s:sub(i + 2, i + 5), 16)
-                    if lo and lo >= 0xDC00 and lo <= 0xDFFF then cp = 0x10000 + (cp - 0xD800) * 0x400 + (lo - 0xDC00) i = i + 6 end
-                end
-                out[#out + 1] = u8char(cp)
-            else
-                out[#out + 1] = ({ n = "\n", t = "\t", r = "\r", b = "\b", f = "\f" })[e] or e
-                i = j + 2
-            end
+    if type(s) ~= "string" then error("JSON input must be a string") end
+    local pos, size = 1, #s
+    local function skipSpace()
+        while pos <= size do
+            local c = s:sub(pos, pos)
+            if c == " " or c == "\t" or c == "\r" or c == "\n" then pos = pos + 1 else break end
         end
     end
-    function val()
-        ws()
-        local c = s:sub(pos, pos)
-        if c == "{" then
-            local o = {}
-            pos = pos + 1 ws()
-            if s:sub(pos, pos) == "}" then pos = pos + 1 return o end
-            while true do
-                ws()
-                local k = str() ws()
-                if s:sub(pos, pos) ~= ":" then error("bad json object") end
+    local function parseString()
+        if s:sub(pos, pos) ~= '"' then error("expected JSON string") end
+        pos = pos + 1
+        local out = {}
+        while pos <= size do
+            local c, byte = s:sub(pos, pos), s:byte(pos)
+            if c == '"' then pos = pos + 1 return table.concat(out)
+            elseif c == "\\" then
                 pos = pos + 1
-                o[k] = val() ws()
-                local d = s:sub(pos, pos) pos = pos + 1
-                if d == "}" then return o elseif d ~= "," then error("bad json object") end
+                local e = s:sub(pos, pos)
+                local escapes = { ['"'] = '"', ["\\"] = "\\", ["/"] = "/", b = "\b", f = "\f", n = "\n", r = "\r", t = "\t" }
+                if escapes[e] then
+                    out[#out + 1] = escapes[e]
+                    pos = pos + 1
+                elseif e == "u" then
+                    local hex = s:sub(pos + 1, pos + 4)
+                    if #hex ~= 4 or not hex:match("^%x%x%x%x$") then error("invalid JSON unicode escape") end
+                    local cp = tonumber(hex, 16)
+                    pos = pos + 5
+                    if cp >= 0xD800 and cp <= 0xDBFF then
+                        if s:sub(pos, pos + 1) ~= "\\u" then error("missing low surrogate") end
+                        local lowHex = s:sub(pos + 2, pos + 5)
+                        if #lowHex ~= 4 or not lowHex:match("^%x%x%x%x$") then error("invalid low surrogate") end
+                        local low = tonumber(lowHex, 16)
+                        if low < 0xDC00 or low > 0xDFFF then error("invalid low surrogate") end
+                        cp = 0x10000 + (cp - 0xD800) * 0x400 + (low - 0xDC00)
+                        pos = pos + 6
+                    elseif cp >= 0xDC00 and cp <= 0xDFFF then
+                        error("unexpected low surrogate")
+                    end
+                    out[#out + 1] = u8char(cp)
+                else
+                    error("invalid JSON escape")
+                end
+            else
+                if byte < 32 then error("unescaped control character in JSON string") end
+                out[#out + 1] = c
+                pos = pos + 1
+            end
+        end
+        error("unterminated JSON string")
+    end
+    local parseValue
+    local function parseNumber()
+        local start = pos
+        if s:sub(pos, pos) == "-" then pos = pos + 1 end
+        local first = s:sub(pos, pos)
+        if first == "0" then
+            pos = pos + 1
+            if s:sub(pos, pos):match("%d") then error("leading zero in JSON number") end
+        elseif first:match("%d") then
+            repeat pos = pos + 1 until not s:sub(pos, pos):match("%d")
+        else
+            error("invalid JSON number")
+        end
+        if s:sub(pos, pos) == "." then
+            pos = pos + 1
+            if not s:sub(pos, pos):match("%d") then error("invalid JSON fraction") end
+            repeat pos = pos + 1 until not s:sub(pos, pos):match("%d")
+        end
+        local exp = s:sub(pos, pos)
+        if exp == "e" or exp == "E" then
+            pos = pos + 1
+            local sign = s:sub(pos, pos)
+            if sign == "+" or sign == "-" then pos = pos + 1 end
+            if not s:sub(pos, pos):match("%d") then error("invalid JSON exponent") end
+            repeat pos = pos + 1 until not s:sub(pos, pos):match("%d")
+        end
+        local value = tonumber(s:sub(start, pos - 1))
+        if not value then error("invalid JSON number") end
+        return value
+    end
+    parseValue = function()
+        skipSpace()
+        local c = s:sub(pos, pos)
+        if c == '"' then return parseString()
+        elseif c == "{" then
+            pos = pos + 1
+            skipSpace()
+            local object = {}
+            if s:sub(pos, pos) == "}" then pos = pos + 1 return object end
+            while true do
+                skipSpace()
+                if s:sub(pos, pos) ~= '"' then error("JSON object key must be a string") end
+                local key = parseString()
+                skipSpace()
+                if s:sub(pos, pos) ~= ":" then error("expected colon in JSON object") end
+                pos = pos + 1
+                object[key] = parseValue()
+                skipSpace()
+                local delimiter = s:sub(pos, pos)
+                if delimiter == "}" then pos = pos + 1 return object end
+                if delimiter ~= "," then error("invalid JSON object delimiter") end
+                pos = pos + 1
             end
         elseif c == "[" then
-            local a = {}
-            pos = pos + 1 ws()
-            if s:sub(pos, pos) == "]" then pos = pos + 1 return a end
+            pos = pos + 1
+            skipSpace()
+            local array = {}
+            if s:sub(pos, pos) == "]" then pos = pos + 1 return array end
             while true do
-                a[#a + 1] = val() ws()
-                local d = s:sub(pos, pos) pos = pos + 1
-                if d == "]" then return a elseif d ~= "," then error("bad json array") end
+                array[#array + 1] = parseValue()
+                skipSpace()
+                local delimiter = s:sub(pos, pos)
+                if delimiter == "]" then pos = pos + 1 return array end
+                if delimiter ~= "," then error("invalid JSON array delimiter") end
+                pos = pos + 1
             end
-        elseif c == '"' then return str()
         elseif s:sub(pos, pos + 3) == "true" then pos = pos + 4 return true
         elseif s:sub(pos, pos + 4) == "false" then pos = pos + 5 return false
-        elseif s:sub(pos, pos + 3) == "null" then pos = pos + 4 return nil end
-        local num = s:match("^-?%d+%.?%d*[eE]?[+-]?%d*", pos)
-        if not num or num == "" then error("bad json value") end
-        pos = pos + #num
-        return tonumber(num)
+        elseif s:sub(pos, pos + 3) == "null" then pos = pos + 4 return JSON_NULL
+        elseif c == "-" or c:match("%d") then return parseNumber()
+        end
+        error("invalid JSON value")
     end
-    return val()
+    local value = parseValue()
+    skipSpace()
+    if pos <= size then error("trailing data after JSON value") end
+    return value
 end
 
 function AI.http(url, key, body, method)
     method = method or "POST"
     body = body or ""
-    local function mkHeaders()
-        local h = {}
-        if method ~= "GET" then h["Content-Type"] = "application/json" end
-        if key ~= "" then h["Authorization"] = "Bearer " .. key end
-        return h
-    end
+    if method ~= "GET" and method ~= "POST" then return nil, "Unsupported AI request method." end
+    url = trim(tostring(url or ""))
+    key = tostring(key or "")
+    body = tostring(body or "")
+    if not validApiUrl(url) then return nil, "AI endpoint must use HTTPS and a valid host." end
+    if key:find("[%c]") then return nil, "AI key contains invalid control characters." end
+
     local okE, effil = pcall(require, "effil")
-    if okE and type(effil) == "table" and pcall(require, "requests") then
-        local runner = effil.thread(function(u, k, payload, m)
-            local requests = require "requests"
-            local h = {}
-            if m ~= "GET" then h["Content-Type"] = "application/json" end
-            if k ~= "" then h["Authorization"] = "Bearer " .. k end
-            local opts = { headers = h }
-            if payload ~= "" then opts.data = payload end
-            local okR, res = pcall(requests.request, m, u, opts)
-            if not okR then return 0, tostring(res) end
-            return res.status_code or 0, res.text or ""
-        end)
-        local h = runner(url, key, body, method)
-        local t0 = os.clock()
-        while true do
-            local st = h:status()
-            if st == "completed" then break end
-            if st == "failed" or st == "canceled" then return nil, "запрос не выполнен" end
-            if os.clock() - t0 > 40 then pcall(function() h:cancel() end) return nil, "таймаут ответа (40 с)" end
-            wait(100)
-        end
-        return h:get()
+    if not okE or type(effil) ~= "table" or type(effil.thread) ~= "function" then
+        return nil, "AI needs effil and requests for background HTTPS."
     end
     local okR, requests = pcall(require, "requests")
-    if okR and type(requests) == "table" and requests.request then
-        local opts = { headers = mkHeaders() }
-        if body ~= "" then opts.data = body end
-        local ok, res = pcall(requests.request, method, url, opts)
-        if ok and type(res) == "table" then return res.status_code or 0, res.text or "" end
+    if not okR or type(requests) ~= "table" or type(requests.request) ~= "function" then
+        return nil, "AI needs the requests module for HTTPS."
     end
-    local okS, https = pcall(require, "ssl.https")
-    local okL, ltn12 = pcall(require, "ltn12")
-    if okS and okL and type(https) == "table" and https.request then
-        local chunks = {}
-        local headers = mkHeaders()
-        local req = { url = url, method = method, headers = headers, sink = ltn12.sink.table(chunks) }
-        if body ~= "" then
-            headers["Content-Length"] = tostring(#body)
-            req.source = ltn12.source.string(body)
+
+    local okFactory, runner = pcall(function()
+        return effil.thread(function(u, token, payload, verb)
+            local requestsLib = require "requests"
+            local headers = { ["Accept"] = "application/json" }
+            if verb ~= "GET" then headers["Content-Type"] = "application/json" end
+            if token ~= "" then headers["Authorization"] = "Bearer " .. token end
+            local options = { headers = headers }
+            if payload ~= "" then options.data = payload end
+            local okRequest, response = pcall(requestsLib.request, verb, u, options)
+            if not okRequest then return 0, tostring(response) end
+            if type(response) ~= "table" then return 0, "Invalid HTTP response." end
+            return tonumber(response.status_code) or 0, tostring(response.text or "")
+        end)
+    end)
+    if not okFactory or type(runner) ~= "function" then return nil, "Could not create the AI background worker." end
+
+    local okLaunch, handle = pcall(runner, url, key, body, method)
+    if not okLaunch or not handle then return nil, "Could not start the AI background request." end
+
+    local started = os.clock()
+    while true do
+        local okStatus, state = pcall(function() return handle:status() end)
+        if not okStatus then return nil, "AI worker status check failed: " .. tostring(state) end
+        if state == "completed" then break end
+        if state == "failed" or state == "canceled" then return nil, "AI background request failed." end
+        if os.clock() - started > 40 then
+            pcall(function() handle:cancel() end)
+            return nil, "AI request timed out after 40 seconds."
         end
-        local ok, r1, code = pcall(https.request, req)
-        if ok and r1 then return tonumber(code) or 0, table.concat(chunks) end
+        wait(100)
     end
-    local curlUrlAllowed = url:match("^https://[%w%._:/%?&=%+%-~#]+$") ~= nil
-    local curlKeyAllowed = key == "" or key:match("^[%w%._~%+/%-=]+$") ~= nil
-    if io.popen and curlUrlAllowed and curlKeyAllowed then
-        local tmp = configDir() .. "/fh_ai_req.json"
-        local cmd
-        if method == "GET" then
-            cmd = string.format('curl -s -L -m 40 -w "\\n%%{http_code}" "%s"', url)
-        else
-            local f = io.open(tmp, "wb")
-            if f then
-                f:write(body) f:close()
-                cmd = string.format(
-                    'curl -s -L -m 40 -w "\\n%%{http_code}" -X POST "%s" -H "Content-Type: application/json" -H "Authorization: Bearer %s" --data-binary @"%s"',
-                    url, key, tmp)
-            end
-        end
-        if cmd then
-            local okP, p = pcall(io.popen, cmd)
-            if okP and p then
-                local out = p:read("*a") or "" p:close()
-                pcall(os.remove, tmp)
-                local text, code = out:match("^(.*)\n(%d+)%s*$")
-                if code then return tonumber(code), text end
-            end
-            pcall(os.remove, tmp)
-        end
-    end
-    return nil, "нет способа отправить запрос (нужны effil+requests, ssl.https или curl). Команда /aidiag покажет, что есть"
+
+    local okResult, statusCode, responseText = pcall(function() return handle:get() end)
+    if not okResult then return nil, "Could not read the AI response: " .. tostring(statusCode) end
+    return tonumber(statusCode) or 0, tostring(responseText or "")
 end
 
 function AI.ask(system, user, cb)
@@ -1217,7 +1271,7 @@ function AI.diag()
     end
     fmsg("Есть: " .. (#have > 0 and table.concat(have, ", ") or "ничего"))
     fmsg("Нет: " .. table.concat(miss, ", "))
-    fmsg("encodeJson: " .. (encodeJson and "да" or "нет (мини-JSON)") .. ", io.popen: " .. (io.popen and "да" or "нет"))
+    fmsg("AI transport: background HTTPS (effil + requests).")
 end
 
 function AI.suggest(r, cb)
@@ -3743,8 +3797,8 @@ local function setupGui()
             { "sampSendChat", type(sampSendChat) == "function" },
             { "lua_thread.create", type(lua_thread) == "table" and type(lua_thread.create) == "function" },
             { "io.open", type(io) == "table" and type(io.open) == "function" },
-            { "requests (optional)", pcall(require, "requests") },
-            { "effil (optional)", pcall(require, "effil") }
+            { "requests (AI HTTPS)", pcall(require, "requests") },
+            { "effil (AI background worker)", pcall(require, "effil") }
         }
         return diagnosticChecks
     end
