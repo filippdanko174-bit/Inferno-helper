@@ -351,6 +351,18 @@ def check_script(path: Path) -> None:
     for slider_call in ("imgui.SliderFloat(", "imgui.SliderInt(", "imgui.VSliderFloat(", "imgui.VSliderInt(", "imgui.DragFloat(", "imgui.DragInt("):
         if slider_call in source:
             fail(f"{path.name}: unnecessary numeric sliders must not be present in the GUI")
+    gui_failure_required = (
+        "local guiSetupError = nil",
+        'guiSetupError = "mimgui is unavailable: " .. tostring(imgui)',
+        'guiSetupError = "ffi is unavailable: " .. tostring(ffi)',
+        'guiSetupError = "No supported GUI font was found"',
+        "local function openHelper()",
+        'fmsg(fromUi("Интерфейс недоступен: " .. tostring(guiSetupError or "причина неизвестна")))',
+    )
+    for marker in gui_failure_required:
+        if marker not in source:
+            fail(f"{path.name}: GUI dependency failure is not reported: {marker}")
+
     if "isSampfuncsLoaded" in source:
         fail(f"{path.name}: script must not require the unrelated SAMPFUNCS plugin")
     print(f"[OK] {path.name}: GUI-only mode, Binder, MP winner, history, profiles, send flow and diagnostics")
