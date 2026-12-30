@@ -1638,7 +1638,10 @@ local function tryoutO(f)
     end)
 end
 
-local function tempLeader(f) safeSend("/templeader " .. f[3]) end
+local function tempLeader(f)
+    local cmd = "/templeader " .. f[3]
+    if not safeSend(cmd) then fmsg(fromUi("Не удалось отправить команду назначения лидера.")) end
+end
 
 local function uiFractions()
     local t = {}
@@ -2112,7 +2115,11 @@ local function askVopros(p)
     local n = tonumber((p or ""):match("^%d+"))
     local v = n and VOPROS[n]
     if not v then fmsg("Использование: /vopros 1-" .. #VOPROS .. " (вопрос лидеру в чат, ответ покажу вам).") return end
-    safeSend(v[1])
+    if safeSend(v[1]) then
+        fmsg("Ответ: " .. v[2])
+    else
+        fmsg(fromUi("Не удалось отправить ответ в чат."))
+    end
     fmsg("Ответ: " .. v[2])
 end
 
@@ -2170,6 +2177,16 @@ local function dvTimer(spawn)
     return true
 end
 local function carsDo(kind)
+    if kind == "spawn" then
+        if not safeSend("/spawncars") then fmsg(fromUi("Не удалось отправить /spawncars.")) end
+    elseif kind == "dv" then
+        dvTimer(false)
+    elseif kind == "fuel" then
+        if not safeSend("/fuelcars") then fmsg(fromUi("Не удалось отправить /fuelcars.")) end
+    elseif kind == "dvs" then
+        dvTimer(true)
+    end
+end
     if kind == "spawn" then safeSend("/spawncars")
     elseif kind == "dv" then dvTimer(false)
     elseif kind == "fuel" then safeSend("/fuelcars")
@@ -3730,7 +3747,13 @@ local function setupGui()
                         if armed then
                             LD.arm = nil
                             local cmd = LD.press("off", r.nick)
-                            post(function() safeSend(cmd) fmsg("{FFFF00}" .. cmd) end)
+                            post(function()
+                                if safeSend(cmd) then
+                                    fmsg(fromUi("Команда отправлена: " .. cmd))
+                                else
+                                    fmsg(fromUi("Не удалось отправить команду: " .. cmd))
+                                end
+                            end)
                         else
                             LD.arm = { nick = r.nick, t = os.clock(), kind = "off" }
                         end
