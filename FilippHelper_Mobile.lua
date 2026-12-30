@@ -1434,7 +1434,7 @@ end
 local function gwStart(param, isLast)
     local word, prize = gwParse(param)
     if not word then
-        fmsg("Использование: /" .. (isLast and "gwlast" or "gw") .. " слово | приз   (например: /gw котик | банк 500000)")
+        fmsg("Открой раздел «Мероприятия» и укажи слово и приз.")
         return
     end
     gw.word, gw.prize, gw.last = lower1251(word), prize, isLast
@@ -2347,7 +2347,7 @@ function LD.refresh()
             fmsg("{FF6666}Не удалось разобрать диалоги. Сырой текст сохранён: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
         else
             LD.status = string.format("Лидеров: %d (в сети: %d)", #LD.rows, #LD.online)
-            fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}Окно: {FFFF00}/lds")
+            fmsg("{66FF66}" .. LD.status .. ". Открой раздел «Лидеры» в панели.")
         end
     end)
     if not refreshThread then
@@ -2495,7 +2495,7 @@ end
 AD = { list = {}, res = {}, expect = nil, cap = nil, busy = false, status = "", norm = 120, key = "онлайн", pageIdx = 14 }
 
 local function validAdminNick(nick)
-    return type(nick) == "string" and #nick <= 24 and nick:match("^[%w_]+$") ~= nil and nick:find("_", 1, true) ~= nil
+    return type(nick) == "string" and #nick <= 24 and nick:match("^[%w_%.%[%]]+$") ~= nil and nick:find("_", 1, true) ~= nil
 end
 
 function AD.parse(text)
@@ -2700,7 +2700,7 @@ function AD.run(nicks)
             end
             AD.status = string.format("Проверено: %d, норма найдена у %d", #queue, got)
             pcall(AD.saveRaw)
-            fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}Окно: {FFFF00}/admnorm")
+            fmsg("{66FF66}" .. AD.status .. ". Открой раздел «Нормы» в панели.")
         end
     end)
     if not adminThread then
