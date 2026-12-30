@@ -4153,6 +4153,9 @@ local function setupGui()
         end
         local pageProgress = G.pageAnimAt > 0 and easeOutCubic(G.pageAnimAt, 0.18) or 1
         local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0
+        local function panelLift(value, amount)
+            return math.max(0, math.min(1, value + amount))
+        end
         local compact = cfg.compactUi or sw < 900 or (sw / math.max(sh, 1)) < 1.15
         local groups = {
             { fromUi("ЧАСТО ИСПОЛЬЗУЮТСЯ"), { 12, 13, 3, 2, 4 } },
@@ -4211,7 +4214,7 @@ local function setupGui()
 
         local function drawSidebar()
             local sideW = math.min(math.max(fs * 10.6, sw * 0.17), fs * 13.4)
-            local sideBg = imgui.ImVec4(lift(br, 0.025), lift(bg_, 0.030), lift(bb, 0.045), 0.985)
+            local sideBg = imgui.ImVec4(panelLift(br, 0.025), panelLift(bg_, 0.030), panelLift(bb, 0.045), 0.985)
             imgui.PushStyleColor(imgui.Col.ChildBg, sideBg)
             local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
             if childRound ~= nil then imgui.PushStyleVar(childRound, math.max(10, fs * 0.8)) end
@@ -4277,7 +4280,7 @@ local function setupGui()
 
         local function drawWorkspace()
             local page = pages[G.page] or pages[12]
-            local workBg = imgui.ImVec4(lift(br, 0.055), lift(bg_, 0.065), lift(bb, 0.090), 0.985)
+            local workBg = imgui.ImVec4(panelLift(br, 0.055), panelLift(bg_, 0.065), panelLift(bb, 0.090), 0.985)
             imgui.PushStyleColor(imgui.Col.ChildBg, workBg)
             local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
             if childRound ~= nil then imgui.PushStyleVar(childRound, math.max(10, fs * 0.8)) end
