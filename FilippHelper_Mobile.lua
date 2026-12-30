@@ -1119,7 +1119,10 @@ function AI.jsonDecode(s)
         if not value then error("invalid JSON number") end
         return value
     end
-    parseValue = function()
+    local MAX_JSON_DEPTH = 64
+    parseValue = function(depth)
+        depth = (depth or 0) + 1
+        if depth > MAX_JSON_DEPTH then error("maximum JSON nesting depth exceeded") end
         skipSpace()
         local c = s:sub(pos, pos)
         if c == '"' then return parseString()
@@ -1135,7 +1138,7 @@ function AI.jsonDecode(s)
                 skipSpace()
                 if s:sub(pos, pos) ~= ":" then error("expected colon in JSON object") end
                 pos = pos + 1
-                object[key] = parseValue()
+                object[key] = parseValue(depth)
                 skipSpace()
                 local delimiter = s:sub(pos, pos)
                 if delimiter == "}" then pos = pos + 1 return object end
@@ -1148,7 +1151,7 @@ function AI.jsonDecode(s)
             local array = {}
             if s:sub(pos, pos) == "]" then pos = pos + 1 return array end
             while true do
-                array[#array + 1] = parseValue()
+                array[#array + 1] = parseValue(depth)
                 skipSpace()
                 local delimiter = s:sub(pos, pos)
                 if delimiter == "]" then pos = pos + 1 return array end
@@ -1198,7 +1201,9 @@ function AI.http(url, key, body, method)
             local okRequest, response = pcall(requestsLib.request, verb, u, options)
             if not okRequest then return 0, tostring(response) end
             if type(response) ~= "table" then return 0, "Invalid HTTP response." end
-            return tonumber(response.status_code) or 0, tostring(response.text or "")
+            local responseText = tostring(response.text or "")
+            if #responseText > 524288 then return 0, "AI response exceeds the 512 KB limit." end
+            return tonumber(response.status_code) or 0, responseText
         end)
     end)
     if not okFactory or type(runner) ~= "function" then return nil, "Could not create the AI background worker." end
