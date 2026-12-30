@@ -4084,6 +4084,7 @@ local function setupGui()
         [17] = fromUi("модули диагностика библиотеки"),
         [18] = fromUi("профиль резервная копия восстановление")
     }
+    local br, bg_, bb = cfg.bg[1], cfg.bg[2], cfg.bg[3]
     local function drawBody()
         local now = os.clock()
         if G.lastRenderedPage ~= G.page then
