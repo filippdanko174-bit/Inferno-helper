@@ -4481,11 +4481,10 @@ local function setupGui()
             local count = math.min(4, #queue)
             for i = 1, count do
                 local item = queue[i]
-                local narrow = sw < sh
-                local centered = narrow or FH_CTRL.prefs.toastPosition == 2
+                local centered = FH_CTRL.prefs.toastPosition == 2
                 local x = centered and (sw * 0.5) or (sw - 14)
-                local pivot = centered and V2(0.5, 0) or V2(1, 0)
-                imgui.SetNextWindowPos(V2(x, sh * 0.045 + (i - 1) * fs * 5.0), imgui.Cond.Always, pivot)
+                local pivot = centered and V2(0.5, 1) or V2(1, 1)
+                imgui.SetNextWindowPos(V2(x, sh - 14 - (i - 1) * fs * 5.0), imgui.Cond.Always, pivot)
                 imgui.SetNextWindowSize(V2(math.max(fs * 12, math.min(sw - fs * 2, fs * 22)), 0), imgui.Cond.Always)
                 imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(0.055, 0.060, 0.095, 0.96))
                 imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.90))
@@ -4518,9 +4517,15 @@ local function onServerMessageImpl(color, text)
     text = fromGame(text)
     pcall(chkCollect, text)
     if AD.expect then pcall(AD.chat, text) end
-    if not text:find("\208\229\239\238\240\242", 1, true) then return end
-
     local clean = text:gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
+    local reportSentPrefix = "\194\251\032\238\225\240\224\242\232\235\232\241\252\032\226\032\240\229\239\238\240\242"
+    if clean:find(reportSentPrefix, 1, true) then
+        local reportBody = clean:match(reportSentPrefix .. "%s*:%s*(.+)$")
+        FH_CTRL.toast("\208\229\239\238\240\242\032\238\242\239\240\224\226\235\229\237", reportBody or "\206\225\240\224\249\229\237\232\229\032\239\240\232\237\255\242\238\032\241\229\240\226\229\240\238\236", "success")
+        return
+    end
+    if not clean:find("\208\229\239\238\240\242", 1, true) then return end
+
     local name, id, body = clean:match("\208\229\239\238\240\242 \238\242 ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
     if not name then return end
     body = body:gsub("%s*|%s*\211\230\229%s*%d+%s*\240\229\239\238\240\242[^|]*$", "")
