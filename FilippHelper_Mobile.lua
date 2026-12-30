@@ -3662,7 +3662,6 @@ local function setupGui()
                 post(function()
                     local a, u, skipped = AD.add(clip)
                     AD.status = string.format("Добавлено: %d, обновлено: %d, всего: %d", a, u, #AD.list)
-                if skipped > 0 then AD.status = AD.status .. " (limit 500, skipped " .. skipped .. ")" end
                     if skipped > 0 then AD.status = AD.status .. " (limit 500, skipped " .. skipped .. ")" end
                 end)
             else
