@@ -1,5 +1,6 @@
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -417,6 +418,52 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: script must not require the unrelated SAMPFUNCS plugin")
     print(f"[OK] {path.name}: GUI-only mode, Binder, MP winner, history, profiles, send flow and diagnostics")
 
+def check_json_codec(path: Path) -> None:
+    source = path.read_text(encoding="utf-8")
+    start = source.index("local function u8char(cp)")
+    end = source.index("\nfunction AI.http(", start)
+    codec = source[start:end]
+    harness = r'''
+local AI = {}
+CODEC
+AI._jsonNull = JSON_NULL
+local parsed = AI.jsonDecode([=[{"ok":true,"number":-2.5e+3,"items":[null,false,"x"]}]=])
+assert(parsed.ok == true)
+assert(parsed.number == -2500)
+assert(parsed.items[1] == JSON_NULL)
+assert(parsed.items[2] == false)
+assert(parsed.items[3] == "x")
+assert(AI.jsonDecode([=["\uD83D\uDE80"]=]) == u8char(0x1F680))
+assert(AI.jsonEncode(JSON_NULL) == "null")
+local invalid = {
+    [=[{"a":1} trailing]=],
+    [=[{a:1}]=],
+    [=["\q"]=],
+    [=[01]=],
+    [=["\uD800"]=],
+    [=[["ok",]]=],
+    [=[{"a":1,}]=],
+    [=[true false]=],
+}
+for _, value in ipairs(invalid) do
+    local ok = pcall(AI.jsonDecode, value)
+    assert(not ok, "invalid JSON was accepted: " .. value)
+end
+print("JSON codec tests passed")
+'''
+    harness = harness.replace("CODEC", codec)
+    result = subprocess.run(
+        ["lua5.1", "-"],
+        input=harness,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        fail(f"{path.name}: JSON codec tests failed: {result.stderr or result.stdout}")
+    print(f"[OK] {path.name}: strict JSON parser round-trip and malformed-input tests")
+
+
 def check_readme() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for target in re.findall(r"\]\(([^)]+)\)", readme):
@@ -430,6 +477,7 @@ def check_readme() -> None:
 
 for name in SCRIPTS:
     check_script(ROOT / name)
+    check_json_codec(ROOT / name)
 check_readme()
 
 print("[OK] All repository invariants passed.")
