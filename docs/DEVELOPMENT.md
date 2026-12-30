@@ -11,14 +11,17 @@ Keep the PC and Android entry points separate: their encoding and loader assumpt
 
 ## Automated check
 
-GitHub Actions runs Lua 5.1 syntax parsing for the two supported scripts:
+GitHub Actions runs two static checks for the supported builds:
+
+1. `python3 tests/check_invariants.py` checks repository links, page declarations, GUI wiring, thread-start protection, profile restore, vehicle timer cancellation, report notifications, formatted ImGui text, and other source-level invariants.
+2. Lua 5.1 parses both scripts:
 
 ```sh
 luac5.1 -p FilippHelper.lua
 luac5.1 -p FilippHelper_Mobile.lua
 ```
 
-This catches syntax errors only. It does not emulate MoonLoader/MonetLoader, SAMP.Lua callbacks, ImGui rendering, network requests, or server-specific command behavior.
+These checks do not emulate MoonLoader/MonetLoader, SAMP.Lua callbacks, ImGui rendering on the target device, network requests, or server-specific command behavior. A passing CI run is not proof of stability in the actual game.
 
 ## Encoding rules
 
