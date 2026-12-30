@@ -363,6 +363,12 @@ def check_script(path: Path) -> None:
         if marker not in source:
             fail(f"{path.name}: GUI dependency failure is not reported: {marker}")
 
+    if 'local function EU(s) return (toUi(tostring(s)):gsub("%%", "%%%%")) end' not in source:
+        fail(f"{path.name}: safe ImGui format-string escaping helper is missing")
+    for line_number, line in enumerate(source.splitlines(), 1):
+        if re.search(r"imgui\\.Text(?:Colored|Wrapped|Disabled|Unformatted)?\\(", line) and re.search(r"\\b(?:U|toUi)\\(", line):
+            fail(f"{path.name}:{line_number}: ImGui text still receives unescaped formatted content")
+
     if "isSampfuncsLoaded" in source:
         fail(f"{path.name}: script must not require the unrelated SAMPFUNCS plugin")
     print(f"[OK] {path.name}: GUI-only mode, Binder, MP winner, history, profiles, send flow and diagnostics")
