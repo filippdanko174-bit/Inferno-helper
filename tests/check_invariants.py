@@ -292,7 +292,7 @@ def check_script(path: Path) -> None:
     if source.count("if skipped > 0 then AD.status = AD.status .. \" (limit 500, skipped \" .. skipped .. \")\" end") != 2:
         fail(f"{path.name}: admin import does not report entries skipped by the 500-row cap")
     settings_loader_start = source.index("local function loadCfg()")
-    settings_loader_end = source.index("\nlocal templates =", settings_loader_start)
+    settings_loader_end = source.index("local templates =", settings_loader_start)
     settings_loader = source[settings_loader_start:settings_loader_end]
     if 'line:match("^(%w+)=(.*)$")' not in settings_loader:
         fail(f"{path.name}: settings loader does not preserve intentional empty values")
