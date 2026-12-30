@@ -234,6 +234,38 @@ def check_script(path: Path) -> None:
     if 'then FH_CTRL.captureError("Send queue"' in source or 'then FH_CTRL.captureError("Automation"' in source:
         fail(f"{path.name}: error reporter can throw outside a protected call")
 
+    thread_safety_required = (
+        "local function createThread(label, fn)",
+        "pcall(lua_thread.create, fn)",
+        'local bindThread = createThread("Binder automation"',
+        'local requestThread = createThread("AI request"',
+        'local timerThread = createThread("Activity check timer"',
+        'local refreshThread = createThread("Leaders refresh"',
+        'local adminThread = createThread("Admin stats check"',
+        'local updateThread = createThread("Leaders and admin refresh"',
+    )
+    for marker in thread_safety_required:
+        if marker not in source:
+            fail(f"{path.name}: thread startup protection missing: {marker}")
+    if len(re.findall(r"\\blua_thread\\.create\\s*\\(", source)) != 1:
+        fail(f"{path.name}: unguarded Lua thread creation remains outside the send queue")
+
+    curl_safety_required = (
+        'local curlUrlAllowed = url:match("^https://',
+        'local curlKeyAllowed = key == "" or key:match("',
+        "if io.popen and curlUrlAllowed and curlKeyAllowed then",
+    )
+    for marker in curl_safety_required:
+        if marker not in source:
+            fail(f"{path.name}: unsafe curl fallback guard missing: {marker}")
+    if 'not url:find(\'[%c"\\\\%s]\')' in source:
+        fail(f"{path.name}: legacy shell-interpolation guard is too permissive")
+
+    profile_page_for_restore = source[source.index("pages[18] ="):]
+    for marker in ("loadCfg()", "FH_CTRL.secret = cfg.aiKey or \\"\\"", "accBuf[0], accBuf[1], accBuf[2] = cfg.accent[1], cfg.accent[2], cfg.accent[3]", "loadAiBufs()", "ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)"):
+        if marker not in profile_page_for_restore:
+            fail(f"{path.name}: profile restore does not apply live setting: {marker}")
+
     animation_required = (
         "local function easeOutCubic(started, duration)",
         "local function updatePressAnimation()",
