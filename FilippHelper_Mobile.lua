@@ -2243,7 +2243,7 @@ local CMD_PAGES = {
       "{66CCFF}/notes {FFFFFF}- шпаргалки; {66CCFF}/note add название | текст{FFFFFF}, {66CCFF}/note del название" },
     { "Общее",
       "{66CCFF}/fh {FFFFFF}- главное меню\n" ..
-      "{66CCFF}/fcmd {FFFFFF}- это окно со списком команд\n" ..
+n" ..
       "{66CCFF}/binder {FFFFFF}- справка по биндеру\n\n" ..
       "{A9A9A9}Свои сокращения создавайте в биндере, например:\n{FFFF00}/bnd add jl /jail {id} {arg}" },
 }
@@ -4581,10 +4581,13 @@ local function registerCommands(reg)
     end)
     reg("fstop", function() bindStop = true bmsg("Бинд остановлен.") end)
     reg("fh", function()
-        if guiState and guiState.ready() then guiState.toggle() else uiMenu() end
+        if guiState and guiState.ready() then
+            guiState.toggle()
+        else
+            fmsg("ByFilippHelper: интерфейс ещё не готов. Подождите загрузки и повторите /fh.")
+        end
     end)
     reg("reports", uiReports)
-    reg("fcmd", uiMenu)
     reg("gw", function(p) gwStart(p, false) end)
     reg("gwlast", function(p) gwStart(p, true) end)
     reg("gwstop", function()
