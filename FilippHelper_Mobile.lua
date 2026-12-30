@@ -4473,19 +4473,29 @@ local function setupGui()
                 local pivot = centered and V2(0.5, 1) or V2(1, 1)
                 imgui.SetNextWindowPos(V2(x, sh - 14 - (i - 1) * fs * 5.0), imgui.Cond.Always, pivot)
                 imgui.SetNextWindowSize(V2(math.max(fs * 12, math.min(sw - fs * 2, fs * 22)), 0), imgui.Cond.Always)
-                imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(0.055, 0.060, 0.095, 0.96))
-                imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.90))
+                local tint = ACC
+                if item.kind == "error" then tint = RED
+                elseif item.kind == "success" then tint = GREEN
+                elseif item.kind == "warning" then tint = YEL end
+                imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(0.075, 0.082, 0.115, 0.985))
+                imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(0.25, 0.29, 0.38, 0.82))
+                imgui.PushStyleColor(imgui.Col.Text, imgui.ImVec4(0.91, 0.93, 0.97, 1.0))
+                local styleVar = imgui.StyleVar and imgui.StyleVar.WindowRounding
+                if styleVar ~= nil then imgui.PushStyleVar(styleVar, math.max(8, fs * 0.62)) end
                 if imgui.Begin("##ByFilippToast" .. i, toastWindows[i], toastFlags) then
-                    local tint = ACC
-                    if item.kind == "error" then tint = RED
-                    elseif item.kind == "success" then tint = GREEN
-                    elseif item.kind == "warning" then tint = YEL end
-                    imgui.TextColored(tint, U(item.title or "ByFilippHelper"))
-                    imgui.Separator()
+                    imgui.TextColored(tint, U("●"))
+                    imgui.SameLine()
+                    imgui.TextColored(imgui.ImVec4(0.67, 0.72, 0.81, 1.0), U("BYFILIPP HELPER"))
+                    imgui.SameLine()
+                    imgui.TextColored(imgui.ImVec4(0.48, 0.53, 0.62, 1.0), U("  /  " .. fromUi("СЕЙЧАС")))
+                    imgui.Spacing()
+                    imgui.TextColored(tint, U(item.title or fromUi("Уведомление")))
+                    imgui.Spacing()
                     imgui.TextWrapped(U(item.message or ""))
                 end
                 imgui.End()
-                imgui.PopStyleColor(2)
+                if styleVar ~= nil then imgui.PopStyleVar() end
+                imgui.PopStyleColor(3)
             end
         end)
         if not okToast then print("[ByFilippHelper] toast overlay error: " .. tostring(toastErr)) end
@@ -4505,12 +4515,6 @@ local function onServerMessageImpl(color, text)
     pcall(chkCollect, text)
     if AD.expect then pcall(AD.chat, text) end
     local clean = text:gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
-    local reportSentPrefix = "Вы обратились в репорт"
-    if clean:find(reportSentPrefix, 1, true) then
-        local reportBody = clean:match(reportSentPrefix .. "%s*:%s*(.+)$")
-        FH_CTRL.toast(fromUi("Репорт отправлен"), reportBody or fromUi("Обращение принято сервером"), "success")
-        return
-    end
     if not clean:find("Репорт", 1, true) then return end
 
     local name, id, body = clean:match("Репорт от ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
