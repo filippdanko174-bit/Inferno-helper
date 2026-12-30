@@ -406,9 +406,11 @@ def check_script(path: Path) -> None:
         line = next((line for line in source.splitlines() if child_id in line and "BeginChild" in line), "")
         if ", true" in line:
             fail(f"{path.name}: dashboard section {child_id} still draws a framed child")
-    for marker in ('BYFILIPP HELPER', 'imgui.Col.WindowBg', 'imgui.Col.Border', 'imgui.TextWrapped(EU(item.message or ""))'):
+    for marker in ('BYFILIPP HELPER', 'imgui.Col.WindowBg', 'imgui.Col.Border', 'imgui.TextWrapped(EU(item.message or ""))',
+                   'type(imgui.PushStyleVar) == "function"', 'stylePushed = styleOk',
+                   'stylePushed and type(imgui.PopStyleVar) == "function"'):
         if marker not in source:
-            fail(f"{path.name}: Windows-style toast card is missing {marker}")
+            fail(f"{path.name}: Windows-style toast card / optional style guard is missing {marker}")
     report_record_marker = "FH_CTRL.record(" if path.name == "FilippHelper.lua" else 'FH_CTRL.record("Новый репорт"'
     if report_record_marker not in source or "local name, id, body" not in source:
         fail(f"{path.name}: new incoming reports must be recorded and notified")
