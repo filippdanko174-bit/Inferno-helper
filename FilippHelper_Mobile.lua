@@ -4431,7 +4431,11 @@ local function setupGui()
                 imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(0.25, 0.29, 0.38, 0.82))
                 imgui.PushStyleColor(imgui.Col.Text, imgui.ImVec4(0.91, 0.93, 0.97, 1.0))
                 local styleVar = imgui.StyleVar and imgui.StyleVar.WindowRounding
-                if styleVar ~= nil then imgui.PushStyleVar(styleVar, math.max(8, fs * 0.62)) end
+                local stylePushed = false
+                if styleVar ~= nil and type(imgui.PushStyleVar) == "function" then
+                    local styleOk = pcall(imgui.PushStyleVar, styleVar, math.max(8, fs * 0.62))
+                    stylePushed = styleOk
+                end
                 if imgui.Begin("##ByFilippToast" .. i, toastWindows[i], toastFlags) then
                     imgui.TextColored(tint, EU("●"))
                     imgui.SameLine()
@@ -4444,7 +4448,9 @@ local function setupGui()
                     imgui.TextWrapped(EU(item.message or ""))
                 end
                 imgui.End()
-                if styleVar ~= nil then imgui.PopStyleVar() end
+                if stylePushed and type(imgui.PopStyleVar) == "function" then
+                    pcall(imgui.PopStyleVar)
+                end
                 imgui.PopStyleColor(3)
             end
         end)
