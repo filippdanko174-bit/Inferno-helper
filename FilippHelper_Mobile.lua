@@ -3071,7 +3071,7 @@ local function setupGui()
 
     pages[1] = { fromUi("Справка"), function()
         title(fromUi("Управление через интерфейс"), fromUi("Все действия помощника собраны в разделах и кнопках."))
-        imgui.BeginChild("##uiOnlyHelp", V2(0, fs * 7.5), true)
+        imgui.BeginChild("##uiOnlyHelp", V2(0, fs * 7.5), false)
         bigText(fromUi("Только кнопки, без команд хелпера"), ACC)
         imgui.Spacing()
         hint(fromUi("Для открытия окна используется /fh. Другие команды помощника в чат не регистрируются."))
@@ -3124,7 +3124,7 @@ local function setupGui()
         if #reports == 0 then
             hint("Репортов пока нет.")
         else
-            imgui.BeginChild("##replist", V2(0, fs * 9), true)
+            imgui.BeginChild("##replist", V2(0, fs * 9), false)
             for i, r in ipairs(reports) do
                 if imgui.Selectable(toUi(string.format("[%s] %s: %s", r.id, r.name, r.text)) .. "##r" .. i, sel.report == i) then sel.report = i end
             end
@@ -3373,7 +3373,7 @@ local function setupGui()
         imgui.Spacing()
         if CHK and CHK.active then imgui.TextColored(GREEN, U("Идёт проверка. Отметились: " .. #CHK.list))
         else imgui.TextColored(GRAY, U("Проверка не идёт. Последний результат: " .. #CHK.list)) end
-        imgui.BeginChild("##chkans", V2(0, fs * 7), true)
+        imgui.BeginChild("##chkans", V2(0, fs * 7), false)
         if #CHK.list == 0 then hint("Пока никто не ответил.") end
         for i, e in ipairs(CHK.list) do
             imgui.TextWrapped(U(i .. ". " .. e.name .. (e.id and ("[" .. e.id .. "]") or "")))
@@ -3419,7 +3419,7 @@ local function setupGui()
 
     pages[5] = { "Фракции", function()
         title("Наборы, отборы, лидерки")
-        imgui.BeginChild("##frlist", V2(0, fs * 11), true)
+        imgui.BeginChild("##frlist", V2(0, fs * 11), false)
         for i, f in ipairs(FRACTIONS) do
             if imgui.Selectable(U(f[2]) .. "##f" .. i, sel.fraction == i) then sel.fraction = i end
         end
@@ -3444,7 +3444,7 @@ local function setupGui()
         imgui.PushItemWidth(-1) imgui.InputText("##bindsearch", bindSearch, 64) imgui.PopItemWidth()
         local bq = lower1251(trim(getBuf(bindSearch)))
         local names = sortedBindNames()
-        imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
+        imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), false)
         for _, n in ipairs(names) do
             if bq == "" or lower1251(n):find(bq, 1, true) then
                 if imgui.Selectable(U(n) .. "##b" .. n, sel.bind == n) then
@@ -3456,7 +3456,7 @@ local function setupGui()
         end
         imgui.EndChild()
         imgui.SameLine()
-        imgui.BeginChild("##bindinfo", V2(0, fs * 10), true)
+        imgui.BeginChild("##bindinfo", V2(0, fs * 10), false)
         local b = binds[sel.bind]
         if b then
             imgui.TextColored(YEL, U(sel.bind .. "  (" .. fromUi("пауза") .. " " .. b.delay .. " мс)"))
@@ -3544,13 +3544,13 @@ local function setupGui()
 
     pages[7] = { "Шпаргалки", function()
         title("Свои заметки")
-        imgui.BeginChild("##notelist", V2(fs * 12, fs * 10), true)
+        imgui.BeginChild("##notelist", V2(fs * 12, fs * 10), false)
         for i, n in ipairs(notes) do
             if imgui.Selectable(toUi(n.title) .. "##n" .. i, sel.note == i) then sel.note = i end
         end
         imgui.EndChild()
         imgui.SameLine()
-        imgui.BeginChild("##noteinfo", V2(0, fs * 10), true)
+        imgui.BeginChild("##noteinfo", V2(0, fs * 10), false)
         local n = notes[sel.note]
         if n then for _, l in ipairs(n.lines) do imgui.TextWrapped(toUi(l)) end
         else hint("Выберите заметку слева или создайте новую ниже.") end
@@ -3942,7 +3942,7 @@ local function setupGui()
         imgui.SameLine()
         imgui.PushItemWidth(-1) imgui.InputText("##fhlogsearch", logSearch, 48) imgui.PopItemWidth()
         local q = lower1251(trim(getBuf(logSearch)))
-        imgui.BeginChild("##fhactivity", V2(0, fs * 22), true)
+        imgui.BeginChild("##fhactivity", V2(0, fs * 22), false)
         local shown = 0
         for _, e in ipairs(FH_CTRL.data.activity) do
             local line = e.time .. "  [" .. e.kind .. "]  " .. e.text
@@ -3973,7 +3973,7 @@ local function setupGui()
             FH_CTRL.saveUnread()
             pcall(os.remove, FH_CTRL.dataDir() .. "/FilippHelper_notifications.log")
         end
-        imgui.BeginChild("##fhnotifications", V2(0, fs * 23), true)
+        imgui.BeginChild("##fhnotifications", V2(0, fs * 23), false)
         for i = 1, math.min(#FH_CTRL.data.notifications, 80) do
             local e = FH_CTRL.data.notifications[i]
             imgui.TextColored(ACC, toUi(e.time .. "  |  " .. e.kind))
@@ -3985,7 +3985,7 @@ local function setupGui()
     end }
     pages[17] = { "Модули и диагностика", function()
         title("Модули и диагностика", "Состояние компонентов и доступных библиотек")
-        imgui.BeginChild("##fhmodules", V2(0, fs * 9), true)
+        imgui.BeginChild("##fhmodules", V2(0, fs * 9), false)
         imgui.TextColored(ACC, "АВТОМАТИЗАЦИЯ")
         imgui.Text("Авто /mp: " .. (cfg.automp and "Включено" or "Выключено"))
         imgui.Text("Проверка активности: " .. (CHK.active and "Активна" or "Не запущена"))
@@ -4212,7 +4212,7 @@ local function setupGui()
 
         local function drawSidebar()
             local sideW = math.min(math.max(fs * 10.6, sw * 0.17), fs * 13.4)
-            imgui.BeginChild("##sidebar", V2(sideW, 0), true, noScrollbar)
+            imgui.BeginChild("##sidebar", V2(sideW, 0), false, noScrollbar)
 
             imgui.BeginChild("##brandBlock", V2(0, fs * 5.0), false)
             bigText("BYFILIPP", ACC)
@@ -4313,7 +4313,7 @@ local function setupGui()
         if compact and G.navOpen then drawMobileNav() end
         if not compact then
             drawSidebar()
-            imgui.SameLine()
+            imgui.SameLine(0, fs * 0.85)
         end
         drawWorkspace()
     end
