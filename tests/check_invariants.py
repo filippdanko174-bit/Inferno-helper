@@ -232,20 +232,23 @@ def check_script(path: Path) -> None:
 
     animation_required = (
         "local function easeOutCubic(started, duration)",
-        "local function pushUiAlpha(alpha)",
         "local function updatePressAnimation()",
-        "G.pressStrength = math.min(1, G.pressStrength + dt * 10)",
         "local wasVisible = false",
-        "G.openStarted = os.clock()",
-        "local offset = (1 - openProgress) * fs * 0.65",
-        "local pageProgress = G.pageAnimAt > 0 and easeOutCubic(G.pageAnimAt, 0.18) or 1",
-        "local pageAlphaPushed = pushUiAlpha(0.68 + 0.32 * pageProgress)",
+        "local openDuration = 0.28",
+        "local scale = 0.92 + 0.08 * openProgress",
+        "imgui.SetNextWindowSize(V2(targetW * scale, targetH * scale), imgui.Cond.Always)",
+        "local pageOffset = (1 - pageProgress) * math.max(7, fs * 0.70)",
+        "imgui.SetCursorPosY(imgui.GetCursorPosY() + pageOffset)",
+        "if mouseDown and not G.mouseWasDown then G.clickPulseAt = now end",
+        "local clickPulse = 0",
         "colors[Col.ButtonActive]",
         "colors[Col.HeaderActive]",
     )
     for marker in animation_required:
         if marker not in source:
-            fail(f"{path.name}: missing UI animation invariant: {marker}")
+            fail(f"{path.name}: missing visible UI animation invariant: {marker}")
+    if re.search(r'imgui\\.(?:SliderFloat|SliderInt|VSliderFloat|VSliderInt|DragFloat|DragInt)\\s*\\(', source):
+        fail(f"{path.name}: unnecessary numeric sliders must not be present in the GUI")
     if "isSampfuncsLoaded" in source:
         fail(f"{path.name}: script must not require the unrelated SAMPFUNCS plugin")
     print(f"[OK] {path.name}: GUI-only mode, Binder, MP winner, history, profiles, send flow and diagnostics")
