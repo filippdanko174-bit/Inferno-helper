@@ -144,6 +144,14 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: sidebar scrollbar is not hidden")
     if "V2(0, fs * 3.8)" not in dashboard or "math.min(1, #FH_CTRL.data.activity)" not in dashboard:
         fail(f"{path.name}: compact dashboard activity preview is missing")
+    for child in ("##dashHero", "##dashMetric", "##dashModule", "##dashActivity"):
+        line = next((row for row in dashboard.splitlines() if f'imgui.BeginChild("{child}' in row), "")
+        if "noScrollbar" not in line:
+            fail(f"{path.name}: dashboard child {child} still shows a scrollbar")
+    if "local modules = {" not in dashboard or dashboard.index('"ПРОВЕРКА"') > dashboard.index('"РЕПОРТЫ"') or dashboard.index('"РЕПОРТЫ"') > dashboard.index('"РАЗДАЧИ"'):
+        fail(f"{path.name}: dashboard modules are not ordered by frequent use")
+    if 'fromUi("ЧАСТО ИСПОЛЬЗУЮТСЯ"), { 12, 13, 3, 2, 4 }' not in nav:
+        fail(f"{path.name}: frequent navigation items are not prioritized")
     if "roleColumns" not in check_page or "drawRoleRange(1, 7)" not in check_page or "drawRoleRange(8, #ROLES)" not in check_page:
         fail(f"{path.name}: responsive role grid is incomplete")
     if "imgui.TextWrapped(U(i .. \". \" .. e.name" not in check_page or "imgui.SameLine(fs * 16)" in check_page:
