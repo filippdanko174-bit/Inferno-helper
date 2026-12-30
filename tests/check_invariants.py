@@ -47,6 +47,11 @@ def check_script(path: Path) -> None:
     if "bindReg = function() end" not in main_body:
         fail(f"{path.name}: user binds are still registered as chat commands")
 
+    gui_body_pos = source.index("    local function drawBody()")
+    gui_color_pos = source.rfind("    local br, bg_, bb = cfg.bg[1], cfg.bg[2], cfg.bg[3]", 0, gui_body_pos)
+    if gui_color_pos < 0:
+        fail(f"{path.name}: GUI background colors must be in scope before drawBody")
+
     binder_page_start = source.index("pages[6] =")
     bind_search_decl = source.find("local bindSearch = buf(64)")
     bind_search_use = source.find('imgui.InputText("##bindsearch", bindSearch, 64)')
