@@ -248,20 +248,14 @@ def check_script(path: Path) -> None:
         if marker not in source:
             fail(f"{path.name}: missing visible UI animation invariant: {marker}")
 
-    report_sent_prefix = (
-        r'local reportSentPrefix = "\194\251\032\238\225\240\224\242\232\235\232\241\252\032\226\032\240\229\239\238\240\242"'
-        if path.name == "FilippHelper.lua"
-        else 'local reportSentPrefix = "Вы обратились в репорт"'
-    )
-    if report_sent_prefix not in source:
-        fail(f"{path.name}: own report confirmation is not detected")
-    report_toast_call = (
-        r'FH_CTRL.toast("\208\229\239\238\240\242\032\238\242\239\240\224\226\235\229\237"'
-        if path.name == "FilippHelper.lua"
-        else 'FH_CTRL.toast(fromUi("Репорт отправлен"),'
-    )
-    if report_toast_call not in source:
-        fail(f"{path.name}: successful report confirmation does not create a toast")
+    if "Репорт отправлен" in source or "reportSentPrefix" in source:
+        fail(f"{path.name}: outgoing report confirmation must not create a toast")
+    for marker in ('BYFILIPP HELPER', 'imgui.Col.WindowBg', 'imgui.Col.Border', 'imgui.TextWrapped(U(item.message or ""))'):
+        if marker not in source:
+            fail(f"{path.name}: Windows-style toast card is missing {marker}")
+    report_record_marker = "FH_CTRL.record(" if path.name == "FilippHelper.lua" else 'FH_CTRL.record("Новый репорт"'
+    if report_record_marker not in source or "local name, id, body" not in source:
+        fail(f"{path.name}: new incoming reports must be recorded and notified")
     toast_position_required = (
         "local centered = FH_CTRL.prefs.toastPosition == 2",
         "local pivot = centered and V2(0.5, 1) or V2(1, 1)",
