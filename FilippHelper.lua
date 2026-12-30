@@ -2986,24 +2986,12 @@ local function setupGui()
     local GREEN = imgui.ImVec4(0.40, 0.85, 0.50, 1)
     local RED = imgui.ImVec4(0.95, 0.40, 0.40, 1)
     local V2 = imgui.ImVec2
-    local ALPHA_STYLE = imgui.StyleVar and imgui.StyleVar.Alpha
 
     local function easeOutCubic(started, duration)
         if not started or started <= 0 then return 1 end
         local t = math.max(0, math.min(1, (os.clock() - started) / duration))
         local inv = 1 - t
         return 1 - inv * inv * inv
-    end
-
-    local function pushUiAlpha(alpha)
-        if ALPHA_STYLE ~= nil and type(imgui.PushStyleVar) == "function" then
-            return pcall(imgui.PushStyleVar, ALPHA_STYLE, math.max(0, math.min(1, alpha)))
-        end
-        return false
-    end
-
-    local function popUiAlpha(pushed)
-        if pushed and type(imgui.PopStyleVar) == "function" then pcall(imgui.PopStyleVar) end
     end
 
     local function buf(n) return imgui.new.char[n]() end
@@ -3014,7 +3002,6 @@ local function setupGui()
     }
     local accBuf = imgui.new.float[3](cfg.accent[1], cfg.accent[2], cfg.accent[3])
     local bgBuf = imgui.new.float[3](cfg.bg[1], cfg.bg[2], cfg.bg[3])
-    local alphaBuf = imgui.new.float(cfg.alpha)
     local autoBuf = imgui.new.bool(cfg.automp)
     local liteBuf = imgui.new.bool(cfg.lite)
     local compactBuf = imgui.new.bool(cfg.compactUi)
@@ -3585,7 +3572,6 @@ local function setupGui()
     local function applyColors()
         cfg.accent = { accBuf[0], accBuf[1], accBuf[2] }
         cfg.bg = { bgBuf[0], bgBuf[1], bgBuf[2] }
-        cfg.alpha = math.max(0.15, math.min(1, alphaBuf[0]))
         ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
         applyStyle()
         post(saveCfg)
@@ -3604,9 +3590,6 @@ local function setupGui()
         imgui.Text(U("\214\226\229\242 \244\238\237\224")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##bg", bgBuf) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Text(U("\207\240\238\231\240\224\247\237\238\241\242\252 \244\238\237\224")) imgui.PushItemWidth(fs * 16)
-        if imgui.SliderFloat("##alpha", alphaBuf, 0.15, 1.0) then applyColors() end
-        imgui.PopItemWidth()
         imgui.Spacing() imgui.Text(U("\195\238\242\238\226\251\229 \246\226\229\242\224 \224\234\246\229\237\242\224:"))
         for i, p in ipairs(PRESETS) do
             if imgui.Button(U(p[1]) .. "##pr" .. i, V2(fs * 8, fs * 1.8)) then
@@ -3618,7 +3601,7 @@ local function setupGui()
         if imgui.Button(U("\209\225\240\238\241\232\242\252 \246\226\229\242\224"), V2(fs * 10, fs * 1.8)) then
             accBuf[0], accBuf[1], accBuf[2] = 0.72, 0.31, 0.94
             bgBuf[0], bgBuf[1], bgBuf[2] = 0.035, 0.042, 0.075
-            alphaBuf[0] = 0.97
+            cfg.alpha = 0.97
             applyColors()
         end
         imgui.Spacing()
@@ -4333,9 +4316,9 @@ local function setupGui()
             imgui.EndChild()
 
             imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)
-            local pageAlphaPushed = pushUiAlpha(0.68 + 0.32 * pageProgress)
+            local pageOffset = (1 - pageProgress) * math.max(7, fs * 0.70)
+            imgui.SetCursorPosY(imgui.GetCursorPosY() + pageOffset)
             guarded(function() page[2]() end)
-            popUiAlpha(pageAlphaPushed)
             imgui.EndChild()
             imgui.EndChild()
         end
@@ -4383,38 +4366,41 @@ local function setupGui()
         set("HeaderHovered", ar, ag, ab, 0.52)
         set("HeaderActive", ar, ag, ab, 0.80)
         set("CheckMark", ar, ag, ab)
-        set("SliderGrab", ar, ag, ab)
-        set("SliderGrabActive", ar * 0.88, ag * 0.88, ab * 0.88)
         set("Separator", ar * 0.34, ag * 0.27, ab * 0.44, 0.72)
     end
 
     local function updatePressAnimation()
-        local dt, mouseDown = 1 / 60, false
+        local mouseDown, dt = false, 1 / 60
         pcall(function()
             local io = imgui.GetIO()
             dt = tonumber(io.DeltaTime) or dt
             mouseDown = io.MouseDown[0] and true or false
         end)
         dt = math.max(0.001, math.min(0.05, dt))
-        if mouseDown then
-            G.pressStrength = math.min(1, G.pressStrength + dt * 10)
-        else
-            G.pressStrength = math.max(0, G.pressStrength - dt * 8)
-        end
+        local now = os.clock()
+        if mouseDown and not G.mouseWasDown then G.clickPulseAt = now end
+        G.mouseWasDown = mouseDown
 
-        local pulse = G.pressStrength
+        local clickPulse = 0
+        if G.clickPulseAt and G.clickPulseAt > 0 then
+            clickPulse = 1 - easeOutCubic(G.clickPulseAt, 0.22)
+        end
+        local holdPulse = mouseDown and 0.22 or 0
+        local pulse = math.max(clickPulse, holdPulse)
+        G.pressStrength = pulse
+
         local ar, ag, ab = cfg.accent[1], cfg.accent[2], cfg.accent[3]
         local colors, Col = imgui.GetStyle().Colors, imgui.Col
         colors[Col.ButtonActive] = imgui.ImVec4(
-            math.min(1, ar * 0.98 + (1 - ar) * pulse * 0.12),
-            math.min(1, ag * 0.90 + (1 - ag) * pulse * 0.12),
-            math.min(1, ab * 0.98 + (1 - ab) * pulse * 0.12), 1)
+            math.min(1, ar + (1 - ar) * pulse * 0.22),
+            math.min(1, ag + (1 - ag) * pulse * 0.22),
+            math.min(1, ab + (1 - ab) * pulse * 0.22), 1)
         colors[Col.ButtonHovered] = imgui.ImVec4(
-            math.min(1, ar * 0.88 + 0.08 + pulse * 0.04),
-            math.min(1, ag * 0.82 + 0.08 + pulse * 0.04),
-            math.min(1, ab * 0.90 + 0.05 + pulse * 0.04), 1)
-        colors[Col.HeaderActive] = imgui.ImVec4(ar, ag, ab, 0.80 + pulse * 0.16)
-        colors[Col.HeaderHovered] = imgui.ImVec4(ar, ag, ab, 0.52 + pulse * 0.12)
+            math.min(1, ar * 0.88 + 0.08 + pulse * 0.12),
+            math.min(1, ag * 0.82 + 0.08 + pulse * 0.12),
+            math.min(1, ab * 0.90 + 0.05 + pulse * 0.12), 1)
+        colors[Col.HeaderActive] = imgui.ImVec4(ar, ag, ab, 0.80 + pulse * 0.18)
+        colors[Col.HeaderHovered] = imgui.ImVec4(ar, ag, ab, 0.52 + pulse * 0.18)
     end
 
     imgui.OnInitialize(function()
@@ -4441,14 +4427,17 @@ local function setupGui()
         self.HideCursor = false
         updatePressAnimation()
         local now = os.clock()
-        local openProgress = easeOutCubic(G.openStarted, 0.24)
-        local opening = G.openStarted > 0 and (now - G.openStarted) < 0.24
-        local openAlphaPushed = pushUiAlpha(0.70 + 0.30 * openProgress)
-        imgui.SetNextWindowSize(V2(math.min(sw * 0.96, fs * 60), math.min(sh * 0.92, fs * 45)), imgui.Cond.FirstUseEver)
+        local openDuration = 0.28
+        local openProgress = easeOutCubic(G.openStarted, openDuration)
+        local opening = G.openStarted > 0 and (now - G.openStarted) < openDuration
+        local targetW, targetH = math.min(sw * 0.96, fs * 60), math.min(sh * 0.92, fs * 45)
         if opening then
-            local offset = (1 - openProgress) * fs * 0.65
+            local scale = 0.92 + 0.08 * openProgress
+            imgui.SetNextWindowSize(V2(targetW * scale, targetH * scale), imgui.Cond.Always)
+            local offset = (1 - openProgress) * math.max(14, fs * 1.15)
             imgui.SetNextWindowPos(V2(G.windowCenterX, G.windowCenterY + offset), imgui.Cond.Always, V2(0.5, 0.5))
         else
+            imgui.SetNextWindowSize(V2(targetW, targetH), imgui.Cond.FirstUseEver)
             imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
         end
         if imgui.Begin("ByFilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
@@ -4463,7 +4452,6 @@ local function setupGui()
             end
         end
         imgui.End()
-        popUiAlpha(openAlphaPushed)
     end)
 
 
