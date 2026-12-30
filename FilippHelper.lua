@@ -3224,7 +3224,7 @@ local function setupGui()
         local active = CHK and CHK.active
         local checkedCount = (CHK and CHK.list and #CHK.list) or 0
 
-        imgui.BeginChild("##dashHero", V2(0, fs * 6.6), true)
+        imgui.BeginChild("##dashHero", V2(0, fs * 5.8), true)
         hint(fromUi("BYFILIPP  /  CONTROL CENTER"))
         bigText(fromUi(active and "ПРОВЕРКА АКТИВНА" or "ПАНЕЛЬ УПРАВЛЕНИЯ ГОТОВА"), active and GREEN or ACC)
         hint(fromUi("Все административные инструменты, события и настройки собраны в одном окне."))
@@ -3275,7 +3275,7 @@ local function setupGui()
             { "НАСТРОЙКИ", "Внешний вид и параметры", 8 }
         }
         for i, item in ipairs(modules) do
-            imgui.BeginChild("##dashModule" .. i, V2(moduleCardW, fs * 5.2), true)
+            imgui.BeginChild("##dashModule" .. i, V2(moduleCardW, fs * 4.6), true)
             bigText(fromUi(item[1]), ACC)
             hint(fromUi(item[2]))
             imgui.Spacing()
@@ -3286,16 +3286,16 @@ local function setupGui()
         end
 
         imgui.Spacing()
-        imgui.BeginChild("##dashActivity", V2(0, fs * 8.8), true)
+        imgui.BeginChild("##dashActivity", V2(0, fs * 3.8), true)
         imgui.TextColored(ACC, U(fromUi("ПОСЛЕДНЯЯ АКТИВНОСТЬ")))
         hint(fromUi("События, зарегистрированные самим помощником."))
         imgui.Spacing()
         local shown = 0
-        for i = 1, math.min(4, #FH_CTRL.data.activity) do
+        for i = 1, math.min(1, #FH_CTRL.data.activity) do
             local event = FH_CTRL.data.activity[i]
             imgui.TextColored(GRAY, U(event.time .. "  /  " .. event.kind))
             imgui.TextWrapped(U(event.text))
-            if i < math.min(4, #FH_CTRL.data.activity) then imgui.Separator() end
+            if i < math.min(1, #FH_CTRL.data.activity) then imgui.Separator() end
             shown = shown + 1
         end
         if shown == 0 then hint(fromUi("Пока нет событий. Активность появится здесь после работы помощника.")) end
@@ -3304,30 +3304,40 @@ local function setupGui()
     pages[13] = { "\207\240\238\226\229\240\234\224", function()
         title("\207\240\238\226\229\240\234\224 \224\234\242\232\226\237\238\241\242\232")
         hint("\194\251\225\229\240\232\242\229 \228\238\235\230\237\238\241\242\232 \232\235\232 \237\224\225\238\240. \197\241\235\232 \237\232\234\238\227\238 \237\229 \226\251\225\240\224\242\252 - \238\225\249\224\255 \239\240\238\226\229\240\234\224.")
+        local presetAvailable = imgui.GetContentRegionAvail().x
+        local presetColumns = presetAvailable >= fs * 48 and 3 or (presetAvailable >= fs * 24 and 2 or 1)
+        local presetGap = fs * 0.35
+        local presetButtonWidth = (presetAvailable - presetGap * (presetColumns - 1)) / presetColumns
         for i, p in ipairs(CHK_PRESETS) do
-            if imgui.Button(U(p[1]) .. "##pre" .. i, V2(fs * 9, fs * 1.8)) then
+            if imgui.Button(U(p[1]) .. "##pre" .. i, V2(presetButtonWidth, fs * 1.8)) then
                 sel.roles = {}
                 for _, k in ipairs(p[2]) do
                     for ri, r in ipairs(ROLES) do if r[1] == k then sel.roles[ri] = true end end
                 end
             end
-            imgui.SameLine()
+            if i % presetColumns ~= 0 and i < #CHK_PRESETS then imgui.SameLine() end
         end
         if imgui.Button(U("\209\225\240\238\241\232\242\252") .. "##prer", V2(fs * 7, fs * 1.8)) then sel.roles = {} end
         imgui.Spacing()
+        local roleAvailable = imgui.GetContentRegionAvail().x
+        local roleColumns = roleAvailable >= fs * 29 and 3 or (roleAvailable >= fs * 18 and 2 or 1)
+        local roleGap = fs * 0.4
+        local roleButtonWidth = (roleAvailable - roleGap * (roleColumns - 1)) / roleColumns
         local function roleBtn(i)
-            if imgui.Selectable(U(ROLES[i][2]) .. "##crole" .. i, sel.roles[i] == true, 0, V2(fs * 6, fs * 1.4)) then sel.roles[i] = not sel.roles[i] end
+            if imgui.Selectable(U(ROLES[i][2]) .. "##crole" .. i, sel.roles[i] == true, 0, V2(roleButtonWidth, fs * 1.6)) then
+                sel.roles[i] = not sel.roles[i]
+            end
+        end
+        local function drawRoleRange(first, last)
+            for i = first, last do
+                roleBtn(i)
+                if (i - first + 1) % roleColumns ~= 0 and i < last then imgui.SameLine() end
+            end
         end
         imgui.TextColored(ACC, U("\208\243\234\238\226\238\228\255\249\232\229"))
-        for i = 1, 7 do
-            roleBtn(i)
-            if i ~= 4 and i < 7 then imgui.SameLine() end
-        end
+        drawRoleRange(1, 7)
         imgui.Spacing() imgui.TextColored(ACC, U("\209\235\229\228\255\249\232\229 (\195\209, \199\195\209, \207\195\209 \239\238 \241\242\240\243\234\242\243\240\224\236)"))
-        for i = 8, #ROLES do
-            roleBtn(i)
-            if (i - 7) % 3 ~= 0 and i < #ROLES then imgui.SameLine() end
-        end
+        drawRoleRange(8, #ROLES)
         imgui.Spacing()
         imgui.Text(U("\206\242\226\229\242")) imgui.SameLine()
         imgui.PushItemWidth(fs * 6) imgui.InputText("##chkword", B.chkWord, 20) imgui.PopItemWidth()
@@ -3356,8 +3366,8 @@ local function setupGui()
         imgui.BeginChild("##chkans", V2(0, fs * 7), true)
         if #CHK.list == 0 then hint("\207\238\234\224 \237\232\234\242\238 \237\229 \238\242\226\229\242\232\235.") end
         for i, e in ipairs(CHK.list) do
-            imgui.Text(U(i .. ". " .. e.name .. (e.id and ("[" .. e.id .. "]") or "")))
-            imgui.SameLine(fs * 16) imgui.TextColored(GRAY, U("\247\229\240\229\231 " .. e.sec .. " \241\229\234."))
+            imgui.TextWrapped(U(i .. ". " .. e.name .. (e.id and ("[" .. e.id .. "]") or "")))
+            imgui.TextColored(GRAY, U("\247\229\240\229\231 " .. e.sec .. " \241\229\234."))
         end
         imgui.EndChild()
     end }
@@ -4148,6 +4158,7 @@ local function setupGui()
         [18] = fromUi("профиль резервная копия восстановление")
     }
     local function drawBody()
+        local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0
         local compact = cfg.compactUi or sw < 900 or (sw / math.max(sh, 1)) < 1.15
         local groups = {
             { fromUi("РАБОЧИЙ СТОЛ"), { 12, 3, 13, 14 } },
@@ -4208,7 +4219,7 @@ local function setupGui()
 
         local function drawSidebar()
             local sideW = math.min(math.max(fs * 10.6, sw * 0.17), fs * 13.4)
-            imgui.BeginChild("##sidebar", V2(sideW, 0), true)
+            imgui.BeginChild("##sidebar", V2(sideW, 0), true, noScrollbar)
 
             imgui.BeginChild("##brandBlock", V2(0, fs * 5.0), true)
             bigText("BYFILIPP", ACC)
@@ -4298,7 +4309,7 @@ local function setupGui()
             end
             imgui.EndChild()
 
-            imgui.BeginChild("##workspacePage", V2(0, 0), false)
+            imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)
             guarded(function() page[2]() end)
             imgui.EndChild()
             imgui.EndChild()
