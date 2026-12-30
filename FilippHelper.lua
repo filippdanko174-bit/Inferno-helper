@@ -3224,7 +3224,7 @@ local function setupGui()
         local active = CHK and CHK.active
         local checkedCount = (CHK and CHK.list and #CHK.list) or 0
 
-        imgui.BeginChild("##dashHero", V2(0, fs * 5.8), true)
+        imgui.BeginChild("##dashHero", V2(0, fs * 5.8), true, noScrollbar)
         hint(fromUi("BYFILIPP  /  CONTROL CENTER"))
         bigText(fromUi(active and "ПРОВЕРКА АКТИВНА" or "ПАНЕЛЬ УПРАВЛЕНИЯ ГОТОВА"), active and GREEN or ACC)
         hint(fromUi("Все административные инструменты, события и настройки собраны в одном окне."))
@@ -3249,7 +3249,7 @@ local function setupGui()
             { "БИНДЕР", tostring(#sortedBindNames()), YEL, "Заготовок в библиотеке" }
         }
         for i, item in ipairs(stats) do
-            imgui.BeginChild("##dashMetric" .. i, V2(cardW, fs * 4.45), true)
+            imgui.BeginChild("##dashMetric" .. i, V2(cardW, fs * 4.45), true, noScrollbar)
             hint(fromUi(item[1]))
             imgui.Spacing()
             bigText(item[2], item[3])
@@ -3267,15 +3267,15 @@ local function setupGui()
         local moduleGap = fs * 0.55
         local moduleCardW = (moduleWidth - moduleGap * (moduleColumns - 1)) / moduleColumns
         local modules = {
-            { "РАЗДАЧИ", "Запуск и настройка раздач", 2 },
+            { "ПРОВЕРКА", "Проверка состава и должностей", 13 },
             { "РЕПОРТЫ", "Очередь и ответы игрокам", 3 },
-            { "АКТИВНОСТЬ", "Проверка состава и норм", 13 },
+            { "РАЗДАЧИ", "Запуск и настройка раздач", 2 },
             { "МЕРОПРИЯТИЯ", "Анонсы и победители МП", 4 },
-            { "БИНДЕР", "Пользовательские заготовки", 6 },
-            { "НАСТРОЙКИ", "Внешний вид и параметры", 8 }
+            { "АВТОМАТИЗАЦИЯ", "Сценарии и последовательности", 6 },
+            { "ПАМЯТКИ", "Личные заметки и шпаргалки", 7 }
         }
         for i, item in ipairs(modules) do
-            imgui.BeginChild("##dashModule" .. i, V2(moduleCardW, fs * 4.6), true)
+            imgui.BeginChild("##dashModule" .. i, V2(moduleCardW, fs * 4.6), true, noScrollbar)
             bigText(fromUi(item[1]), ACC)
             hint(fromUi(item[2]))
             imgui.Spacing()
@@ -3286,7 +3286,7 @@ local function setupGui()
         end
 
         imgui.Spacing()
-        imgui.BeginChild("##dashActivity", V2(0, fs * 3.8), true)
+        imgui.BeginChild("##dashActivity", V2(0, fs * 3.8), true, noScrollbar)
         imgui.TextColored(ACC, U(fromUi("ПОСЛЕДНЯЯ АКТИВНОСТЬ")))
         hint(fromUi("События, зарегистрированные самим помощником."))
         imgui.Spacing()
@@ -4161,12 +4161,10 @@ local function setupGui()
         local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0
         local compact = cfg.compactUi or sw < 900 or (sw / math.max(sh, 1)) < 1.15
         local groups = {
-            { fromUi("РАБОЧИЙ СТОЛ"), { 12, 3, 13, 14 } },
-            { fromUi("АДМИНИСТРИРОВАНИЕ"), { 5, 9, 10 } },
-            { fromUi("СОБЫТИЯ"), { 2, 4 } },
-            { fromUi("СПРАВОЧНИК"), { 11, 1 } },
-            { fromUi("ИНСТРУМЕНТЫ"), { 6, 7 } },
-            { fromUi("КОНТРОЛЬ"), { 15, 16, 17, 18 } }
+            { fromUi("ЧАСТО ИСПОЛЬЗУЮТСЯ"), { 12, 13, 3, 2, 4 } },
+            { fromUi("РАБОТА С ИГРОКАМИ"), { 5, 9, 14, 10 } },
+            { fromUi("ИНСТРУМЕНТЫ И ПАМЯТКИ"), { 6, 7, 11, 1 } },
+            { fromUi("НАСТРОЙКИ И СИСТЕМА"), { 8, 15, 16, 17, 18 } }
         }
 
         local function drawNavButton(index, width)
