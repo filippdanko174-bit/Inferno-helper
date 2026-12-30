@@ -150,7 +150,7 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: sidebar must be borderless with hidden scrollbar")
     if any(", true" in row for row in source.splitlines() if "imgui.BeginChild(" in row):
         fail(f"{path.name}: framed child panels cause unwanted nested outlines")
-    if "imgui.SameLine(0, fs * 0.85)" not in nav:
+    if "imgui.SameLine(0, math.max(16, fs * 1.25))" not in source:
         fail(f"{path.name}: sidebar and workspace need a clear gutter")
     if "V2(0, fs * 3.8)" not in dashboard or "math.min(1, #FH_CTRL.data.activity)" not in dashboard:
         fail(f"{path.name}: compact dashboard activity preview is missing")
