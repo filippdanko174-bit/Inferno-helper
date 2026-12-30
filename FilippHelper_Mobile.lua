@@ -2982,7 +2982,7 @@ local function setupGui()
     end
     if not fontPath then return nil end
 
-    local G = { show = imgui.new.bool(false), page = 12, navOpen = false, errors = 0, disabled = false, initFailed = false, fs = fs, windowCenterX = sw / 2, windowCenterY = sh / 2, openStarted = 0, lastRenderedPage = 12, pageAnimAt = 0, pressStrength = 0 }
+    local G = { show = imgui.new.bool(false), page = 12, navOpen = false, errors = 0, disabled = false, initFailed = false, initialized = false, fs = fs, windowCenterX = sw / 2, windowCenterY = sh / 2, openStarted = 0, lastRenderedPage = 12, pageAnimAt = 0, pressStrength = 0 }
     local ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
     local YEL = imgui.ImVec4(1, 0.85, 0.35, 1)
     local GRAY = imgui.ImVec4(0.62, 0.65, 0.70, 1)
@@ -4419,6 +4419,7 @@ local function setupGui()
             io.Fonts:AddFontFromFileTTF(fontPath, fs, nil, io.Fonts:GetGlyphRangesCyrillic())
             pcall(function() G.big = io.Fonts:AddFontFromFileTTF(fontPath, math.floor(fs * 1.45), nil, io.Fonts:GetGlyphRangesCyrillic()) end)
             applyStyle()
+            G.initialized = true
         end)
         if not ok then G.initFailed = true pcall(FH_CTRL.captureError, "GUI initialization", err) end
     end)
@@ -4516,7 +4517,7 @@ local function setupGui()
         if not okToast then print("[ByFilippHelper] toast overlay error: " .. tostring(toastErr)) end
     end)
 
-    function G.ready() return not G.disabled and not G.initFailed end
+    function G.ready() return G.initialized and not G.disabled and not G.initFailed end
     function G.toggle() G.show[0] = not G.show[0] end
     return G
 end
@@ -4581,10 +4582,9 @@ local function registerCommands(reg)
     end)
     reg("fstop", function() bindStop = true bmsg("Бинд остановлен.") end)
     reg("fh", function()
-        if guiState and guiState.ready() then guiState.toggle() else uiMenu() end
+        if guiState and guiState.ready() then guiState.toggle() else fmsg("Интерфейс загружается. Повторите /fh через секунду.") end
     end)
     reg("reports", uiReports)
-    reg("fcmd", uiMenu)
     reg("gw", function(p) gwStart(p, false) end)
     reg("gwlast", function(p) gwStart(p, true) end)
     reg("gwstop", function()
@@ -4636,7 +4636,7 @@ function main()
     if not okB then print("[FH] binder data load error: " .. tostring(errB)) end
 
     local okFh, errFh = pcall(guardedReg, "fh", function()
-        if guiState and guiState.ready() then guiState.toggle() else uiMenu() end
+        if guiState and guiState.ready() then guiState.toggle() else fmsg("Интерфейс загружается. Повторите /fh через секунду.") end
     end)
     if not okFh then print("[FH] GUI launcher registration error: " .. tostring(errFh)) end
 
