@@ -177,39 +177,70 @@ local markerUtf8 = '\208\160\208\176\208\183\208\180\208\176\209\135\208\176'
 
 local function isGiveawayMessage(text)
     if type(text) ~= 'string' then return false end
-    if text:find(markerCp1251, 1, true) or text:find(markerUtf8, 1, true) then
-        return true
-    end
 
     local normalized = lowerUtf8(toUtf8(text))
+        :gsub('{%x%x%x%x%x%x}', ' ')
+        :gsub('\r', ' ')
+
+    -- Support Russian and common Latin transliterations, with any case.
     return normalized:find('раздача', 1, true) ~= nil
+        or normalized:find('razdacha', 1, true) ~= nil
+        or normalized:find(markerCp1251, 1, true) ~= nil
+        or normalized:find(markerUtf8, 1, true) ~= nil
 end
 
-local function extractCodeToken(tail)
-    if type(tail) ~= 'string' then return nil end
-    tail = tail:gsub('^%s*[:=,%-]+%s*', ''):gsub('^%s+', '')
+local function extractPayload(raw)
+    if type(raw) ~= 'string' then return nil end
 
-    local answer = tail:match('^"([^"]+)"')
-        or tail:match("^'([^']+)'")
-        or tail:match('^«([^»]+)»')
-        or tail:match('^“([^”]+)”')
-        or tail:match('^([^%s,%.%!%?%;:]+)')
+    local tail = raw:gsub('^%s+', ''):gsub('^[:=,%-]+%s*', '')
+    if tail == '' then return nil end
 
-    if not answer or answer == '' or #answer > 128 then return nil end
-    if answer:find('%s') or answer:find('%c') then return nil end
+    -- Preserve the complete value inside quotes, including spaces and symbols.
+    local quotePairs = {
+        { '"', '"' },
+        { "'", "'" },
+        { '«', '»' },
+        { '“', '”' },
+        { '„', '“' },
+        { '[', ']' },
+        { '(', ')' }
+    }
 
-    -- ASCII codes may contain only letters, digits, "_" and "-".
-    -- UTF-8 bytes are retained so Russian words used by the server also work.
-    for i = 1, #answer do
-        local byte = answer:byte(i)
-        local asciiSafe = (byte >= 48 and byte <= 57)
-            or (byte >= 65 and byte <= 90)
-            or (byte >= 97 and byte <= 122)
-            or byte == 95 or byte == 45
-        if byte < 128 and not asciiSafe then return nil end
+    for i = 1, #quotePairs do
+        local openQuote, closeQuote = quotePairs[i][1], quotePairs[i][2]
+        local openAt = tail:find(openQuote, 1, true)
+        if openAt then
+            local valueStart = openAt + #openQuote
+            local closeAt = tail:find(closeQuote, valueStart, true)
+            if closeAt and closeAt > valueStart then
+                local value = tail:sub(valueStart, closeAt - 1)
+                if value ~= '' and #value <= 256 and not value:find('%c') then
+                    return value
+                end
+            end
+        end
     end
 
-    return answer
+    -- For unquoted values, stop at the phrase that introduces the prize/result.
+    local lowered = lowerUtf8(tail)
+    local stopWords = {
+        'получит', 'получает', 'получат', 'выиграет', 'выиграют',
+        'достанется', 'заберет', 'заберёт', 'будет награжден',
+        'получить приз', 'получит приз'
+    }
+    local stopAt
+    for i = 1, #stopWords do
+        local at = lowered:find(stopWords[i], 1, true)
+        if at and (not stopAt or at < stopAt) then
+            stopAt = at
+        end
+    end
+    if stopAt then tail = tail:sub(1, stopAt - 1) end
+
+    -- Keep punctuation and non-alphanumeric symbols: codes are not necessarily words.
+    tail = tail:gsub('%s+$', '')
+    if tail == '' or #tail > 256 or tail:find('%c') then return nil end
+    return tail
 end
 
 local function extractAnswer(text)
@@ -218,25 +249,30 @@ local function extractAnswer(text)
     local normalized = toUtf8(text)
     local lower = lowerUtf8(normalized)
 
-    -- Support announcements that explicitly show the command: "/rep CODE".
+    -- Explicit command form: "/rep CODE" or "/rep "full value"".
     local commandStart = lower:find('/rep', 1, true)
     if commandStart then
         local afterCommand = normalized:sub(commandStart + 4, commandStart + 4)
         if afterCommand == '' or afterCommand:match('%s') then
-            local answer = extractCodeToken(normalized:sub(commandStart + 4))
+            local answer = extractPayload(normalized:sub(commandStart + 4))
             if answer then return answer end
         end
     end
 
-    -- Current server format: "Кто первый напишет в репорт слово CODE...".
+    -- Natural announcement form: "... в репорт слово VALUE получит ...".
     local wordStart, wordEnd = lower:find('слово', 1, true)
     if wordStart then
-        return extractCodeToken(normalized:sub(wordEnd + 1))
+        return extractPayload(normalized:sub(wordEnd + 1))
+    end
+
+    -- Also accept "в репорт: VALUE" when the announcement omits the word "слово".
+    local reportStart, reportEnd = lower:find('в репорт', 1, true)
+    if reportStart then
+        return extractPayload(normalized:sub(reportEnd + 1))
     end
 
     return nil
 end
-
 local function wasRecentlySeen(answer)
     return recentCodeSet[answer] == true
 end
