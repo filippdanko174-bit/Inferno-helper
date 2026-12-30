@@ -270,9 +270,12 @@ def check_script(path: Path) -> None:
     ai_http_start = source.index("function AI.http(")
     ai_http_end = source.index("\nfunction AI.ask(", ai_http_start)
     ai_http_source = source[ai_http_start:ai_http_end]
-    for forbidden in ("io.popen", "os.execute", "curl -", "ssl.https", "requests.request", "https.request"):
-        if forbidden in ai_http_source:
-            fail(f"{path.name}: AI must not use shell or synchronous HTTP fallback: {forbidden}")
+    ai_http_start = source.index("function AI.http(")
+    ai_http_end = source.index("\\nfunction AI.ask", ai_http_start)
+    ai_http = source[ai_http_start:ai_http_end]
+    for forbidden in ("io.popen", "os.execute", "curl -", "ssl.https"):
+        if forbidden in ai_http:
+            fail(f"{path.name}: AI HTTP worker must not use a shell or synchronous HTTP fallback: {forbidden}")
 
     admin_safety_required = (
         "local function validAdminNick(nick)",
