@@ -2124,15 +2124,20 @@ local function stopVehicleTimer()
 end
 
 local function dvTimer(spawn)
-    if vrThread then fmsg("\210\224\233\236\229\240 \243\230\229 \232\228\184\242 (\238\241\242\224\237\238\226\232\242\252: /vrstop).") return end
+    if vrThread then fmsg(fromUi("Таймер уже идёт. Для отмены нажми кнопку в разделе «Транспорт».")) return end
     vrToken = vrToken + 1
     local timerToken = vrToken
     vrThread = createThread("Vehicle timer", function()
         local ok, err = pcall(function()
             if not safeSend("/a \215\229\240\229\231 15 \241\229\234\243\237\228 \224\228\236\232\237-\242\240\224\237\241\239\238\240\242 \225\243\228\229\242 \243\228\224\235\184\237" .. (spawn and " \232 \226\229\241\252 \242\240\224\237\241\239\238\240\242 \241\229\240\226\229\240\224 \226\238\231\226\240\224\249\184\237 \237\224 \236\229\241\242\224!" or "!")) then error("vehicle warning dispatch failed") end
             wait(15000)
+            if vrToken ~= timerToken then return end
             if not safeSend("/dvall") then error("vehicle delete dispatch failed") end
-            if spawn then wait(1500) if not safeSend("/spawncars") then error("vehicle spawn dispatch failed") end end
+            if spawn then
+                wait(1500)
+                if vrToken ~= timerToken then return end
+                if not safeSend("/spawncars") then error("vehicle spawn dispatch failed") end
+            end
         end)
         if vrToken == timerToken then vrThread = nil end
         if not ok and vrToken == timerToken then
