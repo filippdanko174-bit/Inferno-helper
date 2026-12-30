@@ -2979,13 +2979,32 @@ local function setupGui()
     end
     if not fontPath then return nil end
 
-    local G = { show = imgui.new.bool(false), page = 12, navOpen = false, errors = 0, disabled = false, initFailed = false, fs = fs }
+    local G = { show = imgui.new.bool(false), page = 12, navOpen = false, errors = 0, disabled = false, initFailed = false, fs = fs, windowCenterX = sw / 2, windowCenterY = sh / 2, openStarted = 0, lastRenderedPage = 12, pageAnimAt = 0, pressStrength = 0 }
     local ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
     local YEL = imgui.ImVec4(1, 0.85, 0.35, 1)
     local GRAY = imgui.ImVec4(0.62, 0.65, 0.70, 1)
     local GREEN = imgui.ImVec4(0.40, 0.85, 0.50, 1)
     local RED = imgui.ImVec4(0.95, 0.40, 0.40, 1)
     local V2 = imgui.ImVec2
+    local ALPHA_STYLE = imgui.StyleVar and imgui.StyleVar.Alpha
+
+    local function easeOutCubic(started, duration)
+        if not started or started <= 0 then return 1 end
+        local t = math.max(0, math.min(1, (os.clock() - started) / duration))
+        local inv = 1 - t
+        return 1 - inv * inv * inv
+    end
+
+    local function pushUiAlpha(alpha)
+        if ALPHA_STYLE ~= nil and type(imgui.PushStyleVar) == "function" then
+            return pcall(imgui.PushStyleVar, ALPHA_STYLE, math.max(0, math.min(1, alpha)))
+        end
+        return false
+    end
+
+    local function popUiAlpha(pushed)
+        if pushed and type(imgui.PopStyleVar) == "function" then pcall(imgui.PopStyleVar) end
+    end
 
     local function buf(n) return imgui.new.char[n]() end
     local B = {
@@ -4158,6 +4177,12 @@ local function setupGui()
         [18] = fromUi("профиль резервная копия восстановление")
     }
     local function drawBody()
+        local now = os.clock()
+        if G.lastRenderedPage ~= G.page then
+            G.lastRenderedPage = G.page
+            G.pageAnimAt = now
+        end
+        local pageProgress = G.pageAnimAt > 0 and easeOutCubic(G.pageAnimAt, 0.18) or 1
         local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0
         local compact = cfg.compactUi or sw < 900 or (sw / math.max(sh, 1)) < 1.15
         local groups = {
@@ -4172,7 +4197,7 @@ local function setupGui()
             if not page then return end
             if not width or width <= 0 then width = imgui.GetContentRegionAvail().x end
             local active = G.page == index
-            local activeBg = imgui.ImVec4(cfg.accent[1] * 0.50, cfg.accent[2] * 0.42, cfg.accent[3] * 0.70, 0.88)
+            local activeBg = imgui.ImVec4(cfg.accent[1] * 0.50, cfg.accent[2] * 0.42, cfg.accent[3] * 0.70, 0.50 + 0.38 * pageProgress)
             local idleBg = imgui.ImVec4(0.10, 0.11, 0.17, 0.24)
             imgui.PushStyleColor(imgui.Col.Header, active and activeBg or idleBg)
             imgui.PushStyleColor(imgui.Col.HeaderHovered, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.26))
@@ -4308,7 +4333,9 @@ local function setupGui()
             imgui.EndChild()
 
             imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)
+            local pageAlphaPushed = pushUiAlpha(0.68 + 0.32 * pageProgress)
             guarded(function() page[2]() end)
+            popUiAlpha(pageAlphaPushed)
             imgui.EndChild()
             imgui.EndChild()
         end
@@ -4361,6 +4388,35 @@ local function setupGui()
         set("Separator", ar * 0.34, ag * 0.27, ab * 0.44, 0.72)
     end
 
+    local function updatePressAnimation()
+        local dt, mouseDown = 1 / 60, false
+        pcall(function()
+            local io = imgui.GetIO()
+            dt = tonumber(io.DeltaTime) or dt
+            mouseDown = io.MouseDown[0] and true or false
+        end)
+        dt = math.max(0.001, math.min(0.05, dt))
+        if mouseDown then
+            G.pressStrength = math.min(1, G.pressStrength + dt * 10)
+        else
+            G.pressStrength = math.max(0, G.pressStrength - dt * 8)
+        end
+
+        local pulse = G.pressStrength
+        local ar, ag, ab = cfg.accent[1], cfg.accent[2], cfg.accent[3]
+        local colors, Col = imgui.GetStyle().Colors, imgui.Col
+        colors[Col.ButtonActive] = imgui.ImVec4(
+            math.min(1, ar * 0.98 + (1 - ar) * pulse * 0.12),
+            math.min(1, ag * 0.90 + (1 - ag) * pulse * 0.12),
+            math.min(1, ab * 0.98 + (1 - ab) * pulse * 0.12), 1)
+        colors[Col.ButtonHovered] = imgui.ImVec4(
+            math.min(1, ar * 0.88 + 0.08 + pulse * 0.04),
+            math.min(1, ag * 0.82 + 0.08 + pulse * 0.04),
+            math.min(1, ab * 0.90 + 0.05 + pulse * 0.04), 1)
+        colors[Col.HeaderActive] = imgui.ImVec4(ar, ag, ab, 0.80 + pulse * 0.16)
+        colors[Col.HeaderHovered] = imgui.ImVec4(ar, ag, ab, 0.52 + pulse * 0.12)
+    end
+
     imgui.OnInitialize(function()
         local ok, err = pcall(function()
             local io = imgui.GetIO()
@@ -4371,17 +4427,43 @@ local function setupGui()
         if not ok then G.initFailed = true pcall(FH_CTRL.captureError, "GUI initialization", err) end
     end)
 
+    local wasVisible = false
     imgui.OnFrame(function()
         local on = G.show[0] and not G.disabled and not G.initFailed
+        if not on then
+            wasVisible = false
+        elseif not wasVisible then
+            G.openStarted = os.clock()
+            wasVisible = true
+        end
         return on
     end, function(self)
         self.HideCursor = false
+        updatePressAnimation()
+        local now = os.clock()
+        local openProgress = easeOutCubic(G.openStarted, 0.24)
+        local opening = G.openStarted > 0 and (now - G.openStarted) < 0.24
+        local openAlphaPushed = pushUiAlpha(0.70 + 0.30 * openProgress)
         imgui.SetNextWindowSize(V2(math.min(sw * 0.96, fs * 60), math.min(sh * 0.92, fs * 45)), imgui.Cond.FirstUseEver)
-        imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
+        if opening then
+            local offset = (1 - openProgress) * fs * 0.65
+            imgui.SetNextWindowPos(V2(G.windowCenterX, G.windowCenterY + offset), imgui.Cond.Always, V2(0.5, 0.5))
+        else
+            imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
+        end
         if imgui.Begin("ByFilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
             guarded(drawBody)
+            if not opening and type(imgui.GetWindowPos) == "function" and type(imgui.GetWindowSize) == "function" then
+                local posOk, pos = pcall(imgui.GetWindowPos)
+                local sizeOk, size = pcall(imgui.GetWindowSize)
+                if posOk and sizeOk and pos and size then
+                    G.windowCenterX = pos.x + size.x * 0.5
+                    G.windowCenterY = pos.y + size.y * 0.5
+                end
+            end
         end
         imgui.End()
+        popUiAlpha(openAlphaPushed)
     end)
 
 
