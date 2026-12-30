@@ -4157,7 +4157,11 @@ local function setupGui()
             local sideBg = imgui.ImVec4(panelLift(br, 0.025), panelLift(bg_, 0.030), panelLift(bb, 0.045), 0.985)
             imgui.PushStyleColor(imgui.Col.ChildBg, sideBg)
             local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
-            if childRound ~= nil then imgui.PushStyleVar(childRound, math.max(10, fs * 0.8)) end
+            local childRoundPushed = false
+            if childRound ~= nil and type(imgui.PushStyleVar) == "function" then
+                local styleOk = pcall(imgui.PushStyleVar, childRound, math.max(10, fs * 0.8))
+                childRoundPushed = styleOk
+            end
             imgui.BeginChild("##sidebar", V2(sideW, 0), false, noScrollbar)
 
             imgui.BeginChild("##brandBlock", V2(0, fs * 5.0), false)
@@ -4190,7 +4194,9 @@ local function setupGui()
             drawNavButton(8, -1)
             hint("BYFILIPP  /  SA-MP")
             imgui.EndChild()
-            if childRound ~= nil then imgui.PopStyleVar() end
+            if childRoundPushed and type(imgui.PopStyleVar) == "function" then
+                pcall(imgui.PopStyleVar)
+            end
             imgui.PopStyleColor()
         end
 
@@ -4223,7 +4229,11 @@ local function setupGui()
             local workBg = imgui.ImVec4(panelLift(br, 0.055), panelLift(bg_, 0.065), panelLift(bb, 0.090), 0.985)
             imgui.PushStyleColor(imgui.Col.ChildBg, workBg)
             local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
-            if childRound ~= nil then imgui.PushStyleVar(childRound, math.max(10, fs * 0.8)) end
+            local childRoundPushed = false
+            if childRound ~= nil and type(imgui.PushStyleVar) == "function" then
+                local styleOk = pcall(imgui.PushStyleVar, childRound, math.max(10, fs * 0.8))
+                childRoundPushed = styleOk
+            end
             imgui.BeginChild("##workspace", V2(0, 0), false)
 
             imgui.BeginChild("##workspaceHead", V2(0, fs * 4.25), false)
@@ -4260,7 +4270,9 @@ local function setupGui()
             guarded(function() page[2]() end)
             imgui.EndChild()
             imgui.EndChild()
-            if childRound ~= nil then imgui.PopStyleVar() end
+            if childRoundPushed and type(imgui.PopStyleVar) == "function" then
+                pcall(imgui.PopStyleVar)
+            end
             imgui.PopStyleColor()
         end
 
