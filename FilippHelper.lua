@@ -4401,6 +4401,14 @@ local function setupGui()
             math.min(1, ab * 0.90 + 0.05 + pulse * 0.12), 1)
         colors[Col.HeaderActive] = imgui.ImVec4(ar, ag, ab, 0.80 + pulse * 0.18)
         colors[Col.HeaderHovered] = imgui.ImVec4(ar, ag, ab, 0.52 + pulse * 0.18)
+        colors[Col.FrameBgHovered] = imgui.ImVec4(
+            math.min(1, cfg.bg[1] + 0.13 + pulse * 0.12),
+            math.min(1, cfg.bg[2] + 0.13 + pulse * 0.12),
+            math.min(1, cfg.bg[3] + 0.17 + pulse * 0.12), 1)
+        colors[Col.FrameBgActive] = imgui.ImVec4(
+            math.min(1, cfg.bg[1] + 0.18 + pulse * 0.16),
+            math.min(1, cfg.bg[2] + 0.18 + pulse * 0.16),
+            math.min(1, cfg.bg[3] + 0.23 + pulse * 0.16), 1)
     end
 
     imgui.OnInitialize(function()
