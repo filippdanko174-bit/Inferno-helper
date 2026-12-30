@@ -260,8 +260,13 @@ def check_script(path: Path) -> None:
         if path.name == "FilippHelper.lua"
         else 'FH_CTRL.toast(fromUi("Репорт отправлен"),'
     )
-    if report_toast_call not in source:
-        fail(f"{path.name}: successful report confirmation does not create a toast")
+    if "Репорт отправлен" in source or "reportSentPrefix" in source:
+        fail(f"{path.name}: outgoing report confirmation must not create a toast")
+    for marker in ('BYFILIPP HELPER', 'imgui.Col.WindowBg', 'imgui.Col.Border', 'imgui.TextWrapped(U(item.message or ""))'):
+        if marker not in source:
+            fail(f"{path.name}: Windows-style toast card is missing {marker}")
+    if 'FH_CTRL.record("Новый репорт"' not in source:
+        fail(f"{path.name}: new incoming reports must be recorded and notified")
     toast_position_required = (
         "local centered = FH_CTRL.prefs.toastPosition == 2",
         "local pivot = centered and V2(0.5, 1) or V2(1, 1)",
