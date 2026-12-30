@@ -2431,6 +2431,7 @@ local function runPosted()
 end
 
 local guiState
+local guiSetupError = nil
 
 local LD_GHETTO = {
     { key = "ballas", name = "Southside Ballas", color = "FF1493" },
@@ -3047,11 +3048,20 @@ function LD.lead()
 end
 
 local function setupGui()
-    if not GUI_ENCODING_OK then return nil end
+    if not GUI_ENCODING_OK then
+        guiSetupError = "encoding library is unavailable"
+        return nil
+    end
     local okI, imgui = pcall(require, 'mimgui')
-    if not okI or type(imgui) ~= "table" then return nil end
+    if not okI or type(imgui) ~= "table" then
+        guiSetupError = "mimgui is unavailable: " .. tostring(imgui)
+        return nil
+    end
     local okF, ffi = pcall(require, 'ffi')
-    if not okF then return nil end
+    if not okF then
+        guiSetupError = "ffi is unavailable: " .. tostring(ffi)
+        return nil
+    end
 
     local sw, sh = 1280, 720
     pcall(function() sw, sh = getScreenResolution() end)
@@ -3070,7 +3080,10 @@ local function setupGui()
         local f = io.open(p, "rb")
         if f then f:close() fontPath = p break end
     end
-    if not fontPath then return nil end
+    if not fontPath then
+        guiSetupError = "No supported GUI font was found"
+        return nil
+    end
 
     local G = { show = imgui.new.bool(false), page = 12, navOpen = false, errors = 0, disabled = false, initFailed = false, initialized = false, fs = fs, windowCenterX = sw / 2, windowCenterY = sh / 2, openStarted = 0, lastRenderedPage = 12, pageAnimAt = 0, pressStrength = 0 }
     local ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
@@ -4640,7 +4653,26 @@ local function setupGui()
 end
 
 local okG, gs = pcall(setupGui)
-if okG then guiState = gs else pcall(FH_CTRL.captureError, "GUI setup", gs) end
+if okG then
+    guiState = gs
+    if not gs and not guiSetupError then guiSetupError = "GUI setup returned no state" end
+else
+    guiSetupError = tostring(gs)
+    pcall(FH_CTRL.captureError, "GUI setup", gs)
+end
+
+local function openHelper()
+    if not guiState then
+        fmsg(fromUi("Интерфейс недоступен: " .. tostring(guiSetupError or "причина неизвестна")))
+        return false
+    end
+    if guiState.ready() then
+        guiState.toggle()
+        return true
+    end
+    fmsg(fromUi("Интерфейс не прошёл инициализацию. Проверьте лог MoonLoader/MonetLoader."))
+    return false
+end
 
 local function onServerMessageImpl(color, text)
     if type(text) ~= "string" then return end
@@ -4699,7 +4731,7 @@ local function registerCommands(reg)
     end)
     reg("fstop", function() bindStop = true bmsg("\193\232\237\228 \238\241\242\224\237\238\226\235\229\237.") end)
     reg("fh", function()
-        if guiState and guiState.ready() then guiState.toggle() else fmsg(fromUi("Интерфейс загружается. Повторите /fh через секунду.")) end
+        openHelper()
     end)
     reg("reports", uiReports)
     reg("gw", function(p) gwStart(p, false) end)
@@ -4753,7 +4785,7 @@ function main()
     if not okB then print("[FH] binder data load error: " .. tostring(errB)) end
 
     local okFh, errFh = pcall(guardedReg, "fh", function()
-        if guiState and guiState.ready() then guiState.toggle() else fmsg(fromUi("Интерфейс загружается. Повторите /fh через секунду.")) end
+        openHelper()
     end)
     if not okFh then print("[FH] GUI launcher registration error: " .. tostring(errFh)) end
 
