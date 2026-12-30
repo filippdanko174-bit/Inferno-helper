@@ -4154,7 +4154,7 @@ local function setupGui()
             { fromUi("НАСТРОЙКИ И СИСТЕМА"), { 8, 15, 16, 17, 18 } }
         }
 
-        local function drawNavButton(index, width)
+        local function drawNavButton(index, width, idScope)
             local page = pages[index]
             if not page then return end
             if not width or width <= 0 then width = imgui.GetContentRegionAvail().x end
@@ -4165,7 +4165,7 @@ local function setupGui()
             imgui.PushStyleColor(imgui.Col.HeaderHovered, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.26))
             imgui.PushStyleColor(imgui.Col.Text, active and ACC or imgui.ImVec4(0.78, 0.81, 0.88, 1))
             local prefix = active and ">  " or "   "
-            local clicked = imgui.Selectable(prefix .. U(page[1]) .. "##nav" .. index, active, 0, V2(width, fs * 2.05))
+            local clicked = imgui.Selectable(prefix .. U(page[1]) .. "##nav" .. tostring(idScope or "regular") .. index, active, 0, V2(width, fs * 2.05))
             imgui.PopStyleColor(3)
             if clicked then G.page = index G.navOpen = false end
         end
@@ -4175,7 +4175,7 @@ local function setupGui()
             if #favorites == 0 then return end
             imgui.Spacing()
             imgui.TextColored(ACC, U(fromUi("ИЗБРАННОЕ")))
-            for _, index in ipairs(favorites) do drawNavButton(index, width) end
+            for _, index in ipairs(favorites) do drawNavButton(index, width, "favorite") end
         end
 
         local function drawNavEntries(width, horizontal)
