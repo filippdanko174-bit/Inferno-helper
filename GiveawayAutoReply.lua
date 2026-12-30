@@ -122,36 +122,54 @@ local function toUtf8(value)
     return u8:encode(value)
 end
 
+local function lowerUtf8(value)
+    -- Lua 5.1 string.lower() handles ASCII only, not Cyrillic UTF-8.
+    local pairs = {
+        { 'А', 'а' }, { 'Б', 'б' }, { 'В', 'в' }, { 'Г', 'г' },
+        { 'Д', 'д' }, { 'Е', 'е' }, { 'Ё', 'ё' }, { 'Ж', 'ж' },
+        { 'З', 'з' }, { 'И', 'и' }, { 'Й', 'й' }, { 'К', 'к' },
+        { 'Л', 'л' }, { 'М', 'м' }, { 'Н', 'н' }, { 'О', 'о' },
+        { 'П', 'п' }, { 'Р', 'р' }, { 'С', 'с' }, { 'Т', 'т' },
+        { 'У', 'у' }, { 'Ф', 'ф' }, { 'Х', 'х' }, { 'Ц', 'ц' },
+        { 'Ч', 'ч' }, { 'Ш', 'ш' }, { 'Щ', 'щ' }, { 'Ъ', 'ъ' },
+        { 'Ы', 'ы' }, { 'Ь', 'ь' }, { 'Э', 'э' }, { 'Ю', 'ю' },
+        { 'Я', 'я' }
+    }
+
+    for i = 1, #pairs do
+        value = value:gsub(pairs[i][1], pairs[i][2])
+    end
+    return value:lower()
+end
+
 local markerCp1251 = '\208\224\231\228\224\247\224'
 local markerUtf8 = '\208\160\208\176\208\183\208\180\208\176\209\135\208\176'
 
 local function isGiveawayMessage(text)
     if type(text) ~= 'string' then return false end
-    return text:find(markerCp1251, 1, true) ~= nil
-        or text:find(markerUtf8, 1, true) ~= nil
+    if text:find(markerCp1251, 1, true) or text:find(markerUtf8, 1, true) then
+        return true
+    end
+
+    local normalized = lowerUtf8(toUtf8(text))
+    return normalized:find('раздача', 1, true) ~= nil
 end
 
-local function extractAnswer(text)
-    if type(text) ~= 'string' then return nil end
-
-    -- Find /rep without depending on command capitalization.
-    local commandStart = text:lower():find('/rep', 1, true)
-    if not commandStart then return nil end
-
-    -- Reject lookalikes such as /replace.
-    local afterCommand = text:sub(commandStart + 4, commandStart + 4)
-    if afterCommand ~= '' and not afterCommand:match('%s') then return nil end
-
-    local tail = text:sub(commandStart + 4):gsub('^%s+', '')
-    if tail == '' then return nil end
+local function extractCodeToken(tail)
+    if type(tail) ~= 'string' then return nil end
+    tail = tail:gsub('^%s*[:=,%-]+%s*', ''):gsub('^%s+', '')
 
     local answer = tail:match('^"([^"]+)"')
         or tail:match("^'([^']+)'")
-        or tail:match('^([^%s]+)')
+        or tail:match('^«([^»]+)»')
+        or tail:match('^“([^”]+)”')
+        or tail:match('^([^%s,%.%!%?%;:]+)')
 
-    if not answer or answer == '' or #answer > 64 then return nil end
-    if answer:find('[\\r\\n]') then return nil end
-    -- Codes are single safe tokens, not additional chat commands or free-form text.
+    if not answer or answer == '' or #answer > 128 then return nil end
+    if answer:find('%s') or answer:find('%c') then return nil end
+
+    -- ASCII codes may contain only letters, digits, "_" and "-".
+    -- UTF-8 bytes are retained so Russian words used by the server also work.
     for i = 1, #answer do
         local byte = answer:byte(i)
         local asciiSafe = (byte >= 48 and byte <= 57)
@@ -160,7 +178,33 @@ local function extractAnswer(text)
             or byte == 95 or byte == 45
         if byte < 128 and not asciiSafe then return nil end
     end
+
     return answer
+end
+
+local function extractAnswer(text)
+    if type(text) ~= 'string' then return nil end
+
+    local normalized = toUtf8(text)
+    local lower = lowerUtf8(normalized)
+
+    -- Support announcements that explicitly show the command: "/rep CODE".
+    local commandStart = lower:find('/rep', 1, true)
+    if commandStart then
+        local afterCommand = normalized:sub(commandStart + 4, commandStart + 4)
+        if afterCommand == '' or afterCommand:match('%s') then
+            local answer = extractCodeToken(normalized:sub(commandStart + 4))
+            if answer then return answer end
+        end
+    end
+
+    -- Current server format: "Кто первый напишет в репорт слово CODE...".
+    local wordStart, wordEnd = lower:find('слово', 1, true)
+    if wordStart then
+        return extractCodeToken(normalized:sub(wordEnd + 1))
+    end
+
+    return nil
 end
 
 local function wasRecentlySeen(answer)
@@ -220,26 +264,6 @@ local function finishPendingReply(message)
     pendingCode = ''
     awaitingDialog = nil
     status = message
-end
-
-local function lowerUtf8(value)
-    -- Lua 5.1 string.lower() handles ASCII only, not Cyrillic UTF-8.
-    local pairs = {
-        { 'А', 'а' }, { 'Б', 'б' }, { 'В', 'в' }, { 'Г', 'г' },
-        { 'Д', 'д' }, { 'Е', 'е' }, { 'Ё', 'ё' }, { 'Ж', 'ж' },
-        { 'З', 'з' }, { 'И', 'и' }, { 'Й', 'й' }, { 'К', 'к' },
-        { 'Л', 'л' }, { 'М', 'м' }, { 'Н', 'н' }, { 'О', 'о' },
-        { 'П', 'п' }, { 'Р', 'р' }, { 'С', 'с' }, { 'Т', 'т' },
-        { 'У', 'у' }, { 'Ф', 'ф' }, { 'Х', 'х' }, { 'Ц', 'ц' },
-        { 'Ч', 'ч' }, { 'Ш', 'ш' }, { 'Щ', 'щ' }, { 'Ъ', 'ъ' },
-        { 'Ы', 'ы' }, { 'Ь', 'ь' }, { 'Э', 'э' }, { 'Ю', 'ю' },
-        { 'Я', 'я' }
-    }
-
-    for i = 1, #pairs do
-        value = value:gsub(pairs[i][1], pairs[i][2])
-    end
-    return value:lower()
 end
 
 local function isComplaintDialog(style, title, text)
@@ -334,8 +358,6 @@ local function onServerMessageImpl(color, text)
     if not enabled[0] then return end
     if type(text) ~= 'string' then return end
     if not isGiveawayMessage(text) then return end
-    if not text:find('/rep', 1, true) then return end
-
     local answer = extractAnswer(text)
     if not answer then return end
 
@@ -368,20 +390,19 @@ function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
         return
     end
 
-    local okMatch, matches = pcall(isComplaintDialog, style, title, text)
-    if not okMatch or not matches then
-        if not request.unmatchedLogged then
-            request.unmatchedLogged = true
-            status = 'Диалог /rep получен, но формат не распознан. Проверь лог MoonLoader.'
-            print('[ByFilipp Giveaway AutoReply] Unmatched dialog while waiting for /rep. style=' ..
-                tostring(style) .. ', title=' .. tostring(title))
-        end
+    -- /rep was sent by this script immediately before this callback.
+    -- Wait for the next input dialog; do not depend on localized title text.
+    if tonumber(style) ~= 1 then
+        print('[ByFilipp Giveaway AutoReply] Ignored non-input dialog while waiting for /rep. style=' ..
+            tostring(style) .. ', title=' .. tostring(title))
         return
     end
 
-    -- Claim the dialog before scheduling the response to prevent duplicates.
+    print('[ByFilipp Giveaway AutoReply] Captured /rep input dialog. id=' ..
+        tostring(dialogId) .. ', title=' .. tostring(title))
     awaitingDialog = nil
-    status = 'Форма найдена. Отправляю код...'
+    status = request.isTest and 'Тест: форма ввода найдена, отправляю test...' or
+        'Форма ввода найдена, отправляю код...'
 
     local function sendResponse()
         wait(150)
@@ -390,7 +411,7 @@ function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
         local callOk, result = pcall(
             sampSendDialogResponse,
             dialogId,
-            1, -- first button: "Отправить"
+            1,
             0,
             toGameText(request.code)
         )
@@ -415,11 +436,13 @@ function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
     end
 
     local threadOk, thread = pcall(lua_thread.create, sendResponse)
-    if threadOk then
-        return false -- suppress the dialog so it never flashes on screen
+    if threadOk and thread then
+        return false
     end
 
-    -- Fallback for environments where a Lua thread cannot be created.
+    -- If the runtime cannot create a coroutine, answer directly instead
+    -- of hiding the dialog and leaving the player stuck.
+    print('[ByFilipp Giveaway AutoReply] Could not create response thread; using direct response.')
     local callOk, result = pcall(
         sampSendDialogResponse,
         dialogId,
@@ -445,6 +468,7 @@ function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
     end
     return false
 end
+
 
 
 imgui.OnFrame(
