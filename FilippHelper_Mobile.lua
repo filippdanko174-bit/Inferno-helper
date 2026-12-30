@@ -2116,7 +2116,6 @@ local function askVopros(p)
     local v = n and VOPROS[n]
     if not v then fmsg("Использование: /vopros 1-" .. #VOPROS .. " (вопрос лидеру в чат, ответ покажу вам).") return end
     if safeSend(v[1]) then
-        fmsg("Ответ: " .. v[2])
     else
         fmsg(fromUi("Не удалось отправить ответ в чат."))
     end
