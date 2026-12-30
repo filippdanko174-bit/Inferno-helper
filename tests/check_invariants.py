@@ -261,7 +261,10 @@ def check_script(path: Path) -> None:
     )
     if incoming_toast_marker not in source:
         fail(f"{path.name}: incoming report does not explicitly enqueue a toast")
-    if 'gsub("{%x%x%x%x%x%x%x%x}", "")' not in source:
+    handler_start = source.index("local function onServerMessageImpl")
+    handler_end = source.index("\\nfunction ev.onServerMessage", handler_start)
+    report_handler = source[handler_start:handler_end]
+    if 'gsub("{%x%x%x%x%x%x%x%x}", "")' not in report_handler:
         fail(f"{path.name}: report parser does not strip 8-digit color tags")
     if "st.ScrollbarSize = 0" not in source or "st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 0, 0" not in source:
         fail(f"{path.name}: flat UI must hide scrollbars and nested child borders")
