@@ -435,6 +435,11 @@ def check_script(path: Path) -> None:
     for slider_call in ("imgui.SliderFloat(", "imgui.SliderInt(", "imgui.VSliderFloat(", "imgui.VSliderInt(", "imgui.DragFloat(", "imgui.DragInt("):
         if slider_call in source:
             fail(f"{path.name}: unnecessary numeric sliders must not be present in the GUI")
+    if "then imgui.PushStyleVar(" in source or "then imgui.PopStyleVar(" in source:
+        fail(f"{path.name}: optional mimgui style API is called without a capability check")
+    if source.count("pcall(imgui.PushStyleVar") != 3 or source.count("pcall(imgui.PopStyleVar") != 3:
+        fail(f"{path.name}: every optional style push/pop must be protected")
+
     gui_failure_required = (
         'FH_CTRL.guiSetupError = "mimgui is unavailable: " .. tostring(imgui)',
         'FH_CTRL.guiSetupError = "ffi is unavailable: " .. tostring(ffi)',
