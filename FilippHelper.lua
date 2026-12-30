@@ -2309,6 +2309,7 @@ end
 
 function LD.refresh()
     if LD.busy then return false end
+    LD.requestOk = false
     LD.busy = true
     LD.status = "\199\224\239\240\224\248\232\226\224\254 /aleaders..."
     LD.raw, LD.rawMiss = {}, {}
@@ -2331,10 +2332,12 @@ function LD.refresh()
         end)
         LD.busy, LD.expect = false, nil
         if not ok then
+            LD.requestOk = false
             print("[FH] leaders error: " .. tostring(err))
             LD.status = "\206\248\232\225\234\224, \241\236\238\242\240\232\242\229 moonloader.log"
             return
         end
+        LD.requestOk = true
         if #LD.rows == 0 then
             LD.status = "\203\232\228\229\240\251 \237\229 \237\224\233\228\229\237\251 (\244\238\240\236\224\242 \228\232\224\235\238\227\224 \237\229 \240\224\241\239\238\231\237\224\237)."
             fmsg("{FF6666}\205\229 \243\228\224\235\238\241\252 \240\224\231\238\225\240\224\242\252 \228\232\224\235\238\227\232. \209\251\240\238\233 \242\229\234\241\242 \241\238\245\240\224\237\184\237: {FFFFFF}moonloader/config/FilippHelper_leaders_raw.txt")
@@ -2780,6 +2783,7 @@ function LD.updateAll()
         local t0 = os.clock()
         while LD.busy and os.clock() - t0 < 25 do wait(200) end
         if LD.busy then fmsg("Leaders refresh timed out; admin checks were not started.") return end
+        if not LD.requestOk then fmsg("Leaders refresh failed; admin checks were not started.") return end
         wait(2500)
         AD.run(AD.list)
     end)
