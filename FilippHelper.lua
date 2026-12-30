@@ -863,7 +863,7 @@ local function loadCfg()
         if not f then return end
         for line in f:lines() do
             line = line:gsub("\r$", "")
-            local k, v = line:match("^(%w+)=(.+)$")
+            local k, v = line:match("^(%w+)=(.*)$")
             if k == "automp" then cfg.automp = (v == "1")
             elseif k == "lite" then cfg.lite = (v == "1")
             elseif k == "compact" then cfg.compactUi = (v == "1")
@@ -2558,7 +2558,7 @@ end
 pcall(AD.load)
 
 function AD.add(text)
-    local added, upd = 0, 0
+    local added, upd, skipped = 0, 0, 0
     for _, p in ipairs(AD.parse(text)) do
         local found
         for _, a in ipairs(AD.list) do
@@ -2566,13 +2566,15 @@ function AD.add(text)
         end
         if found then
             if p.role ~= "" and found.role ~= p.role then found.role = p.role upd = upd + 1 end
-        else
+        elseif #AD.list < 500 then
             AD.list[#AD.list + 1] = p
             added = added + 1
+        else
+            skipped = skipped + 1
         end
     end
     if added + upd > 0 then AD.save() end
-    return added, upd
+    return added, upd, skipped
 end
 
 function AD.remove(nick)
@@ -3642,8 +3644,9 @@ local function setupGui()
         if imgui.Button(U("\196\238\225\224\226\232\242\252 \232\231 \239\238\235\255") .. "##adaddf", V2(fs * 10, fs * 1.9)) then
             local text = getBuf(adPaste)
             post(function()
-                local a, u = AD.add(text)
+                local a, u, skipped = AD.add(text)
                 AD.status = string.format("\196\238\225\224\226\235\229\237\238: %d, \238\225\237\238\226\235\229\237\238: %d, \226\241\229\227\238: %d", a, u, #AD.list)
+                if skipped > 0 then AD.status = AD.status .. " (limit 500, skipped " .. skipped .. ")" end
                 ffi.fill(adPaste, ffi.sizeof(adPaste), 0)
             end)
         end
@@ -3653,8 +3656,10 @@ local function setupGui()
             if okc and clip then
                 clip = fromUi(clip)
                 post(function()
-                    local a, u = AD.add(clip)
+                    local a, u, skipped = AD.add(clip)
                     AD.status = string.format("\196\238\225\224\226\235\229\237\238: %d, \238\225\237\238\226\235\229\237\238: %d, \226\241\229\227\238: %d", a, u, #AD.list)
+                if skipped > 0 then AD.status = AD.status .. " (limit 500, skipped " .. skipped .. ")" end
+                    if skipped > 0 then AD.status = AD.status .. " (limit 500, skipped " .. skipped .. ")" end
                 end)
             else
                 AD.status = "\193\243\244\229\240 \238\225\236\229\237\224 \239\243\241\242."
