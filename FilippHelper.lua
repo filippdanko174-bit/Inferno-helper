@@ -1436,12 +1436,26 @@ local function gwStart(param, isLast)
     gw.word, gw.prize, gw.last = lower1251(word), prize, isLast
     gw.stat, gw.amount = parsePrize(prize)
     gw.t0 = os.clock()
+    gw.runId = (gw.runId or 0) + 1
+    local runId = gw.runId
     gw.active = true
     local head = isLast and "\212\200\205\192\203! " or ""
-    sendSeq({
+    local queued = sendSeq({
         string.format("/aad %s %s\207\240\232\231: %s", GW_TAG, head, prize),
         string.format("/aad %s \202\242\238 \239\229\240\226\251\236 \238\242\239\240\224\226\232\242 \226 /rep \241\235\238\226\238 \171%s\187 - \242\238\242 \239\238\225\229\228\232\235!", GW_TAG, word),
-    }, SEND_GAP)
+    }, SEND_GAP, function(success)
+        if not success and gw.runId == runId then
+            gw.active = false
+            gw.last = false
+            fmsg("Giveaway announcement failed; the giveaway was stopped.")
+        end
+    end)
+    if not queued then
+        gw.active = false
+        gw.last = false
+        fmsg("Could not queue giveaway announcement.")
+        return false
+    end
     if gw.stat then
         fmsg(string.format("\208\224\231\228\224\247\224 \231\224\239\243\249\229\237\224. \209\235\238\226\238: {FFFF00}%s{FFFFFF}. \207\240\232\231 \226\251\228\224\241\242\241\255 \241\224\236 (\241\242\224\242\224 %d, \234\238\235-\226\238 %s).", word, gw.stat, gw.amount))
     else
@@ -1703,6 +1717,7 @@ local function noteAdd(title, text)
     title = trim(title:gsub("[%[%]]", ""))
     if title == "" or #title > 40 then return false, "\205\224\231\226\224\237\232\229: \228\238 40 \241\232\236\226\238\235\238\226." end
     local n = findNote(title)
+    local created = n == nil
     if not n then
         if #notes >= NOTE_MAX then return false, "\203\232\236\232\242 \231\224\236\229\242\238\234: " .. NOTE_MAX end
         n = { title = title, lines = {} }
@@ -1714,7 +1729,7 @@ local function noteAdd(title, text)
         if piece ~= "" and #n.lines < NOTE_LINES then n.lines[#n.lines + 1] = piece added = added + 1 end
     end
     if added == 0 then
-        if #n.lines == 0 then table.remove(notes) end
+        if created and #n.lines == 0 then table.remove(notes, #notes) end
         return false, "\207\243\241\242\238\233 \242\229\234\241\242, \237\232\247\229\227\238 \237\229 \228\238\225\224\226\235\229\237\238."
     end
     saveNotes()
@@ -2812,7 +2827,7 @@ function LD.lead()
             if k == g[1] then
                 local r = AD.res[a.nick:lower()]
                 local t = (r and r.value) and string.format("%d\247 %d\236", math.floor(r.value / 60), r.value % 60) or "\237\229\242 \228\224\237\237\251\245"
-                items[#items + 1] = { ord = ord, i = i, line = string.format("<<%s>> %s � %s � %s", k, ttl, a.nick, t) }
+                items[#items + 1] = { ord = ord, i = i, line = string.format("<<%s>> %s | %s | %s", k, ttl, a.nick, t) }
             end
         end
         table.sort(items, function(x, y) if x.ord ~= y.ord then return x.ord < y.ord end return x.i < y.i end)
