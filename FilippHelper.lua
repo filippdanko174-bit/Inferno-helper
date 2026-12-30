@@ -4530,7 +4530,7 @@ local function setupGui()
         if not okToast then print("[ByFilippHelper] toast overlay error: " .. tostring(toastErr)) end
     end)
 
-    function G.ready() return G.initialized and not G.disabled and not G.initFailed end
+    function G.ready() return not G.disabled and not G.initFailed end
     function G.toggle() G.show[0] = not G.show[0] end
     return G
 end
@@ -4595,7 +4595,7 @@ local function registerCommands(reg)
     end)
     reg("fstop", function() bindStop = true bmsg("\193\232\237\228 \238\241\242\224\237\238\226\235\229\237.") end)
     reg("fh", function()
-        if guiState and guiState.ready() then guiState.toggle() else fmsg("Интерфейс загружается. Повторите /fh через секунду.") end
+        if guiState and guiState.ready() then guiState.toggle() else fmsg(fromUi("Интерфейс загружается. Повторите /fh через секунду.")) end
     end)
     reg("reports", uiReports)
     reg("gw", function(p) gwStart(p, false) end)
@@ -4649,7 +4649,7 @@ function main()
     if not okB then print("[FH] binder data load error: " .. tostring(errB)) end
 
     local okFh, errFh = pcall(guardedReg, "fh", function()
-        if guiState and guiState.ready() then guiState.toggle() else fmsg("Интерфейс загружается. Повторите /fh через секунду.") end
+        if guiState and guiState.ready() then guiState.toggle() else fmsg(fromUi("Интерфейс загружается. Повторите /fh через секунду.")) end
     end)
     if not okFh then print("[FH] GUI launcher registration error: " .. tostring(errFh)) end
 
