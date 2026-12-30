@@ -2239,7 +2239,7 @@ local CMD_PAGES = {
       "{66CCFF}/notes {FFFFFF}- \248\239\224\240\227\224\235\234\232; {66CCFF}/note add \237\224\231\226\224\237\232\229 | \242\229\234\241\242{FFFFFF}, {66CCFF}/note del \237\224\231\226\224\237\232\229" },
     { "\206\225\249\229\229",
       "{66CCFF}/fh {FFFFFF}- \227\235\224\226\237\238\229 \236\229\237\254\\n" ..
-      "{66CCFF}/fcmd {FFFFFF}- \253\242\238 \238\234\237\238 \241\238 \241\239\232\241\234\238\236 \234\238\236\224\237\228\\n" ..
+n" ..
       "{66CCFF}/binder {FFFFFF}- \241\239\240\224\226\234\224 \239\238 \225\232\237\228\229\240\243\\n\\n" ..
       "{A9A9A9}\209\226\238\232 \241\238\234\240\224\249\229\237\232\255 \241\238\231\228\224\226\224\233\242\229 \226 \225\232\237\228\229\240\229, \237\224\239\240\232\236\229\240:\\n{FFFF00}/bnd add jl /jail {id} {arg}" },
 }
@@ -4594,10 +4594,13 @@ local function registerCommands(reg)
     end)
     reg("fstop", function() bindStop = true bmsg("\193\232\237\228 \238\241\242\224\237\238\226\235\229\237.") end)
     reg("fh", function()
-        if guiState and guiState.ready() then guiState.toggle() else uiMenu() end
+        if guiState and guiState.ready() then
+            guiState.toggle()
+        else
+            fmsg("ByFilippHelper: интерфейс ещё не готов. Подождите загрузки и повторите /fh.")
+        end
     end)
     reg("reports", uiReports)
-    reg("fcmd", uiMenu)
     reg("gw", function(p) gwStart(p, false) end)
     reg("gwlast", function(p) gwStart(p, true) end)
     reg("gwstop", function()
