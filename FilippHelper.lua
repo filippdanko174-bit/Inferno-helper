@@ -3230,7 +3230,7 @@ local function setupGui()
         local active = CHK and CHK.active
         local checkedCount = (CHK and CHK.list and #CHK.list) or 0
 
-        imgui.BeginChild("##dashHero", V2(0, fs * 5.8), true, noScrollbar)
+        imgui.BeginChild("##dashHero", V2(0, fs * 5.8), false, noScrollbar)
         hint(fromUi("BYFILIPP  /  CONTROL CENTER"))
         bigText(fromUi(active and "ПРОВЕРКА АКТИВНА" or "ПАНЕЛЬ УПРАВЛЕНИЯ ГОТОВА"), active and GREEN or ACC)
         hint(fromUi("Все административные инструменты, события и настройки собраны в одном окне."))
@@ -3255,7 +3255,7 @@ local function setupGui()
             { "БИНДЕР", tostring(#sortedBindNames()), YEL, "Заготовок в библиотеке" }
         }
         for i, item in ipairs(stats) do
-            imgui.BeginChild("##dashMetric" .. i, V2(cardW, fs * 4.45), true, noScrollbar)
+            imgui.BeginChild("##dashMetric" .. i, V2(cardW, fs * 4.45), false, noScrollbar)
             hint(fromUi(item[1]))
             imgui.Spacing()
             bigText(item[2], item[3])
@@ -3281,7 +3281,7 @@ local function setupGui()
             { "ПАМЯТКИ", "Личные заметки и шпаргалки", 7 }
         }
         for i, item in ipairs(modules) do
-            imgui.BeginChild("##dashModule" .. i, V2(moduleCardW, fs * 4.6), true, noScrollbar)
+            imgui.BeginChild("##dashModule" .. i, V2(moduleCardW, fs * 4.6), false, noScrollbar)
             bigText(fromUi(item[1]), ACC)
             hint(fromUi(item[2]))
             imgui.Spacing()
@@ -3292,7 +3292,7 @@ local function setupGui()
         end
 
         imgui.Spacing()
-        imgui.BeginChild("##dashActivity", V2(0, fs * 3.8), true, noScrollbar)
+        imgui.BeginChild("##dashActivity", V2(0, fs * 3.8), false, noScrollbar)
         imgui.TextColored(ACC, U(fromUi("ПОСЛЕДНЯЯ АКТИВНОСТЬ")))
         hint(fromUi("События, зарегистрированные самим помощником."))
         imgui.Spacing()
@@ -4227,14 +4227,14 @@ local function setupGui()
             local sideW = math.min(math.max(fs * 10.6, sw * 0.17), fs * 13.4)
             imgui.BeginChild("##sidebar", V2(sideW, 0), true, noScrollbar)
 
-            imgui.BeginChild("##brandBlock", V2(0, fs * 5.0), true)
+            imgui.BeginChild("##brandBlock", V2(0, fs * 5.0), false)
             bigText("BYFILIPP", ACC)
             hint("CONTROL CENTER  /  v" .. VERSION)
             hint(fromUi("АДМИНИСТРАТИВНЫЙ ПОМОЩНИК"))
             imgui.EndChild()
 
             imgui.Spacing()
-            imgui.BeginChild("##sidebarStatus", V2(0, fs * 4.8), true)
+            imgui.BeginChild("##sidebarStatus", V2(0, fs * 4.8), false)
             if CHK and CHK.active then
                 imgui.TextColored(GREEN, U(fromUi("● ПРОВЕРКА АКТИВНА")))
                 bigText(fromUi("РАБОТАЕТ"), GREEN)
@@ -4262,7 +4262,7 @@ local function setupGui()
         local function drawMobileNav()
             local navH = math.min(sh * 0.48, fs * 22)
             local navW = math.max(fs * 7.2, (sw - fs * 4) * 0.46)
-            imgui.BeginChild("##mobileNav", V2(0, navH), true)
+            imgui.BeginChild("##mobileNav", V2(0, navH), false)
             bigText("BYFILIPP  /  " .. U(fromUi("РАЗДЕЛЫ")), ACC)
             imgui.PushItemWidth(-1)
             imgui.InputTextWithHint("##fhnavsearchMobile", U(fromUi("Поиск раздела...")), navSearch, 64)
@@ -4287,7 +4287,7 @@ local function setupGui()
             local page = pages[G.page] or pages[12]
             imgui.BeginChild("##workspace", V2(0, 0), false)
 
-            imgui.BeginChild("##workspaceHead", V2(0, fs * 4.25), true)
+            imgui.BeginChild("##workspaceHead", V2(0, fs * 4.25), false)
             if compact then
                 if imgui.Button(U(fromUi("РАЗДЕЛЫ")) .. "##navToggle", V2(fs * 7.0, fs * 1.85)) then
                     G.navOpen = not G.navOpen
@@ -4345,7 +4345,8 @@ local function setupGui()
         st.ItemSpacing = V2(9, 8)
         st.WindowRounding, st.ChildRounding = 18, 14
         st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 10, 8, 8
-        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 1
+        st.ScrollbarSize = 0
+        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 0, 0
 
         local bgAlpha = cfg.lite and 1 or cfg.alpha
         set("WindowBg", br, bg_, bb, bgAlpha)
