@@ -109,6 +109,7 @@ local sentCount = 0
 local cancelledCount = 0
 local pendingReply = false
 local pendingCode = ''
+local awaitingDialog = nil
 
 math.randomseed(os.time())
 math.random()
@@ -229,9 +230,11 @@ local function notifyCaught(answer)
     pcall(sampAddChatMessage, prefix .. toGameText(answer), -1)
 end
 
+
 local function stopCapture()
     enabled[0] = false
     requestSerial = requestSerial + 1
+    awaitingDialog = nil
 
     if pendingReply then
         cancelledCount = cancelledCount + 1
@@ -239,6 +242,34 @@ local function stopCapture()
     pendingReply = false
     pendingCode = ''
     status = 'Ловля выключена. Ожидающие отправки отменены.'
+end
+
+
+local function finishPendingReply(message)
+    pendingReply = false
+    pendingCode = ''
+    awaitingDialog = nil
+    status = message
+end
+
+local function isComplaintDialog(style, title, text)
+    -- SA-MP DIALOG_STYLE_INPUT is 1. Require both the administration
+    -- context and complaint wording so unrelated input dialogs are untouched.
+    if style ~= 1 then return false end
+
+    local titleText = toUtf8(tostring(title or ''))
+    local bodyText = toUtf8(tostring(text or ''))
+    local combined = (titleText .. ' ' .. bodyText):lower()
+        :gsub('{%x%x%x%x%x%x}', ' ')
+        :gsub('\r', ' ')
+
+    local hasAdminContext =
+        combined:find('связь с администрацией', 1, true) ~= nil
+    local hasComplaint = combined:find('жалоб', 1, true) ~= nil
+    local hasPrompt = combined:find('вопрос', 1, true) ~= nil
+        or combined:find('графу ниже', 1, true) ~= nil
+
+    return hasAdminContext and hasComplaint and hasPrompt
 end
 
 local function scheduleReply(answer)
@@ -253,6 +284,7 @@ local function scheduleReply(answer)
     lastCode = answer
     pendingReply = true
     pendingCode = answer
+    awaitingDialog = nil
     status = string.format('Код найден. Отправка через %d мс.', delay)
 
     lua_thread.create(function()
@@ -262,40 +294,46 @@ local function scheduleReply(answer)
         if thisRequest ~= requestSerial or not enabled[0] then return end
 
         if not isSampLoaded() then
-            pendingReply = false
-            pendingCode = ''
-            status = 'SA-MP недоступен. Ответ не отправлен.'
+            finishPendingReply('SA-MP недоступен. Ответ не отправлен.')
             return
         end
 
         if sampIsLocalPlayerSpawned and not sampIsLocalPlayerSpawned() then
-            pendingReply = false
-            pendingCode = ''
-            status = 'Игрок ещё не появился. Ответ не отправлен.'
+            finishPendingReply('Игрок ещё не появился. Ответ не отправлен.')
             return
         end
 
         if type(sampSendChat) ~= 'function' then
-            pendingReply = false
-            pendingCode = ''
-            status = 'Функция отправки чата недоступна.'
+            finishPendingReply('Функция отправки чата недоступна.')
             return
         end
 
-        local ok, err = pcall(sampSendChat, '/rep ' .. answer)
-        pendingReply = false
-        pendingCode = ''
+        -- /rep opens the server input dialog. The code is sent through that
+        -- dialog response, not appended to the command.
+        local dialogRequest = {
+            code = answer,
+            request = thisRequest,
+            startedAt = os.clock()
+        }
+        awaitingDialog = dialogRequest
 
-        if ok then
-            sentCount = sentCount + 1
-            caughtCount = caughtCount + 1
-            lastCaughtCode = answer
-            status = 'Отправлено: ' .. toUtf8(answer)
-            notifyCaught(answer)
-        else
-            status = 'Ошибка отправки: ' .. tostring(err)
-            print('[ByFilipp Giveaway AutoReply] send error: ' .. tostring(err))
+        local ok, err = pcall(sampSendChat, '/rep')
+        if not ok then
+            if awaitingDialog == dialogRequest then
+                finishPendingReply('Не удалось открыть форму /rep: ' .. tostring(err))
+            end
+            return
         end
+
+        status = 'Команда /rep отправлена. Ожидаю форму администрации...'
+
+        -- Do not leave a request hanging if the server never opens the form.
+        lua_thread.create(function()
+            wait(10000)
+            if awaitingDialog == dialogRequest and thisRequest == requestSerial then
+                finishPendingReply('Форма /rep не открылась. Код не отправлен.')
+            end
+        end)
     end)
 end
 
@@ -325,6 +363,80 @@ function sampev.onServerMessage(color, text)
         print('[ByFilipp Giveaway AutoReply] onServerMessage error: ' .. tostring(err))
     end
 end
+
+
+function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
+    local request = awaitingDialog
+    if not request then return end
+    if not enabled[0] or request.request ~= requestSerial then return end
+
+    if os.clock() - request.startedAt > 10 then
+        finishPendingReply('Время ожидания формы /rep истекло.')
+        return
+    end
+
+    local okMatch, matches = pcall(isComplaintDialog, style, title, text)
+    if not okMatch or not matches then return end
+
+    -- Claim the dialog before scheduling the response to prevent duplicates.
+    awaitingDialog = nil
+    status = 'Форма найдена. Отправляю код...'
+
+    local function sendResponse()
+        wait(150)
+        if not enabled[0] or request.request ~= requestSerial then return end
+
+        local callOk, result = pcall(
+            sampSendDialogResponse,
+            dialogId,
+            1, -- first button: "Отправить"
+            0,
+            toGameText(request.code)
+        )
+
+        pendingReply = false
+        pendingCode = ''
+
+        if callOk and result ~= false then
+            sentCount = sentCount + 1
+            caughtCount = caughtCount + 1
+            lastCaughtCode = request.code
+            status = 'Ответ отправлен: ' .. toUtf8(request.code)
+            notifyCaught(request.code)
+        else
+            status = 'Не удалось отправить ответ в форме /rep.'
+            print('[ByFilipp Giveaway AutoReply] dialog response error: ' .. tostring(result))
+        end
+    end
+
+    local threadOk, thread = pcall(lua_thread.create, sendResponse)
+    if threadOk and thread then
+        return false -- suppress the dialog so it never flashes on screen
+    end
+
+    -- Fallback for environments where a Lua thread cannot be created.
+    local callOk, result = pcall(
+        sampSendDialogResponse,
+        dialogId,
+        1,
+        0,
+        toGameText(request.code)
+    )
+    pendingReply = false
+    pendingCode = ''
+    if callOk and result ~= false then
+        sentCount = sentCount + 1
+        caughtCount = caughtCount + 1
+        lastCaughtCode = request.code
+        status = 'Ответ отправлен: ' .. toUtf8(request.code)
+        notifyCaught(request.code)
+    else
+        status = 'Не удалось отправить ответ в форме /rep.'
+        print('[ByFilipp Giveaway AutoReply] dialog response error: ' .. tostring(result))
+    end
+    return false
+end
+
 
 imgui.OnFrame(
     function()
