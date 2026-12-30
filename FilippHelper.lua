@@ -3658,7 +3658,6 @@ local function setupGui()
                 post(function()
                     local a, u, skipped = AD.add(clip)
                     AD.status = string.format("\196\238\225\224\226\235\229\237\238: %d, \238\225\237\238\226\235\229\237\238: %d, \226\241\229\227\238: %d", a, u, #AD.list)
-                if skipped > 0 then AD.status = AD.status .. " (limit 500, skipped " .. skipped .. ")" end
                     if skipped > 0 then AD.status = AD.status .. " (limit 500, skipped " .. skipped .. ")" end
                 end)
             else
