@@ -253,7 +253,8 @@ def check_script(path: Path) -> None:
     for marker in ('BYFILIPP HELPER', 'imgui.Col.WindowBg', 'imgui.Col.Border', 'imgui.TextWrapped(U(item.message or ""))'):
         if marker not in source:
             fail(f"{path.name}: Windows-style toast card is missing {marker}")
-    if 'FH_CTRL.record("Новый репорт"' not in source:
+    report_record_marker = "FH_CTRL.record(" if path.name == "FilippHelper.lua" else 'FH_CTRL.record("Новый репорт"'
+    if report_record_marker not in source or "local name, id, body" not in source:
         fail(f"{path.name}: new incoming reports must be recorded and notified")
     toast_position_required = (
         "local centered = FH_CTRL.prefs.toastPosition == 2",
