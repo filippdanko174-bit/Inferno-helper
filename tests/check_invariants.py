@@ -247,8 +247,9 @@ def check_script(path: Path) -> None:
     for marker in animation_required:
         if marker not in source:
             fail(f"{path.name}: missing visible UI animation invariant: {marker}")
-    if re.search(r'imgui\\.(?:SliderFloat|SliderInt|VSliderFloat|VSliderInt|DragFloat|DragInt)\\s*\\(', source):
-        fail(f"{path.name}: unnecessary numeric sliders must not be present in the GUI")
+    for slider_call in ("imgui.SliderFloat(", "imgui.SliderInt(", "imgui.VSliderFloat(", "imgui.VSliderInt(", "imgui.DragFloat(", "imgui.DragInt("):
+        if slider_call in source:
+            fail(f"{path.name}: unnecessary numeric sliders must not be present in the GUI")
     if "isSampfuncsLoaded" in source:
         fail(f"{path.name}: script must not require the unrelated SAMPFUNCS plugin")
     print(f"[OK] {path.name}: GUI-only mode, Binder, MP winner, history, profiles, send flow and diagnostics")
