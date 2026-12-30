@@ -2196,7 +2196,6 @@ local function runPosted()
 end
 
 local guiState
-local guiSetupError = nil
 
 local LD_GHETTO = {
     { key = "ballas", name = "Southside Ballas", color = "FF1493" },
@@ -2814,17 +2813,17 @@ end
 
 local function setupGui()
     if not GUI_ENCODING_OK then
-        guiSetupError = "encoding library is unavailable"
+        FH_CTRL.guiSetupError = "encoding library is unavailable"
         return nil
     end
     local okI, imgui = pcall(require, 'mimgui')
     if not okI or type(imgui) ~= "table" then
-        guiSetupError = "mimgui is unavailable: " .. tostring(imgui)
+        FH_CTRL.guiSetupError = "mimgui is unavailable: " .. tostring(imgui)
         return nil
     end
     local okF, ffi = pcall(require, 'ffi')
     if not okF then
-        guiSetupError = "ffi is unavailable: " .. tostring(ffi)
+        FH_CTRL.guiSetupError = "ffi is unavailable: " .. tostring(ffi)
         return nil
     end
 
@@ -2846,7 +2845,7 @@ local function setupGui()
         if f then f:close() fontPath = p break end
     end
     if not fontPath then
-        guiSetupError = "No supported GUI font was found"
+        FH_CTRL.guiSetupError = "No supported GUI font was found"
         return nil
     end
 
@@ -4403,15 +4402,15 @@ end
 local okG, gs = pcall(setupGui)
 if okG then
     guiState = gs
-    if not gs and not guiSetupError then guiSetupError = "GUI setup returned no state" end
+    if not gs and not FH_CTRL.guiSetupError then FH_CTRL.guiSetupError = "GUI setup returned no state" end
 else
-    guiSetupError = tostring(gs)
+    FH_CTRL.guiSetupError = tostring(gs)
     pcall(FH_CTRL.captureError, "GUI setup", gs)
 end
 
 local function openHelper()
     if not guiState then
-        fmsg(fromUi("Интерфейс недоступен: " .. tostring(guiSetupError or "причина неизвестна")))
+        fmsg(fromUi("Интерфейс недоступен: " .. tostring(FH_CTRL.guiSetupError or "причина неизвестна")))
         return false
     end
     if guiState.ready() then
