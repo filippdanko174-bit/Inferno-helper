@@ -3150,13 +3150,13 @@ local function setupGui()
 
     local function bigText(s, color)
         local pushed = G.big and pcall(imgui.PushFont, G.big)
-        imgui.TextColored(color or ACC, U(s))
+        imgui.TextColored(color or ACC, EU(s))
         if pushed then imgui.PopFont() end
     end
     local function title(s, sub)
         imgui.Spacing()
         bigText(s, ACC)
-        if sub then imgui.TextColored(GRAY, U(sub)) end
+        if sub then imgui.TextColored(GRAY, EU(sub)) end
         imgui.Spacing()
         imgui.PushStyleColor(imgui.Col.Separator, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.55))
         imgui.Separator()
@@ -3172,7 +3172,7 @@ local function setupGui()
         return clicked
     end
 
-    local function hint(s) return imgui.TextColored(GRAY, U(s)) end
+    local function hint(s) return imgui.TextColored(GRAY, EU(s)) end
     local pages = {}
 
     pages[1] = { fromUi("Справка"), function()
@@ -3201,8 +3201,8 @@ local function setupGui()
 
     pages[2] = { "Раздачи", function()
         title("Раздача призов")
-        imgui.Text(U("Кодовое слово")) imgui.PushItemWidth(-1) imgui.InputText("##gwword", B.gwWord, 64) imgui.PopItemWidth()
-        imgui.Text(U("Приз")) imgui.PushItemWidth(-1) imgui.InputText("##gwprize", B.gwPrize, 96) imgui.PopItemWidth()
+        imgui.Text(EU("Кодовое слово")) imgui.PushItemWidth(-1) imgui.InputText("##gwword", B.gwWord, 64) imgui.PopItemWidth()
+        imgui.Text(EU("Приз")) imgui.PushItemWidth(-1) imgui.InputText("##gwprize", B.gwPrize, 96) imgui.PopItemWidth()
         hint("Формат приза: тип и число. Например: банк 500000, лвл 3, #9 15 (номер статы).")
         imgui.Spacing()
         local function start(isLast)
@@ -3216,12 +3216,12 @@ local function setupGui()
         if imgui.Button(U("Стоп"), V2(fs * 6, fs * 2)) then post(function() gw.active = false gw.last = false fmsg("Раздача отменена.") end) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
         if gw.active then
-            imgui.TextColored(GREEN, U("Идёт раздача"))
-            imgui.Text(U("Слово: " .. gw.word))
-            imgui.Text(U("Приз: " .. gw.prize))
-            if not gw.stat then imgui.TextColored(RED, U("Тип приза не распознан - выдавать вручную.")) end
+            imgui.TextColored(GREEN, EU("Идёт раздача"))
+            imgui.Text(EU("Слово: " .. gw.word))
+            imgui.Text(EU("Приз: " .. gw.prize))
+            if not gw.stat then imgui.TextColored(RED, EU("Тип приза не распознан - выдавать вручную.")) end
         else
-            imgui.TextColored(GRAY, U("Раздача не запущена."))
+            imgui.TextColored(GRAY, EU("Раздача не запущена."))
         end
     end }
 
@@ -3258,10 +3258,10 @@ local function setupGui()
                     local rr = r
                     post(function() AI.suggest(rr, function() end) end)
                 end
-                if AI.status ~= "" then imgui.TextColored(GRAY, toUi(AI.status)) end
+                if AI.status ~= "" then imgui.TextColored(GRAY, EU(AI.status)) end
             else hint("Выберите репорт из списка.") end
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Шаблоны ответов (нажмите - текст попадёт в поле ответа)"))
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, EU("Шаблоны ответов (нажмите - текст попадёт в поле ответа)"))
         for i, t in ipairs(templates) do
             if imgui.SmallButton(U("x") .. "##td" .. i) then
                 local idx = i
@@ -3284,9 +3284,9 @@ local function setupGui()
 
     pages[4] = { fromUi("Мероприятия"), function()
         title(fromUi("Анонсы мероприятий"), fromUi("Готовые объявления отправляются кнопками через /aad."))
-        imgui.Text(U(fromUi("ID ведущего (для «Догони Инфернус»)"))) imgui.SameLine()
+        imgui.Text(EU(fromUi("ID ведущего (для «Догони Инфернус»)"))) imgui.SameLine()
         imgui.PushItemWidth(fs * 5) imgui.InputText("##evid", B.evId, 12) imgui.PopItemWidth()
-        imgui.Text(U(fromUi("Приз для анонса (необязательно)"))) imgui.SameLine()
+        imgui.Text(EU(fromUi("Приз для анонса (необязательно)"))) imgui.SameLine()
         imgui.PushItemWidth(fs * 14) imgui.InputText("##evprize", B.evPrize, 90) imgui.PopItemWidth()
         imgui.Spacing()
         for i, e in ipairs(EVENTS) do
@@ -3353,7 +3353,7 @@ local function setupGui()
         imgui.EndChild()
 
         imgui.Spacing()
-        imgui.TextColored(ACC, U(fromUi("ПОКАЗАТЕЛИ СЕССИИ")))
+        imgui.TextColored(ACC, EU(fromUi("ПОКАЗАТЕЛИ СЕССИИ")))
         local available = imgui.GetContentRegionAvail().x
         local columns = available >= fs * 44 and 4 or (available >= fs * 21 and 2 or 1)
         local gap = fs * 0.55
@@ -3375,7 +3375,7 @@ local function setupGui()
         end
 
         imgui.Spacing()
-        imgui.TextColored(ACC, U(fromUi("МОДУЛИ И ИНСТРУМЕНТЫ")))
+        imgui.TextColored(ACC, EU(fromUi("МОДУЛИ И ИНСТРУМЕНТЫ")))
         hint(fromUi("Быстрый доступ к основным разделам помощника."))
         imgui.Spacing()
         local moduleWidth = imgui.GetContentRegionAvail().x
@@ -3403,14 +3403,14 @@ local function setupGui()
 
         imgui.Spacing()
         imgui.BeginChild("##dashActivity", V2(0, fs * 3.8), false, noScrollbar)
-        imgui.TextColored(ACC, U(fromUi("ПОСЛЕДНЯЯ АКТИВНОСТЬ")))
+        imgui.TextColored(ACC, EU(fromUi("ПОСЛЕДНЯЯ АКТИВНОСТЬ")))
         hint(fromUi("События, зарегистрированные самим помощником."))
         imgui.Spacing()
         local shown = 0
         for i = 1, math.min(1, #FH_CTRL.data.activity) do
             local event = FH_CTRL.data.activity[i]
-            imgui.TextColored(GRAY, U(event.time .. "  /  " .. event.kind))
-            imgui.TextWrapped(U(event.text))
+            imgui.TextColored(GRAY, EU(event.time .. "  /  " .. event.kind))
+            imgui.TextWrapped(EU(event.text))
             if i < math.min(1, #FH_CTRL.data.activity) then imgui.Separator() end
             shown = shown + 1
         end
@@ -3450,22 +3450,22 @@ local function setupGui()
                 if (i - first + 1) % roleColumns ~= 0 and i < last then imgui.SameLine() end
             end
         end
-        imgui.TextColored(ACC, U("Руководящие"))
+        imgui.TextColored(ACC, EU("Руководящие"))
         drawRoleRange(1, 7)
-        imgui.Spacing() imgui.TextColored(ACC, U("Следящие (ГС, ЗГС, ПГС по структурам)"))
+        imgui.Spacing() imgui.TextColored(ACC, EU("Следящие (ГС, ЗГС, ПГС по структурам)"))
         drawRoleRange(8, #ROLES)
         imgui.Spacing()
-        imgui.Text(U("Ответ")) imgui.SameLine()
+        imgui.Text(EU("Ответ")) imgui.SameLine()
         imgui.PushItemWidth(fs * 6) imgui.InputText("##chkword", B.chkWord, 20) imgui.PopItemWidth()
-        imgui.SameLine() imgui.Text(U("Секунд")) imgui.SameLine()
+        imgui.SameLine() imgui.Text(EU("Секунд")) imgui.SameLine()
         imgui.PushItemWidth(fs * 4) imgui.InputText("##chksecs", B.chkSecs, 6) imgui.PopItemWidth()
         imgui.SameLine() hint("(0 - без таймера)")
         local word = trim(getBuf(B.chkWord))
         local secs = tonumber(getBuf(B.chkSecs)) or 0
         imgui.Spacing()
-        imgui.TextColored(YEL, U("Что уйдёт в /a:"))
+        imgui.TextColored(YEL, EU("Что уйдёт в /a:"))
         local lines = chkLines(selNames(), word, secs)
-        for _, l in ipairs(lines) do imgui.TextWrapped(U(l)) end
+        for _, l in ipairs(lines) do imgui.TextWrapped(EU(l)) end
         imgui.Spacing()
         local bw = V2(fs * 11, fs * 2.2)
         if primary("Начать проверку##chkgo", bw) then
@@ -3477,13 +3477,13 @@ local function setupGui()
         imgui.SameLine()
         if imgui.Button(U("Итог окном") .. "##chkres", bw) then post(chkShow) end
         imgui.Spacing()
-        if CHK and CHK.active then imgui.TextColored(GREEN, U("Идёт проверка. Отметились: " .. #CHK.list))
-        else imgui.TextColored(GRAY, U("Проверка не идёт. Последний результат: " .. #CHK.list)) end
+        if CHK and CHK.active then imgui.TextColored(GREEN, EU("Идёт проверка. Отметились: " .. #CHK.list))
+        else imgui.TextColored(GRAY, EU("Проверка не идёт. Последний результат: " .. #CHK.list)) end
         imgui.BeginChild("##chkans", V2(0, fs * 7), false)
         if #CHK.list == 0 then hint("Пока никто не ответил.") end
         for i, e in ipairs(CHK.list) do
-            imgui.TextWrapped(U(i .. ". " .. e.name .. (e.id and ("[" .. e.id .. "]") or "")))
-            imgui.TextColored(GRAY, U("через " .. e.sec .. " сек."))
+            imgui.TextWrapped(EU(i .. ". " .. e.name .. (e.id and ("[" .. e.id .. "]") or "")))
+            imgui.TextColored(GRAY, EU("через " .. e.sec .. " сек."))
         end
         imgui.EndChild()
     end }
@@ -3495,7 +3495,7 @@ local function setupGui()
             if imgui.Button(U(label) .. "##info" .. id, bw) then post(fn) end
         end
 
-        imgui.TextColored(ACC, U("\208\158\208\145\208\170\208\175\208\146\208\155\208\149\208\157\208\152\208\175"))
+        imgui.TextColored(ACC, EU("\208\158\208\145\208\170\208\175\208\146\208\155\208\149\208\157\208\152\208\175"))
         action(1, "\208\159\209\128\208\176\208\178\208\184\208\187\208\176\032\208\187\208\184\208\180\208\181\209\128\208\176\208\188", function() infoDo("rules") end)
         action(2, "\208\152\208\189\209\132\208\190\209\128\208\188\208\176\209\134\208\184\209\143\032\208\184\208\179\209\128\208\190\208\186\208\176\208\188", function() infoDo("inf") end)
         action(3, "\208\144\208\186\209\134\208\184\209\143\032\208\183\208\176\032\208\190\208\189\208\187\208\176\208\185\208\189", function() infoDo("time") end)
@@ -3506,13 +3506,13 @@ local function setupGui()
 
         imgui.Spacing()
         imgui.Separator()
-        imgui.TextColored(ACC, U("\208\159\208\144\208\156\208\175\208\162\208\154\208\152\032\208\152\032\208\159\208\160\208\144\208\146\208\152\208\155\208\144"))
+        imgui.TextColored(ACC, EU("\208\159\208\144\208\156\208\175\208\162\208\154\208\152\032\208\152\032\208\159\208\160\208\144\208\146\208\152\208\155\208\144"))
         action(5, "\208\159\209\128\208\176\208\178\208\184\208\187\208\176\032\208\186\208\176\208\191\209\130\208\190\208\178", function() infoDo("capt") end)
         action(6, "\208\159\209\128\208\176\208\178\208\184\208\187\208\176\032\208\177\208\184\208\183\208\178\208\176\209\128\208\190\208\178", function() infoDo("biz") end)
 
         imgui.Spacing()
         imgui.Separator()
-        imgui.TextColored(ACC, U("\208\146\208\158\208\159\208\160\208\158\208\161\208\171\032\208\155\208\152\208\148\208\149\208\160\208\144\208\156"))
+        imgui.TextColored(ACC, EU("\208\146\208\158\208\159\208\160\208\158\208\161\208\171\032\208\155\208\152\208\148\208\149\208\160\208\144\208\156"))
         hint("\208\146\209\139\208\177\208\181\209\128\208\184\209\130\208\181\032\208\189\208\190\208\188\208\181\209\128\032\208\178\208\190\208\191\209\128\208\190\209\129\208\176\046\032\208\158\209\130\208\178\208\181\209\130\032\208\191\208\190\209\143\208\178\208\184\209\130\209\129\209\143\032\209\130\208\190\208\187\209\140\208\186\208\190\032\209\131\032\208\178\208\176\209\129\032\208\178\032\209\135\208\176\209\130\208\181\046")
         for i = 1, #VOPROS do
             if imgui.Button(tostring(i) .. "##infoq" .. i, V2(fs * 3, fs * 2)) then
@@ -3533,7 +3533,7 @@ local function setupGui()
         local f = FRACTIONS[sel.fraction]
         imgui.Spacing()
         if not f then hint("Выберите фракцию.") return end
-        imgui.TextColored(YEL, U(f[2]))
+        imgui.TextColored(YEL, EU(f[2]))
         if imgui.Button(U("Набор (/o)"), V2(fs * 9, fs * 2)) then post(function() recruit(f) end) end
         imgui.SameLine()
         if imgui.Button(U("Отбор (/aad)"), V2(fs * 9, fs * 2)) then post(function() tryoutAad(f) end) end
@@ -3546,7 +3546,7 @@ local function setupGui()
     pages[6] = { fromUi("Автоматизация"), function()
         title(fromUi("Конструктор сценариев"), fromUi("Собирай последовательности из шагов, настраивай паузы и запускай вручную."))
         hint(fromUi("Запуск только кнопкой. Остановка доступна во время выполнения."))
-        imgui.Text(U(fromUi("Поиск бинда")))
+        imgui.Text(EU(fromUi("Поиск бинда")))
         imgui.PushItemWidth(-1) imgui.InputText("##bindsearch", bindSearch, 64) imgui.PopItemWidth()
         local bq = lower1251(trim(getBuf(bindSearch)))
         local names = sortedBindNames()
@@ -3565,13 +3565,13 @@ local function setupGui()
         imgui.BeginChild("##bindinfo", V2(0, fs * 10), false)
         local b = binds[sel.bind]
         if b then
-            imgui.TextColored(YEL, U(sel.bind .. "  (" .. fromUi("пауза") .. " " .. b.delay .. " мс)"))
+            imgui.TextColored(YEL, EU(sel.bind .. "  (" .. fromUi("пауза") .. " " .. b.delay .. " мс)"))
             local category = fromUi("Пользовательские")
             if sel.bind:match("^ban") or sel.bind:match("^kick") or sel.bind:match("^mute") or sel.bind:match("^jail") or sel.bind:match("^warn") then category = fromUi("Модерация")
             elseif sel.bind:match("^info") or sel.bind:match("^rule") or sel.bind:match("^help") then category = fromUi("Справка")
             elseif sel.bind:match("^gw") or sel.bind:match("^ev") or sel.bind:match("^event") then category = fromUi("События") end
-            imgui.TextColored(GRAY, U(fromUi("Категория: ") .. category))
-            imgui.Text(U(fromUi("Пауза между шагами, мс")))
+            imgui.TextColored(GRAY, EU(fromUi("Категория: ") .. category))
+            imgui.Text(EU(fromUi("Пауза между шагами, мс")))
             imgui.PushItemWidth(fs * 9)
             if imgui.InputInt("##automationDelay", bindDelayBuf, 0) then
                 local updatedDelay = math.max(300, math.min(10000, tonumber(bindDelayBuf[0]) or SEND_GAP))
@@ -3634,7 +3634,7 @@ local function setupGui()
             end
         end
         hint(fromUi("Шаги разделяй через ;; или &. Для паузы перед шагом используй {wait(1500)}. Лимит: 20 шагов; остановка: кнопка выше."))
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U(fromUi("Новый бинд / добавить строки")))
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, EU(fromUi("Новый бинд / добавить строки")))
         imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##bname", U(fromUi("название")), B.bindName, 24) imgui.PopItemWidth()
         imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##btext", U(fromUi("текст; строки через ;;")), B.bindText, 256) imgui.PopItemWidth()
         imgui.SameLine()
@@ -3658,14 +3658,14 @@ local function setupGui()
         imgui.SameLine()
         imgui.BeginChild("##noteinfo", V2(0, fs * 10), false)
         local n = notes[sel.note]
-        if n then for _, l in ipairs(n.lines) do imgui.TextWrapped(toUi(l)) end
+        if n then for _, l in ipairs(n.lines) do imgui.TextWrapped(EU(l)) end
         else hint("Выберите заметку слева или создайте новую ниже.") end
         imgui.EndChild()
         if n and imgui.Button(U("Удалить заметку"), V2(fs * 10, fs * 2)) then
             local idx = sel.note
             post(function() table.remove(notes, idx) saveNotes() sel.note = 0 end)
         end
-        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, U("Новая заметка / добавить строку"))
+        imgui.Spacing() imgui.Separator() imgui.TextColored(ACC, EU("Новая заметка / добавить строку"))
         imgui.PushItemWidth(fs * 10) imgui.InputTextWithHint("##ntitle", U("название"), B.noteTitle, 48) imgui.PopItemWidth()
         imgui.SameLine() imgui.PushItemWidth(-fs * 7) imgui.InputTextWithHint("##ntext", U("текст; несколько строк через ;;"), B.noteText, 256) imgui.PopItemWidth()
         imgui.SameLine()
@@ -3694,13 +3694,13 @@ local function setupGui()
 
     pages[8] = { "Настройки", function()
         title("Оформление окна")
-        imgui.Text(U("Цвет акцента")) imgui.PushItemWidth(fs * 16)
+        imgui.Text(EU("Цвет акцента")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##acc", accBuf) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Text(U("Цвет фона")) imgui.PushItemWidth(fs * 16)
+        imgui.Text(EU("Цвет фона")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##bg", bgBuf) then applyColors() end
         imgui.PopItemWidth()
-        imgui.Spacing() imgui.Text(U("Готовые цвета акцента:"))
+        imgui.Spacing() imgui.Text(EU("Готовые цвета акцента:"))
         for i, p in ipairs(PRESETS) do
             if imgui.Button(U(p[1]) .. "##pr" .. i, V2(fs * 8, fs * 1.8)) then
                 accBuf[0], accBuf[1], accBuf[2] = p[2], p[3], p[4]
@@ -3733,15 +3733,15 @@ local function setupGui()
         hint("Любой сервис с OpenAI-совместимым API (chat/completions). Нужны библиотеки effil и requests.")
         hint("Ключ хранится в moonloader/config/FilippHelper_settings.txt - не выкладывайте этот файл.")
         local pw = (imgui.InputTextFlags and imgui.InputTextFlags.Password) or 0
-        imgui.Text(U("Адрес API")) imgui.PushItemWidth(-1) imgui.InputText("##aiurl", B.aiUrl, 200) imgui.PopItemWidth()
-        imgui.Text(U("Ключ API")) imgui.PushItemWidth(-1) imgui.InputText("##aikey", B.aiKey, 200, pw) imgui.PopItemWidth()
-        imgui.Text(U("Модель")) imgui.PushItemWidth(-1) imgui.InputText("##aimodel", B.aiModel, 60) imgui.PopItemWidth()
-        imgui.Text(U("Инструкция для ИИ (правила вашего сервера, стиль ответа)"))
+        imgui.Text(EU("Адрес API")) imgui.PushItemWidth(-1) imgui.InputText("##aiurl", B.aiUrl, 200) imgui.PopItemWidth()
+        imgui.Text(EU("Ключ API")) imgui.PushItemWidth(-1) imgui.InputText("##aikey", B.aiKey, 200, pw) imgui.PopItemWidth()
+        imgui.Text(EU("Модель")) imgui.PushItemWidth(-1) imgui.InputText("##aimodel", B.aiModel, 60) imgui.PopItemWidth()
+        imgui.Text(EU("Инструкция для ИИ (правила вашего сервера, стиль ответа)"))
         imgui.PushItemWidth(-1) imgui.InputText("##aiprompt", B.aiPrompt, 690) imgui.PopItemWidth()
         if imgui.Button(U("Сохранить") .. "##aisave", V2(fs * 9, fs * 2)) then post(function() saveAi() fmsg("Настройки ИИ сохранены.") end) end
         imgui.SameLine()
         if imgui.Button(U("Сохранить и проверить") .. "##aitest", V2(fs * 12, fs * 2)) then post(function() saveAi() AI.test() end) end
-        if AI.status ~= "" then imgui.TextWrapped(toUi(AI.status)) end
+        if AI.status ~= "" then imgui.TextWrapped(EU(AI.status)) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
         title("Персонализация и уведомления")
         if imgui.Checkbox(U("Компактная навигация"), compactBuf) then
@@ -3753,7 +3753,7 @@ local function setupGui()
             if not FH_CTRL.prefs.toast then FH_CTRL.data.toasts = {} end
             FH_CTRL.savePrefs()
         end
-        imgui.Text(U("Длительность уведомления (2-8 сек)"))
+        imgui.Text(EU("Длительность уведомления (2-8 сек)"))
         imgui.PushItemWidth(fs * 10)
         if imgui.InputInt("##toastDuration", toastDurationBuf, 0) then
             FH_CTRL.prefs.toastDuration = math.max(2, math.min(8, tonumber(toastDurationBuf[0]) or 4))
@@ -3767,8 +3767,8 @@ local function setupGui()
             FH_CTRL.toast("ByFilippHelper", FH_CTRL.prefs.toastPosition == 1 and fromUi("Уведомления справа") or fromUi("Уведомления по центру"), "success")
         end
         title("О скрипте")
-        imgui.Text(U("ByFilippHelper - крутой помощник администратора: репорты, раздачи, проверки,"))
-        imgui.Text(U("биндер, норма лидеров и следящих. Версия " .. VERSION .. "."))
+        imgui.Text(EU("ByFilippHelper - крутой помощник администратора: репорты, раздачи, проверки,"))
+        imgui.Text(EU("биндер, норма лидеров и следящих. Версия " .. VERSION .. "."))
         imgui.Spacing()
         imgui.Text("Author: ByFilipp")
     end }
@@ -3785,7 +3785,7 @@ local function setupGui()
             if i % 3 ~= 0 then imgui.SameLine() end
         end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
-        imgui.Text(U("Свой текст (после «z »)"))
+        imgui.Text(EU("Свой текст (после «z »)"))
         imgui.PushItemWidth(-fs * 7) imgui.InputText("##claimtext", B.claim, 64) imgui.PopItemWidth()
         imgui.SameLine()
         if imgui.Button(U("Занять") .. "##claimgo", V2(fs * 6, 0)) then
@@ -3819,7 +3819,7 @@ local function setupGui()
         hint("Норма лидеров, минут онлайн:")
         for i, k in ipairs { "ghetto", "mafia", "gov" } do
             if i > 1 then imgui.SameLine() end
-            imgui.Text(U(k == "ghetto" and "Гетто" or (k == "mafia" and "Мафии" or "Госс")))
+            imgui.Text(EU(k == "ghetto" and "Гетто" or (k == "mafia" and "Мафии" or "Госс")))
             imgui.SameLine() imgui.PushItemWidth(fs * 5)
             if imgui.InputInt("##ldn" .. k, ldBuf[k], 0) then
                 LD.norm[k] = math.max(0, math.min(1440, ldBuf[k][0]))
@@ -3835,7 +3835,7 @@ local function setupGui()
             post(function() AD.recalc() AD.saveCfg() end)
         end
         imgui.PopItemWidth()
-        imgui.SameLine() imgui.Text(U("минимум"))
+        imgui.SameLine() imgui.Text(EU("минимум"))
         imgui.SameLine() imgui.PushItemWidth(fs * 5)
         if imgui.InputInt("##adnorm", adNorm, 0) then
             AD.norm = math.max(0, math.min(100000, adNorm[0]))
@@ -3907,7 +3907,7 @@ local function setupGui()
         imgui.Spacing() imgui.Separator() imgui.Spacing()
 
         if ldScope ~= "lead" then
-            imgui.TextColored(ACC, U("Лидеры"))
+            imgui.TextColored(ACC, EU("Лидеры"))
             imgui.Spacing()
             local shown = 0
             for i, r in ipairs(LD.rows) do
@@ -3917,8 +3917,8 @@ local function setupGui()
                     local w = imgui.GetContentRegionAvail().x
                     imgui.TextColored(GRAY, EU(r.fr))
                     imgui.SameLine(w * 0.30) imgui.Text(EU(r.nick))
-                    imgui.SameLine(w * 0.58) imgui.TextColored(r.online and GREEN or GRAY, U(ldHM(r.min)))
-                    imgui.SameLine(w * 0.70) imgui.TextColored(done and GREEN or RED, U(done and "Выполнено" or "Не выполнено"))
+                    imgui.SameLine(w * 0.58) imgui.TextColored(r.online and GREEN or GRAY, EU(ldHM(r.min)))
+                    imgui.SameLine(w * 0.70) imgui.TextColored(done and GREEN or RED, EU(done and "Выполнено" or "Не выполнено"))
                     imgui.Indent(fs * 1.5)
                     local armed = LD.arm and LD.arm.nick == r.nick and os.clock() - LD.arm.t < 5
                     if armed then imgui.PushStyleColor(imgui.Col.Button, RED) end
@@ -3942,7 +3942,7 @@ local function setupGui()
         end
 
         if ldFmt ~= "forum" or ldScope == "lead" then
-            imgui.TextColored(ACC, U("Следящие"))
+            imgui.TextColored(ACC, EU("Следящие"))
             imgui.Spacing()
             local shownA = 0
             for i, a in ipairs(AD.list) do
@@ -3955,9 +3955,9 @@ local function setupGui()
                     imgui.SameLine(w * 0.64)
                     if r and r.value then
                         local done = r.value >= AD.norm
-                        imgui.TextColored(done and GREEN or RED, U(nrHM(r.value) .. "  " .. (done and "Выполнено" or "Не выполнено")))
+                        imgui.TextColored(done and GREEN or RED, EU(nrHM(r.value) .. "  " .. (done and "Выполнено" or "Не выполнено")))
                     else
-                        imgui.TextColored(GRAY, U(r and "нет данных" or "не проверен"))
+                        imgui.TextColored(GRAY, EU(r and "нет данных" or "не проверен"))
                     end
                     imgui.Indent(fs * 1.5)
                     if imgui.Button(U("Проверить") .. "##adck" .. i, V2(fs * 6, 0)) then
@@ -4053,8 +4053,8 @@ local function setupGui()
         for _, e in ipairs(FH_CTRL.data.activity) do
             local line = e.time .. "  [" .. e.kind .. "]  " .. e.text
             if q == "" or lower1251(line):find(q, 1, true) then
-                imgui.TextColored(ACC, toUi(e.time .. "  [" .. e.kind .. "]"))
-                imgui.TextWrapped(toUi(e.text))
+                imgui.TextColored(ACC, EU(e.time .. "  [" .. e.kind .. "]"))
+                imgui.TextWrapped(EU(e.text))
                 imgui.Separator()
                 shown = shown + 1
                 if shown >= 60 then break end
@@ -4082,8 +4082,8 @@ local function setupGui()
         imgui.BeginChild("##fhnotifications", V2(0, fs * 23), false)
         for i = 1, math.min(#FH_CTRL.data.notifications, 80) do
             local e = FH_CTRL.data.notifications[i]
-            imgui.TextColored(ACC, toUi(e.time .. "  |  " .. e.kind))
-            imgui.TextWrapped(toUi(e.text))
+            imgui.TextColored(ACC, EU(e.time .. "  |  " .. e.kind))
+            imgui.TextWrapped(EU(e.text))
             imgui.Separator()
         end
         if #FH_CTRL.data.notifications == 0 then hint("Новых уведомлений пока нет.") end
@@ -4118,7 +4118,7 @@ local function setupGui()
             FH_CTRL.record("Диагностика", "Пользователь запустил повторную проверку")
         end
 
-        imgui.Text(U("Ошибок за сессию: " .. tostring(FH_CTRL.data.errorCount or 0)))
+        imgui.Text(EU("Ошибок за сессию: " .. tostring(FH_CTRL.data.errorCount or 0)))
         if imgui.Button(U("Сохранить отчёт"), V2(fs * 11, fs * 2)) then
             local currentChecks = diagnosticChecks or refreshDiagnostics()
             local reportOk, reportPath = FH_CTRL.writeDiagnosticReport(currentChecks, VERSION)
@@ -4132,7 +4132,7 @@ local function setupGui()
     end }
     pages[18] = { "Профили и резервные копии", function()
         title("Профили и резервные копии", "Сохранение настроек и восстановление конфигурации")
-        imgui.Text(U("Имя профиля"))
+        imgui.Text(EU("Имя профиля"))
         imgui.PushItemWidth(fs * 18) imgui.InputText("##fhprofilename", profileName, 32) imgui.PopItemWidth()
         local name = trim(getBuf(profileName)):gsub("[^%w_%-]", "")
         local dir = FH_CTRL.dataDir() .. "/FilippHelper_profiles"
@@ -4301,7 +4301,7 @@ local function setupGui()
             local favorites = FH_CTRL.data.favorites or {}
             if #favorites == 0 then return end
             imgui.Spacing()
-            imgui.TextColored(ACC, U(fromUi("ИЗБРАННОЕ")))
+            imgui.TextColored(ACC, EU(fromUi("ИЗБРАННОЕ")))
             for _, index in ipairs(favorites) do drawNavButton(index, width, "favorite") end
         end
 
@@ -4319,7 +4319,7 @@ local function setupGui()
                 end
                 if #visible > 0 then
                     imgui.Spacing()
-                    imgui.TextColored(GRAY, U(group[1]))
+                    imgui.TextColored(GRAY, EU(group[1]))
                     imgui.Separator()
                     for i, index in ipairs(visible) do
                         drawNavButton(index, width)
@@ -4346,10 +4346,10 @@ local function setupGui()
             imgui.Spacing()
             imgui.BeginChild("##sidebarStatus", V2(0, fs * 4.8), false)
             if CHK and CHK.active then
-                imgui.TextColored(GREEN, U(fromUi("● ПРОВЕРКА АКТИВНА")))
+                imgui.TextColored(GREEN, EU(fromUi("● ПРОВЕРКА АКТИВНА")))
                 bigText(fromUi("РАБОТАЕТ"), GREEN)
             else
-                imgui.TextColored(ACC, U(fromUi("● СИСТЕМА ГОТОВА")))
+                imgui.TextColored(ACC, EU(fromUi("● СИСТЕМА ГОТОВА")))
                 bigText(fromUi("ОЖИДАНИЕ"), ACC)
             end
             hint(fromUi("Авто /mp: ") .. (cfg.automp and fromUi("включено") or fromUi("выключено")))
@@ -4413,7 +4413,7 @@ local function setupGui()
             bigText("BYFILIPP", ACC)
             imgui.SameLine()
             hint("CONTROL CENTER  /  v" .. VERSION)
-            imgui.TextColored(GRAY, U(fromUi("ТЕКУЩИЙ РАЗДЕЛ  /  ") .. page[1]))
+            imgui.TextColored(GRAY, EU(fromUi("ТЕКУЩИЙ РАЗДЕЛ  /  ") .. page[1]))
             imgui.SameLine()
             local favoriteLabel = FH_CTRL.isFavorite(G.page) and "[*]" or "[+]"
             if imgui.Button(U(favoriteLabel) .. "##currentFavorite", V2(fs * 3.2, fs * 1.45)) then
@@ -4425,9 +4425,9 @@ local function setupGui()
             end
             imgui.SameLine()
             if CHK and CHK.active then
-                imgui.TextColored(GREEN, U(fromUi("● ПРОВЕРКА АКТИВНА")))
+                imgui.TextColored(GREEN, EU(fromUi("● ПРОВЕРКА АКТИВНА")))
             else
-                imgui.TextColored(ACC, U(fromUi("● ПОМОЩНИК ГОТОВ")))
+                imgui.TextColored(ACC, EU(fromUi("● ПОМОЩНИК ГОТОВ")))
             end
             imgui.EndChild()
 
@@ -4616,15 +4616,15 @@ local function setupGui()
                 local styleVar = imgui.StyleVar and imgui.StyleVar.WindowRounding
                 if styleVar ~= nil then imgui.PushStyleVar(styleVar, math.max(8, fs * 0.62)) end
                 if imgui.Begin("##ByFilippToast" .. i, toastWindows[i], toastFlags) then
-                    imgui.TextColored(tint, U("●"))
+                    imgui.TextColored(tint, EU("●"))
                     imgui.SameLine()
-                    imgui.TextColored(imgui.ImVec4(0.67, 0.72, 0.81, 1.0), U("BYFILIPP HELPER"))
+                    imgui.TextColored(imgui.ImVec4(0.67, 0.72, 0.81, 1.0), EU("BYFILIPP HELPER"))
                     imgui.SameLine()
-                    imgui.TextColored(imgui.ImVec4(0.48, 0.53, 0.62, 1.0), U("  /  " .. fromUi("СЕЙЧАС")))
+                    imgui.TextColored(imgui.ImVec4(0.48, 0.53, 0.62, 1.0), EU("  /  " .. fromUi("СЕЙЧАС")))
                     imgui.Spacing()
-                    imgui.TextColored(tint, U(item.title or fromUi("Уведомление")))
+                    imgui.TextColored(tint, EU(item.title or fromUi("Уведомление")))
                     imgui.Spacing()
-                    imgui.TextWrapped(U(item.message or ""))
+                    imgui.TextWrapped(EU(item.message or ""))
                 end
                 imgui.End()
                 if styleVar ~= nil then imgui.PopStyleVar() end
