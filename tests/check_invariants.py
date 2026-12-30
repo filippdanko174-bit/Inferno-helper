@@ -482,6 +482,9 @@ for _, value in ipairs(invalid) do
     local ok = pcall(AI.jsonDecode, value)
     assert(not ok, "invalid JSON was accepted: " .. value)
 end
+local deep = string.rep("[", 65) .. "0" .. string.rep("]", 65)
+local deepOk = pcall(AI.jsonDecode, deep)
+assert(not deepOk, "JSON nesting depth limit was not enforced")
 print("JSON codec tests passed")
 '''
     harness = harness.replace("CODEC", codec)
