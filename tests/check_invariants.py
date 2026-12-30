@@ -250,16 +250,54 @@ def check_script(path: Path) -> None:
     if len(re.findall(r"\blua_thread\.create\s*\(", source)) != 1:
         fail(f"{path.name}: unguarded Lua thread creation remains outside the send queue")
 
-    curl_safety_required = (
-        'local curlUrlAllowed = url:match("^https://',
-        'local curlKeyAllowed = key == "" or key:match("',
-        "if io.popen and curlUrlAllowed and curlKeyAllowed then",
+    ai_safety_required = (
+        "local function validApiUrl(value)",
+        "function AI.ready()",
+        "validApiUrl(cfg.aiUrl)",
+        "if not validApiUrl(url)",
+        'local okE, effil = pcall(require, "effil")',
+        'local okR, requests = pcall(require, "requests")',
+        "local okFactory, runner = pcall(function()",
+        "local okStatus, state = pcall(function() return handle:status() end)",
+        "trailing data after JSON value",
+        "JSON object key must be a string",
+        "local JSON_NULL = {}",
+        "if v == JSON_NULL then return \"null\"",
     )
-    for marker in curl_safety_required:
+    for marker in ai_safety_required:
         if marker not in source:
-            fail(f"{path.name}: unsafe curl fallback guard missing: {marker}")
-    if "not url:find" in source:
-        fail(f"{path.name}: legacy shell-interpolation guard is too permissive")
+            fail(f"{path.name}: secure AI transport / JSON parser marker missing: {marker}")
+    for forbidden in ("io.popen", "os.execute", "curl -", "ssl.https"):
+        if forbidden in source:
+            fail(f"{path.name}: AI must not use shell or synchronous HTTP fallback: {forbidden}")
+
+    admin_safety_required = (
+        "local function validAdminNick(nick)",
+        "validAdminNick(n)",
+        "validAdminNick(a.nick)",
+        'if not safeSend("/getoffstats " .. a.nick) then',
+        'math.max(0, math.min(100000, tonumber(v)))',
+    )
+    for marker in admin_safety_required:
+        if marker not in source:
+            fail(f"{path.name}: admin-list validation marker missing: {marker}")
+    leaders_safety_required = (
+        'if not safeSend(cmd) then LD.expect = nil return false end',
+        'if not ask("/aleaders", "all") then error("No /aleaders response received") end',
+        'if not ask("/leaders", "online") then error("No /leaders response received") end',
+        "if not LD.refresh() then return end",
+        "Leaders refresh timed out; admin checks were not started.",
+    )
+    for marker in leaders_safety_required:
+        if marker not in source:
+            fail(f"{path.name}: leaders refresh does not fail closed: {marker}")
+    if "created and #n.lines == 0" not in source:
+        fail(f"{path.name}: note rollback can delete an unrelated last note")
+    if 'string.format("<<%s>> %s | %s | %s", k, ttl, a.nick, t)' not in source:
+        fail(f"{path.name}: leader report separators are corrupted")
+    if "local queued = sendSeq(" not in source or "Giveaway announcement failed" not in source:
+        fail(f"{path.name}: giveaway must stop on failed announcement dispatch")
+
     if 'if not safeSend("/mp") then' not in source:
         fail(f"{path.name}: automatic MP can leave a stale dialog-response arm after a failed send")
 
