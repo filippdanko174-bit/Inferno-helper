@@ -23,6 +23,8 @@ def check_script(path: Path) -> None:
     help_page = source[page1_start:page2_start]
     if "MENU_ROWS" in help_page or "Все команды" in help_page:
         fail(f"{path.name}: command directory is still exposed in the GUI")
+    if 'reg("fcmd", uiMenu)' in source or "else uiMenu() end" in source:
+        fail(f"{path.name}: legacy command dialog must not be reachable from /fcmd or /fh fallback")
 
     page4_start = source.index("pages[4] =")
     page10_start = source.index("pages[10] =", page4_start)
