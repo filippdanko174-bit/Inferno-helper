@@ -272,7 +272,7 @@ local function isComplaintDialog(style, title, text)
     return hasAdminContext and hasComplaint and hasPrompt
 end
 
-local function scheduleReply(answer)
+local function scheduleReply(answer, isTest)
     if pendingReply then
         cancelledCount = cancelledCount + 1
     end
@@ -285,13 +285,14 @@ local function scheduleReply(answer)
     pendingReply = true
     pendingCode = answer
     awaitingDialog = nil
-    status = string.format('Код найден. Отправка через %d мс.', delay)
+    status = isTest and 'Тест /rep: отправка через ' .. tostring(delay) .. ' мс.' or
+        string.format('Код найден. Отправка через %d мс.', delay)
 
     lua_thread.create(function()
         wait(delay)
 
         -- A newer announcement or the OFF button cancels this queued reply.
-        if thisRequest ~= requestSerial or not enabled[0] then return end
+        if thisRequest ~= requestSerial or (not isTest and not enabled[0]) then return end
 
         if not isSampLoaded() then
             finishPendingReply('SA-MP недоступен. Ответ не отправлен.')
@@ -313,7 +314,8 @@ local function scheduleReply(answer)
         local dialogRequest = {
             code = answer,
             request = thisRequest,
-            startedAt = os.clock()
+            startedAt = os.clock(),
+            isTest = isTest == true
         }
         awaitingDialog = dialogRequest
 
@@ -368,7 +370,7 @@ end
 function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
     local request = awaitingDialog
     if not request then return end
-    if not enabled[0] or request.request ~= requestSerial then return end
+    if (not request.isTest and not enabled[0]) or request.request ~= requestSerial then return end
 
     if os.clock() - request.startedAt > 10 then
         finishPendingReply('Время ожидания формы /rep истекло.')
@@ -384,7 +386,7 @@ function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
 
     local function sendResponse()
         wait(150)
-        if not enabled[0] or request.request ~= requestSerial then return end
+        if (not request.isTest and not enabled[0]) or request.request ~= requestSerial then return end
 
         local callOk, result = pcall(
             sampSendDialogResponse,
@@ -399,10 +401,14 @@ function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
 
         if callOk and result ~= false then
             sentCount = sentCount + 1
-            caughtCount = caughtCount + 1
-            lastCaughtCode = request.code
-            status = 'Ответ отправлен: ' .. toUtf8(request.code)
-            notifyCaught(request.code)
+            if request.isTest then
+                status = 'Тест /rep: текст test отправлен.'
+            else
+                caughtCount = caughtCount + 1
+                lastCaughtCode = request.code
+                status = 'Ответ отправлен: ' .. toUtf8(request.code)
+                notifyCaught(request.code)
+            end
         else
             status = 'Не удалось отправить ответ в форме /rep.'
             print('[ByFilipp Giveaway AutoReply] dialog response error: ' .. tostring(result))
@@ -426,10 +432,14 @@ function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
     pendingCode = ''
     if callOk and result ~= false then
         sentCount = sentCount + 1
-        caughtCount = caughtCount + 1
-        lastCaughtCode = request.code
-        status = 'Ответ отправлен: ' .. toUtf8(request.code)
-        notifyCaught(request.code)
+        if request.isTest then
+            status = 'Тест /rep: текст test отправлен.'
+        else
+            caughtCount = caughtCount + 1
+            lastCaughtCode = request.code
+            status = 'Ответ отправлен: ' .. toUtf8(request.code)
+            notifyCaught(request.code)
+        end
     else
         status = 'Не удалось отправить ответ в форме /rep.'
         print('[ByFilipp Giveaway AutoReply] dialog response error: ' .. tostring(result))
@@ -456,6 +466,14 @@ imgui.OnFrame(
                 saveSettings()
                 enabled[0] = true
                 status = 'Ловля включена. Ожидание объявления о раздаче.'
+            end
+        end
+
+        if imgui.Button('ТЕСТ /rep', imgui.ImVec2(-1, 50 * dpiScale)) then
+            if pendingReply then
+                status = 'Дождись завершения текущей отправки.'
+            else
+                scheduleReply('test', true)
             end
         end
 
