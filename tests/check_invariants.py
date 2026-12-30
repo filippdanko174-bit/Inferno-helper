@@ -282,10 +282,22 @@ def check_script(path: Path) -> None:
         "validAdminNick(a.nick)",
         'if not safeSend("/getoffstats " .. a.nick) then',
         'math.max(0, math.min(100000, tonumber(v)))',
+        "local added, upd, skipped = 0, 0, 0",
+        "elseif #AD.list < 500 then",
+        "return added, upd, skipped",
     )
     for marker in admin_safety_required:
         if marker not in source:
             fail(f"{path.name}: admin-list validation marker missing: {marker}")
+    if source.count("if skipped > 0 then AD.status = AD.status .. \" (limit 500, skipped \" .. skipped .. \")\" end") != 2:
+        fail(f"{path.name}: admin import does not report entries skipped by the 500-row cap")
+    settings_loader_start = source.index("local function loadCfg()")
+    settings_loader_end = source.index("\\nlocal templates =", settings_loader_start)
+    settings_loader = source[settings_loader_start:settings_loader_end]
+    if 'line:match("^(%w+)=(.*)$")' not in settings_loader:
+        fail(f"{path.name}: settings loader does not preserve intentional empty values")
+    if 'line:match("^(%w+)=(.+)$")' in settings_loader:
+        fail(f"{path.name}: settings loader still ignores empty values")
     leaders_safety_required = (
         'if not safeSend(cmd) then LD.expect = nil return false end',
         'if not ask("/aleaders", "all") then error("No /aleaders response received") end',
