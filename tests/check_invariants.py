@@ -130,6 +130,12 @@ def check_script(path: Path) -> None:
     nav = source[source.index("local function drawBody()"):]
     if "{ 15, 16, 17, 18 }" not in nav:
         fail(f"{path.name}: Control navigation group is incomplete")
+    if 'local function drawNavButton(index, width, idScope)' not in nav:
+        fail(f"{path.name}: navigation button does not accept a unique ID scope")
+    if 'tostring(idScope or "regular") .. index' not in nav:
+        fail(f"{path.name}: navigation buttons still share ImGui IDs")
+    if 'drawNavButton(index, width, "favorite")' not in nav:
+        fail(f"{path.name}: favorite buttons do not use a separate ImGui ID scope")
 
     dashboard_start = source.index("pages[12] =")
     dashboard_end = source.index("pages[13] =", dashboard_start)
