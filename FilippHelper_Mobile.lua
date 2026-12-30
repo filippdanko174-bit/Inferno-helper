@@ -1440,12 +1440,26 @@ local function gwStart(param, isLast)
     gw.word, gw.prize, gw.last = lower1251(word), prize, isLast
     gw.stat, gw.amount = parsePrize(prize)
     gw.t0 = os.clock()
+    gw.runId = (gw.runId or 0) + 1
+    local runId = gw.runId
     gw.active = true
     local head = isLast and "ФИНАЛ! " or ""
-    sendSeq({
+    local queued = sendSeq({
         string.format("/aad %s %sПриз: %s", GW_TAG, head, prize),
         string.format("/aad %s Кто первым отправит в /rep слово «%s» - тот победил!", GW_TAG, word),
-    }, SEND_GAP)
+    }, SEND_GAP, function(success)
+        if not success and gw.runId == runId then
+            gw.active = false
+            gw.last = false
+            fmsg("Giveaway announcement failed; the giveaway was stopped.")
+        end
+    end)
+    if not queued then
+        gw.active = false
+        gw.last = false
+        fmsg("Could not queue giveaway announcement.")
+        return false
+    end
     if gw.stat then
         fmsg(string.format("Раздача запущена. Слово: {FFFF00}%s{FFFFFF}. Приз выдастся сам (стата %d, кол-во %s).", word, gw.stat, gw.amount))
     else
@@ -1707,6 +1721,7 @@ local function noteAdd(title, text)
     title = trim(title:gsub("[%[%]]", ""))
     if title == "" or #title > 40 then return false, "Название: до 40 символов." end
     local n = findNote(title)
+    local created = n == nil
     if not n then
         if #notes >= NOTE_MAX then return false, "Лимит заметок: " .. NOTE_MAX end
         n = { title = title, lines = {} }
@@ -1718,7 +1733,7 @@ local function noteAdd(title, text)
         if piece ~= "" and #n.lines < NOTE_LINES then n.lines[#n.lines + 1] = piece added = added + 1 end
     end
     if added == 0 then
-        if #n.lines == 0 then table.remove(notes) end
+        if created and #n.lines == 0 then table.remove(notes, #notes) end
         return false, "Пустой текст, ничего не добавлено."
     end
     saveNotes()
@@ -2816,7 +2831,7 @@ function LD.lead()
             if k == g[1] then
                 local r = AD.res[a.nick:lower()]
                 local t = (r and r.value) and string.format("%dч %dм", math.floor(r.value / 60), r.value % 60) or "нет данных"
-                items[#items + 1] = { ord = ord, i = i, line = string.format("<<%s>> %s â€” %s â€” %s", k, ttl, a.nick, t) }
+                items[#items + 1] = { ord = ord, i = i, line = string.format("<<%s>> %s | %s | %s", k, ttl, a.nick, t) }
             end
         end
         table.sort(items, function(x, y) if x.ord ~= y.ord then return x.ord < y.ord end return x.i < y.i end)
