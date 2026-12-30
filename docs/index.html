@@ -1,16 +1,52 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FilippHelper</title>
-<style>
-:root{--bg:#fff;--fg:#1c1c1f;--accent:#1c7ed6;--card:#f1f4f8}
-@media(prefers-color-scheme:dark){:root{--bg:#121417;--fg:#ececee;--card:#1d2127}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:40px 16px}h1{color:var(--accent);margin:0 0 4px}
-.card{background:var(--card);border-radius:12px;padding:16px 20px;margin:16px 0}
-code{background:var(--card);padding:2px 6px;border-radius:6px}
-a.btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;margin:0 6px 6px 0}
-</style></head><body><main>
-<h1>FilippHelper</h1><p>Помощник администратора SA-MP. Автор: <b>ByFilipp</b></p>
-<p><a class="btn" href="../FilippHelper.lua">Скачать для ПК</a><a class="btn" href="../FilippHelper_Mobile.lua">Скачать для Android</a></p>
-<div class="card"><b>Возможности</b><ul><li>Раздачи призов: <code>/gw</code>, <code>/gwlast</code></li><li>Репорты и быстрый ответ: <code>/reports</code>, <code>/rr</code></li><li>Свой биндер: окно <code>/fbind</code></li></ul></div>
-<div class="card"><b>Установка</b><br>Файл — в папку скриптов, в игре <code>/fh</code>. Поддержка: @ByFilipp123</div>
-</main></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131a">
+  <title>FilippHelper | ByFilipp</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0d12;--panel:#151923;--text:#f4f6fb;--muted:#aab2c3;--accent:#8b5cf6}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 50% -20%,#2b2050 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{max-width:860px;margin:auto;padding:64px 22px}
+    h1{font-size:clamp(2.5rem,8vw,4.4rem);letter-spacing:-.06em;line-height:1.05;margin:0}
+    p{color:var(--muted)}
+    .lead{font-size:1.15rem;max-width:650px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+    a{color:inherit;text-decoration:none}
+    .btn{display:inline-flex;padding:12px 18px;border-radius:13px;background:var(--accent);font-weight:650}
+    .btn.secondary{background:#242a38}
+    .panel{background:linear-gradient(145deg,#191e2a,#11151d);border:1px solid #ffffff14;border-radius:20px;padding:24px;margin-top:18px}
+    code{color:#d5c3ff;background:#ffffff0b;padding:3px 7px;border-radius:7px}
+    ul{padding-left:22px;color:var(--muted)}
+    footer{margin-top:42px;color:#7f899b;font-size:.9rem}
+  </style>
+</head>
+<body>
+<main>
+  <p>BYFILIPP / SA-MP TOOLING</p>
+  <h1>FilippHelper</h1>
+  <p class="lead">Помощник администратора SA-MP с единым графическим центром управления для ПК и Android.</p>
+  <div class="actions">
+    <a class="btn" href="../FilippHelper.lua">Скачать для ПК</a>
+    <a class="btn secondary" href="../FilippHelper_Mobile.lua">Скачать для Android</a>
+  </div>
+  <section class="panel">
+    <h2>Одно окно управления</h2>
+    <p>Открой интерфейс командой <code>/fh</code>. Все инструменты запускаются из панели: репорты, мероприятия, биндер, проверка, заметки, нормы, журнал, уведомления и профили.</p>
+    <p>Отдельные команды помощника не нужны. Игровые команды отправляются только после нажатия соответствующих кнопок.</p>
+  </section>
+  <section class="panel">
+    <h2>Установка</h2>
+    <ul>
+      <li>Выбери файл под свою платформу.</li>
+      <li>Помести его в папку скриптов MoonLoader или MonetLoader.</li>
+      <li>Запусти игру и введи <code>/fh</code>.</li>
+    </ul>
+    <p>Поддержка: @ByFilipp123</p>
+  </section>
+  <footer>ByFilippHelper · Автор ByFilipp</footer>
+</main>
+</body>
+</html>
