@@ -2107,17 +2107,42 @@ local INFO = {
     capt = function() showRules("capt") end, biz = function() showRules("biz") end, q = askVopros,
 }
 local vrThread
+local vrToken = 0
+
+local function stopVehicleTimer()
+    if not vrThread then
+        fmsg(fromUi("Таймер не запущен."))
+        return false
+    end
+    vrToken = vrToken + 1
+    local thread = vrThread
+    vrThread = nil
+    local ok, err = pcall(function() thread:terminate() end)
+    if not ok then
+        pcall(FH_CTRL.captureError, "Vehicle timer cancellation", err)
+        fmsg(fromUi("Не удалось отменить таймер транспорта."))
+        return false
+    end
+    fmsg(fromUi("Удаление транспорта отменено."))
+    return true
+end
 
 local function dvTimer(spawn)
     if vrThread then fmsg("Таймер уже идёт (остановить: /vrstop).") return end
+    vrToken = vrToken + 1
+    local timerToken = vrToken
     vrThread = createThread("Vehicle timer", function()
-        pcall(function()
-            safeSend("/a Через 15 секунд админ-транспорт будет удалён" .. (spawn and " и весь транспорт сервера возвращён на места!" or "!"))
+        local ok, err = pcall(function()
+            if not safeSend("/a Через 15 секунд админ-транспорт будет удалён" .. (spawn and " и весь транспорт сервера возвращён на места!" or "!")) then error("vehicle warning dispatch failed") end
             wait(15000)
-            safeSend("/dvall")
-            if spawn then wait(1500) safeSend("/spawncars") end
+            if not safeSend("/dvall") then error("vehicle delete dispatch failed") end
+            if spawn then wait(1500) if not safeSend("/spawncars") then error("vehicle spawn dispatch failed") end end
         end)
-        vrThread = nil
+        if vrToken == timerToken then vrThread = nil end
+        if not ok and vrToken == timerToken then
+            pcall(FH_CTRL.captureError, "Vehicle timer", err)
+            fmsg("Vehicle timer stopped because a command could not be sent.")
+        end
     end)
     if not vrThread then
         fmsg("Could not start vehicle timer.")
@@ -3278,7 +3303,7 @@ local function setupGui()
         imgui.Spacing()
         imgui.Spacing()
         hint("Удаление админ-каров: сначала предупреждение в /a, через 15 секунд /dvall.")
-        if imgui.Button(U("Отменить удаление") .. "##cvs", bw) then post(function() pcall(sampProcessChatInput, "/vrstop") end) end
+        if imgui.Button(U("Отменить удаление") .. "##cvs", bw) then post(function() stopVehicleTimer() end) end
     end }
 
     local function selNames()
