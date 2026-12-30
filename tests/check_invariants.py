@@ -128,8 +128,8 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: log text is truncated by bytes and may corrupt Android UTF-8")
 
     nav = source[source.index("local function drawBody()"):]
-    if "{ 15, 16, 17, 18 }" not in nav:
-        fail(f"{path.name}: Control navigation group is incomplete")
+    if '{ fromUi("НАСТРОЙКИ И СИСТЕМА"), { 8, 15, 16, 17, 18 } }' not in nav:
+        fail(f"{path.name}: Settings and system navigation group is incomplete")
     if 'local function drawNavButton(index, width, idScope)' not in nav:
         fail(f"{path.name}: navigation button does not accept a unique ID scope")
     if 'tostring(idScope or "regular") .. index' not in nav:
