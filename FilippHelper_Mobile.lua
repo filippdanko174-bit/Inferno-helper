@@ -2186,13 +2186,6 @@ local function carsDo(kind)
         dvTimer(true)
     end
 end
-    if kind == "spawn" then safeSend("/spawncars")
-    elseif kind == "dv" then dvTimer(false)
-    elseif kind == "fuel" then safeSend("/fuelcars")
-    elseif kind == "dvs" then dvTimer(true)
-    end
-end
-
 local function infoDo(kind, arg) local f = INFO[kind] if f then f(arg) end end
 
 local postedActions = {}
