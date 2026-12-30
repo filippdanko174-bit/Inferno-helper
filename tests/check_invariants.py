@@ -366,7 +366,7 @@ def check_script(path: Path) -> None:
     if 'local function EU(s) return (toUi(tostring(s)):gsub("%%", "%%%%")) end' not in source:
         fail(f"{path.name}: safe ImGui format-string escaping helper is missing")
     for line_number, line in enumerate(source.splitlines(), 1):
-        if re.search(r"imgui\\.Text(?:Colored|Wrapped|Disabled|Unformatted)?\\(", line) and re.search(r"\\b(?:U|toUi)\\(", line):
+        if re.search(r"imgui\.Text(?:Colored|Wrapped|Disabled|Unformatted)?\(", line) and re.search(r"\b(?:U|toUi)\(", line):
             fail(f"{path.name}:{line_number}: ImGui text still receives unescaped formatted content")
 
     if "isSampfuncsLoaded" in source:
