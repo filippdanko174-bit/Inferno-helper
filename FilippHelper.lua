@@ -2293,7 +2293,7 @@ function LD.saveRaw()
 end
 
 function LD.refresh()
-    if LD.busy then return end
+    if LD.busy then return false end
     LD.busy = true
     LD.status = "\199\224\239\240\224\248\232\226\224\254 /aleaders..."
     LD.raw, LD.rawMiss = {}, {}
@@ -2301,16 +2301,16 @@ function LD.refresh()
         local ok, err = pcall(function()
             local function ask(cmd, kind)
                 LD.expect, LD.got = kind, false
-                safeSend(cmd)
+                if not safeSend(cmd) then LD.expect = nil return false end
                 local t0 = os.clock()
                 while not LD.got and os.clock() - t0 < 5 do wait(100) end
                 LD.expect = nil
                 return LD.got
             end
-            ask("/aleaders", "all")
+            if not ask("/aleaders", "all") then error("No /aleaders response received") end
             LD.status = "\199\224\239\240\224\248\232\226\224\254 /leaders..."
             wait(2000)
-            ask("/leaders", "online")
+            if not ask("/leaders", "online") then error("No /leaders response received") end
             LD.merge()
             LD.saveRaw()
         end)
@@ -2472,6 +2472,10 @@ end
 
 AD = { list = {}, res = {}, expect = nil, cap = nil, busy = false, status = "", norm = 120, key = "\238\237\235\224\233\237", pageIdx = 14 }
 
+local function validAdminNick(nick)
+    return type(nick) == "string" and #nick <= 24 and nick:match("^[%w_]+$") ~= nil and nick:find("_", 1, true) ~= nil
+end
+
 function AD.parse(text)
     local out = {}
     text = tostring(text or ""):gsub("{%x%x%x%x%x%x}", ""):gsub("\r", "")
@@ -2479,11 +2483,11 @@ function AD.parse(text)
         line = trim(line:gsub("\t", " "))
         local nick, rest = line:match("^%d+%.%s*.-%s%-%s+([%a][%w%.%[%]]*_[%w_%.%[%]]+)(.*)$")
         if not nick then nick, rest = line:match("^.-%s%-%s+([%a][%w%.%[%]]*_[%w_%.%[%]]+)(.*)$") end
-        if nick then
+        if nick and validAdminNick(nick) and #out < 500 then
             rest = rest:gsub("^%s*|%s*", ""):gsub("^%s+I%s+", "")
             local role = rest:match("^(.-)%s*|") or rest
             role = role:match("^(.-)%s+I%s") or role
-            role = trim(role:gsub("%s+%d+%.%d+.*$", ""))
+            role = trim(role:gsub("%s+%d+%.%d+.*$", ""):gsub("[%c|]", " ")):sub(1, 80)
             out[#out + 1] = { nick = nick, role = role }
         end
     end
@@ -2493,7 +2497,9 @@ end
 function AD.save()
     pcall(function()
         local f = assert(io.open(ldDir() .. "/FilippHelper_admins.txt", "wb"))
-        for _, a in ipairs(AD.list) do f:write(a.nick, "|", a.role, "\r\n") end
+        for _, a in ipairs(AD.list) do
+            if validAdminNick(a.nick) then f:write(a.nick, "|", tostring(a.role or ""):gsub("[%c|]", " "):sub(1, 80), "\r\n") end
+        end
         f:close()
     end)
 end
@@ -2507,11 +2513,16 @@ function AD.saveCfg()
 end
 
 function AD.load()
+    AD.list = {}
+    local seen = {}
     local f = io.open(ldDir() .. "/FilippHelper_admins.txt", "rb")
     if f then
         for line in f:lines() do
             local n, r = line:gsub("\r", ""):match("^([^|]+)|(.*)$")
-            if n then AD.list[#AD.list + 1] = { nick = n, role = r } end
+            if validAdminNick(n) and not seen[n:lower()] and #AD.list < 500 then
+                seen[n:lower()] = true
+                AD.list[#AD.list + 1] = { nick = n, role = tostring(r or ""):gsub("[%c|]", " "):sub(1, 80) }
+            end
         end
         f:close()
     end
@@ -2520,8 +2531,8 @@ function AD.load()
         for line in f:lines() do
             line = line:gsub("\r", "")
             local k, v = line:match("^(%a+)=(.*)$")
-            if k == "norm" and tonumber(v) then AD.norm = math.min(100000, tonumber(v)) end
-            if k == "key" then AD.key = v end
+            if k == "norm" and tonumber(v) then AD.norm = math.max(0, math.min(100000, tonumber(v))) end
+            if k == "key" then AD.key = tostring(v or ""):gsub("[%c]", ""):sub(1, 40) end
         end
         f:close()
     end
@@ -2625,10 +2636,17 @@ function AD.saveRaw()
 end
 
 function AD.run(nicks)
-    if AD.busy then return end
+    if AD.busy then return false end
+    if type(nicks) ~= "table" then nicks = {} end
     if #nicks == 0 then AD.status = "\209\239\232\241\238\234 \224\228\236\232\237\238\226 \239\243\241\242." return end
-    local queue = {}
-    for i, a in ipairs(nicks) do queue[i] = a end
+    local queue, seen = {}, {}
+    for _, a in ipairs(nicks) do
+        if type(a) == "table" and validAdminNick(a.nick) and not seen[a.nick:lower()] and #queue < 500 then
+            seen[a.nick:lower()] = true
+            queue[#queue + 1] = { nick = a.nick, role = tostring(a.role or ""):gsub("[%c|]", " "):sub(1, 80) }
+        end
+    end
+    if #queue == 0 then AD.status = "No valid admin names to check." return false end
     AD.busy = true
     local adminThread = createThread("Admin stats check", function()
         local ok, err = pcall(function()
@@ -2636,7 +2654,7 @@ function AD.run(nicks)
                 AD.status = string.format("\207\240\238\226\229\240\234\224 %d/%d: %s", i, #queue, a.nick)
                 local cap = { lines = {}, last = nil, dialog = false }
                 AD.cap, AD.expect = cap, a.nick
-                safeSend("/getoffstats " .. a.nick)
+                if not safeSend("/getoffstats " .. a.nick) then error("Could not send admin stats request for " .. a.nick) end
                 local t0 = os.clock()
                 while os.clock() - t0 < 5 do
                     wait(100)
@@ -2743,9 +2761,10 @@ end
 
 function LD.updateAll()
     local updateThread = createThread("Leaders and admin refresh", function()
-        LD.refresh()
+        if not LD.refresh() then return end
         local t0 = os.clock()
         while LD.busy and os.clock() - t0 < 25 do wait(200) end
+        if LD.busy then fmsg("Leaders refresh timed out; admin checks were not started.") return end
         wait(2500)
         AD.run(AD.list)
     end)
