@@ -997,7 +997,12 @@ local autoMp = { armed = false, t0 = 0 }
 local function armAutoMp(force)
     if not force and not cfg.automp then return end
     autoMp.armed, autoMp.t0 = true, os.clock()
-    safeSend("/mp")
+    if not safeSend("/mp") then
+        autoMp.armed = false
+        fmsg(fromUi("Не удалось отправить /mp."))
+        return false
+    end
+    return true
 end
 
 local AD
