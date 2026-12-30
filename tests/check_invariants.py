@@ -128,8 +128,46 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: log text is truncated by bytes and may corrupt Android UTF-8")
 
     nav = source[source.index("local function drawBody()"):]
-    if "{ 15, 16, 17, 18 }" not in nav:
-        fail(f"{path.name}: Control navigation group is incomplete")
+    if '{ fromUi("НАСТРОЙКИ И СИСТЕМА"), { 8, 15, 16, 17, 18 } }' not in nav:
+        fail(f"{path.name}: Settings and system navigation group is incomplete")
+    if 'local function drawNavButton(index, width, idScope)' not in nav:
+        fail(f"{path.name}: navigation button does not accept a unique ID scope")
+    if 'tostring(idScope or "regular") .. index' not in nav:
+        fail(f"{path.name}: navigation buttons still share ImGui IDs")
+    if 'drawNavButton(index, width, "favorite")' not in nav:
+        fail(f"{path.name}: favorite buttons do not use a separate ImGui ID scope")
+
+    dashboard_start = source.index("pages[12] =")
+    dashboard_end = source.index("pages[13] =", dashboard_start)
+    dashboard = source[dashboard_start:dashboard_end]
+    check_end = source.index("pages[14] =", dashboard_end)
+    check_page = source[dashboard_end:check_end]
+    if "local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0" not in nav:
+        fail(f"{path.name}: hidden-scrollbar flag is missing")
+    if 'imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)' not in nav:
+        fail(f"{path.name}: dashboard scrollbar is not hidden")
+    if 'imgui.BeginChild("##sidebar", V2(sideW, 0), true, noScrollbar)' not in nav:
+        fail(f"{path.name}: sidebar scrollbar is not hidden")
+    if "V2(0, fs * 3.8)" not in dashboard or "math.min(1, #FH_CTRL.data.activity)" not in dashboard:
+        fail(f"{path.name}: compact dashboard activity preview is missing")
+    for child in ("##dashHero", "##dashMetric", "##dashModule", "##dashActivity"):
+        line = next((row for row in dashboard.splitlines() if f'imgui.BeginChild("{child}' in row), "")
+        if "noScrollbar" not in line:
+            fail(f"{path.name}: dashboard child {child} still shows a scrollbar")
+    if "local modules = {" not in dashboard:
+        fail(f"{path.name}: dashboard module cards are missing")
+    else:
+        module_start = dashboard.index("local modules = {")
+        module_end = dashboard.index("\n        }", module_start)
+        module_block = dashboard[module_start:module_end]
+        if module_block.index('"ПРОВЕРКА"') > module_block.index('"РЕПОРТЫ"') or module_block.index('"РЕПОРТЫ"') > module_block.index('"РАЗДАЧИ"'):
+            fail(f"{path.name}: dashboard modules are not ordered by frequent use")
+    if 'fromUi("ЧАСТО ИСПОЛЬЗУЮТСЯ"), { 12, 13, 3, 2, 4 }' not in nav:
+        fail(f"{path.name}: frequent navigation items are not prioritized")
+    if "roleColumns" not in check_page or "drawRoleRange(1, 7)" not in check_page or "drawRoleRange(8, #ROLES)" not in check_page:
+        fail(f"{path.name}: responsive role grid is incomplete")
+    if "imgui.TextWrapped(U(i .. \". \" .. e.name" not in check_page or "imgui.SameLine(fs * 16)" in check_page:
+        fail(f"{path.name}: check response IDs can be clipped by the fixed column")
 
     page17_start = source.index("pages[17] =")
     page17_end = source.index("pages[18] =", page17_start)
@@ -153,9 +191,82 @@ def check_script(path: Path) -> None:
     if 'name .. ".control"' not in profile_page or "FH_CTRL.backupFile(settingsPath)" not in profile_page:
         fail(f"{path.name}: profiles do not preserve and back up module preferences")
 
+    stability_required = (
+        'if type(isSampAvailable) ~= "function" then',
+        'while not isSampAvailable() do wait(100) end',
+        'if not safeSend(line) then',
+        'error("chat dispatch rejected at automation step " .. tostring(i))',
+        'if not okRun then pcall(FH_CTRL.captureError, "Send queue", runErr) end',
+        'pcall(FH_CTRL.captureError, "Send thread", createErr)',
+        'pcall(FH_CTRL.captureError, "Automation", err)',
+        'if not FH_CTRL.prefs.toast then FH_CTRL.data.toasts = {} end',
+        'return FH_CTRL.prefs.toast and FH_CTRL.data.toasts and #FH_CTRL.data.toasts > 0',
+        'toastBuf[0] = FH_CTRL.prefs.toast and true or false',
+        'toastDurationBuf[0] = FH_CTRL.prefs.toastDuration or 4',
+        'saveCfg()',
+        "function FH_CTRL.toast(title, message, kind)",
+        "function FH_CTRL.captureError(source, err)",
+        "function FH_CTRL.writeDiagnosticReport(checks, version)",
+        "while #queue > 4 do table.remove(queue) end",
+        "while #FH_CTRL.data.errors > 30 do table.remove(FH_CTRL.data.errors) end",
+        'local toastWindows = { imgui.new.bool(true)',
+        'imgui.Begin("##ByFilippToast" .. i',
+        "local bindDelayBuf = imgui.new.int(SEND_GAP)",
+        "##automationDelay",
+        "cfg.compactUi or sw < 900",
+        'FH_CTRL.prefs.toastDuration = math.max(2, math.min(8, tonumber(toastDurationBuf[0]) or 4))',
+        "ByFilippHelper_diagnostic_",
+        "FilippHelper_errors.log",
+        'pcall(FH_CTRL.captureError, "GUI action", err)',
+        'pcall(FH_CTRL.captureError, "Server message callback", err)',
+        'pcall(FH_CTRL.captureError, "Main tick", errT)',
+    )
+    for marker in stability_required:
+        if marker not in source:
+            fail(f"{path.name}: missing stability-suite invariant: {marker}")
+    expected_platform = "PC / MoonLoader" if path.name == "FilippHelper.lua" else "Android / MonetLoader"
+    if f'"Platform: " .. "{expected_platform}"' not in source:
+        fail(f"{path.name}: diagnostic report platform label is incorrect")
+    if 'then FH_CTRL.captureError("Send queue"' in source or 'then FH_CTRL.captureError("Automation"' in source:
+        fail(f"{path.name}: error reporter can throw outside a protected call")
+
+    animation_required = (
+        "local function easeOutCubic(started, duration)",
+        "local function updatePressAnimation()",
+        "local wasVisible = false",
+        "local openDuration = 0.28",
+        "local scale = 0.92 + 0.08 * openProgress",
+        "imgui.SetNextWindowSize(V2(targetW * scale, targetH * scale), imgui.Cond.Always)",
+        "local pageOffset = (1 - pageProgress) * math.max(7, fs * 0.70)",
+        "imgui.SetCursorPosY(imgui.GetCursorPosY() + pageOffset)",
+        "if mouseDown and not G.mouseWasDown then G.clickPulseAt = now end",
+        "local clickPulse = 0",
+        "colors[Col.ButtonActive]",
+        "colors[Col.HeaderActive]",
+    )
+    for marker in animation_required:
+        if marker not in source:
+            fail(f"{path.name}: missing visible UI animation invariant: {marker}")
+    for slider_call in ("imgui.SliderFloat(", "imgui.SliderInt(", "imgui.VSliderFloat(", "imgui.VSliderInt(", "imgui.DragFloat(", "imgui.DragInt("):
+        if slider_call in source:
+            fail(f"{path.name}: unnecessary numeric sliders must not be present in the GUI")
+    if "isSampfuncsLoaded" in source:
+        fail(f"{path.name}: script must not require the unrelated SAMPFUNCS plugin")
     print(f"[OK] {path.name}: GUI-only mode, Binder, MP winner, history, profiles, send flow and diagnostics")
+
+def check_readme() -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for target in re.findall(r"\]\(([^)]+)\)", readme):
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        relative = target.split("#", 1)[0]
+        if relative and not (ROOT / relative).exists():
+            fail(f"README.md: broken local link: {target}")
+    if "[✨ Что такое ByFilippHelper](#-что-такое-byfilipphelper)" not in readme:
+        fail("README.md: table-of-contents anchor for ByFilippHelper is incorrect")
 
 for name in SCRIPTS:
     check_script(ROOT / name)
+check_readme()
 
 print("[OK] All repository invariants passed.")

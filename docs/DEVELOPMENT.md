@@ -37,3 +37,13 @@ Before calling a build stable, test it in the target loader and record the loade
 5. Run a short binder sequence and verify that messages do not overlap.
 6. Test the same scenarios separately on PC and Android.
 7. Save the relevant log excerpt for any freeze or crash; do not treat a successful syntax check as proof of runtime stability.
+
+
+## ByFilippHelper stability suite
+
+- Runtime exceptions at GUI, server-message, command, send-queue and main-loop boundaries are captured in a bounded in-memory list and config/FilippHelper_errors.log.
+- The in-game toast queue is capped at four items and expires using os.clock(). It runs independently of the main panel visibility.
+- Diagnostic reports are written to config/ByFilippHelper_diagnostic_YYYYMMDD_HHMMSS.txt; API keys are not included.
+- The automation page edits existing button-triggered sequences, step text and inter-step delay. Sequences remain manually started and can be stopped; per-step {wait(ms)} markers are retained.
+- Compact navigation, toast enablement, toast duration and position are persisted.
+- Static CI checks do not replace PC MoonLoader and Android MonetLoader runtime tests.
