@@ -229,6 +229,23 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: diagnostic report platform label is incorrect")
     if 'then FH_CTRL.captureError("Send queue"' in source or 'then FH_CTRL.captureError("Automation"' in source:
         fail(f"{path.name}: error reporter can throw outside a protected call")
+
+    animation_required = (
+        "local function easeOutCubic(started, duration)",
+        "local function pushUiAlpha(alpha)",
+        "local function updatePressAnimation()",
+        "G.pressStrength = math.min(1, G.pressStrength + dt * 10)",
+        "local wasVisible = false",
+        "G.openStarted = os.clock()",
+        "local offset = (1 - openProgress) * fs * 0.65",
+        "local pageProgress = G.pageAnimAt > 0 and easeOutCubic(G.pageAnimAt, 0.18) or 1",
+        "local pageAlphaPushed = pushUiAlpha(0.68 + 0.32 * pageProgress)",
+        "colors[Col.ButtonActive]",
+        "colors[Col.HeaderActive]",
+    )
+    for marker in animation_required:
+        if marker not in source:
+            fail(f"{path.name}: missing UI animation invariant: {marker}")
     if "isSampfuncsLoaded" in source:
         fail(f"{path.name}: script must not require the unrelated SAMPFUNCS plugin")
     print(f"[OK] {path.name}: GUI-only mode, Binder, MP winner, history, profiles, send flow and diagnostics")
