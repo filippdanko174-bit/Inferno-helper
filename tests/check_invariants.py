@@ -131,6 +131,24 @@ def check_script(path: Path) -> None:
     if "{ 15, 16, 17, 18 }" not in nav:
         fail(f"{path.name}: Control navigation group is incomplete")
 
+    dashboard_start = source.index("pages[12] =")
+    dashboard_end = source.index("pages[13] =", dashboard_start)
+    dashboard = source[dashboard_start:dashboard_end]
+    check_end = source.index("pages[14] =", dashboard_end)
+    check_page = source[dashboard_end:check_end]
+    if "local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0" not in nav:
+        fail(f"{path.name}: hidden-scrollbar flag is missing")
+    if 'imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)' not in nav:
+        fail(f"{path.name}: dashboard scrollbar is not hidden")
+    if 'imgui.BeginChild("##sidebar", V2(sideW, 0), true, noScrollbar)' not in nav:
+        fail(f"{path.name}: sidebar scrollbar is not hidden")
+    if "V2(0, fs * 3.8)" not in dashboard or "math.min(1, #FH_CTRL.data.activity)" not in dashboard:
+        fail(f"{path.name}: compact dashboard activity preview is missing")
+    if "roleColumns" not in check_page or "drawRoleRange(1, 7)" not in check_page or "drawRoleRange(8, #ROLES)" not in check_page:
+        fail(f"{path.name}: responsive role grid is incomplete")
+    if "imgui.TextWrapped(U(i .. \". \" .. e.name" not in check_page or "imgui.SameLine(fs * 16)" in check_page:
+        fail(f"{path.name}: check response IDs can be clipped by the fixed column")
+
     page17_start = source.index("pages[17] =")
     page17_end = source.index("pages[18] =", page17_start)
     page17 = source[page17_start:page17_end]
