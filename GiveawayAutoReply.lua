@@ -222,22 +222,43 @@ local function finishPendingReply(message)
     status = message
 end
 
-local function isComplaintDialog(style, title, text)
-    -- SA-MP DIALOG_STYLE_INPUT is 1. Require both the administration
-    -- context and complaint wording so unrelated input dialogs are untouched.
-    if style ~= 1 then return false end
+local function lowerUtf8(value)
+    -- Lua 5.1 string.lower() handles ASCII only, not Cyrillic UTF-8.
+    local pairs = {
+        { 'А', 'а' }, { 'Б', 'б' }, { 'В', 'в' }, { 'Г', 'г' },
+        { 'Д', 'д' }, { 'Е', 'е' }, { 'Ё', 'ё' }, { 'Ж', 'ж' },
+        { 'З', 'з' }, { 'И', 'и' }, { 'Й', 'й' }, { 'К', 'к' },
+        { 'Л', 'л' }, { 'М', 'м' }, { 'Н', 'н' }, { 'О', 'о' },
+        { 'П', 'п' }, { 'Р', 'р' }, { 'С', 'с' }, { 'Т', 'т' },
+        { 'У', 'у' }, { 'Ф', 'ф' }, { 'Х', 'х' }, { 'Ц', 'ц' },
+        { 'Ч', 'ч' }, { 'Ш', 'ш' }, { 'Щ', 'щ' }, { 'Ъ', 'ъ' },
+        { 'Ы', 'ы' }, { 'Ь', 'ь' }, { 'Э', 'э' }, { 'Ю', 'ю' },
+        { 'Я', 'я' }
+    }
 
-    local titleText = toUtf8(tostring(title or ''))
-    local bodyText = toUtf8(tostring(text or ''))
-    local combined = (titleText .. ' ' .. bodyText):lower()
+    for i = 1, #pairs do
+        value = value:gsub(pairs[i][1], pairs[i][2])
+    end
+    return value:lower()
+end
+
+local function isComplaintDialog(style, title, text)
+    -- SA-MP DIALOG_STYLE_INPUT is 1. Match the actual administration form,
+    -- not arbitrary input dialogs.
+    if tonumber(style) ~= 1 then return false end
+
+    local titleText = lowerUtf8(toUtf8(tostring(title or '')))
+        :gsub('{%x%x%x%x%x%x}', ' ')
+    local bodyText = lowerUtf8(toUtf8(tostring(text or '')))
         :gsub('{%x%x%x%x%x%x}', ' ')
         :gsub('\r', ' ')
 
     local hasAdminContext =
-        combined:find('связь с администрацией', 1, true) ~= nil
-    local hasComplaint = combined:find('жалоб', 1, true) ~= nil
-    local hasPrompt = combined:find('вопрос', 1, true) ~= nil
-        or combined:find('графу ниже', 1, true) ~= nil
+        titleText:find('связь с администрацией', 1, true) ~= nil
+        or titleText:find('администрац', 1, true) ~= nil
+    local hasComplaint = bodyText:find('жалоб', 1, true) ~= nil
+    local hasPrompt = bodyText:find('вопрос', 1, true) ~= nil
+        or bodyText:find('графу ниже', 1, true) ~= nil
 
     return hasAdminContext and hasComplaint and hasPrompt
 end
@@ -348,7 +369,15 @@ function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
     end
 
     local okMatch, matches = pcall(isComplaintDialog, style, title, text)
-    if not okMatch or not matches then return end
+    if not okMatch or not matches then
+        if not request.unmatchedLogged then
+            request.unmatchedLogged = true
+            status = 'Диалог /rep получен, но формат не распознан. Проверь лог MoonLoader.'
+            print('[ByFilipp Giveaway AutoReply] Unmatched dialog while waiting for /rep. style=' ..
+                tostring(style) .. ', title=' .. tostring(title))
+        end
+        return
+    end
 
     -- Claim the dialog before scheduling the response to prevent duplicates.
     awaitingDialog = nil
