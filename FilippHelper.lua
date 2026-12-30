@@ -1260,7 +1260,7 @@ function AI.ask(system, user, cb)
 end
 
 function AI.diag()
-    local names = { "effil", "requests", "ssl.https", "ltn12", "socket", "copas", "cjson", "dkjson", "lib.requests" }
+    local names = { "effil", "requests", "cjson", "dkjson" }
     local have, miss = {}, {}
     for _, n in ipairs(names) do
         if pcall(require, n) then have[#have + 1] = n else miss[#miss + 1] = n end
