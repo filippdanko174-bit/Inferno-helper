@@ -290,6 +290,9 @@ def check_script(path: Path) -> None:
         'if not ask("/aleaders", "all") then error("No /aleaders response received") end',
         'if not ask("/leaders", "online") then error("No /leaders response received") end',
         "if not LD.refresh() then return end",
+        "LD.requestOk = false",
+        "LD.requestOk = true",
+        "if not LD.requestOk then fmsg(\"Leaders refresh failed; admin checks were not started.\") return end",
         "Leaders refresh timed out; admin checks were not started.",
     )
     for marker in leaders_safety_required:
@@ -394,12 +397,11 @@ def check_script(path: Path) -> None:
         if slider_call in source:
             fail(f"{path.name}: unnecessary numeric sliders must not be present in the GUI")
     gui_failure_required = (
-        "local guiSetupError = nil",
-        'guiSetupError = "mimgui is unavailable: " .. tostring(imgui)',
-        'guiSetupError = "ffi is unavailable: " .. tostring(ffi)',
-        'guiSetupError = "No supported GUI font was found"',
+        'FH_CTRL.guiSetupError = "mimgui is unavailable: " .. tostring(imgui)',
+        'FH_CTRL.guiSetupError = "ffi is unavailable: " .. tostring(ffi)',
+        'FH_CTRL.guiSetupError = "No supported GUI font was found"',
         "local function openHelper()",
-        'fmsg(fromUi("Интерфейс недоступен: " .. tostring(guiSetupError or "причина неизвестна")))',
+        'tostring(FH_CTRL.guiSetupError or "причина неизвестна")',
     )
     for marker in gui_failure_required:
         if marker not in source:
