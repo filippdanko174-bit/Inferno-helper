@@ -328,6 +328,20 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: vehicle timer stop button is not wired to the timer")
     if 'sampProcessChatInput, "/vrstop"' in source:
         fail(f"{path.name}: vehicle timer cancellation still relies on an unregistered chat command")
+    command_feedback_required = (
+        'if not safeSend(v[1]) then',
+        'Не удалось отправить ответ в чат.',
+        'if not safeSend("/spawncars") then fmsg(fromUi(',
+        'if not safeSend("/fuelcars") then fmsg(fromUi(',
+        'if safeSend(cmd) then',
+        'if not safeSend(cmd) then fmsg(fromUi("Не удалось отправить команду назначения лидера.")) end',
+    )
+    for marker in command_feedback_required:
+        if marker not in source:
+            fail(f"{path.name}: command-send failure is not reported: {marker}")
+    if 'post(function() safeSend(cmd) fmsg(' in source:
+        fail(f"{path.name}: leader action reports success before confirming command dispatch")
+
     vehicle_timer_required = (
         "local vrToken = 0",
         "local function stopVehicleTimer()",
