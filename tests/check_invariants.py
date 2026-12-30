@@ -154,8 +154,14 @@ def check_script(path: Path) -> None:
         line = next((row for row in dashboard.splitlines() if f'imgui.BeginChild("{child}' in row), "")
         if "noScrollbar" not in line:
             fail(f"{path.name}: dashboard child {child} still shows a scrollbar")
-    if "local modules = {" not in dashboard or dashboard.index('"ПРОВЕРКА"') > dashboard.index('"РЕПОРТЫ"') or dashboard.index('"РЕПОРТЫ"') > dashboard.index('"РАЗДАЧИ"'):
-        fail(f"{path.name}: dashboard modules are not ordered by frequent use")
+    if "local modules = {" not in dashboard:
+        fail(f"{path.name}: dashboard module cards are missing")
+    else:
+        module_start = dashboard.index("local modules = {")
+        module_end = dashboard.index("\\n        }", module_start)
+        module_block = dashboard[module_start:module_end]
+        if module_block.index('"ПРОВЕРКА"') > module_block.index('"РЕПОРТЫ"') or module_block.index('"РЕПОРТЫ"') > module_block.index('"РАЗДАЧИ"'):
+            fail(f"{path.name}: dashboard modules are not ordered by frequent use")
     if 'fromUi("ЧАСТО ИСПОЛЬЗУЮТСЯ"), { 12, 13, 3, 2, 4 }' not in nav:
         fail(f"{path.name}: frequent navigation items are not prioritized")
     if "roleColumns" not in check_page or "drawRoleRange(1, 7)" not in check_page or "drawRoleRange(8, #ROLES)" not in check_page:
