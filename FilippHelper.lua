@@ -4224,6 +4224,10 @@ local function setupGui()
 
         local function drawSidebar()
             local sideW = math.min(math.max(fs * 10.6, sw * 0.17), fs * 13.4)
+            local sideBg = imgui.ImVec4(lift(br, 0.025), lift(bg_, 0.030), lift(bb, 0.045), 0.985)
+            imgui.PushStyleColor(imgui.Col.ChildBg, sideBg)
+            local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
+            if childRound ~= nil then imgui.PushStyleVar(childRound, math.max(10, fs * 0.8)) end
             imgui.BeginChild("##sidebar", V2(sideW, 0), false, noScrollbar)
 
             imgui.BeginChild("##brandBlock", V2(0, fs * 5.0), false)
@@ -4256,6 +4260,8 @@ local function setupGui()
             drawNavButton(8, -1)
             hint("BYFILIPP  /  SA-MP")
             imgui.EndChild()
+            if childRound ~= nil then imgui.PopStyleVar() end
+            imgui.PopStyleColor()
         end
 
         local function drawMobileNav()
@@ -4284,6 +4290,10 @@ local function setupGui()
 
         local function drawWorkspace()
             local page = pages[G.page] or pages[12]
+            local workBg = imgui.ImVec4(lift(br, 0.055), lift(bg_, 0.065), lift(bb, 0.090), 0.985)
+            imgui.PushStyleColor(imgui.Col.ChildBg, workBg)
+            local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
+            if childRound ~= nil then imgui.PushStyleVar(childRound, math.max(10, fs * 0.8)) end
             imgui.BeginChild("##workspace", V2(0, 0), false)
 
             imgui.BeginChild("##workspaceHead", V2(0, fs * 4.25), false)
@@ -4320,12 +4330,14 @@ local function setupGui()
             guarded(function() page[2]() end)
             imgui.EndChild()
             imgui.EndChild()
+            if childRound ~= nil then imgui.PopStyleVar() end
+            imgui.PopStyleColor()
         end
 
         if compact and G.navOpen then drawMobileNav() end
         if not compact then
             drawSidebar()
-            imgui.SameLine(0, fs * 0.85)
+            imgui.SameLine(0, math.max(16, fs * 1.25))
         end
         drawWorkspace()
     end
@@ -4339,13 +4351,13 @@ local function setupGui()
         local br, bg_, bb = cfg.bg[1], cfg.bg[2], cfg.bg[3]
         local function lift(v, d) return math.max(0, math.min(1, v + d)) end
 
-        st.WindowPadding = V2(12, 12)
+        st.WindowPadding = V2(14, 14)
         st.FramePadding = V2(10, 8)
-        st.ItemSpacing = V2(9, 8)
+        st.ItemSpacing = V2(10, 9)
         st.WindowRounding, st.ChildRounding = 18, 14
         st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 10, 8, 8
         st.ScrollbarSize = 0
-        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 0, 0
+        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 0, 0, 0
 
         local bgAlpha = cfg.lite and 1 or cfg.alpha
         set("WindowBg", br, bg_, bb, bgAlpha)
