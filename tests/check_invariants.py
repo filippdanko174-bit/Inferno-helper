@@ -247,7 +247,7 @@ def check_script(path: Path) -> None:
     for marker in thread_safety_required:
         if marker not in source:
             fail(f"{path.name}: thread startup protection missing: {marker}")
-    if len(re.findall(r"\\blua_thread\\.create\\s*\\(", source)) != 1:
+    if len(re.findall(r"\blua_thread\.create\s*\(", source)) != 1:
         fail(f"{path.name}: unguarded Lua thread creation remains outside the send queue")
 
     curl_safety_required = (
