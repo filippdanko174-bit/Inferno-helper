@@ -166,6 +166,19 @@ function FH_CTRL.captureError(source, err)
     print("[ByFilippHelper] " .. where .. ": " .. message)
 end
 
+local function createThread(label, fn)
+    if type(lua_thread) ~= "table" or type(lua_thread.create) ~= "function" then
+        pcall(FH_CTRL.captureError, label or "Thread", "lua_thread.create is unavailable")
+        return nil
+    end
+    local ok, thread = pcall(lua_thread.create, fn)
+    if not ok or not thread then
+        pcall(FH_CTRL.captureError, label or "Thread", ok and "lua_thread.create returned nil" or thread)
+        return nil
+    end
+    return thread
+end
+
 function FH_CTRL.writeDiagnosticReport(checks, version)
     local ok, success, resultPath = pcall(function()
         local stamp = os.date("%Y%m%d_%H%M%S")
@@ -555,7 +568,7 @@ local function runBind(name, arg)
     local param = tostring((arg ~= "") and arg or (watchedId or ""))
     local src, delay = b.lines, b.delay
     bindRunning, bindStop = true, false
-    lua_thread.create(function()
+    local bindThread = createThread("Binder automation", function()
         local ok, err = pcall(function()
             local n = #src
             for i = 1, n do
@@ -576,6 +589,12 @@ local function runBind(name, arg)
         bindRunning = false
         if not ok then pcall(FH_CTRL.captureError, "Automation", err) end
     end)
+    if not bindThread then
+        bindRunning = false
+        bmsg("Could not start Binder automation.")
+        return false
+    end
+    return true
 end
 
 local function registerBind(name)
@@ -994,11 +1013,12 @@ function ev.onShowDialog(id, style, title, b1, b2, text)
     if os.clock() - autoMp.t0 > 6 then autoMp.armed = false return end
     if style ~= 2 and style ~= 4 and style ~= 5 then return end
     autoMp.armed = false
-    lua_thread.create(function()
+    local dialogThread = createThread("Automatic MP dialog response", function()
         wait(150)
         pcall(sampSendDialogResponse, id, 1, 0, "")
     end)
-    return false
+    if dialogThread then return false end
+    return
 end
 
 loadCfg()
@@ -1171,7 +1191,9 @@ function AI.http(url, key, body, method)
         local ok, r1, code = pcall(https.request, req)
         if ok and r1 then return tonumber(code) or 0, table.concat(chunks) end
     end
-    if io.popen and not url:find('[%c"\\%s]') and not key:find('[%c"\\%s]') then
+    local curlUrlAllowed = url:match("^https://[%w%._:/%?&=%+%-~#]+$") ~= nil
+    local curlKeyAllowed = key == "" or key:match("^[%w%._~%+/%-=]+$") ~= nil
+    if io.popen and curlUrlAllowed and curlKeyAllowed then
         local tmp = configDir() .. "/fh_ai_req.json"
         local cmd
         if method == "GET" then
@@ -1203,7 +1225,7 @@ function AI.ask(system, user, cb)
     if AI.busy then cb(false, "\239\240\229\228\251\228\243\249\232\233 \231\224\239\240\238\241 \229\249\184 \232\228\184\242") return end
     if not AI.ready() then cb(false, "\237\229 \231\224\239\238\235\237\229\237\251 \224\228\240\229\241 API \232 \234\235\254\247 (/fh - \205\224\241\242\240\238\233\234\232 \232\235\232 /aiset)") return end
     AI.busy = true
-    lua_thread.create(function()
+    local requestThread = createThread("AI request", function()
         local ok, a, b = pcall(function()
             local enc, dec = encodeJson or AI.jsonEncode, decodeJson or AI.jsonDecode
             local body = enc({
@@ -1230,6 +1252,12 @@ function AI.ask(system, user, cb)
         if not ok then a, b = false, tostring(a) end
         pcall(cb, a, b)
     end)
+    if not requestThread then
+        AI.busy = false
+        pcall(cb, false, "Could not start AI request thread.")
+        return false
+    end
+    return true
 end
 
 function AI.diag()
@@ -1897,12 +1925,17 @@ local function sayA1(sel, opts)
         end
         CHK.active, CHK.t0 = true, os.clock()
         if secs > 0 then
-            CHK.thread = lua_thread.create(function()
+            local timerThread = createThread("Activity check timer", function()
                 wait(secs * 1000)
                 if CHK.token == my and CHK.active then
                     pcall(function() chkEnd(false) chkShow() end)
                 end
             end)
+            CHK.thread = timerThread
+            if not timerThread then
+                CHK.active = false
+                fmsg("Could not start activity-check timer.")
+            end
         end
     end)
 end
@@ -2073,7 +2106,7 @@ local vrThread
 
 local function dvTimer(spawn)
     if vrThread then fmsg("\210\224\233\236\229\240 \243\230\229 \232\228\184\242 (\238\241\242\224\237\238\226\232\242\252: /vrstop).") return end
-    vrThread = lua_thread.create(function()
+    vrThread = createThread("Vehicle timer", function()
         pcall(function()
             safeSend("/a \215\229\240\229\231 15 \241\229\234\243\237\228 \224\228\236\232\237-\242\240\224\237\241\239\238\240\242 \225\243\228\229\242 \243\228\224\235\184\237" .. (spawn and " \232 \226\229\241\252 \242\240\224\237\241\239\238\240\242 \241\229\240\226\229\240\224 \226\238\231\226\240\224\249\184\237 \237\224 \236\229\241\242\224!" or "!"))
             wait(15000)
@@ -2082,6 +2115,11 @@ local function dvTimer(spawn)
         end)
         vrThread = nil
     end)
+    if not vrThread then
+        fmsg("Could not start vehicle timer.")
+        return false
+    end
+    return true
 end
 local function registerExtra(reg)
     reg("ev", function(p)
@@ -2417,10 +2455,11 @@ function LD.capture(id, style, title, text)
         if LD.expect == "all" then LD.all = list else LD.online = list end
     end
     LD.got = true
-    lua_thread.create(function()
+    local responseThread = createThread("Leaders dialog response", function()
         wait(200)
         pcall(sampSendDialogResponse, id, 0, 0, "")
     end)
+    if not responseThread then pcall(sampSendDialogResponse, id, 0, 0, "") end
     return true
 end
 
@@ -2462,7 +2501,7 @@ function LD.refresh()
     LD.busy = true
     LD.status = "\199\224\239\240\224\248\232\226\224\254 /aleaders..."
     LD.raw, LD.rawMiss = {}, {}
-    lua_thread.create(function()
+    local refreshThread = createThread("Leaders refresh", function()
         local ok, err = pcall(function()
             local function ask(cmd, kind)
                 LD.expect, LD.got = kind, false
@@ -2493,6 +2532,13 @@ function LD.refresh()
             fmsg("{66FF66}" .. LD.status .. ". {A9A9A9}\206\234\237\238: {FFFF00}/lds")
         end
     end)
+    if not refreshThread then
+        LD.busy, LD.expect = false, nil
+        LD.status = "Could not start leaders refresh."
+        fmsg(LD.status)
+        return false
+    end
+    return true
 end
 
 function LD.report(scope)
@@ -2726,10 +2772,11 @@ function AD.dialog(id, style, title, text)
     end
     cap.dialog = true
     cap.last = os.clock()
-    lua_thread.create(function()
+    local responseThread = createThread("Admin stats dialog response", function()
         wait(200)
         pcall(sampSendDialogResponse, id, 0, 0, "")
     end)
+    if not responseThread then pcall(sampSendDialogResponse, id, 0, 0, "") end
     return true
 end
 
@@ -2787,7 +2834,7 @@ function AD.run(nicks)
     local queue = {}
     for i, a in ipairs(nicks) do queue[i] = a end
     AD.busy = true
-    lua_thread.create(function()
+    local adminThread = createThread("Admin stats check", function()
         local ok, err = pcall(function()
             for i, a in ipairs(queue) do
                 AD.status = string.format("\207\240\238\226\229\240\234\224 %d/%d: %s", i, #queue, a.nick)
@@ -2820,6 +2867,13 @@ function AD.run(nicks)
             fmsg("{66FF66}" .. AD.status .. ". {A9A9A9}\206\234\237\238: {FFFF00}/admnorm")
         end
     end)
+    if not adminThread then
+        AD.busy, AD.expect, AD.cap = false, nil, nil
+        AD.status = "Could not start admin stats check."
+        fmsg(AD.status)
+        return false
+    end
+    return true
 end
 
 function AD.report()
@@ -2892,13 +2946,18 @@ function LD.struct(scope)
 end
 
 function LD.updateAll()
-    lua_thread.create(function()
+    local updateThread = createThread("Leaders and admin refresh", function()
         LD.refresh()
         local t0 = os.clock()
         while LD.busy and os.clock() - t0 < 25 do wait(200) end
         wait(2500)
         AD.run(AD.list)
     end)
+    if not updateThread then
+        fmsg("Could not start combined leaders/admin refresh.")
+        return false
+    end
+    return true
 end
 
 local NR_EMO = { R = "\240\159\141\146", L = "\240\159\140\153", G = "\240\159\148\174", P = "\240\159\147\140" }
@@ -4089,6 +4148,15 @@ local function setupGui()
                         controlSaved = profileWrite(controlPath, profileControl)
                     end
                     if settingsSaved and controlSaved and favoritesSaved then
+                        loadCfg()
+                        FH_CTRL.secret = cfg.aiKey or ""
+                        accBuf[0], accBuf[1], accBuf[2] = cfg.accent[1], cfg.accent[2], cfg.accent[3]
+                        bgBuf[0], bgBuf[1], bgBuf[2] = cfg.bg[1], cfg.bg[2], cfg.bg[3]
+                        autoBuf[0] = cfg.automp and true or false
+                        liteBuf[0] = cfg.lite and true or false
+                        compactBuf[0] = cfg.compactUi and true or false
+                        loadAiBufs()
+                        if applyStyle then applyStyle() end
                         if profileFavorites then FH_CTRL.loadFavorites() end
                         if profileControl then
                             FH_CTRL.loadPrefs()
