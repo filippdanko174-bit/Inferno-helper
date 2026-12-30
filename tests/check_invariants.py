@@ -265,7 +265,7 @@ def check_script(path: Path) -> None:
         "local JSON_NULL = {}",
         "if v == JSON_NULL then return \"null\"",
         "local MAX_JSON_DEPTH = 64",
-        "if depth > MAX_JSON_DEPTH then error(\\"maximum JSON nesting depth exceeded\\") end",
+        'if depth > MAX_JSON_DEPTH then error("maximum JSON nesting depth exceeded") end',
         "object[key] = parseValue(depth)",
         "array[#array + 1] = parseValue(depth)",
         'if #responseText > 524288 then return 0, "AI response exceeds the 512 KB limit." end',
