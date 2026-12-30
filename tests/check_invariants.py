@@ -255,7 +255,7 @@ def check_script(path: Path) -> None:
     if "Репорт отправлен" in source or "reportSentPrefix" in source:
         fail(f"{path.name}: outgoing report confirmation must not create a toast")
     incoming_toast_marker = (
-        r'FH_CTRL.toast("\\205\\238\\226\\251\\233\\032\\240\\229\\239\\238\\240\\242", name .. "[" .. id .. "]: " .. body, "info")'
+        r'FH_CTRL.toast("\205\238\226\251\233\032\240\229\239\238\240\242", name .. "[" .. id .. "]: " .. body, "info")'
         if path.name == "FilippHelper.lua"
         else 'FH_CTRL.toast("Новый репорт", name .. "[" .. id .. "]: " .. body, "info")'
     )
