@@ -4468,11 +4468,10 @@ local function setupGui()
             local count = math.min(4, #queue)
             for i = 1, count do
                 local item = queue[i]
-                local narrow = sw < sh
-                local centered = narrow or FH_CTRL.prefs.toastPosition == 2
+                local centered = FH_CTRL.prefs.toastPosition == 2
                 local x = centered and (sw * 0.5) or (sw - 14)
-                local pivot = centered and V2(0.5, 0) or V2(1, 0)
-                imgui.SetNextWindowPos(V2(x, sh * 0.045 + (i - 1) * fs * 5.0), imgui.Cond.Always, pivot)
+                local pivot = centered and V2(0.5, 1) or V2(1, 1)
+                imgui.SetNextWindowPos(V2(x, sh - 14 - (i - 1) * fs * 5.0), imgui.Cond.Always, pivot)
                 imgui.SetNextWindowSize(V2(math.max(fs * 12, math.min(sw - fs * 2, fs * 22)), 0), imgui.Cond.Always)
                 imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(0.055, 0.060, 0.095, 0.96))
                 imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.90))
@@ -4505,9 +4504,15 @@ local function onServerMessageImpl(color, text)
     text = fromGame(text)
     pcall(chkCollect, text)
     if AD.expect then pcall(AD.chat, text) end
-    if not text:find("Репорт", 1, true) then return end
-
     local clean = text:gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
+    local reportSentPrefix = "Вы обратились в репорт"
+    if clean:find(reportSentPrefix, 1, true) then
+        local reportBody = clean:match(reportSentPrefix .. "%s*:%s*(.+)$")
+        FH_CTRL.toast(fromUi("Репорт отправлен"), reportBody or fromUi("Обращение принято сервером"), "success")
+        return
+    end
+    if not clean:find("Репорт", 1, true) then return end
+
     local name, id, body = clean:match("Репорт от ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
     if not name then return end
     body = body:gsub("%s*|%s*Уже%s*%d+%s*репорт[^|]*$", "")
