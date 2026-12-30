@@ -355,7 +355,6 @@ function FH_CTRL.record(kind, message)
     end
     FH_CTRL.data.lastEventAt = os.time()
     local entry = { time = stamp, kind = eventKind, text = eventText, count = 1 }
-    if lower1251(eventKind):find("репорт", 1, true) then FH_CTRL.toast(eventKind, eventText, "info") end
     table.insert(FH_CTRL.data.activity, 1, entry)
     if #FH_CTRL.data.activity > FH_CTRL.max then table.remove(FH_CTRL.data.activity) end
     if FH_CTRL.prefs.notifications then
@@ -1873,7 +1872,7 @@ end
 
 local function chkCollect(text)
     if not CHK.active then return end
-    local clean = text:gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
+    local clean = text:gsub("{%x%x%x%x%x%x%x%x}", ""):gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
     local name, id, msg = clean:match("([%w_%.]+)%[(%d+)%]%s*:%s*(.-)%s*$")
     if not name then name, msg = clean:match("([%w_%.]+)%s*:%s*(.-)%s*$") end
     if not name or lower1251(msg) ~= lower1251(CHK.word) then return end
@@ -3067,7 +3066,7 @@ local function setupGui()
 
     pages[1] = { fromUi("Справка"), function()
         title(fromUi("Управление через интерфейс"), fromUi("Все действия помощника собраны в разделах и кнопках."))
-        imgui.BeginChild("##uiOnlyHelp", V2(0, fs * 7.5), true)
+        imgui.BeginChild("##uiOnlyHelp", V2(0, fs * 7.5), false)
         bigText(fromUi("Только кнопки, без команд хелпера"), ACC)
         imgui.Spacing()
         hint(fromUi("Для открытия окна используется /fh. Другие команды помощника в чат не регистрируются."))
@@ -3120,7 +3119,7 @@ local function setupGui()
         if #reports == 0 then
             hint("\208\229\239\238\240\242\238\226 \239\238\234\224 \237\229\242.")
         else
-            imgui.BeginChild("##replist", V2(0, fs * 9), true)
+            imgui.BeginChild("##replist", V2(0, fs * 9), false)
             for i, r in ipairs(reports) do
                 if imgui.Selectable(toUi(string.format("[%s] %s: %s", r.id, r.name, r.text)) .. "##r" .. i, sel.report == i) then sel.report = i end
             end
@@ -3230,7 +3229,7 @@ local function setupGui()
         local active = CHK and CHK.active
         local checkedCount = (CHK and CHK.list and #CHK.list) or 0
 
-        imgui.BeginChild("##dashHero", V2(0, fs * 5.8), true, noScrollbar)
+        imgui.BeginChild("##dashHero", V2(0, fs * 5.8), false, noScrollbar)
         hint(fromUi("BYFILIPP  /  CONTROL CENTER"))
         bigText(fromUi(active and "ПРОВЕРКА АКТИВНА" or "ПАНЕЛЬ УПРАВЛЕНИЯ ГОТОВА"), active and GREEN or ACC)
         hint(fromUi("Все административные инструменты, события и настройки собраны в одном окне."))
@@ -3255,7 +3254,7 @@ local function setupGui()
             { "БИНДЕР", tostring(#sortedBindNames()), YEL, "Заготовок в библиотеке" }
         }
         for i, item in ipairs(stats) do
-            imgui.BeginChild("##dashMetric" .. i, V2(cardW, fs * 4.45), true, noScrollbar)
+            imgui.BeginChild("##dashMetric" .. i, V2(cardW, fs * 4.45), false, noScrollbar)
             hint(fromUi(item[1]))
             imgui.Spacing()
             bigText(item[2], item[3])
@@ -3281,7 +3280,7 @@ local function setupGui()
             { "ПАМЯТКИ", "Личные заметки и шпаргалки", 7 }
         }
         for i, item in ipairs(modules) do
-            imgui.BeginChild("##dashModule" .. i, V2(moduleCardW, fs * 4.6), true, noScrollbar)
+            imgui.BeginChild("##dashModule" .. i, V2(moduleCardW, fs * 4.6), false, noScrollbar)
             bigText(fromUi(item[1]), ACC)
             hint(fromUi(item[2]))
             imgui.Spacing()
@@ -3292,7 +3291,7 @@ local function setupGui()
         end
 
         imgui.Spacing()
-        imgui.BeginChild("##dashActivity", V2(0, fs * 3.8), true, noScrollbar)
+        imgui.BeginChild("##dashActivity", V2(0, fs * 3.8), false, noScrollbar)
         imgui.TextColored(ACC, U(fromUi("ПОСЛЕДНЯЯ АКТИВНОСТЬ")))
         hint(fromUi("События, зарегистрированные самим помощником."))
         imgui.Spacing()
@@ -3369,7 +3368,7 @@ local function setupGui()
         imgui.Spacing()
         if CHK and CHK.active then imgui.TextColored(GREEN, U("\200\228\184\242 \239\240\238\226\229\240\234\224. \206\242\236\229\242\232\235\232\241\252: " .. #CHK.list))
         else imgui.TextColored(GRAY, U("\207\240\238\226\229\240\234\224 \237\229 \232\228\184\242. \207\238\241\235\229\228\237\232\233 \240\229\231\243\235\252\242\224\242: " .. #CHK.list)) end
-        imgui.BeginChild("##chkans", V2(0, fs * 7), true)
+        imgui.BeginChild("##chkans", V2(0, fs * 7), false)
         if #CHK.list == 0 then hint("\207\238\234\224 \237\232\234\242\238 \237\229 \238\242\226\229\242\232\235.") end
         for i, e in ipairs(CHK.list) do
             imgui.TextWrapped(U(i .. ". " .. e.name .. (e.id and ("[" .. e.id .. "]") or "")))
@@ -3415,7 +3414,7 @@ local function setupGui()
 
     pages[5] = { "\212\240\224\234\246\232\232", function()
         title("\205\224\225\238\240\251, \238\242\225\238\240\251, \235\232\228\229\240\234\232")
-        imgui.BeginChild("##frlist", V2(0, fs * 11), true)
+        imgui.BeginChild("##frlist", V2(0, fs * 11), false)
         for i, f in ipairs(FRACTIONS) do
             if imgui.Selectable(U(f[2]) .. "##f" .. i, sel.fraction == i) then sel.fraction = i end
         end
@@ -3440,7 +3439,7 @@ local function setupGui()
         imgui.PushItemWidth(-1) imgui.InputText("##bindsearch", bindSearch, 64) imgui.PopItemWidth()
         local bq = lower1251(trim(getBuf(bindSearch)))
         local names = sortedBindNames()
-        imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), true)
+        imgui.BeginChild("##bindlist", V2(fs * 12, fs * 10), false)
         for _, n in ipairs(names) do
             if bq == "" or lower1251(n):find(bq, 1, true) then
                 if imgui.Selectable(U(n) .. "##b" .. n, sel.bind == n) then
@@ -3452,7 +3451,7 @@ local function setupGui()
         end
         imgui.EndChild()
         imgui.SameLine()
-        imgui.BeginChild("##bindinfo", V2(0, fs * 10), true)
+        imgui.BeginChild("##bindinfo", V2(0, fs * 10), false)
         local b = binds[sel.bind]
         if b then
             imgui.TextColored(YEL, U(sel.bind .. "  (" .. fromUi("пауза") .. " " .. b.delay .. " мс)"))
@@ -3540,13 +3539,13 @@ local function setupGui()
 
     pages[7] = { "\216\239\224\240\227\224\235\234\232", function()
         title("\209\226\238\232 \231\224\236\229\242\234\232")
-        imgui.BeginChild("##notelist", V2(fs * 12, fs * 10), true)
+        imgui.BeginChild("##notelist", V2(fs * 12, fs * 10), false)
         for i, n in ipairs(notes) do
             if imgui.Selectable(toUi(n.title) .. "##n" .. i, sel.note == i) then sel.note = i end
         end
         imgui.EndChild()
         imgui.SameLine()
-        imgui.BeginChild("##noteinfo", V2(0, fs * 10), true)
+        imgui.BeginChild("##noteinfo", V2(0, fs * 10), false)
         local n = notes[sel.note]
         if n then for _, l in ipairs(n.lines) do imgui.TextWrapped(toUi(l)) end
         else hint("\194\251\225\229\240\232\242\229 \231\224\236\229\242\234\243 \241\235\229\226\224 \232\235\232 \241\238\231\228\224\233\242\229 \237\238\226\243\254 \237\232\230\229.") end
@@ -3948,7 +3947,7 @@ local function setupGui()
         imgui.SameLine()
         imgui.PushItemWidth(-1) imgui.InputText("##fhlogsearch", logSearch, 48) imgui.PopItemWidth()
         local q = lower1251(trim(getBuf(logSearch)))
-        imgui.BeginChild("##fhactivity", V2(0, fs * 22), true)
+        imgui.BeginChild("##fhactivity", V2(0, fs * 22), false)
         local shown = 0
         for _, e in ipairs(FH_CTRL.data.activity) do
             local kind = cleanControlLogText(e.kind)
@@ -3982,7 +3981,7 @@ local function setupGui()
             FH_CTRL.saveUnread()
             pcall(os.remove, FH_CTRL.dataDir() .. "/FilippHelper_notifications.log")
         end
-        imgui.BeginChild("##fhnotifications", V2(0, fs * 23), true)
+        imgui.BeginChild("##fhnotifications", V2(0, fs * 23), false)
         for i = 1, math.min(#FH_CTRL.data.notifications, 80) do
             local e = FH_CTRL.data.notifications[i]
             local kind = cleanControlLogText(e.kind)
@@ -3997,7 +3996,7 @@ local function setupGui()
 
     pages[17] = { "\204\238\228\243\235\232\032\232\032\228\232\224\227\237\238\241\242\232\234\224", function()
         title("\204\238\228\243\235\232\032\232\032\228\232\224\227\237\238\241\242\232\234\224", "\209\238\241\242\238\255\237\232\229\032\234\238\236\239\238\237\229\237\242\238\226\032\232\032\228\238\241\242\243\239\237\251\245\032\225\232\225\235\232\238\242\229\234")
-        imgui.BeginChild("##fhmodules", V2(0, fs * 9), true)
+        imgui.BeginChild("##fhmodules", V2(0, fs * 9), false)
         imgui.TextColored(ACC, U("\192\194\210\206\204\192\210\200\199\192\214\200\223"))
         imgui.Text(U("\192\226\242\238\032\047\109\112\058\032" .. (cfg.automp and "\194\234\235\254\247\229\237\238" or "\194\251\234\235\254\247\229\237\238")))
         imgui.Text(U("\207\240\238\226\229\240\234\224\032\224\234\242\232\226\237\238\241\242\232\058\032" .. (CHK.active and "\192\234\242\232\226\237\224" or "\205\229\032\231\224\239\243\249\229\237\224")))
@@ -4225,16 +4224,16 @@ local function setupGui()
 
         local function drawSidebar()
             local sideW = math.min(math.max(fs * 10.6, sw * 0.17), fs * 13.4)
-            imgui.BeginChild("##sidebar", V2(sideW, 0), true, noScrollbar)
+            imgui.BeginChild("##sidebar", V2(sideW, 0), false, noScrollbar)
 
-            imgui.BeginChild("##brandBlock", V2(0, fs * 5.0), true)
+            imgui.BeginChild("##brandBlock", V2(0, fs * 5.0), false)
             bigText("BYFILIPP", ACC)
             hint("CONTROL CENTER  /  v" .. VERSION)
             hint(fromUi("АДМИНИСТРАТИВНЫЙ ПОМОЩНИК"))
             imgui.EndChild()
 
             imgui.Spacing()
-            imgui.BeginChild("##sidebarStatus", V2(0, fs * 4.8), true)
+            imgui.BeginChild("##sidebarStatus", V2(0, fs * 4.8), false)
             if CHK and CHK.active then
                 imgui.TextColored(GREEN, U(fromUi("● ПРОВЕРКА АКТИВНА")))
                 bigText(fromUi("РАБОТАЕТ"), GREEN)
@@ -4262,7 +4261,7 @@ local function setupGui()
         local function drawMobileNav()
             local navH = math.min(sh * 0.48, fs * 22)
             local navW = math.max(fs * 7.2, (sw - fs * 4) * 0.46)
-            imgui.BeginChild("##mobileNav", V2(0, navH), true)
+            imgui.BeginChild("##mobileNav", V2(0, navH), false)
             bigText("BYFILIPP  /  " .. U(fromUi("РАЗДЕЛЫ")), ACC)
             imgui.PushItemWidth(-1)
             imgui.InputTextWithHint("##fhnavsearchMobile", U(fromUi("Поиск раздела...")), navSearch, 64)
@@ -4287,7 +4286,7 @@ local function setupGui()
             local page = pages[G.page] or pages[12]
             imgui.BeginChild("##workspace", V2(0, 0), false)
 
-            imgui.BeginChild("##workspaceHead", V2(0, fs * 4.25), true)
+            imgui.BeginChild("##workspaceHead", V2(0, fs * 4.25), false)
             if compact then
                 if imgui.Button(U(fromUi("РАЗДЕЛЫ")) .. "##navToggle", V2(fs * 7.0, fs * 1.85)) then
                     G.navOpen = not G.navOpen
@@ -4326,7 +4325,7 @@ local function setupGui()
         if compact and G.navOpen then drawMobileNav() end
         if not compact then
             drawSidebar()
-            imgui.SameLine()
+            imgui.SameLine(0, fs * 0.85)
         end
         drawWorkspace()
     end
@@ -4345,7 +4344,8 @@ local function setupGui()
         st.ItemSpacing = V2(9, 8)
         st.WindowRounding, st.ChildRounding = 18, 14
         st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 10, 8, 8
-        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 1
+        st.ScrollbarSize = 0
+        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 0, 0
 
         local bgAlpha = cfg.lite and 1 or cfg.alpha
         set("WindowBg", br, bg_, bb, bgAlpha)
@@ -4527,7 +4527,7 @@ local function onServerMessageImpl(color, text)
     text = fromGame(text)
     pcall(chkCollect, text)
     if AD.expect then pcall(AD.chat, text) end
-    local clean = text:gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
+    local clean = text:gsub("{%x%x%x%x%x%x%x%x}", ""):gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
     if not clean:find("\208\229\239\238\240\242", 1, true) then return end
 
     local name, id, body = clean:match("\208\229\239\238\240\242 \238\242 ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
@@ -4536,6 +4536,7 @@ local function onServerMessageImpl(color, text)
 
     table.insert(reports, 1, { name = name, id = id, text = body })
     FH_CTRL.data.reports = FH_CTRL.data.reports + 1
+    FH_CTRL.toast("\205\238\226\251\233\032\240\229\239\238\240\242", name .. "[" .. id .. "]: " .. body, "info")
     FH_CTRL.record("\205\238\226\251\233\032\240\229\239\238\240\242", name .. "[" .. id .. "]: " .. body)
     if #reports > MAX_REPORTS then table.remove(reports) end
 

@@ -146,8 +146,12 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: hidden-scrollbar flag is missing")
     if 'imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)' not in nav:
         fail(f"{path.name}: dashboard scrollbar is not hidden")
-    if 'imgui.BeginChild("##sidebar", V2(sideW, 0), true, noScrollbar)' not in nav:
-        fail(f"{path.name}: sidebar scrollbar is not hidden")
+    if 'imgui.BeginChild("##sidebar", V2(sideW, 0), false, noScrollbar)' not in nav:
+        fail(f"{path.name}: sidebar must be borderless with hidden scrollbar")
+    if any(", true" in row for row in source.splitlines() if "imgui.BeginChild(" in row):
+        fail(f"{path.name}: framed child panels cause unwanted nested outlines")
+    if "imgui.SameLine(0, fs * 0.85)" not in nav:
+        fail(f"{path.name}: sidebar and workspace need a clear gutter")
     if "V2(0, fs * 3.8)" not in dashboard or "math.min(1, #FH_CTRL.data.activity)" not in dashboard:
         fail(f"{path.name}: compact dashboard activity preview is missing")
     for child in ("##dashHero", "##dashMetric", "##dashModule", "##dashActivity"):
@@ -250,6 +254,21 @@ def check_script(path: Path) -> None:
 
     if "Репорт отправлен" in source or "reportSentPrefix" in source:
         fail(f"{path.name}: outgoing report confirmation must not create a toast")
+    incoming_toast_marker = (
+        r'FH_CTRL.toast("\205\238\226\251\233\032\240\229\239\238\240\242", name .. "[" .. id .. "]: " .. body, "info")'
+        if path.name == "FilippHelper.lua"
+        else 'FH_CTRL.toast("Новый репорт", name .. "[" .. id .. "]: " .. body, "info")'
+    )
+    if incoming_toast_marker not in source:
+        fail(f"{path.name}: incoming report does not explicitly enqueue a toast")
+    if 'gsub("{%x%x%x%x%x%x%x%x}", "")' not in source:
+        fail(f"{path.name}: report parser does not strip 8-digit color tags")
+    if "st.ScrollbarSize = 0" not in source or "st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 0, 0" not in source:
+        fail(f"{path.name}: flat UI must hide scrollbars and nested child borders")
+    for child_id in ("##dashHero", "##dashMetric", "##dashModule", "##dashActivity"):
+        line = next((line for line in source.splitlines() if child_id in line and "BeginChild" in line), "")
+        if ", true" in line:
+            fail(f"{path.name}: dashboard section {child_id} still draws a framed child")
     for marker in ('BYFILIPP HELPER', 'imgui.Col.WindowBg', 'imgui.Col.Border', 'imgui.TextWrapped(U(item.message or ""))'):
         if marker not in source:
             fail(f"{path.name}: Windows-style toast card is missing {marker}")
