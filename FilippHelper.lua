@@ -1634,7 +1634,10 @@ local function tryoutO(f)
     end)
 end
 
-local function tempLeader(f) safeSend("/templeader " .. f[3]) end
+local function tempLeader(f)
+    local cmd = "/templeader " .. f[3]
+    if not safeSend(cmd) then fmsg(fromUi("Не удалось отправить команду назначения лидера.")) end
+end
 
 local function uiFractions()
     local t = {}
@@ -2108,7 +2111,11 @@ local function askVopros(p)
     local n = tonumber((p or ""):match("^%d+"))
     local v = n and VOPROS[n]
     if not v then fmsg("\200\241\239\238\235\252\231\238\226\224\237\232\229: /vopros 1-" .. #VOPROS .. " (\226\238\239\240\238\241 \235\232\228\229\240\243 \226 \247\224\242, \238\242\226\229\242 \239\238\234\224\230\243 \226\224\236).") return end
-    safeSend(v[1])
+    if safeSend(v[1]) then
+        fmsg("Ответ: " .. v[2])
+    else
+        fmsg(fromUi("Не удалось отправить ответ в чат."))
+    end
     fmsg("\206\242\226\229\242: " .. v[2])
 end
 
@@ -2166,6 +2173,16 @@ local function dvTimer(spawn)
     return true
 end
 local function carsDo(kind)
+    if kind == "spawn" then
+        if not safeSend("/spawncars") then fmsg(fromUi("Не удалось отправить /spawncars.")) end
+    elseif kind == "dv" then
+        dvTimer(false)
+    elseif kind == "fuel" then
+        if not safeSend("/fuelcars") then fmsg(fromUi("Не удалось отправить /fuelcars.")) end
+    elseif kind == "dvs" then
+        dvTimer(true)
+    end
+end
     if kind == "spawn" then safeSend("/spawncars")
     elseif kind == "dv" then dvTimer(false)
     elseif kind == "fuel" then safeSend("/fuelcars")
@@ -3726,7 +3743,13 @@ local function setupGui()
                         if armed then
                             LD.arm = nil
                             local cmd = LD.press("off", r.nick)
-                            post(function() safeSend(cmd) fmsg("{FFFF00}" .. cmd) end)
+                            post(function()
+                                if safeSend(cmd) then
+                                    fmsg(fromUi("Команда отправлена: " .. cmd))
+                                else
+                                    fmsg(fromUi("Не удалось отправить команду: " .. cmd))
+                                end
+                            end)
                         else
                             LD.arm = { nick = r.nick, t = os.clock(), kind = "off" }
                         end
