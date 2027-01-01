@@ -3257,39 +3257,39 @@ local function setupGui()
     end }
 
     pages[10] = { fromUi("Транспорт"), function()
-        local available = imgui.GetContentRegionAvail().x
-        local buttonGap = fs * 0.45
-        local buttonColumns = available >= fs * 30 and 2 or 1
-        local buttonWidth = (available - buttonGap * (buttonColumns - 1)) / buttonColumns
-
-        bigText(fromUi("УПРАВЛЕНИЕ ТРАНСПОРТОМ"), ACC)
-        hint(fromUi("Административные действия находятся сверху, создание транспорта — отдельным экраном ниже."))
-        local adminButtons = {
-            { "Заспавнить кары сервера", "##vehAdminSpawn", function() carsDo("spawn") end },
-            { "Удалить админ-кары", "##vehAdminDelete", function() carsDo("dv") end },
-            { "Удалить + заспавнить", "##vehAdminRespawn", function() carsDo("dvs") end },
-            { "Заправить кары", "##vehAdminFuel", function() carsDo("fuel") end }
-        }
-        for i, item in ipairs(adminButtons) do
-            if imgui.Button(U(fromUi(item[1])) .. item[2], V2(buttonWidth, fs * 2)) then post(item[3]) end
-            if buttonColumns == 2 and i % 2 == 1 and i < #adminButtons then imgui.SameLine(0, buttonGap) end
-        end
-        hint(fromUi("Удаление админ-каров: сначала предупреждение в /a, через 15 секунд /dvall."))
-        if imgui.Button(U(fromUi("Отменить удаление")) .. "##vehAdminCancel", V2(buttonWidth, fs * 1.9)) then
-            post(function() stopVehicleTimer() end)
-        end
-        imgui.Spacing()
-        imgui.Separator()
-        imgui.Spacing()
-
         if vehicleUi.screen == "admin" then
+            local available = imgui.GetContentRegionAvail().x
+            local buttonGap = fs * 0.45
+            local buttonColumns = available >= fs * 30 and 2 or 1
+            local buttonWidth = (available - buttonGap * (buttonColumns - 1)) / buttonColumns
+
+            bigText(fromUi("УПРАВЛЕНИЕ ТРАНСПОРТОМ"), ACC)
+            hint(fromUi("Административные действия находятся здесь. Создание транспорта открывается отдельно."))
+            local adminButtons = {
+                { "Заспавнить кары сервера", "##vehAdminSpawn", function() carsDo("spawn") end },
+                { "Удалить админ-кары", "##vehAdminDelete", function() carsDo("dv") end },
+                { "Удалить + заспавнить", "##vehAdminRespawn", function() carsDo("dvs") end },
+                { "Заправить кары", "##vehAdminFuel", function() carsDo("fuel") end }
+            }
+            for i, item in ipairs(adminButtons) do
+                if imgui.Button(U(fromUi(item[1])) .. item[2], V2(buttonWidth, fs * 2)) then post(item[3]) end
+                if buttonColumns == 2 and i % 2 == 1 and i < #adminButtons then imgui.SameLine(0, buttonGap) end
+            end
+            hint(fromUi("Удаление админ-каров: сначала предупреждение в /a, через 15 секунд /dvall."))
+            if imgui.Button(U(fromUi("Отменить удаление")) .. "##vehAdminCancel", V2(buttonWidth, fs * 1.9)) then
+                post(function() stopVehicleTimer() end)
+            end
+            imgui.Spacing()
+            imgui.Separator()
+            imgui.Spacing()
             bigText(fromUi("СОЗДАНИЕ ТРАНСПОРТА"), ACC)
             hint(fromUi("Каталог с поиском по ID, основному названию и дополнительным названиям."))
             imgui.Spacing()
             if primary(fromUi("СОЗДАТЬ ТРАНСПОРТ  →"), V2(0, fs * 2.5)) then
                 vehicleUi.screen = "catalog"
+                vehicleUi.page = 1
+                vehicleUi.lastQuery = ""
             end
-
         elseif vehicleUi.screen == "catalog" then
             if imgui.Button(U(fromUi("← Назад к управлению")) .. "##vehCatalogBack", V2(fs * 15, fs * 1.9)) then
                 vehicleUi.screen = "admin"
@@ -3326,7 +3326,11 @@ local function setupGui()
             imgui.Spacing()
 
             if #matches == 0 then
-                hint(fromUi("Ничего не найдено. Попробуй другое название или ID."))
+                if query == "432" or query == normalizeVehicleSearch("Rhino") or query == normalizeVehicleSearch("танк") then
+                    hint(fromUi("ID 432 — Rhino. Вооружённая модель исключена из доступного каталога."))
+                else
+                    hint(fromUi("Ничего не найдено. Попробуй другое название или ID."))
+                end
             else
                 local first = (vehicleUi.page - 1) * pageSize + 1
                 local last = math.min(#matches, first + pageSize - 1)
