@@ -696,6 +696,27 @@ def check_script(path: Path) -> None:
         if marker not in source:
             fail(f"{path.name}: GUI dependency failure is not reported: {marker}")
 
+    if "local function renderPageSafely(index, page)" not in source or "G.failedPages[index]" not in source:
+        fail(f"{path.name}: GUI page failures are not isolated")
+    if "local ok, err = pcall(page[2])" not in source or "##retryPage" not in source:
+        fail(f"{path.name}: broken GUI pages must have a retry path")
+    if source.count("renderPageSafely(G.page, page)") != 1:
+        fail(f"{path.name}: active page must render through its isolated error boundary")
+
+    atomic_required = (
+        "function FH_CTRL.writeAtomic(path, data, keepBackup)",
+        'local temp = path .. ".tmp"',
+        "if written ~= data then",
+        "local renameOk, renamed = pcall(os.rename, temp, path)",
+        "function FH_CTRL.savePrefs()",
+        "FH_CTRL.writeAtomic(path, table.concat(rows",
+    )
+    for marker in atomic_required:
+        if marker not in source:
+            fail(f"{path.name}: atomic settings persistence is incomplete: {marker}")
+    if "local function saveCfg()" not in source or source.count("FH_CTRL.writeAtomic(path, table.concat(rows") < 2:
+        fail(f"{path.name}: both control and main settings must use atomic replacement")
+
     if 'local function EU(s) return (toUi(tostring(s)):gsub("%%", "%%%%")) end' not in source:
         fail(f"{path.name}: safe ImGui format-string escaping helper is missing")
     for line_number, line in enumerate(source.splitlines(), 1):
@@ -711,6 +732,9 @@ def check_json_codec(path: Path) -> None:
     start = source.index("local function u8char(cp)")
     end = source.index("\nfunction AI.http(", start)
     codec = source[start:end]
+    json_escape_line = next((line for line in source.splitlines() if line.startswith("local JSON_ESC = ")), "")
+    if r'["\n"] = "\\n"' not in json_escape_line:
+        fail(f"{path.name}: JSON encoder must escape newline as a backslash-n sequence")
     harness = r'''
 local AI = {}
 CODEC
@@ -723,6 +747,13 @@ assert(parsed.items[2] == false)
 assert(parsed.items[3] == "x")
 assert(AI.jsonDecode([=["\uD83D\uDE80"]=]) == u8char(0x1F680))
 assert(AI.jsonEncode(JSON_NULL) == "null")
+local multiline = "first line\nsecond line\rthird\tend"
+local multilineJson = AI.jsonEncode(multiline)
+assert(not multilineJson:find("\n", 1, true), "JSON encoder emitted a raw newline")
+assert(not multilineJson:find("\r", 1, true), "JSON encoder emitted a raw carriage return")
+assert(AI.jsonDecode(multilineJson) == multiline, "JSON newline/control escape round-trip failed")
+local quoted = "quote: " .. string.char(34) .. " slash: " .. string.char(92)
+assert(AI.jsonDecode(AI.jsonEncode(quoted)) == quoted, "JSON quote/backslash round-trip failed")
 local invalid = {
     [=[{"a":1} trailing]=],
     [=[{a:1}]=],
