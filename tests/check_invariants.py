@@ -435,8 +435,12 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: diagnostics performs dependency checks while rendering")
 
     profile_page = source[source.index("pages[18] ="):]
-    if 'name .. ".control"' not in profile_page or "FH_CTRL.backupFile(settingsPath)" not in profile_page:
-        fail(f"{path.name}: profiles do not preserve and back up module preferences")
+    if 'name .. ".control"' not in profile_page or 'name .. ".favorites"' not in profile_page:
+        fail(f"{path.name}: profiles must preserve module preferences and favorites")
+    if "local oldSettings = profileRead(settingsPath)" not in profile_page or "local rollbackOk = true" not in profile_page or "restoreFile(settingsPath, oldSettings)" not in profile_page:
+        fail(f"{path.name}: profile restore must roll back partial writes")
+    if "FH_CTRL.writeAtomic(path, data, keepBackup ~= false)" not in profile_write_block:
+        fail(f"{path.name}: profile writes must create backups unless explicitly rolling back")
 
     stability_required = (
         'if type(isSampAvailable) ~= "function" then',
