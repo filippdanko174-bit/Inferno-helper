@@ -3268,7 +3268,7 @@ local function setupGui()
             local buttonWidth = (available - buttonGap * (buttonColumns - 1)) / buttonColumns
 
             bigText(fromUi("УПРАВЛЕНИЕ ТРАНСПОРТОМ"), ACC)
-            hint(fromUi("Административные действия находятся здесь. Создание транспорта открывается отдельно."))
+            hint(fromUi("Административные действия находятся здесь. Создание транспорта открывается на отдельной странице."))
             local adminButtons = {
                 { "Заспавнить кары сервера", "##vehAdminSpawn", function() carsDo("spawn") end },
                 { "Удалить админ-кары", "##vehAdminDelete", function() carsDo("dv") end },
