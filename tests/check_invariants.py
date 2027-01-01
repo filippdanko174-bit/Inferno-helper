@@ -511,9 +511,12 @@ def check_script(path: Path) -> None:
         "colors[Col.ButtonActive]",
         "colors[Col.HeaderActive]",
     )
-    for marker in animation_required:
-        if marker not in source:
-            fail(f"{path.name}: missing visible UI animation invariant: {marker}")
+    if path.name != "FilippHelper.lua":
+        for marker in animation_required:
+            if marker not in source:
+                fail(f"{path.name}: missing visible UI animation invariant: {marker}")
+    elif "local function updatePressAnimation()" in source or "local clickPulse = 0" in source:
+        fail(f"{path.name}: PC reference layout should not add animations absent from the uploaded design")
 
     if "Репорт отправлен" in source or "reportSentPrefix" in source:
         fail(f"{path.name}: outgoing report confirmation must not create a toast")
