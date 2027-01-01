@@ -616,26 +616,34 @@ local function runBind(name, arg)
     if not FH_CTRL.prefs.binder then bmsg("\204\238\228\243\235\252\032\225\232\237\228\229\240\224\032\238\242\234\235\254\247\184\237\032\226\032\246\229\237\242\240\229\032\236\238\228\243\235\229\233\046") return false end
     local b = binds[name]
     if not b then return end
-    if bindRunning then bmsg("\196\238\230\228\232\242\229\241\252 \238\234\238\237\247\224\237\232\255 \239\240\229\228\251\228\243\249\229\227\238 \225\232\237\228\224 (\232\235\232 /fstop).") return end
+    if bindRunning then bmsg(fromUi("Дождитесь окончания предыдущего сценария или остановите его кнопкой в Биндере.")) return end
     arg = arg or ""
     local param = tostring((arg ~= "") and arg or (watchedId or ""))
     local src, delay = b.lines, b.delay
     bindRunning, bindStop = true, false
     local bindThread = createThread("Binder automation", function()
         local ok, err = pcall(function()
+            local function waitInterruptible(milliseconds)
+                local remaining = math.max(0, math.floor(tonumber(milliseconds) or 0))
+                while remaining > 0 and not bindStop do
+                    local slice = math.min(100, remaining)
+                    wait(slice)
+                    remaining = remaining - slice
+                end
+            end
             local n = #src
             for i = 1, n do
                 if bindStop then break end
                 local line = bindTags(src[i], arg, param)
                 local w = line:match("{wait%((%d+)%)}")
                 line = trim((line:gsub("{wait%(%d+%)}", "")))
-                if w then wait(math.min(30000, tonumber(w) or 0)) end
+                if w then waitInterruptible(math.min(30000, tonumber(w) or 0)) end
                 if bindStop then break end
                 if line ~= "" then
                     if not safeSend(line) then
                         error("chat dispatch rejected at automation step " .. tostring(i))
                     end
-                    if i < n then wait(delay) end
+                    if i < n then waitInterruptible(delay) end
                 end
             end
         end)
@@ -683,24 +691,16 @@ local function loadBinds()
 end
 
 local function bindHelp()
-    sampShowDialog(4109, "FH | \193\232\237\228\229\240",
-        "{66CCFF}[ \209\194\206\201 \193\200\205\196\197\208 ]\n\n{33CC33}/fbind {FFFFFF}- \238\242\228\229\235\252\237\238\229 \238\234\237\238 \225\232\237\228\229\240\224 (\241\238\231\228\224\237\232\229 \232 \239\240\224\226\234\224 \225\229\231 \234\238\236\224\237\228).\n\n" ..
-        "{FFFFFF}\209\238\231\228\224\184\242 \241\226\238\232 \234\238\236\224\237\228\251: \237\224\225\240\224\235\232 {FFFF00}/\232\236\255{FFFFFF} -- \238\242\239\240\224\226\232\235\232\241\252 \226\241\229 \241\242\240\238\234\232 \225\232\237\228\224 \239\238 \238\247\229\240\229\228\232.\n\n" ..
-        "{66CCFF}/bnd add \232\236\255 \242\229\234\241\242 {FFFFFF}- \241\238\231\228\224\242\252 \225\232\237\228 / \228\238\225\224\226\232\242\252 \241\242\240\238\234\243.\n" ..
-        "{FFFFFF}  \205\229\241\234\238\235\252\234\238 \241\242\240\238\234 \241\240\224\231\243 \240\224\231\228\229\235\255\233\242\229 {FFFF00}&{FFFFFF} (\232\235\232 {FFFF00};;{FFFFFF}), \237\224\239\240\232\236\229\240:\n" ..
-        "{FFFF00}  /bnd add hi /aad \207\240\232\226\229\242! & {wait(2000)} /aad \202\224\234 \228\229\235\224?\n" ..
-        "{66CCFF}/bnd rm \232\236\255 N {FFFFFF}- \243\228\224\235\232\242\252 \241\242\240\238\234\243 N.\n" ..
-        "{66CCFF}/bnd del \232\236\255 {FFFFFF}- \243\228\224\235\232\242\252 \225\232\237\228 \246\229\235\232\234\238\236.\n" ..
-        "{66CCFF}/bnd delay \232\236\255 \236\241 {FFFFFF}- \239\224\243\231\224 \236\229\230\228\243 \241\242\240\238\234\224\236\232 (300-10000, \239\238 \243\236\238\235\247\224\237\232\254 1100).\n" ..
-        "{66CCFF}/bnd show \232\236\255 {FFFFFF}- \239\238\234\224\231\224\242\252 \241\242\240\238\234\232 \225\232\237\228\224.\n" ..
-        "{66CCFF}/bnd list {FFFFFF}- \241\239\232\241\238\234 \226\241\229\245 \225\232\237\228\238\226.\n\n" ..
-        "{9933FF}\207\238\228\241\242\224\237\238\226\234\232 \226 \242\229\234\241\242\229: {FFFF00}{id}{FFFFFF} - ID \232\231 \234\238\236\224\237\228\251 (/\232\236\255 12) \232\235\232 ID \232\231 /re,\n" ..
-        "{FFFF00}{arg}{FFFFFF} - \226\241\184 \239\238\241\235\229 \234\238\236\224\237\228\251, {FFFF00}{myid}{FFFFFF} \232 {FFFF00}{mynick}{FFFFFF} - \226\224\248 ID \232 \237\232\234,\n" ..
-        "{FFFF00}{wait(\236\241)}{FFFFFF} - \239\224\243\231\224 \239\229\240\229\228 \241\242\240\238\234\238\233, {FFFF00}/fstop{FFFFFF} - \238\241\242\224\237\238\226\232\242\252 \225\232\237\228.\n" ..
-        "{9933FF}\200\236\255: \235\224\242\232\237\232\246\224, \246\232\244\240\251 \232 _ (\228\238 20 \241\232\236\226\238\235\238\226). \203\232\236\232\242: " .. BIND_MAX .. " \225\232\237\228\238\226 \239\238 " .. BIND_LINES .. " \241\242\240\238\234.",
-        "\199\224\234\240\251\242\252", "", 0)
+    local text = "{66CCFF}[ БИНДЕР / СЦЕНАРИИ ]\n\n"
+        .. fromUi("Все сценарии создаются, редактируются и запускаются в разделе «Биндер» внутри /fh.\n\n")
+        .. fromUi("Для запуска выберите сценарий и нажмите «Запустить сценарий». Во время выполнения доступна кнопка «Остановить выполнение».\n\n")
+        .. "{FFFF00}{id}{FFFFFF} - ID из команды или /re.\n"
+        .. "{FFFF00}{arg}{FFFFFF} - аргументы запуска.\n"
+        .. "{FFFF00}{myid}{FFFFFF} / {FFFF00}{mynick}{FFFFFF} - ваш ID и ник.\n"
+        .. fromUi("{wait(мс)} - пауза между шагами. Остановка проверяется во время паузы.\n\n")
+        .. fromUi("Сценарий может содержать до ") .. tostring(BIND_LINES) .. fromUi(" строк. Максимум сценариев: ") .. tostring(BIND_MAX) .. "."
+    sampShowDialog(4109, "FH | " .. fromUi("Биндер"), text, fromUi("Закрыть"), "", 0)
 end
-
 local function bindAdd(name, text)
     if not name:match("^[%w_]+$") or #name > 20 then return false, "\200\236\255: \235\224\242\232\237\232\246\224, \246\232\244\240\251 \232 _ (\228\238 20 \241\232\236\226\238\235\238\226)." end
     name = name:lower()
