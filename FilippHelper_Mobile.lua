@@ -4480,7 +4480,7 @@ local function selNames()
             { fromUi("ЧАСТО ИСПОЛЬЗУЮТСЯ"), { 12, 13, 3, 2, 4 } },
             { fromUi("РАБОТА С ИГРОКАМИ"), { 5, 9, 14, 10 } },
             { fromUi("ИНСТРУМЕНТЫ И ПАМЯТКИ"), { 6, 7, 11, 1 } },
-            { fromUi("НАСТРОЙКИ И СИСТЕМА"), { 15, 16, 17, 18 } }
+            { fromUi("НАСТРОЙКИ И СИСТЕМА"), { 8, 15, 16, 17, 18 } }
         }
 
         local function drawNavButton(index, width, idScope)
@@ -4515,7 +4515,7 @@ local function selNames()
                 for _, index in ipairs(group[2]) do
                     local page = pages[index]
                     local searchable = page and lower1251(page[1] .. " " .. (PAGE_SEARCH_TERMS[index] or ""))
-                    if page and (query == "" or groupMatch or searchable:find(query, 1, true)) then
+                    if page and index ~= 8 and (query == "" or groupMatch or searchable:find(query, 1, true)) then
                         visible[#visible + 1] = index
                     end
                 end
