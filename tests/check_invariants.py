@@ -32,13 +32,13 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: ground vehicle catalogue is missing")
     catalog_entries = [entry for entry in catalog_match.group(1).split(";") if entry]
     catalog_rows = [entry.split("|") for entry in catalog_entries]
-    if len(catalog_rows) != 206:
-        fail(f"{path.name}: expected 206 non-weaponized GTA:SA vehicles, got {len(catalog_rows)}")
+    if len(catalog_rows) != 212:
+        fail(f"{path.name}: expected all 212 GTA:SA vehicle model IDs from 400 through 611, got {len(catalog_rows)}")
     if any(len(row) != 3 or not row[0].isdigit() or not row[1] or not row[2] for row in catalog_rows):
         fail(f"{path.name}: malformed ground vehicle entry")
     vehicle_ids = [int(row[0]) for row in catalog_rows]
-    if len(set(vehicle_ids)) != len(vehicle_ids) or any(vehicle_id < 400 or vehicle_id > 611 for vehicle_id in vehicle_ids):
-        fail(f"{path.name}: vehicle IDs must be unique valid GTA:SA model IDs")
+    if len(set(vehicle_ids)) != len(vehicle_ids) or set(vehicle_ids) != set(range(400, 612)):
+        fail(f"{path.name}: all GTA:SA vehicle IDs 400..611 must be present exactly once")
     if not any(row[2] == "helicopter" for row in catalog_rows):
         fail(f"{path.name}: helicopter category is missing")
     if not any(row[2] == "plane" for row in catalog_rows):
@@ -51,6 +51,8 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: trailer category is missing")
     if not any(row[2] == "rc" for row in catalog_rows):
         fail(f"{path.name}: RC category is missing")
+    if not any(row[2] == "military" for row in catalog_rows):
+        fail(f"{path.name}: military vehicle category is missing")
 
     transport_start = source.index("pages[10] =")
     transport_end = source.index("local function selNames()", transport_start)
@@ -107,8 +109,10 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: admin controls must only render on the admin screen")
     if 'primary(fromUi("ОТКРЫТЬ КАТАЛОГ ТРАНСПОРТА  →")' not in transport_page:
         fail(f"{path.name}: create vehicle navigation button is missing")
-    if 'Rhino • ID 432 • недоступная модель' not in transport_page:
-        fail(f"{path.name}: excluded vehicle ID 432 must be explained in search results")
+    if not all(token in source for token in ("425|Hunter|helicopter", "430|Predator|boat", "432|Rhino|military", "447|Seasparrow|helicopter", "476|Rustler|plane", "520|Hydra|plane")):
+        fail(f"{path.name}: all six previously missing vehicle models must be available")
+    if not all(token in source for token in ("425|Хантер / Hunter", "430|Предатор / Predator", "432|Рино / Rhino / Танк", "447|Морской воробей / Seasparrow", "476|Растлер / Rustler", "520|Гидра / Hydra")):
+        fail(f"{path.name}: missing vehicles need searchable Russian/English aliases")
     if "vehicleMatchesFilter(vehicle, vehicleUi.filter)" not in transport_page or "local VEHICLE_FILTER_GROUPS = {" not in source:
         fail(f"{path.name}: vehicle category filters are missing")
     if "##vehSearchClear" not in transport_page or "##vehFilter" not in transport_page:
