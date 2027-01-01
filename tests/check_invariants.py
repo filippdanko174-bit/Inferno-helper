@@ -725,6 +725,17 @@ def check_script(path: Path) -> None:
     if "pcall(loadNotes)" not in source[notes_loader_end:]:
         fail(f"{path.name}: saved notes are never loaded during startup")
 
+    history_start = source.index("function FH_CTRL.loadHistory()")
+    history_end = source.index("FH_CTRL.loadHistory()", history_start + len("function FH_CTRL.loadHistory()"))
+    history_block = source[history_start:history_end]
+    if 'ipairs({ fileName .. ".old", fileName })' not in history_block:
+        fail(f"{path.name}: rotated history logs must be included on startup")
+    unread_start = source.index("function FH_CTRL.loadUnread(fallback)")
+    unread_end = source.index("function FH_CTRL.append(", unread_start)
+    unread_block = source[unread_start:unread_end]
+    if "FH_CTRL.openWithBackup(" not in unread_block:
+        fail(f"{path.name}: unread state must use interrupted-write recovery")
+
     ai_http_start = source.index("function AI.http(url, key, body, method)")
     ai_http_end = source.index("\nfunction AI.ask", ai_http_start)
     ai_http_block = source[ai_http_start:ai_http_end]
