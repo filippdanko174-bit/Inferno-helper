@@ -162,6 +162,32 @@ def check_script(path: Path) -> None:
     if "Категория не распознана" not in source:
         fail(f"{path.name}: leader reports must explain missing norm for unclassified factions")
 
+    fractions_start = source.index("local FRACTIONS = {")
+    rules_by_kind_start = source.index("local RULES_BY_KIND =", fractions_start)
+    fractions_block = source[fractions_start:rules_by_kind_start]
+    fraction_entries = re.findall(r'\{\s*"([a-z0-9]+)"\s*,.*?,\s*\d+\s*,\s*"(mafia|gang|gov)"\s*\}', fractions_block)
+    fraction_keys = [key for key, _ in fraction_entries]
+    expected_fraction_keys = {"rus", "jap", "ita", "fun", "out", "rif", "bal", "azt", "gro", "vag", "arm", "hos", "mer", "rad", "swt", "gov", "lsp", "fbi", "rcp", "sud"}
+    if len(fraction_keys) != 20 or set(fraction_keys) != expected_fraction_keys or len(fraction_keys) != len(set(fraction_keys)):
+        fail(f"{path.name}: fraction reference table is incomplete or contains duplicate keys")
+    rules_block = source[rules_by_kind_start:source.index("\nlocal function fractionByKey", rules_by_kind_start)]
+    rule_kinds = set(re.findall(r"^\s*([a-z_]+)\s*=", rules_block, re.MULTILINE))
+    if not {kind for _, kind in fraction_entries}.issubset(rule_kinds):
+        fail(f"{path.name}: a faction type has no matching rules text")
+
+    roles_start = source.index("local ROLES = {")
+    presets_start = source.index("local CHK_PRESETS = {", roles_start)
+    chk_start = source.index("local CHK =", presets_start)
+    roles_block = source[roles_start:presets_start]
+    presets_block = source[presets_start:chk_start]
+    role_keys = re.findall(r'\{\s*"([a-z0-9]+)"\s*,', roles_block)
+    if len(role_keys) != len(set(role_keys)):
+        fail(f"{path.name}: duplicate activity-check role keys")
+    preset_refs = set(re.findall(r'"([a-z][a-z0-9]*)"', presets_block))
+    missing_preset_refs = preset_refs - set(role_keys)
+    if missing_preset_refs:
+        fail(f"{path.name}: activity-check presets reference missing roles: {sorted(missing_preset_refs)}")
+
     raw_save_start = source.index("function AD.saveRaw()")
     raw_save_end = source.index("\nfunction AD.run(nicks)", raw_save_start)
     raw_save_block = source[raw_save_start:raw_save_end]
