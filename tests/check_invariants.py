@@ -721,6 +721,12 @@ def check_script(path: Path) -> None:
     if "pcall(loadNotes)" not in source[notes_loader_end:]:
         fail(f"{path.name}: saved notes are never loaded during startup")
 
+    ai_http_start = source.index("function AI.http(url, key, body, method)")
+    ai_http_end = source.index("\nfunction AI.ask", ai_http_start)
+    ai_http_block = source[ai_http_start:ai_http_end]
+    if "local started = os.time()" not in ai_http_block or "os.difftime(os.time(), started) >= 40" not in ai_http_block:
+        fail(f"{path.name}: AI HTTPS timeout must use wall-clock time")
+
     if "local function renderPageSafely(index, page)" not in source or "G.failedPages[index]" not in source:
         fail(f"{path.name}: GUI page failures are not isolated")
     if "local ok, err = pcall(page[2])" not in source or "##retryPage" not in source:
