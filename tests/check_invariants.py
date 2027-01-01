@@ -46,7 +46,7 @@ def check_script(path: Path) -> None:
         "vehicleUi.turbo",
         "vehicleUi.temporary",
         "if safeSend(commandToSend) then",
-        "Создавать автомобили в зелёной зоне",
+        "запрещает создавать автомобили в зелёной зоне",
         'carsDo("spawn")',
         'carsDo("dv")',
         'carsDo("fuel")',
