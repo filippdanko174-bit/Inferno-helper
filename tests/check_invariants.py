@@ -139,6 +139,36 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: common Russian aliases for every vehicle are incomplete")
     if "недоступная модель" in transport_page or "исключена из каталога создания транспорта" in transport_page:
         fail(f"{path.name}: stale Rhino exclusion message remains after full catalog coverage")
+
+    ldcat_start = source.index("local function ldCat(fr)")
+    ldghetto_start = source.index("local function ldGhettoMatches(fr, group)", ldcat_start)
+    ldcat_block = source[ldcat_start:ldghetto_start]
+    ldghetto_end = source.index("local function ldHM(min)", ldghetto_start)
+    ldghetto_block = source[ldghetto_start:ldghetto_end]
+    if "for _, faction in ipairs(FRACTIONS) do" not in ldcat_block or 'if faction[4] == "gang" then return "ghetto" end' not in ldcat_block:
+        fail(f"{path.name}: leader faction classification must use the authoritative FRACTIONS table")
+    if 'return "other"' not in ldcat_block or 'return "gov"' in ldcat_block:
+        fail(f"{path.name}: unknown factions must not be silently classified as government")
+    if "fractionKey" not in source or "ldGhettoMatches(r.fr, g)" not in source or "faction[1] == group.fractionKey" not in ldghetto_block:
+        fail(f"{path.name}: all five gang leader groups must match their canonical faction names")
+    if 'other = 4' not in source or 'other = "#other"' not in source or '"other",' not in source:
+        fail(f"{path.name}: unclassified factions must be visible in the Other category")
+    if "local threshold = LD.norm[cat]" not in source or "local threshold = LD.norm[r.cat]" not in source:
+        fail(f"{path.name}: unknown leader groups must not index missing norm settings")
+    admin_cat_start = source.index("function AD.cat(role)")
+    admin_cat_end = source.index("function LD.struct(scope)", admin_cat_start)
+    if 'return "other"' not in source[admin_cat_start:admin_cat_end]:
+        fail(f"{path.name}: unclassified admin roles must be visible in Other")
+    if "Категория не распознана" not in source:
+        fail(f"{path.name}: leader reports must explain missing norm for unclassified factions")
+
+    raw_save_start = source.index("function AD.saveRaw()")
+    raw_save_end = source.index("\nfunction AD.run(nicks)", raw_save_start)
+    raw_save_block = source[raw_save_start:raw_save_end]
+    if r"\\r" in raw_save_block:
+        fail(f"{path.name}: admin raw log writes a literal backslash-r instead of a carriage return")
+    if 'f:write("=== ", a.nick, " ===\\r\\n")' not in raw_save_block:
+        fail(f"{path.name}: admin raw log must use proper CRLF line endings")
     if "##vehSearchClear" not in transport_page or "##vehFilter" not in transport_page:
         fail(f"{path.name}: catalog search reset or category buttons are missing")
     if 'primary(fromUi("ОТКРЫТЬ КАТАЛОГ ТРАНСПОРТА  →")' not in transport_page:
