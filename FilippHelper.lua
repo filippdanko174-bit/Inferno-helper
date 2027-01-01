@@ -3019,7 +3019,7 @@ local function setupGui()
         return nil
     end
 
-    local G = { show = imgui.new.bool(false), page = 1, navOpen = false, errors = 0, disabled = false, initFailed = false, initialized = false, fs = fs }
+    local G = { show = imgui.new.bool(false), page = 1, navOpen = false, errors = 0, failedPages = {}, disabled = false, initFailed = false, initialized = false, fs = fs }
     local ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
     local YEL = imgui.ImVec4(1, 0.85, 0.35, 1)
     local GRAY = imgui.ImVec4(0.62, 0.65, 0.70, 1)
@@ -4124,6 +4124,30 @@ local function selNames()
         end
     end
 
+local function renderPageSafely(index, page)
+        local failure = G.failedPages[index]
+        if failure then
+            imgui.TextColored(RED, EU(fromUi("РАЗДЕЛ ВРЕМЕННО ОСТАНОВЛЕН")))
+            imgui.TextWrapped(EU(fromUi("В этом разделе произошла ошибка. Остальные разделы доступны, а подробности записаны в журнал.")))
+            if imgui.Button(U(fromUi("ПОВТОРИТЬ РАЗДЕЛ")) .. "##retryPage" .. tostring(index), V2(fs * 14, fs * 2)) then
+                G.failedPages[index] = nil
+            end
+            return
+        end
+
+        local ok, err = pcall(page[2])
+        if ok then return end
+
+        G.errors = G.errors + 1
+        G.failedPages[index] = true
+        pcall(FH_CTRL.captureError, "GUI page " .. tostring(index) .. " / " .. tostring(page[1]), err)
+        imgui.TextColored(RED, EU(fromUi("РАЗДЕЛ ВРЕМЕННО ОСТАНОВЛЕН")))
+        imgui.TextWrapped(EU(fromUi("В этом разделе произошла ошибка. Остальные разделы доступны, а подробности записаны в журнал.")))
+        if imgui.Button(U(fromUi("ПОВТОРИТЬ РАЗДЕЛ")) .. "##retryPage" .. tostring(index), V2(fs * 14, fs * 2)) then
+            G.failedPages[index] = nil
+        end
+    end
+
     local ldBuf = { ghetto = imgui.new.int(LD.norm.ghetto), mafia = imgui.new.int(LD.norm.mafia), gov = imgui.new.int(LD.norm.gov) }
     local ldScope, ldFmt = "all", "struct"
     local LD_SCOPES = { { "all", "\194\241\229" }, { "ghetto", "\195\229\242\242\238" }, { "mafia", "\204\224\244\232\232" }, { "gov", "\195\238\241\241 (\210\196)" }, { "other", fromUi("Прочее") }, { "lead", "\194\229\228\243\249\232\229" } }
@@ -4664,10 +4688,8 @@ local function selNames()
 
         -- правая часть
         imgui.BeginChild("##content", V2(0, 0), true)
-        guarded(function()
-            local page = pages[G.page] or pages[1]
-            page[2]()
-        end)
+        local page = pages[G.page] or pages[1]
+        renderPageSafely(G.page, page)
         imgui.EndChild()
     end
 
