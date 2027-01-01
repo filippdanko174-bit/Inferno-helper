@@ -328,7 +328,8 @@ def check_script(path: Path) -> None:
         "PAGE_SEARCH_TERMS",
         '##currentFavorite',
         'local temp = path .. ".tmp"',
-        'local rollback = path .. ".write.bak"',
+        'local interruptedPath = path .. ".replace-old"',
+        'local backup = io.open(path .. ".bak", "rb")',
         "verified == data",
     )
     for marker in reliability_required:
