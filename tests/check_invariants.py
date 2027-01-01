@@ -288,8 +288,12 @@ def check_script(path: Path) -> None:
         module_block = dashboard[module_start:module_end]
         if module_block.index('"ПРОВЕРКА"') > module_block.index('"РЕПОРТЫ"') or module_block.index('"РЕПОРТЫ"') > module_block.index('"РАЗДАЧИ"'):
             fail(f"{path.name}: dashboard modules are not ordered by frequent use")
-    if 'fromUi("ЧАСТО ИСПОЛЬЗУЮТСЯ"), { 12, 13, 3, 2, 4 }' not in nav:
-        fail(f"{path.name}: frequent navigation items are not prioritized")
+    if path.name != "FilippHelper.lua":
+        if 'fromUi("ЧАСТО ИСПОЛЬЗУЮТСЯ"), { 12, 13, 3, 2, 4 }' not in nav:
+            fail(f"{path.name}: frequent navigation items are not prioritized")
+    else:
+        if "local order, settingsIdx = {}, 8" not in nav or "for i, p in ipairs(pages) do" not in nav:
+            fail(f"{path.name}: desktop pages no longer follow the uploaded reference menu order")
     if "roleColumns" not in check_page or "drawRoleRange(1, 7)" not in check_page or "drawRoleRange(8, #ROLES)" not in check_page:
         fail(f"{path.name}: responsive role grid is incomplete")
     if "imgui.TextWrapped(EU(i .. \". \" .. e.name" not in check_page or "imgui.SameLine(fs * 16)" in check_page:
