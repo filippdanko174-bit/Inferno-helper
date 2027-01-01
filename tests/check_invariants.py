@@ -205,7 +205,7 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: admin raw log must use verified atomic CRLF writes")
 
     profile_write_start = source.index("local function profileWrite(path, data)")
-    profile_write_end = source.index("\n\n    local function cleanControlLogText", profile_write_start)
+    profile_write_end = source.index("local function cleanControlLogText", profile_write_start)
     profile_write_block = source[profile_write_start:profile_write_end]
     if "FH_CTRL.writeAtomic(path, data, true)" not in profile_write_block:
         fail(f"{path.name}: profile files must use verified atomic writes")
