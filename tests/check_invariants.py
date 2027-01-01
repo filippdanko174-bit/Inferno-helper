@@ -204,7 +204,7 @@ def check_script(path: Path) -> None:
     if "FH_CTRL.writeAtomic(path, data, true)" not in raw_save_block or 'table.concat(rows, "\\r\\n")' not in raw_save_block:
         fail(f"{path.name}: admin raw log must use verified atomic CRLF writes")
 
-    profile_write_start = source.index("local function profileWrite(path, data)")
+    profile_write_start = source.index("local function profileWrite(path, data")
     profile_write_end = source.index("local function cleanControlLogText", profile_write_start)
     profile_write_block = source[profile_write_start:profile_write_end]
     if "FH_CTRL.writeAtomic(path, data, true)" not in profile_write_block:
