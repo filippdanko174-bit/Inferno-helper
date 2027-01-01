@@ -1037,6 +1037,72 @@ print("Rotated history tests passed")
     print(f"[OK] {path.name}: rotated logs merge with current history in chronological order")
 
 
+def check_log_rotation(path: Path) -> None:
+    source = path.read_text(encoding="utf-8")
+    start = source.index("function FH_CTRL.append(fileName, line)")
+    end = source.index("\nfunction FH_CTRL.cleanText", start)
+    append_block = source[start:end]
+    if 'local trunc = io.open(path, "wb")' in append_block:
+        fail(f"{path.name}: log rotation must never truncate the active log on rename failure")
+
+    harness = r'''
+local FH_CTRL = {}
+local directory = os.tmpname()
+os.remove(directory)
+assert(os.execute("mkdir -p " .. string.format("%q", directory)) == 0)
+function FH_CTRL.dataDir() return directory end
+APPEND
+
+local function read(path)
+    local f = io.open(path, "rb")
+    if not f then return nil end
+    local data = f:read("*a")
+    f:close()
+    return data
+end
+local path = directory .. "/activity.log"
+local original = string.rep("x", 524289) .. "\r\n"
+local f = assert(io.open(path, "wb"))
+assert(f:write(original))
+assert(f:close())
+
+local originalRename = os.rename
+os.rename = function(from, to)
+    if from == path and to == path .. ".old" then
+        return nil, "simulated locked log file"
+    end
+    return originalRename(from, to)
+end
+FH_CTRL.append("activity.log", "kept")
+os.rename = originalRename
+
+local preserved = read(path)
+assert(preserved and preserved:sub(1, #original) == original, "failed rotation destroyed existing history")
+assert(preserved:find("kept\r\n", 1, true), "new log entry was not appended after rotation failure")
+assert(read(path .. ".old") == nil, "failed rotation must not create a partial archive")
+
+FH_CTRL.append("activity.log", "rotated")
+assert(read(path .. ".old") == preserved, "successful retry must archive the full previous log")
+assert(read(path) == "rotated\r\n", "a fresh active log must receive the new entry")
+
+os.remove(path)
+os.remove(path .. ".old")
+os.execute("rmdir " .. string.format("%q", directory))
+print("Safe log rotation tests passed")
+'''
+    harness = harness.replace("APPEND", append_block)
+    result = subprocess.run(
+        ["lua5.1", "-"],
+        input=harness,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        fail(f"{path.name}: safe log rotation tests failed: {result.stderr or result.stdout}")
+    print(f"[OK] {path.name}: failed log rotation preserves the previous history")
+
+
 def check_readme() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for target in re.findall(r"\]\(([^)]+)\)", readme):
@@ -1053,6 +1119,7 @@ for name in SCRIPTS:
     check_json_codec(ROOT / name)
     check_atomic_io(ROOT / name)
     check_history_rotation(ROOT / name)
+    check_log_rotation(ROOT / name)
 check_readme()
 
 print("[OK] All repository invariants passed.")
