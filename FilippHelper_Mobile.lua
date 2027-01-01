@@ -4533,7 +4533,15 @@ local function selNames()
 
         local function drawSidebar()
             local sideW = math.min(math.max(fs * 10.0, sw * 0.17), fs * 12.5)
-            imgui.BeginChild("##sidebar", V2(sideW, 0), true, noScrollbar)
+            local sideBg = imgui.ImVec4(panelLift(br, 0.025), panelLift(bg_, 0.030), panelLift(bb, 0.045), cfg.lite and 1 or 0.985)
+            imgui.PushStyleColor(imgui.Col.ChildBg, sideBg)
+            local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
+            local childRoundPushed = false
+            if childRound ~= nil and type(imgui.PushStyleVar) == "function" then
+                local styleOk = pcall(imgui.PushStyleVar, childRound, math.max(10, fs * 0.8))
+                childRoundPushed = styleOk
+            end
+            imgui.BeginChild("##sidebar", V2(sideW, 0), false, noScrollbar)
 
             imgui.TextColored(ACC, U("FilippHelper"))
             imgui.TextColored(GRAY, U("v" .. VERSION))
@@ -4552,6 +4560,11 @@ local function selNames()
             drawNavButton(8, -1)
             hint("BYFILIPP  /  SA-MP")
             imgui.EndChild()
+
+            if childRoundPushed and type(imgui.PopStyleVar) == "function" then
+                pcall(imgui.PopStyleVar)
+            end
+            imgui.PopStyleColor()
         end
 
         local function drawMobileNav()
@@ -4580,7 +4593,15 @@ local function selNames()
 
         local function drawWorkspace()
             local page = pages[G.page] or pages[12]
-            imgui.BeginChild("##workspace", V2(0, 0), true)
+            local workBg = imgui.ImVec4(panelLift(br, 0.055), panelLift(bg_, 0.065), panelLift(bb, 0.090), cfg.lite and 1 or 0.985)
+            imgui.PushStyleColor(imgui.Col.ChildBg, workBg)
+            local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
+            local childRoundPushed = false
+            if childRound ~= nil and type(imgui.PushStyleVar) == "function" then
+                local styleOk = pcall(imgui.PushStyleVar, childRound, math.max(10, fs * 0.8))
+                childRoundPushed = styleOk
+            end
+            imgui.BeginChild("##workspace", V2(0, 0), false)
 
             if compact then
                 if imgui.Button(U(fromUi("РАЗДЕЛЫ")) .. "##navToggle", V2(fs * 7.0, fs * 1.85)) then
@@ -4612,6 +4633,11 @@ local function selNames()
             guarded(function() page[2]() end)
             imgui.EndChild()
             imgui.EndChild()
+
+            if childRoundPushed and type(imgui.PopStyleVar) == "function" then
+                pcall(imgui.PopStyleVar)
+            end
+            imgui.PopStyleColor()
         end
 
         if compact and G.navOpen then drawMobileNav() end
@@ -4634,11 +4660,12 @@ local function selNames()
         st.WindowPadding = V2(12, 12)
         st.FramePadding = V2(8, 6)
         st.ItemSpacing = V2(8, 8)
+        st.ScrollbarSize = 0
+        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 0, 0, 0
 
         if not cfg.lite then
             st.WindowRounding, st.ChildRounding = 22, 16
             st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 12, 10, 12
-            st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 1
             set("WindowBg", br, bg_, bb, cfg.alpha * 0.60)
             set("ChildBg", 1, 1, 1, 0.06)
             set("Border", 1, 1, 1, 0.28)
@@ -4665,7 +4692,6 @@ local function selNames()
         else
             st.WindowRounding, st.ChildRounding = 10, 8
             st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 6, 6, 8
-            st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 0
             set("WindowBg", br, bg_, bb, cfg.alpha)
             set("ChildBg", lift(br, 0.03), lift(bg_, 0.03), lift(bb, 0.04))
             set("Border", lift(br, 0.13), lift(bg_, 0.14), lift(bb, 0.18))
