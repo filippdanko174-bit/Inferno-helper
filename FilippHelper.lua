@@ -1869,6 +1869,8 @@ local function loadNotes()
     if not ok then print("[FH] notes load error: " .. tostring(err)) end
 end
 
+pcall(loadNotes)
+
 local function findNote(title)
     title = lower1251(trim(title or ""))
     for i, n in ipairs(notes) do if lower1251(n.title) == title then return n, i end end
