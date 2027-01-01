@@ -207,7 +207,7 @@ def check_script(path: Path) -> None:
     profile_write_start = source.index("local function profileWrite(path, data")
     profile_write_end = source.index("local function cleanControlLogText", profile_write_start)
     profile_write_block = source[profile_write_start:profile_write_end]
-    if "FH_CTRL.writeAtomic(path, data, true)" not in profile_write_block:
+    if "FH_CTRL.writeAtomic(path, data, keepBackup ~= false)" not in profile_write_block:
         fail(f"{path.name}: profile files must use verified atomic writes")
 
     for report_name in ("function LD.saveReport(text)", "function AD.saveReport()"):
