@@ -282,14 +282,16 @@ function FH_CTRL.loadPrefs()
     end)
 end
 function FH_CTRL.savePrefs()
-    pcall(function()
-        local f = assert(io.open(FH_CTRL.dataDir() .. "/FilippHelper_control.txt", "wb"))
-        for k, v in pairs(FH_CTRL.prefs) do
-            local value = type(v) == "boolean" and (v and "1" or "0") or tostring(v)
-            f:write(k, "=", value, "\r\n")
-        end
-        f:close()
-    end)
+    local rows = {}
+    for k, v in pairs(FH_CTRL.prefs) do
+        local value = type(v) == "boolean" and (v and "1" or "0") or tostring(v)
+        rows[#rows + 1] = k .. "=" .. value
+    end
+    table.sort(rows)
+    local path = FH_CTRL.dataDir() .. "/FilippHelper_control.txt"
+    local ok, err = FH_CTRL.writeAtomic(path, table.concat(rows, "\r\n") .. "\r\n", true)
+    if not ok then pcall(FH_CTRL.captureError, "Control settings save", err) end
+    return ok
 end
 function FH_CTRL.dataDir()
     local d = getWorkingDirectory() .. "/config"
@@ -306,6 +308,57 @@ function FH_CTRL.backupFile(path)
         local dst = io.open(path .. ".bak", "wb")
         if dst then dst:write(data) dst:close() end
     end)
+end
+function FH_CTRL.writeAtomic(path, data, keepBackup)
+    local temp = path .. ".tmp"
+    local oldPath = path .. ".replace-old"
+    local ok, err = pcall(function()
+        local f = io.open(temp, "wb")
+        if not f then error("cannot open temporary file: " .. temp) end
+        local writeOk, writeResult = pcall(function() return f:write(data) end)
+        local closeOk, closeResult = pcall(function() return f:close() end)
+        if not writeOk or writeResult == nil or not closeOk or closeResult == nil then
+            pcall(os.remove, temp)
+            error("cannot write temporary file: " .. temp)
+        end
+
+        local verify = io.open(temp, "rb")
+        local written = verify and verify:read("*a") or nil
+        if verify then verify:close() end
+        if written ~= data then
+            pcall(os.remove, temp)
+            error("temporary file verification failed: " .. temp)
+        end
+
+        if keepBackup then FH_CTRL.backupFile(path) end
+        local renameOk, renamed = pcall(os.rename, temp, path)
+        if renameOk and renamed then return true end
+
+        pcall(os.remove, oldPath)
+        local existing = io.open(path, "rb")
+        if existing then
+            existing:close()
+            local moveOk, moved = pcall(os.rename, path, oldPath)
+            if not moveOk or not moved then
+                pcall(os.remove, temp)
+                error("cannot preserve existing file: " .. path)
+            end
+        end
+
+        local finalOk, finalMoved = pcall(os.rename, temp, path)
+        if finalOk and finalMoved then
+            pcall(os.remove, oldPath)
+            return true
+        end
+        if existing then pcall(os.rename, oldPath, path) end
+        pcall(os.remove, temp)
+        error("cannot replace destination file: " .. path)
+    end)
+    if not ok then
+        pcall(os.remove, temp)
+        return false, tostring(err)
+    end
+    return true
 end
 function FH_CTRL.saveUnread()
     pcall(function()
@@ -846,19 +899,22 @@ end
 
 local function saveCfg()
     FH_CTRL.secret = cfg.aiKey or ""
-    pcall(function()
-        FH_CTRL.backupFile(configDir() .. "/FilippHelper_settings.txt")
-        local f = assert(io.open(configDir() .. "/FilippHelper_settings.txt", "wb"))
-        f:write("automp=", cfg.automp and "1" or "0", "\r\n")
-        f:write(string.format("accent=%.3f,%.3f,%.3f\r\n", cfg.accent[1], cfg.accent[2], cfg.accent[3]))
-        f:write(string.format("bg=%.3f,%.3f,%.3f\r\n", cfg.bg[1], cfg.bg[2], cfg.bg[3]))
-        f:write(string.format("alpha=%.3f\r\n", cfg.alpha))
-        f:write("lite=", cfg.lite and "1" or "0", "\r\n")
-        f:write("compact=", cfg.compactUi and "1" or "0", "\r\n")
-        f:write("aiurl=", cfg.aiUrl, "\r\n", "aikey=", cfg.aiKey, "\r\n", "aimodel=", cfg.aiModel, "\r\n")
-        f:write("aiprompt=", (cfg.aiPrompt:gsub("[\r\n]+", " ")), "\r\n")
-        f:close()
-    end)
+    local rows = {
+        "automp=" .. (cfg.automp and "1" or "0"),
+        string.format("accent=%.3f,%.3f,%.3f", cfg.accent[1], cfg.accent[2], cfg.accent[3]),
+        string.format("bg=%.3f,%.3f,%.3f", cfg.bg[1], cfg.bg[2], cfg.bg[3]),
+        string.format("alpha=%.3f", cfg.alpha),
+        "lite=" .. (cfg.lite and "1" or "0"),
+        "compact=" .. (cfg.compactUi and "1" or "0"),
+        "aiurl=" .. tostring(cfg.aiUrl or ""),
+        "aikey=" .. tostring(cfg.aiKey or ""),
+        "aimodel=" .. tostring(cfg.aiModel or ""),
+        "aiprompt=" .. tostring(cfg.aiPrompt or ""):gsub("[\r\n]+", " ")
+    }
+    local path = configDir() .. "/FilippHelper_settings.txt"
+    local ok, err = FH_CTRL.writeAtomic(path, table.concat(rows, "\r\n") .. "\r\n", true)
+    if not ok then pcall(FH_CTRL.captureError, "Settings save", err) end
+    return ok
 end
 
 local function loadCfg()
