@@ -3028,37 +3028,31 @@ local function setupGui()
 
     local function hint(s) return imgui.TextColored(GRAY, EU(s)) end
 
-    -- Standard GTA: San Andreas vehicle model IDs (400-611); names are aligned by ID.
-    local VEHICLE_NAMES = [[Landstalker|Bravura|Buffalo|Linerunner|Perennial|Sentinel|Dumper|Fire Truck|Trashmaster|Stretch|Manana|Infernus|Voodoo|Pony|Mule|Cheetah|Ambulance|Leviathan|Moonbeam|Esperanto|Taxi|Washington|Bobcat|Mr. Whoopee|BF Injection|Hunter|Premier|Enforcer|Securicar|Banshee|Predator|Bus|Rhino|Barracks|Hotknife|Trailer 1|Previon|Coach|Cabbie|Stallion|Rumpo|RC Bandit|Romero|Packer|Monster|Admiral|Squalo|Seasparrow|Pizzaboy|Tram|Trailer 2|Turismo|Speeder|Reefer|Tropic|Flatbed|Yankee|Caddy|Solair|Berkley's RC Van|Skimmer|PCJ-600|Faggio|Freeway|RC Baron|RC Raider|Glendale|Oceanic|Sanchez|Sparrow|Patriot|Quadbike|Coastguard|Dinghy|Hermes|Sabre|Rustler|ZR-350|Walton|Regina|Comet|BMX|Burrito|Camper|Marquis|Baggage|Dozer|Maverick|News Chopper|Rancher|FBI Rancher|Virgo|Greenwood|Jetmax|Hotring Racer|Sandking|Blista Compact|Police Maverick|Boxville|Benson|Mesa|RC Goblin|Hotring Racer 2|Hotring Racer 3|Bloodring Banger|Rancher Lure|Super GT|Elegant|Journey|Bike|Mountain Bike|Beagle|Cropduster|Stuntplane|Tanker|Roadtrain|Nebula|Majestic|Buccaneer|Shamal|Hydra|FCR-900|NRG-500|HPV1000|Cement Truck|Towtruck|Fortune|Cadrona|FBI Truck|Willard|Forklift|Tractor|Combine Harvester|Feltzer|Remington|Slamvan|Blade|Freight|Brown Streak|Vortex|Vincent|Bullet|Clover|Sadler|Fire Truck Ladder|Hustler|Intruder|Primo|Cargobob|Tampa|Sunrise|Merit|Utility Van|Nevada|Yosemite|Windsor|Monster 2|Monster 3|Uranus|Jester|Sultan|Stratum|Elegy|Raindance|RC Tiger|Flash|Tahoma|Savanna|Bandito|Freight Train Flatbed|Streak Train Trailer|Kart|Mower|Dune|Sweeper|Broadway|Tornado|AT-400|DFT-30|Huntley|Stafford|BF-400|Newsvan|Tug|Trailer (Tanker Commando)|Emperor|Wayfarer|Euros|Hotdog|Club|Box Freight|Trailer 3|Andromada|Dodo|RC Cam|Launch|Police LS|Police SF|Police LV|Police Ranger|Picador|S.W.A.T.|Alpha|Phoenix|Glendale Damaged|Sadler Damaged|Baggage Trailer (covered)|Baggage Trailer (Uncovered)|Trailer (Stairs)|Boxville Mission|Farm Trailer|Street Clean Trailer]]
-    local VEHICLE_TYPES = {}
-    local function setVehicleType(label, idList)
-        for idText in string.gmatch(idList, "%d+") do
-            VEHICLE_TYPES[tonumber(idText)] = fromUi(label)
-        end
-    end
-    setVehicleType("Мотоциклы / велосипеды", "448 461 462 463 468 471 481 509 510 521 522 523 581 586")
-    setVehicleType("Самолёты", "460 476 511 512 513 519 520 553 577 592 593")
-    setVehicleType("Вертолёты", "417 425 447 469 487 488 497 548 563")
-    setVehicleType("Водный транспорт", "430 446 452 453 454 472 473 484 493 595")
-    setVehicleType("Прицепы / поезда", "435 449 450 537 538 569 570 584 590 591 606 607 608 610 611")
-    setVehicleType("RC / радиоуправляемые", "441 459 464 465 501 564 594")
-    setVehicleType("Служебный транспорт", "407 416 420 427 431 432 433 438 490 497 523 528 544 596 597 598 599 601")
-    setVehicleType("Грузовой / спецтехника", "403 406 408 413 414 422 423 440 443 455 456 478 482 483 485 486 498 499 514 515 524 530 531 532 543 552 572 574 578 582 583 588 600 609")
-    setVehicleType("Внедорожники", "400 424 444 470 489 495 500 505 554 568 573 579")
-    setVehicleType("Спорткары", "402 411 415 429 451 477 480 494 496 502 503 506 541 558 559 562 565 587 589 602 603")
-    setVehicleType("Лоурайдеры", "412 534 535 536 566 567 575 576")
-    setVehicleType("Универсалы", "404 418 458 479 561")
-    setVehicleType("Кабриолеты", "439 533 555 580")
+
+    -- Searchable catalogue of regular ground vehicles for GTA: San Andreas.
+    local VEHICLE_ENTRIES = [[602|Alpha|car;496|Blista Compact|car;401|Bravura|car;518|Buccaneer|car;527|Cadrona|car;589|Club|car;419|Esperanto|car;587|Euros|car;533|Feltzer|car;526|Fortune|car;474|Hermes|car;545|Hustler|car;517|Majestic|car;410|Manana|car;600|Picador|car;436|Previon|car;439|Stallion|car;549|Tampa|car;491|Virgo|car;445|Admiral|car;604|Glendale Damaged|car;507|Elegant|car;585|Emperor|car;466|Glendale|car;492|Greenwood|car;546|Intruder|car;551|Merit|car;516|Nebula|car;467|Oceanic|car;426|Premier|car;547|Primo|car;405|Sentinel|car;580|Stafford|car;409|Stretch|car;550|Sunrise|car;566|Tahoma|car;540|Vincent|car;421|Washington|car;529|Willard|car;485|Baggage|service;431|Bus|service;438|Cabbie|service;437|Coach|service;574|Sweeper|service;420|Taxi|service;525|Towtruck|service;408|Trashmaster|service;552|Utility Van|service;499|Benson|utility;609|Boxville Mission|utility;498|Boxville|utility;524|Cement Truck|utility;532|Combine Harvester|utility;578|DFT-30|utility;486|Dozer|utility;406|Dumper|utility;573|Dune|utility;455|Flatbed|utility;588|Hotdog|utility;403|Linerunner|utility;423|Mr. Whoopee|utility;414|Mule|utility;443|Packer|utility;515|Roadtrain|utility;514|Tanker|utility;531|Tractor|utility;456|Yankee|utility;422|Bobcat|utility;482|Burrito|utility;605|Sadler Damaged|utility;530|Forklift|utility;418|Moonbeam|utility;572|Mower|utility;582|Newsvan|utility;413|Pony|utility;440|Rumpo|utility;543|Sadler|utility;583|Tug|utility;478|Walton|utility;554|Yosemite|utility;579|Huntley|offroad;400|Landstalker|offroad;404|Perennial|offroad;489|Rancher|offroad;505|Rancher Lure|offroad;479|Regina|offroad;442|Romero|offroad;458|Solair|offroad;568|Bandito|offroad;424|BF Injection|offroad;457|Caddy|offroad;483|Camper|offroad;508|Journey|offroad;500|Mesa|offroad;444|Monster|offroad;556|Monster 2|offroad;557|Monster 3|offroad;495|Sandking|offroad;536|Blade|lowrider;575|Broadway|lowrider;534|Remington|lowrider;567|Savanna|lowrider;535|Slamvan|lowrider;576|Tornado|lowrider;412|Voodoo|lowrider;402|Buffalo|muscle;542|Clover|muscle;603|Phoenix|muscle;475|Sabre|muscle;429|Banshee|sport;541|Bullet|sport;415|Cheetah|sport;480|Comet|sport;562|Elegy|sport;565|Flash|sport;434|Hotknife|sport;494|Hotring Racer|sport;502|Hotring Racer 3|sport;503|Hotring Racer 2|sport;411|Infernus|sport;559|Jester|sport;561|Stratum|sport;560|Sultan|sport;506|Super GT|sport;451|Turismo|sport;558|Uranus|sport;555|Windsor|sport;477|ZR-350|sport;581|BF-400|bike;509|Bike|bike;481|BMX|bike;462|Faggio|bike;521|FCR-900|bike;463|Freeway|bike;510|Mountain Bike|bike;522|NRG-500|bike;461|PCJ-600|bike;448|Pizzaboy|bike;468|Sanchez|bike;586|Wayfarer|bike;471|Quadbike|bike;571|Kart|bike]]
+    local VEHICLE_TYPE_LABELS = {
+        car = fromUi("Легковые автомобили"),
+        service = fromUi("Служебный транспорт"),
+        utility = fromUi("Грузовой / спецтехника"),
+        offroad = fromUi("Внедорожники"),
+        lowrider = fromUi("Лоурайдеры"),
+        muscle = fromUi("Маслкары"),
+        sport = fromUi("Спорткары"),
+        bike = fromUi("Мотоциклы / велосипеды")
+    }
     local VEHICLE_CATALOG = {}
-    local vehicleIndex = 0
-    for vehicleName in string.gmatch(VEHICLE_NAMES, "([^|]+)") do
-        local vehicleId = 400 + vehicleIndex
-        VEHICLE_CATALOG[#VEHICLE_CATALOG + 1] = {
-            id = vehicleId,
-            name = vehicleName,
-            kind = VEHICLE_TYPES[vehicleId] or fromUi("Легковые автомобили")
-        }
-        vehicleIndex = vehicleIndex + 1
+    for entry in string.gmatch(VEHICLE_ENTRIES, "([^;]+)") do
+        local idText, vehicleName, typeKey = entry:match("^(%d+)|([^|]+)|([^|]+)$")
+        local vehicleId = tonumber(idText)
+        if vehicleId and vehicleName and VEHICLE_TYPE_LABELS[typeKey] then
+            VEHICLE_CATALOG[#VEHICLE_CATALOG + 1] = {
+                id = vehicleId,
+                name = vehicleName,
+                kind = VEHICLE_TYPE_LABELS[typeKey],
+                typeKey = typeKey
+            }
+        end
     end
     local function normalizeVehicleSearch(value)
         local normalized = lower1251(tostring(value or ""))
@@ -3066,7 +3060,7 @@ local function setupGui()
     end
     local function vehicleMatchesSearch(vehicle, query)
         if query == "" then return true end
-        local haystack = normalizeVehicleSearch(vehicle.name .. " " .. tostring(vehicle.id) .. " " .. vehicle.kind)
+        local haystack = normalizeVehicleSearch(vehicle.name .. " " .. tostring(vehicle.id) .. " " .. vehicle.kind .. " " .. vehicle.typeKey)
         return haystack:find(query, 1, true) ~= nil
     end
 
