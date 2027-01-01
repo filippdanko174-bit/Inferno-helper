@@ -100,10 +100,15 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: color swatches are not mapped to real zero-based color IDs")
     if "vehicleUi.screen = \"catalog\"" not in source or "vehicleUi.screen = \"palette\"" not in source:
         fail(f"{path.name}: vehicle creation screen navigation is incomplete")
-    if "local adminButtons = {" not in transport_page or transport_page.index("local adminButtons = {") > transport_page.index('if vehicleUi.screen == "admin" then'):
-        fail(f"{path.name}: vehicle administration actions must stay at the top")
+    admin_screen_pos = transport_page.index('if vehicleUi.screen == "admin" then')
+    admin_buttons_pos = transport_page.index("local adminButtons = {")
+    catalog_screen_pos = transport_page.index('elseif vehicleUi.screen == "catalog" then')
+    if not (admin_screen_pos < admin_buttons_pos < catalog_screen_pos):
+        fail(f"{path.name}: admin controls must only render on the admin screen")
     if 'primary(fromUi("СОЗДАТЬ ТРАНСПОРТ  →")' not in transport_page:
         fail(f"{path.name}: create vehicle navigation button is missing")
+    if 'ID 432 — Rhino. Вооружённая модель исключена из доступного каталога.' not in transport_page:
+        fail(f"{path.name}: excluded vehicle ID 432 must be explained in search results")
     if "vehicleUi.colorSlot = slot" not in transport_page or "vehicleUi.color1 = colorId" not in transport_page or "vehicleUi.color2 = colorId" not in transport_page:
         fail(f"{path.name}: palette choice is not applied to selected color slot")
 
