@@ -34,7 +34,7 @@ def check_script(path: Path) -> None:
     if len(vehicle_names) != 212 or len(set(vehicle_names)) != 212:
         fail(f"{path.name}: expected 212 unique standard vehicle names, got {len(vehicle_names)}")
     transport_start = source.index("pages[10] =")
-    transport_end = source.index("\n    local function selNames()", transport_start)
+    transport_end = source.index("local function selNames()", transport_start)
     transport_page = source[transport_start:transport_end]
     vehicle_ui_required = (
         "vehicleMatchesSearch(vehicle, query)",
