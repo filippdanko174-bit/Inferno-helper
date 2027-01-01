@@ -47,7 +47,7 @@ def check_script(path: Path) -> None:
         "vehicleMatchesSearch(vehicle, query)",
         "local query = normalizeVehicleSearch(trim(getBuf(B.vehSearch)))",
         'imgui.InputTextWithHint(\n                "##vehCatalogSearch"',
-        'string.format(\n                "/veh %d %d %d %d %d"',
+        '/veh %d %d %d %d %d',
         "vehicleUi.color1",
         "vehicleUi.color2",
         "VEHICLE_COLOR_SWATCHES[colorId + 1]",
