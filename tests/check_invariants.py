@@ -192,13 +192,30 @@ def check_script(path: Path) -> None:
     if missing_preset_refs:
         fail(f"{path.name}: activity-check presets reference missing roles: {sorted(missing_preset_refs)}")
 
+    ld_raw_start = source.index("function LD.saveRaw()")
+    ld_raw_end = source.index("\nfunction LD.refresh()", ld_raw_start)
+    ld_raw_block = source[ld_raw_start:ld_raw_end]
+    if "FH_CTRL.writeAtomic(path, data, true)" not in ld_raw_block or 'table.concat(rows, "\\r\\n")' not in ld_raw_block:
+        fail(f"{path.name}: leader raw log must use verified atomic CRLF writes")
+
     raw_save_start = source.index("function AD.saveRaw()")
     raw_save_end = source.index("\nfunction AD.run(nicks)", raw_save_start)
     raw_save_block = source[raw_save_start:raw_save_end]
-    if r"\\r" in raw_save_block:
-        fail(f"{path.name}: admin raw log writes a literal backslash-r instead of a carriage return")
-    if 'f:write("=== ", a.nick, " ===\\r\\n")' not in raw_save_block:
-        fail(f"{path.name}: admin raw log must use proper CRLF line endings")
+    if "FH_CTRL.writeAtomic(path, data, true)" not in raw_save_block or 'table.concat(rows, "\\r\\n")' not in raw_save_block:
+        fail(f"{path.name}: admin raw log must use verified atomic CRLF writes")
+
+    profile_write_start = source.index("local function profileWrite(path, data)")
+    profile_write_end = source.index("\n\n    local function cleanControlLogText", profile_write_start)
+    profile_write_block = source[profile_write_start:profile_write_end]
+    if "FH_CTRL.writeAtomic(path, data, true)" not in profile_write_block:
+        fail(f"{path.name}: profile files must use verified atomic writes")
+
+    for report_name in ("function LD.saveReport(text)", "function AD.saveReport()"):
+        report_start = source.index(report_name)
+        report_end = source.index("\nend", report_start) + len("\nend")
+        report_block = source[report_start:report_end]
+        if "FH_CTRL.writeAtomic(path, data, true)" not in report_block:
+            fail(f"{path.name}: {report_name} must use verified atomic writes")
     if "##vehSearchClear" not in transport_page or "##vehFilter" not in transport_page:
         fail(f"{path.name}: catalog search reset or category buttons are missing")
     if 'primary(fromUi("ОТКРЫТЬ КАТАЛОГ ТРАНСПОРТА  →")' not in transport_page:
