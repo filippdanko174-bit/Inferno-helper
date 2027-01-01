@@ -4431,8 +4431,8 @@ local function renderPageSafely(index, page)
         if ok then return data end
         return nil
     end
-    local function profileWrite(path, data)
-        local ok, err = FH_CTRL.writeAtomic(path, data, true)
+    local function profileWrite(path, data, keepBackup)
+        local ok, err = FH_CTRL.writeAtomic(path, data, keepBackup ~= false)
         if not ok then
             pcall(FH_CTRL.captureError, "Profile file save", err)
             return false
@@ -4571,56 +4571,54 @@ local function renderPageSafely(index, page)
         local controlPath = FH_CTRL.dataDir() .. "/FilippHelper_control.txt"
         local favoritesPath = FH_CTRL.dataDir() .. "/FilippHelper_favorites.txt"
 
-        if imgui.Button(U("\209\238\245\240\224\237\232\242\252\032\239\240\238\244\232\235\252"), V2(fs * 13, fs * 2)) then
+        if imgui.Button(U(fromUi("Сохранить профиль")) .. "##saveProfile", V2(fs * 13, fs * 2)) then
             if name ~= "" then
                 pcall(createDirectory, dir)
-                saveCfg()
-                FH_CTRL.savePrefs()
-                FH_CTRL.saveFavorites()
-                local settingsData = profileRead(settingsPath)
-                local controlData = profileRead(controlPath)
-                local favoritesData = profileRead(favoritesPath)
-                local saved = settingsData and controlData and favoritesData
+                local cfgSaved = saveCfg()
+                local prefsSaved = FH_CTRL.savePrefs()
+                local favoritesSaved = FH_CTRL.saveFavorites()
+                local settingsData = cfgSaved and profileRead(settingsPath) or nil
+                local controlData = prefsSaved and profileRead(controlPath) or nil
+                local favoritesData = favoritesSaved and profileRead(favoritesPath) or nil
+                local saved = cfgSaved and prefsSaved and favoritesSaved
+                    and settingsData ~= nil and controlData ~= nil and favoritesData ~= nil
                     and profileWrite(dir .. "/" .. name .. ".ini", settingsData)
                     and profileWrite(dir .. "/" .. name .. ".control", controlData)
                     and profileWrite(dir .. "/" .. name .. ".favorites", favoritesData)
                 if saved then
-                    FH_CTRL.record("\207\240\238\244\232\235\252", "\209\238\245\240\224\237\184\237\058\032" .. name)
+                    FH_CTRL.record(fromUi("Профиль"), fromUi("Сохранён: ") .. name)
+                    fmsg(fromUi("Профиль сохранён: ") .. name)
                 else
-                    fmsg("\205\229\032\243\228\224\235\238\241\252\032\231\224\239\232\241\224\242\252\032\239\240\238\244\232\235\252\046\032\207\240\238\226\229\240\252\032\244\224\233\235\251\032\237\224\241\242\240\238\229\234\032\232\032\239\240\224\226\224\032\228\238\241\242\243\239\224\046")
+                    fmsg(fromUi("Профиль не сохранён: одна из настроек не записалась или не прошла проверку."))
                 end
             else
-                fmsg("\211\234\224\230\232\032\232\236\255\032\239\240\238\244\232\235\255\032\235\224\242\232\237\232\246\229\233\046")
+                fmsg(fromUi("Укажи имя профиля латиницей."))
             end
         end
 
         imgui.SameLine()
-        if imgui.Button(U("\199\224\227\240\243\231\232\242\252\032\239\240\238\244\232\235\252"), V2(fs * 13, fs * 2)) then
+        if imgui.Button(U(fromUi("Загрузить профиль")) .. "##loadProfile", V2(fs * 13, fs * 2)) then
             if name ~= "" then
                 local profileSettings = profileRead(dir .. "/" .. name .. ".ini")
                 local profileControl = profileRead(dir .. "/" .. name .. ".control")
                 local profileFavorites = profileRead(dir .. "/" .. name .. ".favorites")
                 if profileSettings then
-                    FH_CTRL.backupFile(settingsPath)
+                    local oldSettings = profileRead(settingsPath)
+                    local oldControl = profileControl and profileRead(controlPath) or nil
+                    local oldFavorites = profileFavorites and profileRead(favoritesPath) or nil
+
                     local settingsSaved = profileWrite(settingsPath, profileSettings)
-                    local favoritesSaved = true
-                    if profileFavorites then
-                        FH_CTRL.backupFile(favoritesPath)
-                        favoritesSaved = profileWrite(favoritesPath, profileFavorites)
-                    end
-                    local controlSaved = true
-                    if profileControl then
-                        FH_CTRL.backupFile(controlPath)
-                        controlSaved = profileWrite(controlPath, profileControl)
-                    end
+                    local favoritesSaved = not profileFavorites or profileWrite(favoritesPath, profileFavorites)
+                    local controlSaved = not profileControl or profileWrite(controlPath, profileControl)
+
                     if settingsSaved and controlSaved and favoritesSaved then
                         loadCfg()
                         FH_CTRL.secret = cfg.aiKey or ""
                         accBuf[0], accBuf[1], accBuf[2] = cfg.accent[1], cfg.accent[2], cfg.accent[3]
                         bgBuf[0], bgBuf[1], bgBuf[2] = cfg.bg[1], cfg.bg[2], cfg.bg[3]
                         autoBuf[0] = cfg.automp and true or false
-                        glassBuf[0] = cfg.glass and true or false
-                        alphaBuf[0] = cfg.alpha
+                        liteBuf[0] = cfg.lite and true or false
+                        compactBuf[0] = cfg.compactUi and true or false
                         loadAiBufs()
                         ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
                         if applyStyle then applyStyle() end
@@ -4635,14 +4633,29 @@ local function renderPageSafely(index, page)
                             toastDurationBuf[0] = FH_CTRL.prefs.toastDuration or 4
                             if not FH_CTRL.prefs.toast then FH_CTRL.data.toasts = {} end
                         end
-                        FH_CTRL.record("\207\240\238\244\232\235\252", "\199\224\227\240\243\230\229\237\058\032" .. name)
-                        fmsg("\207\240\238\244\232\235\252\032\231\224\227\240\243\230\229\237\046\032\207\229\240\229\231\224\239\243\241\242\232\032\241\234\240\232\239\242\032\228\235\255\032\239\240\232\236\229\237\229\237\232\255\032\237\224\241\242\240\238\229\234\046")
+                        FH_CTRL.record(fromUi("Профиль"), fromUi("Загружен: ") .. name)
+                        fmsg(fromUi("Профиль загружен. Перезапусти скрипт для применения настроек."))
                     else
-                        fmsg("\205\229\032\243\228\224\235\238\241\252\032\239\238\235\237\238\241\242\252\254\032\231\224\227\240\243\231\232\242\252\032\239\240\238\244\232\235\252\046\032\200\241\245\238\228\237\251\229\032\237\224\241\242\240\238\233\234\232\032\241\238\245\240\224\237\229\237\251\032\226\032\046\098\097\107\046")
+                        local rollbackOk = true
+                        local function restoreFile(path, oldData)
+                            if oldData ~= nil then
+                                return profileWrite(path, oldData, false)
+                            end
+                            local okRemove, result = pcall(os.remove, path)
+                            return okRemove and (result or not profileRead(path))
+                        end
+                        rollbackOk = restoreFile(settingsPath, oldSettings) and rollbackOk
+                        if profileFavorites then rollbackOk = restoreFile(favoritesPath, oldFavorites) and rollbackOk end
+                        if profileControl then rollbackOk = restoreFile(controlPath, oldControl) and rollbackOk end
+                        fmsg(rollbackOk
+                            and fromUi("Не удалось полностью загрузить профиль. Исходные файлы восстановлены.")
+                            or fromUi("Не удалось загрузить профиль и полностью откатить запись. Проверь .bak и .replace-old."))
                     end
                 else
-                    fmsg("\207\240\238\244\232\235\252\032\237\229\032\237\224\233\228\229\237\046")
+                    fmsg(fromUi("Профиль не найден."))
                 end
+            else
+                fmsg(fromUi("Укажи имя профиля."))
             end
         end
 
