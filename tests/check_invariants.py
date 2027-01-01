@@ -171,7 +171,7 @@ def check_script(path: Path) -> None:
     if len(fraction_keys) != 20 or set(fraction_keys) != expected_fraction_keys or len(fraction_keys) != len(set(fraction_keys)):
         fail(f"{path.name}: fraction reference table is incomplete or contains duplicate keys")
     rules_block = source[rules_by_kind_start:source.index("\nlocal function fractionByKey", rules_by_kind_start)]
-    rule_kinds = set(re.findall(r"^\s*([a-z_]+)\s*=", rules_block, re.MULTILINE))
+    rule_kinds = set(re.findall(r"\b(mafia|gang|gov)\s*=", rules_block))
     if not {kind for _, kind in fraction_entries}.issubset(rule_kinds):
         fail(f"{path.name}: a faction type has no matching rules text")
 
