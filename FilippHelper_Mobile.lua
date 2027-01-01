@@ -818,7 +818,7 @@ local function uiTick()
     end
 end
 
-local LITE_DEFAULT = true
+local LITE_DEFAULT = false
 local cfg = {
     automp = true,
     accent = { 0.72, 0.31, 0.94 },
@@ -4480,7 +4480,7 @@ local function selNames()
             { fromUi("ЧАСТО ИСПОЛЬЗУЮТСЯ"), { 12, 13, 3, 2, 4 } },
             { fromUi("РАБОТА С ИГРОКАМИ"), { 5, 9, 14, 10 } },
             { fromUi("ИНСТРУМЕНТЫ И ПАМЯТКИ"), { 6, 7, 11, 1 } },
-            { fromUi("НАСТРОЙКИ И СИСТЕМА"), { 8, 15, 16, 17, 18 } }
+            { fromUi("НАСТРОЙКИ И СИСТЕМА"), { 15, 16, 17, 18 } }
         }
 
         local function drawNavButton(index, width, idScope)
@@ -4532,39 +4532,18 @@ local function selNames()
         end
 
         local function drawSidebar()
-            local sideW = math.min(math.max(fs * 10.6, sw * 0.17), fs * 13.4)
-            local sideBg = imgui.ImVec4(panelLift(br, 0.025), panelLift(bg_, 0.030), panelLift(bb, 0.045), 0.985)
-            imgui.PushStyleColor(imgui.Col.ChildBg, sideBg)
-            local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
-            local childRoundPushed = false
-            if childRound ~= nil and type(imgui.PushStyleVar) == "function" then
-                local styleOk = pcall(imgui.PushStyleVar, childRound, math.max(10, fs * 0.8))
-                childRoundPushed = styleOk
-            end
-            imgui.BeginChild("##sidebar", V2(sideW, 0), false, noScrollbar)
+            local sideW = math.min(math.max(fs * 10.0, sw * 0.17), fs * 12.5)
+            imgui.BeginChild("##sidebar", V2(sideW, 0), true, noScrollbar)
 
-            imgui.BeginChild("##brandBlock", V2(0, fs * 5.0), false)
-            bigText("BYFILIPP", ACC)
-            hint("CONTROL CENTER  /  v" .. VERSION)
-            hint(fromUi("АДМИНИСТРАТИВНЫЙ ПОМОЩНИК"))
-            imgui.EndChild()
-
+            imgui.TextColored(ACC, U("FilippHelper"))
+            imgui.TextColored(GRAY, U("v" .. VERSION))
+            imgui.Separator()
             imgui.Spacing()
-            imgui.BeginChild("##sidebarStatus", V2(0, fs * 4.8), false)
-            if CHK and CHK.active then
-                imgui.TextColored(GREEN, EU(fromUi("● ПРОВЕРКА АКТИВНА")))
-                bigText(fromUi("РАБОТАЕТ"), GREEN)
-            else
-                imgui.TextColored(ACC, EU(fromUi("● СИСТЕМА ГОТОВА")))
-                bigText(fromUi("ОЖИДАНИЕ"), ACC)
-            end
-            hint(fromUi("Авто /mp: ") .. (cfg.automp and fromUi("включено") or fromUi("выключено")))
-            imgui.EndChild()
 
-            imgui.Spacing()
             imgui.PushItemWidth(-1)
             imgui.InputTextWithHint("##fhnavsearch", U(fromUi("Поиск раздела...")), navSearch, 64)
             imgui.PopItemWidth()
+
             drawFavorites(-1)
             drawNavEntries(-1, false)
 
@@ -4573,10 +4552,6 @@ local function selNames()
             drawNavButton(8, -1)
             hint("BYFILIPP  /  SA-MP")
             imgui.EndChild()
-            if childRoundPushed and type(imgui.PopStyleVar) == "function" then
-                pcall(imgui.PopStyleVar)
-            end
-            imgui.PopStyleColor()
         end
 
         local function drawMobileNav()
@@ -4605,26 +4580,20 @@ local function selNames()
 
         local function drawWorkspace()
             local page = pages[G.page] or pages[12]
-            local workBg = imgui.ImVec4(panelLift(br, 0.055), panelLift(bg_, 0.065), panelLift(bb, 0.090), 0.985)
-            imgui.PushStyleColor(imgui.Col.ChildBg, workBg)
-            local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
-            local childRoundPushed = false
-            if childRound ~= nil and type(imgui.PushStyleVar) == "function" then
-                local styleOk = pcall(imgui.PushStyleVar, childRound, math.max(10, fs * 0.8))
-                childRoundPushed = styleOk
-            end
-            imgui.BeginChild("##workspace", V2(0, 0), false)
+            imgui.BeginChild("##workspace", V2(0, 0), true)
 
-            imgui.BeginChild("##workspaceHead", V2(0, fs * 4.25), false)
             if compact then
                 if imgui.Button(U(fromUi("РАЗДЕЛЫ")) .. "##navToggle", V2(fs * 7.0, fs * 1.85)) then
                     G.navOpen = not G.navOpen
                 end
                 imgui.SameLine()
             end
-            bigText("BYFILIPP", ACC)
+
+            imgui.TextColored(ACC, U("FilippHelper"))
             imgui.SameLine()
-            hint("CONTROL CENTER  /  v" .. VERSION)
+            hint("v" .. VERSION)
+            imgui.Separator()
+
             imgui.TextColored(GRAY, EU(fromUi("ТЕКУЩИЙ РАЗДЕЛ  /  ") .. page[1]))
             imgui.SameLine()
             local favoriteLabel = FH_CTRL.isFavorite(G.page) and "[*]" or "[+]"
@@ -4635,13 +4604,7 @@ local function selNames()
                     fmsg(added and fromUi("Раздел добавлен в избранное.") or fromUi("Раздел убран из избранного."))
                 end)
             end
-            imgui.SameLine()
-            if CHK and CHK.active then
-                imgui.TextColored(GREEN, EU(fromUi("● ПРОВЕРКА АКТИВНА")))
-            else
-                imgui.TextColored(ACC, EU(fromUi("● ПОМОЩНИК ГОТОВ")))
-            end
-            imgui.EndChild()
+            imgui.Separator()
 
             imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)
             local pageOffset = (1 - pageProgress) * math.max(7, fs * 0.70)
@@ -4649,10 +4612,6 @@ local function selNames()
             guarded(function() page[2]() end)
             imgui.EndChild()
             imgui.EndChild()
-            if childRoundPushed and type(imgui.PopStyleVar) == "function" then
-                pcall(imgui.PopStyleVar)
-            end
-            imgui.PopStyleColor()
         end
 
         if compact and G.navOpen then drawMobileNav() end
@@ -4672,34 +4631,100 @@ local function selNames()
         local br, bg_, bb = cfg.bg[1], cfg.bg[2], cfg.bg[3]
         local function lift(v, d) return math.max(0, math.min(1, v + d)) end
 
-        st.WindowPadding = V2(14, 14)
-        st.FramePadding = V2(10, 8)
-        st.ItemSpacing = V2(10, 9)
-        st.WindowRounding, st.ChildRounding = 18, 14
-        st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 10, 8, 8
-        st.ScrollbarSize = 0
-        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 0, 0, 0
+        st.WindowPadding = V2(12, 12)
+        st.FramePadding = V2(8, 6)
+        st.ItemSpacing = V2(8, 8)
 
-        local bgAlpha = cfg.lite and 1 or cfg.alpha
-        set("WindowBg", br, bg_, bb, bgAlpha)
-        set("ChildBg", lift(br, 0.045), lift(bg_, 0.045), lift(bb, 0.065), bgAlpha * 0.94)
-        set("PopupBg", lift(br, 0.07), lift(bg_, 0.075), lift(bb, 0.11), bgAlpha * 0.99)
-        set("Border", 0.17, 0.18, 0.27, 0.88)
-        set("Text", 0.94, 0.95, 0.98)
-        set("TextDisabled", 0.54, 0.58, 0.68)
-        set("FrameBg", lift(br, 0.085), lift(bg_, 0.085), lift(bb, 0.12), bgAlpha * 0.96)
-        set("FrameBgHovered", lift(br, 0.13), lift(bg_, 0.12), lift(bb, 0.18), bgAlpha)
-        set("FrameBgActive", lift(br, 0.16), lift(bg_, 0.15), lift(bb, 0.22), bgAlpha)
-        set("TitleBg", lift(br, 0.015), lift(bg_, 0.02), lift(bb, 0.035), bgAlpha)
-        set("TitleBgActive", lift(br, 0.035), lift(bg_, 0.035), lift(bb, 0.06), bgAlpha)
-        set("Button", lift(br, 0.11), lift(bg_, 0.095), lift(bb, 0.15), 1)
-        set("ButtonHovered", math.min(1, ar * 0.88 + 0.08), math.min(1, ag * 0.82 + 0.08), math.min(1, ab * 0.90 + 0.05), 1)
-        set("ButtonActive", math.min(1, ar * 0.98), math.min(1, ag * 0.90), math.min(1, ab * 0.98), 1)
-        set("Header", ar * 0.58, ag * 0.48, ab * 0.76, 0.70)
-        set("HeaderHovered", ar, ag, ab, 0.52)
-        set("HeaderActive", ar, ag, ab, 0.80)
-        set("CheckMark", ar, ag, ab)
-        set("Separator", ar * 0.34, ag * 0.27, ab * 0.44, 0.72)
+        if not cfg.lite then
+            st.WindowRounding, st.ChildRounding = 22, 16
+            st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 12, 10, 12
+            st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 1
+            set("WindowBg", br, bg_, bb, cfg.alpha * 0.60)
+            set("ChildBg", 1, 1, 1, 0.06)
+            set("Border", 1, 1, 1, 0.28)
+            set("Text", 0.96, 0.97, 1.0)
+            set("TextDisabled", 0.62, 0.66, 0.74)
+            set("FrameBg", 1, 1, 1, 0.08)
+            set("FrameBgHovered", 1, 1, 1, 0.15)
+            set("FrameBgActive", 1, 1, 1, 0.20)
+            set("TitleBg", br, bg_, bb, 0.35)
+            set("TitleBgActive", br, bg_, bb, 0.55)
+            set("TitleBgCollapsed", br, bg_, bb, 0.35)
+            set("Button", 1, 1, 1, 0.10)
+            set("ButtonHovered", ar, ag, ab, 0.55)
+            set("ButtonActive", ar, ag, ab, 0.75)
+            set("Header", ar, ag, ab, 0.35)
+            set("HeaderHovered", ar, ag, ab, 0.50)
+            set("HeaderActive", ar, ag, ab, 0.65)
+            set("CheckMark", ar, ag, ab)
+            set("SliderGrab", ar, ag, ab)
+            set("SliderGrabActive", ar * 0.8, ag * 0.8, ab * 0.8)
+            set("Separator", 1, 1, 1, 0.18)
+            set("ScrollbarBg", 0, 0, 0, 0)
+            set("ScrollbarGrab", 1, 1, 1, 0.25)
+        else
+            st.WindowRounding, st.ChildRounding = 10, 8
+            st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 6, 6, 8
+            st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 0
+            set("WindowBg", br, bg_, bb, cfg.alpha)
+            set("ChildBg", lift(br, 0.03), lift(bg_, 0.03), lift(bb, 0.04))
+            set("Border", lift(br, 0.13), lift(bg_, 0.14), lift(bb, 0.18))
+            set("Text", 0.92, 0.93, 0.95)
+            set("TextDisabled", 0.56, 0.59, 0.66)
+            set("FrameBg", lift(br, 0.07), lift(bg_, 0.08), lift(bb, 0.10))
+            set("FrameBgHovered", lift(br, 0.11), lift(bg_, 0.13), lift(bb, 0.17))
+            set("FrameBgActive", lift(br, 0.13), lift(bg_, 0.16), lift(bb, 0.21))
+            set("TitleBg", lift(br, 0.02), lift(bg_, 0.02), lift(bb, 0.03))
+            set("TitleBgActive", lift(br, 0.04), lift(bg_, 0.05), lift(bb, 0.08))
+            set("Button", lift(br, 0.09), lift(bg_, 0.10), lift(bb, 0.14))
+            set("ButtonHovered", ar * 0.85, ag * 0.85, ab * 0.85)
+            set("ButtonActive", ar * 0.70, ag * 0.70, ab * 0.70)
+            set("Header", ar * 0.75, ag * 0.75, ab * 0.75, 0.60)
+            set("HeaderHovered", ar, ag, ab, 0.70)
+            set("HeaderActive", ar, ag, ab)
+            set("CheckMark", ar, ag, ab)
+            set("SliderGrab", ar, ag, ab)
+            set("SliderGrabActive", ar * 0.8, ag * 0.8, ab * 0.8)
+            set("Separator", lift(br, 0.15), lift(bg_, 0.17), lift(bb, 0.22))
+        end
+    end
+
+    local function drawGlass()
+        if cfg.lite or G.noDeco then return end
+        local ok, err = pcall(function()
+            local dl = imgui.GetWindowDrawList()
+            local p, sz = imgui.GetWindowPos(), imgui.GetWindowSize()
+            local w, h = sz.x, sz.y
+            local function col(r, g, b, a)
+                return imgui.ColorConvertFloat4ToU32(imgui.ImVec4(r, g, b, a))
+            end
+            local ar, ag, ab = cfg.accent[1], cfg.accent[2], cfg.accent[3]
+            local blobs = {
+                { 0.78, 0.15, ar, ag, ab },
+                { 0.25, 0.90, ab, ar, ag }
+            }
+            local radius = h * 0.35
+            for _, blob in ipairs(blobs) do
+                for k = 0, 3 do
+                    dl:AddCircleFilled(
+                        V2(p.x + w * blob[1], p.y + h * blob[2]),
+                        radius * (1 - k * 0.22),
+                        col(blob[3], blob[4], blob[5], 0.05),
+                        48
+                    )
+                end
+            end
+            local top, bottom = col(1, 1, 1, 0.14), col(1, 1, 1, 0)
+            dl:AddRectFilledMultiColor(
+                V2(p.x + 22, p.y + 2),
+                V2(p.x + w - 22, p.y + h * 0.10),
+                top, top, bottom, bottom
+            )
+        end)
+        if not ok then
+            G.noDeco = true
+            print("[FH] glass decoration disabled: " .. tostring(err))
+        end
     end
 
     local function updatePressAnimation()
@@ -4783,6 +4808,7 @@ local function selNames()
             imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
         end
         if imgui.Begin("ByFilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
+            drawGlass()
             guarded(drawBody)
             if not opening and type(imgui.GetWindowPos) == "function" and type(imgui.GetWindowSize) == "function" then
                 local posOk, pos = pcall(imgui.GetWindowPos)
