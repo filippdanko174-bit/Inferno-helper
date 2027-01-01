@@ -260,7 +260,7 @@ end
 
 function FH_CTRL.loadPrefs()
     pcall(function()
-        local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_control.txt", "rb")
+        local f = FH_CTRL.openWithBackup(FH_CTRL.dataDir() .. "/FilippHelper_control.txt")
         if not f then return end
         for line in f:lines() do
             local k, v = line:match("^(%w+)=([^\r\n]+)$")
@@ -294,7 +294,6 @@ function FH_CTRL.dataDir()
     pcall(createDirectory, d)
     return d
 end
-FH_CTRL.loadPrefs()
 function FH_CTRL.backupFile(path)
     pcall(function()
         local src = io.open(path, "rb")
@@ -356,6 +355,39 @@ function FH_CTRL.writeAtomic(path, data, keepBackup)
     end
     return true
 end
+function FH_CTRL.openWithBackup(path)
+    local f = io.open(path, "rb")
+    if f then
+        pcall(os.remove, path .. ".replace-old")
+        pcall(os.remove, path .. ".tmp")
+        return f, false
+    end
+
+    local interruptedPath = path .. ".replace-old"
+    local interrupted = io.open(interruptedPath, "rb")
+    if interrupted then
+        local data = interrupted:read("*a") or ""
+        interrupted:close()
+        local restored = FH_CTRL.writeAtomic(path, data, false)
+        if restored then
+            pcall(os.remove, interruptedPath)
+            pcall(os.remove, path .. ".tmp")
+            return io.open(path, "rb"), true
+        end
+        return io.open(interruptedPath, "rb"), true
+    end
+
+    local backup = io.open(path .. ".bak", "rb")
+    if backup then
+        return backup, true
+    end
+    pcall(os.remove, path .. ".tmp")
+    return nil, false
+end
+FH_CTRL.loadPrefs()
+
+
+
 function FH_CTRL.saveUnread()
     local count = math.max(0, math.floor(tonumber(FH_CTRL.data.unread) or 0))
     local path = FH_CTRL.dataDir() .. "/FilippHelper_notifications_state.txt"
@@ -476,7 +508,7 @@ FH_CTRL.loadHistory()
 function FH_CTRL.loadFavorites()
     local favorites, seen = {}, {}
     pcall(function()
-        local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_favorites.txt", "rb")
+        local f = FH_CTRL.openWithBackup(FH_CTRL.dataDir() .. "/FilippHelper_favorites.txt")
         if not f then return end
         for line in f:lines() do
             local id = tonumber(line:match("^(%d+)$"))
@@ -664,7 +696,7 @@ local function registerBind(name)
 end
 
 local function loadBindsUnsafe()
-    local f = io.open(bindPath(), "rb")
+    local f = FH_CTRL.openWithBackup(bindPath())
     if not f then return end
     local cur, count = nil, 0
     for line in f:lines() do
@@ -918,7 +950,7 @@ end
 
 local function loadCfg()
     local ok, err = pcall(function()
-        local f = io.open(configDir() .. "/FilippHelper_settings.txt", "rb")
+        local f = FH_CTRL.openWithBackup(configDir() .. "/FilippHelper_settings.txt")
         if not f then return end
         for line in f:lines() do
             line = line:gsub("\r$", "")
@@ -970,7 +1002,7 @@ end
 
 local function loadTemplates()
     local ok, err = pcall(function()
-        local f = io.open(configDir() .. "/FilippHelper_templates.txt", "rb")
+        local f = FH_CTRL.openWithBackup(configDir() .. "/FilippHelper_templates.txt")
         if f then
             for line in f:lines() do
                 line = line:gsub("\r$", "")
@@ -1815,7 +1847,7 @@ end
 
 local function loadNotes()
     local ok, err = pcall(function()
-        local f = io.open(notesPath(), "rb")
+        local f = FH_CTRL.openWithBackup(notesPath())
         if not f then return end
         local cur
         for line in f:lines() do
@@ -2612,7 +2644,7 @@ end
 
 
 function LD.loadNorm()
-    local f = io.open(ldDir() .. "/FilippHelper_norm_cfg.txt", "rb")
+    local f = FH_CTRL.openWithBackup(ldDir() .. "/FilippHelper_norm_cfg.txt")
     if not f then return end
     for line in f:lines() do
         local k, v = line:match("^(%a+)=(%d+)")
@@ -2694,7 +2726,7 @@ end
 function AD.load()
     AD.list = {}
     local seen = {}
-    local f = io.open(ldDir() .. "/FilippHelper_admins.txt", "rb")
+    local f = FH_CTRL.openWithBackup(ldDir() .. "/FilippHelper_admins.txt")
     if f then
         for line in f:lines() do
             local n, r = line:gsub("\r", ""):match("^([^|]+)|(.*)$")
@@ -2705,7 +2737,7 @@ function AD.load()
         end
         f:close()
     end
-    f = io.open(ldDir() .. "/FilippHelper_adm_cfg.txt", "rb")
+    f = FH_CTRL.openWithBackup(ldDir() .. "/FilippHelper_adm_cfg.txt")
     if f then
         for line in f:lines() do
             line = line:gsub("\r", "")
