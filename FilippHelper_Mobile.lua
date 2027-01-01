@@ -2277,13 +2277,13 @@ local LD_CATCOL = { mafia = "FF8C00", gov = "1E90FF", other = "8B949E" }
 local LD_ORDER = { ghetto = 1, mafia = 2, gov = 3, other = 4 }
 
 local function ldCat(fr)
-    local low = tostring(fr or ""):lower()
+    local low = lower1251(tostring(fr or ""))
     for _, g in ipairs(LD_GHETTO) do
         if low:find(g.key, 1, true) then return "ghetto" end
     end
     if low:find("афия", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
     for _, faction in ipairs(FRACTIONS) do
-        local factionName = tostring(faction[2] or ""):lower()
+        local factionName = lower1251(tostring(faction[2] or ""))
         if factionName ~= "" and low:find(factionName, 1, true) then
             if faction[4] == "gang" then return "ghetto" end
             if faction[4] == "mafia" or faction[4] == "gov" then return faction[4] end
@@ -2293,11 +2293,11 @@ local function ldCat(fr)
 end
 
 local function ldGhettoMatches(fr, group)
-    local low = tostring(fr or ""):lower()
+    local low = lower1251(tostring(fr or ""))
     if low:find(group.key, 1, true) then return true end
     for _, faction in ipairs(FRACTIONS) do
         if faction[1] == group.fractionKey and faction[4] == "gang" then
-            local factionName = tostring(faction[2] or ""):lower()
+            local factionName = lower1251(tostring(faction[2] or ""))
             if factionName ~= "" and low:find(factionName, 1, true) then return true end
         end
     end
@@ -2811,7 +2811,7 @@ function AD.saveReport()
     return ok and path or nil
 end
 
-local NR_TAG = { ghetto = "#ghetto", mafia = "#mafia", gov = "#goss" }
+local NR_TAG = { ghetto = "#ghetto", mafia = "#mafia", gov = "#goss", other = "#other" }
 
 local function nrHM(min)
     return string.format("%dч %dмин", math.floor(min / 60), min % 60)
@@ -2823,7 +2823,7 @@ function AD.cat(role)
     if low:find("goss", 1, true) or low:find("gov", 1, true) or low:find("госс", 1, true) then return "gov" end
     if low:find("mafia", 1, true) or low:find("мафи", 1, true) then return "mafia" end
     if low:find("ghetto", 1, true) or low:find("гетто", 1, true) then return "ghetto" end
-    return nil
+    return "other"
 end
 
 function LD.struct(scope)
