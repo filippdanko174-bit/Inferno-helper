@@ -229,30 +229,51 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: log text is truncated by bytes and may corrupt Android UTF-8")
 
     nav = source[source.index("local function drawBody()"):]
-    if '{ fromUi("НАСТРОЙКИ И СИСТЕМА"), { 8, 15, 16, 17, 18 } }' not in nav:
-        fail(f"{path.name}: Settings and system navigation group is incomplete")
-    if 'local function drawNavButton(index, width, idScope)' not in nav:
-        fail(f"{path.name}: navigation button does not accept a unique ID scope")
-    if 'tostring(idScope or "regular") .. index' not in nav:
-        fail(f"{path.name}: navigation buttons still share ImGui IDs")
-    if 'drawNavButton(index, width, "favorite")' not in nav:
-        fail(f"{path.name}: favorite buttons do not use a separate ImGui ID scope")
+    if path.name == "FilippHelper.lua":
+        # Desktop must mirror the uploaded reference: fixed left button menu,
+        # settings last, and one framed content pane on the right.
+        if 'imgui.BeginChild("##side", V2(fs * 10, 0), true)' not in nav:
+            fail(f"{path.name}: reference left navigation panel is missing")
+        if 'imgui.BeginChild("##content", V2(0, 0), true)' not in nav:
+            fail(f"{path.name}: reference right content panel is missing")
+        if "local order, settingsIdx = {}, 8" not in nav or "order[#order + 1] = settingsIdx" not in nav:
+            fail(f"{path.name}: Settings must be pinned below all other pages")
+        if 'imgui.Button(U(p[1]) .. "##p" .. i, V2(-1, fs * 2.2))' not in nav:
+            fail(f"{path.name}: reference page buttons are missing")
+        if 'local page = pages[G.page] or pages[1]' not in nav:
+            fail(f"{path.name}: selected page fallback is missing")
+        if 'imgui.SetNextWindowSize(V2(fs * 46, fs * 28), imgui.Cond.FirstUseEver)' not in source:
+            fail(f"{path.name}: reference 46x28 window size is missing")
+        if 'imgui.Begin("FilippHelper##fh"' not in source:
+            fail(f"{path.name}: reference window title is missing")
+        if "local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0" not in source:
+            fail(f"{path.name}: page-level hidden-scrollbar flag is missing")
+    else:
+        if '{ fromUi("НАСТРОЙКИ И СИСТЕМА"), { 8, 15, 16, 17, 18 } }' not in nav:
+            fail(f"{path.name}: Settings and system navigation group is incomplete")
+        if 'local function drawNavButton(index, width, idScope)' not in nav:
+            fail(f"{path.name}: navigation button does not accept a unique ID scope")
+        if 'tostring(idScope or "regular") .. index' not in nav:
+            fail(f"{path.name}: navigation buttons still share ImGui IDs")
+        if 'drawNavButton(index, width, "favorite")' not in nav:
+            fail(f"{path.name}: favorite buttons do not use a separate ImGui ID scope")
 
     dashboard_start = source.index("pages[12] =")
     dashboard_end = source.index("pages[13] =", dashboard_start)
     dashboard = source[dashboard_start:dashboard_end]
     check_end = source.index("pages[14] =", dashboard_end)
     check_page = source[dashboard_end:check_end]
-    if "local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0" not in nav:
-        fail(f"{path.name}: hidden-scrollbar flag is missing")
-    if 'imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)' not in nav:
-        fail(f"{path.name}: dashboard scrollbar is not hidden")
-    if 'imgui.BeginChild("##sidebar", V2(sideW, 0), false, noScrollbar)' not in nav:
-        fail(f"{path.name}: sidebar must be borderless with hidden scrollbar")
-    if any(", true" in row for row in source.splitlines() if "imgui.BeginChild(" in row):
-        fail(f"{path.name}: framed child panels cause unwanted nested outlines")
-    if "imgui.SameLine(0, math.max(16, fs * 1.25))" not in source:
-        fail(f"{path.name}: sidebar and workspace need a clear gutter")
+    if path.name != "FilippHelper.lua":
+        if "local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0" not in nav:
+            fail(f"{path.name}: hidden-scrollbar flag is missing")
+        if 'imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)' not in nav:
+            fail(f"{path.name}: dashboard scrollbar is not hidden")
+        if 'imgui.BeginChild("##sidebar", V2(sideW, 0), false, noScrollbar)' not in nav:
+            fail(f"{path.name}: sidebar must be borderless with hidden scrollbar")
+        if any(", true" in row for row in source.splitlines() if "imgui.BeginChild(" in row):
+            fail(f"{path.name}: framed child panels cause unwanted nested outlines")
+        if "imgui.SameLine(0, math.max(16, fs * 1.25))" not in source:
+            fail(f"{path.name}: sidebar and workspace need a clear gutter")
     if "V2(0, fs * 3.8)" not in dashboard or "math.min(1, #FH_CTRL.data.activity)" not in dashboard:
         fail(f"{path.name}: compact dashboard activity preview is missing")
     for child in ("##dashHero", "##dashMetric", "##dashModule", "##dashActivity"):
@@ -502,11 +523,23 @@ def check_script(path: Path) -> None:
     report_handler = source[handler_start:handler_end]
     if 'gsub("{%x%x%x%x%x%x%x%x}", "")' not in report_handler:
         fail(f"{path.name}: report parser does not strip 8-digit color tags")
-    if "st.ScrollbarSize = 0" not in source or "st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 0, 0, 0" not in source:
-        fail(f"{path.name}: flat UI must hide scrollbars and all window/child/frame borders")
-    for marker in ("imgui.PushStyleColor(imgui.Col.ChildBg, sideBg)", "imgui.PushStyleColor(imgui.Col.ChildBg, workBg)", "math.max(16, fs * 1.25)"):
-        if marker not in source:
-            fail(f"{path.name}: sidebar and workspace are not separate rounded panels")
+    if path.name == "FilippHelper.lua":
+        if "if cfg.glass then" not in source or "st.WindowRounding, st.ChildRounding = 22, 16" not in source:
+            fail(f"{path.name}: exact Liquid Glass style from the uploaded reference is missing")
+        if "set(\"WindowBg\", br, bg_, bb, cfg.alpha * 0.6)" not in source:
+            fail(f"{path.name}: translucent reference window background is missing")
+        if "local function drawGlass()" not in source or "dl:AddCircleFilled(" not in source or "dl:AddRectFilledMultiColor(" not in source:
+            fail(f"{path.name}: reference glass highlights are missing")
+        if 'imgui.Checkbox(U("Стиль Liquid Glass (стекло)"), glassBuf)' not in source:
+            fail(f"{path.name}: reference Liquid Glass setting is missing")
+        if 'imgui.SliderFloat("##alpha", alphaBuf, 0.5, 1.0)' not in source:
+            fail(f"{path.name}: reference glass transparency control is missing")
+    else:
+        if "st.ScrollbarSize = 0" not in source or "st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 0, 0, 0" not in source:
+            fail(f"{path.name}: flat UI must hide scrollbars and all window/child/frame borders")
+        for marker in ("imgui.PushStyleColor(imgui.Col.ChildBg, sideBg)", "imgui.PushStyleColor(imgui.Col.ChildBg, workBg)", "math.max(16, fs * 1.25)"):
+            if marker not in source:
+                fail(f"{path.name}: sidebar and workspace are not separate rounded panels")
     for child_id in ("##dashHero", "##dashMetric", "##dashModule", "##dashActivity"):
         line = next((line for line in source.splitlines() if child_id in line and "BeginChild" in line), "")
         if ", true" in line:
@@ -527,12 +560,21 @@ def check_script(path: Path) -> None:
     for marker in toast_position_required:
         if marker not in source:
             fail(f"{path.name}: toast notifications are not anchored to the bottom edge")
-    for slider_call in ("imgui.SliderFloat(", "imgui.SliderInt(", "imgui.VSliderFloat(", "imgui.VSliderInt(", "imgui.DragFloat(", "imgui.DragInt("):
-        if slider_call in source:
-            fail(f"{path.name}: unnecessary numeric sliders must not be present in the GUI")
+    if path.name == "FilippHelper.lua":
+        # The reference explicitly includes a single alpha slider in Settings.
+        if source.count('imgui.SliderFloat("##alpha", alphaBuf, 0.5, 1.0)') != 1:
+            fail(f"{path.name}: expected only the reference background transparency slider")
+        for slider_call in ("imgui.SliderInt(", "imgui.VSliderFloat(", "imgui.VSliderInt(", "imgui.DragFloat(", "imgui.DragInt("):
+            if slider_call in source:
+                fail(f"{path.name}: unexpected numeric control {slider_call}")
+    else:
+        for slider_call in ("imgui.SliderFloat(", "imgui.SliderInt(", "imgui.VSliderFloat(", "imgui.VSliderInt(", "imgui.DragFloat(", "imgui.DragInt("):
+            if slider_call in source:
+                fail(f"{path.name}: unnecessary numeric sliders must not be present in the GUI")
     if "then imgui.PushStyleVar(" in source or "then imgui.PopStyleVar(" in source:
         fail(f"{path.name}: optional mimgui style API is called without a capability check")
-    if source.count("pcall(imgui.PushStyleVar") != 3 or source.count("pcall(imgui.PopStyleVar") != 3:
+    expected_style_guards = 1 if path.name == "FilippHelper.lua" else 3
+    if source.count("pcall(imgui.PushStyleVar") != expected_style_guards or source.count("pcall(imgui.PopStyleVar") != expected_style_guards:
         fail(f"{path.name}: every optional style push/pop must be protected")
 
     gui_failure_required = (
