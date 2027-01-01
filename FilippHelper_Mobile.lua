@@ -2963,7 +2963,10 @@ local function setupGui()
         gwWord = buf(64), gwPrize = buf(96), reply = buf(512), evId = buf(12),
         bindName = buf(24), bindText = buf(256), bindLine = buf(256), noteTitle = buf(48), noteText = buf(256), tpl = buf(160), claim = buf(64), evPrize = buf(96), evWinner = buf(32), evWinnerPrize = buf(96), evCustom = buf(512), chkWord = buf(24), chkSecs = buf(8), search = buf(48),
         aiUrl = buf(200), aiKey = buf(200), aiModel = buf(64), aiPrompt = buf(700),
+        vehSearch = buf(64), vehColor1 = buf(8), vehColor2 = buf(8),
     }
+    ffi.copy(B.vehColor1, "0")
+    ffi.copy(B.vehColor2, "0")
     local accBuf = imgui.new.float[3](cfg.accent[1], cfg.accent[2], cfg.accent[3])
     local bgBuf = imgui.new.float[3](cfg.bg[1], cfg.bg[2], cfg.bg[3])
     local autoBuf = imgui.new.bool(cfg.automp)
@@ -2993,6 +2996,7 @@ local function setupGui()
     local function clearBuf(b) ffi.fill(b, ffi.sizeof(b), 0) end
     local bindSearch = buf(64)
     local sel = { report = 0, fraction = 0, bind = "", bindLine = 0, note = 0, roles = {} }
+    local vehicleUi = { page = 1, lastQuery = "", selected = nil, turbo = 0, temporary = 0 }
 
     local ucache = {}
     local function U(s)
@@ -3027,6 +3031,49 @@ local function setupGui()
     end
 
     local function hint(s) return imgui.TextColored(GRAY, EU(s)) end
+
+    -- Standard GTA: San Andreas vehicle model IDs (400-611); names are aligned by ID.
+    local VEHICLE_NAMES = [[Landstalker|Bravura|Buffalo|Linerunner|Perennial|Sentinel|Dumper|Fire Truck|Trashmaster|Stretch|Manana|Infernus|Voodoo|Pony|Mule|Cheetah|Ambulance|Leviathan|Moonbeam|Esperanto|Taxi|Washington|Bobcat|Mr. Whoopee|BF Injection|Hunter|Premier|Enforcer|Securicar|Banshee|Predator|Bus|Rhino|Barracks|Hotknife|Trailer 1|Previon|Coach|Cabbie|Stallion|Rumpo|RC Bandit|Romero|Packer|Monster|Admiral|Squalo|Seasparrow|Pizzaboy|Tram|Trailer 2|Turismo|Speeder|Reefer|Tropic|Flatbed|Yankee|Caddy|Solair|Berkley's RC Van|Skimmer|PCJ-600|Faggio|Freeway|RC Baron|RC Raider|Glendale|Oceanic|Sanchez|Sparrow|Patriot|Quadbike|Coastguard|Dinghy|Hermes|Sabre|Rustler|ZR-350|Walton|Regina|Comet|BMX|Burrito|Camper|Marquis|Baggage|Dozer|Maverick|News Chopper|Rancher|FBI Rancher|Virgo|Greenwood|Jetmax|Hotring Racer|Sandking|Blista Compact|Police Maverick|Boxville|Benson|Mesa|RC Goblin|Hotring Racer 2|Hotring Racer 3|Bloodring Banger|Rancher Lure|Super GT|Elegant|Journey|Bike|Mountain Bike|Beagle|Cropduster|Stuntplane|Tanker|Roadtrain|Nebula|Majestic|Buccaneer|Shamal|Hydra|FCR-900|NRG-500|HPV1000|Cement Truck|Towtruck|Fortune|Cadrona|FBI Truck|Willard|Forklift|Tractor|Combine Harvester|Feltzer|Remington|Slamvan|Blade|Freight|Brown Streak|Vortex|Vincent|Bullet|Clover|Sadler|Fire Truck Ladder|Hustler|Intruder|Primo|Cargobob|Tampa|Sunrise|Merit|Utility Van|Nevada|Yosemite|Windsor|Monster 2|Monster 3|Uranus|Jester|Sultan|Stratum|Elegy|Raindance|RC Tiger|Flash|Tahoma|Savanna|Bandito|Freight Train Flatbed|Streak Train Trailer|Kart|Mower|Dune|Sweeper|Broadway|Tornado|AT-400|DFT-30|Huntley|Stafford|BF-400|Newsvan|Tug|Trailer (Tanker Commando)|Emperor|Wayfarer|Euros|Hotdog|Club|Box Freight|Trailer 3|Andromada|Dodo|RC Cam|Launch|Police LS|Police SF|Police LV|Police Ranger|Picador|S.W.A.T.|Alpha|Phoenix|Glendale Damaged|Sadler Damaged|Baggage Trailer (covered)|Baggage Trailer (Uncovered)|Trailer (Stairs)|Boxville Mission|Farm Trailer|Street Clean Trailer]]
+    local VEHICLE_TYPES = {}
+    local function setVehicleType(label, idList)
+        for idText in string.gmatch(idList, "%d+") do
+            VEHICLE_TYPES[tonumber(idText)] = fromUi(label)
+        end
+    end
+    setVehicleType("Мотоциклы / велосипеды", "448 461 462 463 468 471 481 509 510 521 522 523 581 586")
+    setVehicleType("Самолёты", "460 476 511 512 513 519 520 553 577 592 593")
+    setVehicleType("Вертолёты", "417 425 447 469 487 488 497 548 563")
+    setVehicleType("Водный транспорт", "430 446 452 453 454 472 473 484 493 595")
+    setVehicleType("Прицепы / поезда", "435 449 450 537 538 569 570 584 590 591 606 607 608 610 611")
+    setVehicleType("RC / радиоуправляемые", "441 459 464 465 501 564 594")
+    setVehicleType("Служебный транспорт", "407 416 420 427 431 432 433 438 490 497 523 528 544 596 597 598 599 601")
+    setVehicleType("Грузовой / спецтехника", "403 406 408 413 414 422 423 440 443 455 456 478 482 483 485 486 498 499 514 515 524 530 531 532 543 552 572 574 578 582 583 588 600 609")
+    setVehicleType("Внедорожники", "400 424 444 470 489 495 500 505 554 568 573 579")
+    setVehicleType("Спорткары", "402 411 415 429 451 477 480 494 496 502 503 506 541 558 559 562 565 587 589 602 603")
+    setVehicleType("Лоурайдеры", "412 534 535 536 566 567 575 576")
+    setVehicleType("Универсалы", "404 418 458 479 561")
+    setVehicleType("Кабриолеты", "439 533 555 580")
+    local VEHICLE_CATALOG = {}
+    local vehicleIndex = 0
+    for vehicleName in string.gmatch(VEHICLE_NAMES, "([^|]+)") do
+        local vehicleId = 400 + vehicleIndex
+        VEHICLE_CATALOG[#VEHICLE_CATALOG + 1] = {
+            id = vehicleId,
+            name = vehicleName,
+            kind = VEHICLE_TYPES[vehicleId] or fromUi("Легковые автомобили")
+        }
+        vehicleIndex = vehicleIndex + 1
+    end
+    local function normalizeVehicleSearch(value)
+        local normalized = lower1251(tostring(value or ""))
+        return normalized:gsub(fromUi("ё"), fromUi("е"))
+    end
+    local function vehicleMatchesSearch(vehicle, query)
+        if query == "" then return true end
+        local haystack = normalizeVehicleSearch(vehicle.name .. " " .. tostring(vehicle.id) .. " " .. vehicle.kind)
+        return haystack:find(query, 1, true) ~= nil
+    end
+
     local pages = {}
 
     pages[1] = { fromUi("Справка"), function()
@@ -3042,6 +3089,7 @@ local function setupGui()
         bigText(fromUi("Команды сервера"), ACC)
         hint(fromUi("/veh [id авто] [цвет 1] [цвет 2] [Turbo 1/0] [временный 0/1] — создание автомобиля."))
         hint(fromUi("Это команда сервера, а не команда самого ByFilippHelper."))
+        hint(fromUi("Для выбора модели открой раздел «Транспорт»: поиск по названию, ID и типу."))
         imgui.Spacing()
         bigText(fromUi("Быстрый переход"), ACC)
         local shortcuts = {
@@ -3185,22 +3233,157 @@ local function setupGui()
         end
     end }
 
-    pages[10] = { "Транспорт", function()
-        title("Транспорт сервера")
-        local bw = V2(fs * 14, fs * 2)
-        if imgui.Button(U("Заспавнить кары сервера") .. "##cs", bw) then post(function() carsDo("spawn") end) end
-        imgui.SameLine()
-        if imgui.Button(U("Удалить админ-кары") .. "##cd", bw) then post(function() carsDo("dv") end) end
-        if imgui.Button(U("Удалить + заспавнить") .. "##cds", bw) then post(function() carsDo("dvs") end) end
-        imgui.SameLine()
-        if imgui.Button(U("Заправить кары") .. "##cf", bw) then post(function() carsDo("fuel") end) end
+    pages[10] = { fromUi("Транспорт"), function()
+        title(fromUi("Создание автомобиля"), fromUi("Выбери модель в каталоге, затем укажи цвета и параметры команды /veh."))
+        local selectedVehicle = vehicleUi.selected and VEHICLE_CATALOG[vehicleUi.selected - 399] or nil
+
+        if selectedVehicle then
+            if imgui.Button(U(fromUi("← К списку автомобилей")) .. "##vehBack", V2(fs * 15, fs * 1.9)) then
+                vehicleUi.selected = nil
+            end
+            imgui.Spacing()
+            bigText(selectedVehicle.name, ACC)
+            hint(fromUi("ID модели: ") .. tostring(selectedVehicle.id) .. "    /    " .. fromUi("Тип: ") .. selectedVehicle.kind)
+            imgui.Separator()
+            imgui.Spacing()
+
+            imgui.Text(U(fromUi("Цвет 1 (ID 0-255)")))
+            imgui.PushItemWidth(-1)
+            imgui.InputTextWithHint("##vehColorOne", U(fromUi("Например: 0")), B.vehColor1, 8)
+            imgui.PopItemWidth()
+            imgui.Spacing()
+            imgui.Text(U(fromUi("Цвет 2 (ID 0-255)")))
+            imgui.PushItemWidth(-1)
+            imgui.InputTextWithHint("##vehColorTwo", U(fromUi("Например: 0")), B.vehColor2, 8)
+            imgui.PopItemWidth()
+            imgui.Spacing()
+
+            local toggleAvailable = imgui.GetContentRegionAvail().x
+            local twoToggles = toggleAvailable >= fs * 25
+            local toggleWidth = twoToggles and ((toggleAvailable - fs * 0.6) / 2) or toggleAvailable
+            local turboLabel = vehicleUi.turbo == 1 and fromUi("Turbo: 1 / ВКЛ") or fromUi("Turbo: 0 / ВЫКЛ")
+            if imgui.Button(U(turboLabel) .. "##vehTurbo", V2(toggleWidth, fs * 2)) then
+                vehicleUi.turbo = vehicleUi.turbo == 1 and 0 or 1
+            end
+            if twoToggles then imgui.SameLine() end
+            local tempLabel = vehicleUi.temporary == 1 and fromUi("Временный: 1 / ДА") or fromUi("Временный: 0 / НЕТ")
+            if imgui.Button(U(tempLabel) .. "##vehTemporary", V2(toggleWidth, fs * 2)) then
+                vehicleUi.temporary = vehicleUi.temporary == 1 and 0 or 1
+            end
+
+            imgui.Spacing()
+            local colorOne = tonumber(trim(getBuf(B.vehColor1)))
+            local colorTwo = tonumber(trim(getBuf(B.vehColor2)))
+            local colorsValid = colorOne and colorTwo
+                and colorOne >= 0 and colorOne <= 255 and colorOne % 1 == 0
+                and colorTwo >= 0 and colorTwo <= 255 and colorTwo % 1 == 0
+            local vehicleCommand = colorsValid and string.format(
+                "/veh %d %d %d %d %d",
+                selectedVehicle.id, colorOne, colorTwo, vehicleUi.turbo, vehicleUi.temporary
+            ) or nil
+
+            if not colorsValid then
+                imgui.TextColored(RED, EU(fromUi("Укажи целые ID цветов от 0 до 255.")))
+            else
+                hint(fromUi("Команда для сервера: ") .. vehicleCommand)
+            end
+            hint(fromUi("Важно: сервер запрещает создавать автомобили в зелёной зоне."))
+            imgui.Spacing()
+            if primary(fromUi("СОЗДАТЬ АВТОМОБИЛЬ"), V2(0, fs * 2.3)) then
+                if vehicleCommand then
+                    local commandToSend = vehicleCommand
+                    post(function()
+                        if safeSend(commandToSend) then
+                            fmsg(fromUi("Команда /veh отправлена."))
+                        else
+                            fmsg(fromUi("Не удалось отправить /veh. Проверь подключение к серверу."))
+                        end
+                    end)
+                else
+                    fmsg(fromUi("Проверь ID обоих цветов: допустимы значения 0-255."))
+                end
+            end
+        else
+            bigText(fromUi("КАТАЛОГ ТРАНСПОРТА"), ACC)
+            hint(fromUi("Всего моделей: ") .. tostring(#VEHICLE_CATALOG) .. fromUi(". Поиск работает по названию, ID и типу транспорта."))
+            imgui.PushItemWidth(-1)
+            imgui.InputTextWithHint(
+                "##vehCatalogSearch",
+                U(fromUi("Поиск по названию, ID или типу...")),
+                B.vehSearch,
+                64
+            )
+            imgui.PopItemWidth()
+
+            local query = normalizeVehicleSearch(trim(getBuf(B.vehSearch)))
+            if query ~= vehicleUi.lastQuery then
+                vehicleUi.lastQuery = query
+                vehicleUi.page = 1
+            end
+            local matches = {}
+            for _, vehicle in ipairs(VEHICLE_CATALOG) do
+                if vehicleMatchesSearch(vehicle, query) then
+                    matches[#matches + 1] = vehicle
+                end
+            end
+            local columns = imgui.GetContentRegionAvail().x >= fs * 30 and 2 or 1
+            local pageSize = columns == 2 and 12 or 8
+            local pageCount = math.max(1, math.ceil(#matches / pageSize))
+            if vehicleUi.page > pageCount then vehicleUi.page = pageCount end
+            hint(fromUi("Найдено: ") .. tostring(#matches) .. fromUi(" из ") .. tostring(#VEHICLE_CATALOG))
+            imgui.Spacing()
+
+            if #matches == 0 then
+                hint(fromUi("Ничего не найдено. Попробуй название, ID или тип: спорткар, мотоцикл, самолет."))
+            else
+                local first = (vehicleUi.page - 1) * pageSize + 1
+                local last = math.min(#matches, first + pageSize - 1)
+                local cardWidth = (imgui.GetContentRegionAvail().x - (columns - 1) * fs * 0.5) / columns
+                for i = first, last do
+                    local vehicle = matches[i]
+                    local cardText = vehicle.name .. "\nID " .. tostring(vehicle.id) .. "  |  " .. vehicle.kind
+                    if imgui.Selectable(U(cardText) .. "##vehPick" .. tostring(vehicle.id), false, 0, V2(cardWidth, fs * 3.1)) then
+                        vehicleUi.selected = vehicle.id
+                        vehicleUi.turbo = 0
+                        vehicleUi.temporary = 0
+                        ffi.copy(B.vehColor1, "0")
+                        ffi.copy(B.vehColor2, "0")
+                    end
+                    if columns == 2 and (i - first) % 2 == 0 and i < last then imgui.SameLine() end
+                end
+            end
+
+            imgui.Spacing()
+            if vehicleUi.page > 1 then
+                if imgui.Button(U(fromUi("← Назад")) .. "##vehPrev", V2(fs * 8, fs * 1.8)) then
+                    vehicleUi.page = math.max(1, vehicleUi.page - 1)
+                end
+                imgui.SameLine()
+            end
+            hint(fromUi("Страница ") .. tostring(vehicleUi.page) .. " / " .. tostring(pageCount))
+            if vehicleUi.page < pageCount then
+                imgui.SameLine()
+                if imgui.Button(U(fromUi("Далее →")) .. "##vehNext", V2(fs * 8, fs * 1.8)) then
+                    vehicleUi.page = math.min(pageCount, vehicleUi.page + 1)
+                end
+            end
+        end
+
         imgui.Spacing()
-        imgui.Spacing()
-        hint("Удаление админ-каров: сначала предупреждение в /a, через 15 секунд /dvall.")
-        if imgui.Button(U("Отменить удаление") .. "##cvs", bw) then post(function() stopVehicleTimer() end) end
+        imgui.Separator()
+        bigText(fromUi("АДМИНИСТРИРОВАНИЕ ТРАНСПОРТА"), ACC)
+        local bw = V2(fs * 13, fs * 2)
+        if imgui.Button(U(fromUi("Заспавнить кары сервера")) .. "##cs", bw) then post(function() carsDo("spawn") end) end
+        imgui.SameLine()
+        if imgui.Button(U(fromUi("Удалить админ-кары")) .. "##cd", bw) then post(function() carsDo("dv") end) end
+        if imgui.Button(U(fromUi("Удалить + заспавнить")) .. "##cds", bw) then post(function() carsDo("dvs") end) end
+        imgui.SameLine()
+        if imgui.Button(U(fromUi("Заправить кары")) .. "##cf", bw) then post(function() carsDo("fuel") end) end
+        hint(fromUi("Удаление админ-каров: сначала предупреждение в /a, через 15 секунд /dvall."))
+        if imgui.Button(U(fromUi("Отменить удаление")) .. "##cvs", bw) then post(function() stopVehicleTimer() end) end
     end }
 
-    local function selNames()
+        local function selNames()
         local names = {}
         for i, r in ipairs(ROLES) do if sel.roles[i] then names[#names + 1] = r[3] end end
         return names
