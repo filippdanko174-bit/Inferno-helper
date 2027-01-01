@@ -276,7 +276,7 @@ def check_script(path: Path) -> None:
         "function FH_CTRL.loadHistory()",
         "FH_CTRL.loadUnread(#notices)",
         "local function profileRead(path)",
-        "local function profileWrite(path, data)",
+        "local function profileWrite(path, data, keepBackup)",
         'name .. ".control"',
         'name .. ".favorites"',
         "local function refreshDiagnostics()",
