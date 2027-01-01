@@ -2949,6 +2949,7 @@ local function setupGui()
     local GREEN = imgui.ImVec4(0.40, 0.85, 0.50, 1)
     local RED = imgui.ImVec4(0.95, 0.40, 0.40, 1)
     local V2 = imgui.ImVec2
+    local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0
 
     local function easeOutCubic(started, duration)
         if not started or started <= 0 then return 1 end
@@ -3009,14 +3010,10 @@ local function setupGui()
         if pushed then imgui.PopFont() end
     end
     local function title(s, sub)
-        imgui.Spacing()
-        bigText(s, ACC)
-        if sub then imgui.TextColored(GRAY, EU(sub)) end
-        imgui.Spacing()
-        imgui.PushStyleColor(imgui.Col.Separator, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.55))
+        imgui.TextColored(ACC, U(s))
         imgui.Separator()
-        imgui.PopStyleColor()
         imgui.Spacing()
+        if sub and sub ~= "" then hint(sub) end
     end
 
     local function primary(label, size)
@@ -3918,7 +3915,8 @@ local function selNames()
             applyStyle()
             post(saveCfg)
         end
-        hint("Полупрозрачные панели и цветные блики. Прозрачность регулируется ползунком выше.")        imgui.Spacing() imgui.Separator() imgui.Spacing()
+        hint("Полупрозрачные панели и цветные блики. Прозрачность регулируется ползунком выше.")
+        imgui.Spacing() imgui.Separator() imgui.Spacing()
         title("\204\229\240\238\239\240\232\255\242\232\255")
         if imgui.Checkbox(U("\207\238\241\235\229 \224\237\238\237\241\224 \204\207 \226\226\238\228\232\242\252 /mp \232 \237\224\230\232\236\224\242\252 1-\254 \241\242\240\238\234\243"), autoBuf) then
             cfg.automp = autoBuf[0] and true or false
@@ -4633,53 +4631,10 @@ local function selNames()
         end
     end
 
-    local function updatePressAnimation()
-        local mouseDown, dt = false, 1 / 60
-        pcall(function()
-            local io = imgui.GetIO()
-            dt = tonumber(io.DeltaTime) or dt
-            mouseDown = io.MouseDown[0] and true or false
-        end)
-        dt = math.max(0.001, math.min(0.05, dt))
-        local now = os.clock()
-        if mouseDown and not G.mouseWasDown then G.clickPulseAt = now end
-        G.mouseWasDown = mouseDown
-
-        local clickPulse = 0
-        if G.clickPulseAt and G.clickPulseAt > 0 then
-            clickPulse = 1 - easeOutCubic(G.clickPulseAt, 0.22)
-        end
-        local holdPulse = mouseDown and 0.22 or 0
-        local pulse = math.max(clickPulse, holdPulse)
-        G.pressStrength = pulse
-
-        local ar, ag, ab = cfg.accent[1], cfg.accent[2], cfg.accent[3]
-        local colors, Col = imgui.GetStyle().Colors, imgui.Col
-        colors[Col.ButtonActive] = imgui.ImVec4(
-            math.min(1, ar + (1 - ar) * pulse * 0.22),
-            math.min(1, ag + (1 - ag) * pulse * 0.22),
-            math.min(1, ab + (1 - ab) * pulse * 0.22), 1)
-        colors[Col.ButtonHovered] = imgui.ImVec4(
-            math.min(1, ar * 0.88 + 0.08 + pulse * 0.12),
-            math.min(1, ag * 0.82 + 0.08 + pulse * 0.12),
-            math.min(1, ab * 0.90 + 0.05 + pulse * 0.12), 1)
-        colors[Col.HeaderActive] = imgui.ImVec4(ar, ag, ab, 0.80 + pulse * 0.18)
-        colors[Col.HeaderHovered] = imgui.ImVec4(ar, ag, ab, 0.52 + pulse * 0.18)
-        colors[Col.FrameBgHovered] = imgui.ImVec4(
-            math.min(1, cfg.bg[1] + 0.13 + pulse * 0.12),
-            math.min(1, cfg.bg[2] + 0.13 + pulse * 0.12),
-            math.min(1, cfg.bg[3] + 0.17 + pulse * 0.12), 1)
-        colors[Col.FrameBgActive] = imgui.ImVec4(
-            math.min(1, cfg.bg[1] + 0.18 + pulse * 0.16),
-            math.min(1, cfg.bg[2] + 0.18 + pulse * 0.16),
-            math.min(1, cfg.bg[3] + 0.23 + pulse * 0.16), 1)
-    end
-
     imgui.OnInitialize(function()
         local ok, err = pcall(function()
             local io = imgui.GetIO()
             io.Fonts:AddFontFromFileTTF(fontPath, fs, nil, io.Fonts:GetGlyphRangesCyrillic())
-            pcall(function() G.big = io.Fonts:AddFontFromFileTTF(fontPath, math.floor(fs * 1.45), nil, io.Fonts:GetGlyphRangesCyrillic()) end)
             applyStyle()
             G.initialized = true
         end)
