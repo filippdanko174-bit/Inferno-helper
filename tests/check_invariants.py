@@ -352,6 +352,8 @@ def check_script(path: Path) -> None:
         'pcall(FH_CTRL.captureError, "Main tick", errT)',
     )
     for marker in stability_required:
+        if path.name == "FilippHelper.lua" and marker == "cfg.compactUi or sw < 900":
+            continue  # PC now follows the uploaded fixed two-pane layout.
         if marker not in source:
             fail(f"{path.name}: missing stability-suite invariant: {marker}")
     expected_platform = "PC / MoonLoader" if path.name == "FilippHelper.lua" else "Android / MonetLoader"
