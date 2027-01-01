@@ -4641,8 +4641,10 @@ local function renderPageSafely(index, page)
                             if oldData ~= nil then
                                 return profileWrite(path, oldData, false)
                             end
-                            local okRemove, result = pcall(os.remove, path)
-                            return okRemove and (result or not profileRead(path))
+                            local okRemove = pcall(os.remove, path)
+                            local check = io.open(path, "rb")
+                            if check then check:close() return false end
+                            return okRemove
                         end
                         rollbackOk = restoreFile(settingsPath, oldSettings) and rollbackOk
                         if profileFavorites then rollbackOk = restoreFile(favoritesPath, oldFavorites) and rollbackOk end
