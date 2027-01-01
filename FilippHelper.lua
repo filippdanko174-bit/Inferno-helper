@@ -817,10 +817,11 @@ end
 local LITE_DEFAULT = false
 local cfg = {
     automp = true,
-    accent = { 0.72, 0.31, 0.94 },
-    bg = { 0.035, 0.042, 0.075 },
+    accent = { 0.26, 0.62, 0.96 },
+    bg = { 0.07, 0.08, 0.10 },
     alpha = 0.97,
-    lite = LITE_DEFAULT,
+    glass = not LITE_DEFAULT,
+    lite = LITE_DEFAULT, -- legacy compatibility with older settings files
     compactUi = false,
     aiUrl = "https://api.openai.com/v1/chat/completions",
     aiKey = "",
@@ -849,7 +850,8 @@ local function saveCfg()
         f:write(string.format("accent=%.3f,%.3f,%.3f\r\n", cfg.accent[1], cfg.accent[2], cfg.accent[3]))
         f:write(string.format("bg=%.3f,%.3f,%.3f\r\n", cfg.bg[1], cfg.bg[2], cfg.bg[3]))
         f:write(string.format("alpha=%.3f\r\n", cfg.alpha))
-        f:write("lite=", cfg.lite and "1" or "0", "\r\n")
+        f:write("lite=", (not cfg.glass) and "1" or "0", "\r\n")
+        f:write("glass=", cfg.glass and "1" or "0", "\r\n")
         f:write("compact=", cfg.compactUi and "1" or "0", "\r\n")
         f:write("aiurl=", cfg.aiUrl, "\r\n", "aikey=", cfg.aiKey, "\r\n", "aimodel=", cfg.aiModel, "\r\n")
         f:write("aiprompt=", (cfg.aiPrompt:gsub("[\r\n]+", " ")), "\r\n")
@@ -865,13 +867,14 @@ local function loadCfg()
             line = line:gsub("\r$", "")
             local k, v = line:match("^(%w+)=(.*)$")
             if k == "automp" then cfg.automp = (v == "1")
-            elseif k == "lite" then cfg.lite = (v == "1")
+            elseif k == "lite" then cfg.lite = (v == "1") cfg.glass = not cfg.lite
+            elseif k == "glass" then cfg.glass = (v == "1") cfg.lite = not cfg.glass
             elseif k == "compact" then cfg.compactUi = (v == "1")
             elseif k == "aiurl" then cfg.aiUrl = v
             elseif k == "aikey" then cfg.aiKey = v
             elseif k == "aimodel" then cfg.aiModel = v
             elseif k == "aiprompt" then cfg.aiPrompt = v
-            elseif k == "alpha" then cfg.alpha = math.max(0.15, clamp01(v, cfg.alpha))
+            elseif k == "alpha" then cfg.alpha = math.max(0.5, clamp01(v, cfg.alpha))
             elseif k == "accent" or k == "bg" then
                 local r, g, b = v:match("^([%d%.]+),([%d%.]+),([%d%.]+)$")
                 if r then cfg[k] = { clamp01(r, cfg[k][1]), clamp01(g, cfg[k][2]), clamp01(b, cfg[k][3]) } end
@@ -2919,7 +2922,7 @@ local function setupGui()
 
     local sw, sh = 1280, 720
     pcall(function() sw, sh = getScreenResolution() end)
-    local fs = math.max(14, math.min(26, math.floor(math.min(sh / 55, sw / 29))))
+    local fs = math.max(14, math.min(26, math.floor(sh / 55)))
 
     local fontPath
     local candidates = {}
@@ -2939,7 +2942,7 @@ local function setupGui()
         return nil
     end
 
-    local G = { show = imgui.new.bool(false), page = 12, navOpen = false, errors = 0, disabled = false, initFailed = false, initialized = false, fs = fs, windowCenterX = sw / 2, windowCenterY = sh / 2, openStarted = 0, lastRenderedPage = 12, pageAnimAt = 0, pressStrength = 0 }
+    local G = { show = imgui.new.bool(false), page = 1, navOpen = false, errors = 0, disabled = false, initFailed = false, initialized = false, fs = fs }
     local ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
     local YEL = imgui.ImVec4(1, 0.85, 0.35, 1)
     local GRAY = imgui.ImVec4(0.62, 0.65, 0.70, 1)
@@ -2964,8 +2967,8 @@ local function setupGui()
     local accBuf = imgui.new.float[3](cfg.accent[1], cfg.accent[2], cfg.accent[3])
     local bgBuf = imgui.new.float[3](cfg.bg[1], cfg.bg[2], cfg.bg[3])
     local autoBuf = imgui.new.bool(cfg.automp)
-    local liteBuf = imgui.new.bool(cfg.lite)
-    local compactBuf = imgui.new.bool(cfg.compactUi)
+    local alphaBuf = imgui.new.float(cfg.alpha)
+    local glassBuf = imgui.new.bool(cfg.glass)
     local toastBuf = imgui.new.bool(FH_CTRL.prefs.toast)
     local toastDurationBuf = imgui.new.int(FH_CTRL.prefs.toastDuration or 4)
     local applyStyle
@@ -3871,6 +3874,7 @@ local function selNames()
     local function applyColors()
         cfg.accent = { accBuf[0], accBuf[1], accBuf[2] }
         cfg.bg = { bgBuf[0], bgBuf[1], bgBuf[2] }
+        cfg.alpha = math.max(0.5, math.min(1.0, tonumber(alphaBuf[0]) or 0.97))
         ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
         applyStyle()
         post(saveCfg)
@@ -3889,6 +3893,9 @@ local function selNames()
         imgui.Text(EU("\214\226\229\242 \244\238\237\224")) imgui.PushItemWidth(fs * 16)
         if imgui.ColorEdit3("##bg", bgBuf) then applyColors() end
         imgui.PopItemWidth()
+        imgui.Text(EU("Прозрачность фона")) imgui.PushItemWidth(fs * 16)
+        if imgui.SliderFloat("##alpha", alphaBuf, 0.5, 1.0) then applyColors() end
+        imgui.PopItemWidth()
         imgui.Spacing() imgui.Text(EU("\195\238\242\238\226\251\229 \246\226\229\242\224 \224\234\246\229\237\242\224:"))
         for i, p in ipairs(PRESETS) do
             if imgui.Button(U(p[1]) .. "##pr" .. i, V2(fs * 8, fs * 1.8)) then
@@ -3898,19 +3905,20 @@ local function selNames()
             if i < #PRESETS then imgui.SameLine() end
         end
         if imgui.Button(U("\209\225\240\238\241\232\242\252 \246\226\229\242\224"), V2(fs * 10, fs * 1.8)) then
-            accBuf[0], accBuf[1], accBuf[2] = 0.72, 0.31, 0.94
-            bgBuf[0], bgBuf[1], bgBuf[2] = 0.035, 0.042, 0.075
+            accBuf[0], accBuf[1], accBuf[2] = 0.26, 0.62, 0.96
+            bgBuf[0], bgBuf[1], bgBuf[2] = 0.07, 0.08, 0.10
+            alphaBuf[0] = 0.97
             cfg.alpha = 0.97
             applyColors()
         end
         imgui.Spacing()
-        if imgui.Checkbox(U("\203\184\227\234\232\233 \240\229\230\232\236 (\229\241\235\232 \238\234\237\238 \235\224\227\224\229\242)"), liteBuf) then
-            cfg.lite = liteBuf[0] and true or false
+        if imgui.Checkbox(U("Стиль Liquid Glass (стекло)"), glassBuf) then
+            cfg.glass = glassBuf[0] and true or false
+            cfg.lite = not cfg.glass
             applyStyle()
             post(saveCfg)
         end
-        hint("\211\225\232\240\224\229\242 \225\235\232\234\232 \232 \239\240\238\231\240\224\247\237\238\241\242\252 \238\234\237\224 - \231\224\236\229\242\237\238 \236\229\237\252\248\229 \237\224\227\240\243\231\234\224 \237\224 \242\229\235\229\244\238\237\229.")
-        imgui.Spacing() imgui.Separator() imgui.Spacing()
+        hint("Полупрозрачные панели и цветные блики. Прозрачность регулируется ползунком выше.")        imgui.Spacing() imgui.Separator() imgui.Spacing()
         title("\204\229\240\238\239\240\232\255\242\232\255")
         if imgui.Checkbox(U("\207\238\241\235\229 \224\237\238\237\241\224 \204\207 \226\226\238\228\232\242\252 /mp \232 \237\224\230\232\236\224\242\252 1-\254 \241\242\240\238\234\243"), autoBuf) then
             cfg.automp = autoBuf[0] and true or false
@@ -3933,10 +3941,6 @@ local function selNames()
         if AI.status ~= "" then imgui.TextWrapped(EU(AI.status)) end
         imgui.Spacing() imgui.Separator() imgui.Spacing()
         title("\207\229\240\241\238\237\224\235\232\231\224\246\232\255\032\232\032\243\226\229\228\238\236\235\229\237\232\255")
-        if imgui.Checkbox(U("\202\238\236\239\224\234\242\237\224\255\032\237\224\226\232\227\224\246\232\255"), compactBuf) then
-            cfg.compactUi = compactBuf[0] and true or false
-            post(saveCfg)
-        end
         if imgui.Checkbox(U("\194\241\239\235\251\226\224\254\249\232\229\032\243\226\229\228\238\236\235\229\237\232\255"), toastBuf) then
             FH_CTRL.prefs.toast = toastBuf[0] and true or false
             if not FH_CTRL.prefs.toast then FH_CTRL.data.toasts = {} end
@@ -4402,8 +4406,8 @@ local function selNames()
                         accBuf[0], accBuf[1], accBuf[2] = cfg.accent[1], cfg.accent[2], cfg.accent[3]
                         bgBuf[0], bgBuf[1], bgBuf[2] = cfg.bg[1], cfg.bg[2], cfg.bg[3]
                         autoBuf[0] = cfg.automp and true or false
-                        liteBuf[0] = cfg.lite and true or false
-                        compactBuf[0] = cfg.compactUi and true or false
+                        glassBuf[0] = cfg.glass and true or false
+                        alphaBuf[0] = cfg.alpha
                         loadAiBufs()
                         ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
                         if applyStyle then applyStyle() end
@@ -4478,188 +4482,52 @@ local function selNames()
     }
     local br, bg_, bb = cfg.bg[1], cfg.bg[2], cfg.bg[3]
     local function drawBody()
-        local now = os.clock()
-        if G.lastRenderedPage ~= G.page then
-            G.lastRenderedPage = G.page
-            G.pageAnimAt = now
-        end
-        local pageProgress = G.pageAnimAt > 0 and easeOutCubic(G.pageAnimAt, 0.18) or 1
-        local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0
-        local function panelLift(value, amount)
-            return math.max(0, math.min(1, value + amount))
-        end
-        local compact = cfg.compactUi or sw < 900 or (sw / math.max(sh, 1)) < 1.15
-        local groups = {
-            { fromUi("ЧАСТО ИСПОЛЬЗУЮТСЯ"), { 12, 13, 3, 2, 4 } },
-            { fromUi("РАБОТА С ИГРОКАМИ"), { 5, 9, 14, 10 } },
-            { fromUi("ИНСТРУМЕНТЫ И ПАМЯТКИ"), { 6, 7, 11, 1 } },
-            { fromUi("НАСТРОЙКИ И СИСТЕМА"), { 8, 15, 16, 17, 18 } }
-        }
-
-        local function drawNavButton(index, width, idScope)
-            local page = pages[index]
-            if not page then return end
-            if not width or width <= 0 then width = imgui.GetContentRegionAvail().x end
-            local active = G.page == index
-            local activeBg = imgui.ImVec4(cfg.accent[1] * 0.50, cfg.accent[2] * 0.42, cfg.accent[3] * 0.70, 0.50 + 0.38 * pageProgress)
-            local idleBg = imgui.ImVec4(0.10, 0.11, 0.17, 0.24)
-            imgui.PushStyleColor(imgui.Col.Header, active and activeBg or idleBg)
-            imgui.PushStyleColor(imgui.Col.HeaderHovered, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.26))
-            imgui.PushStyleColor(imgui.Col.Text, active and ACC or imgui.ImVec4(0.78, 0.81, 0.88, 1))
-            local prefix = active and ">  " or "   "
-            local clicked = imgui.Selectable(prefix .. U(page[1]) .. "##nav" .. tostring(idScope or "regular") .. index, active, 0, V2(width, fs * 2.05))
-            imgui.PopStyleColor(3)
-            if clicked then G.page = index G.navOpen = false end
-        end
-
-        local function drawFavorites(width)
-            local favorites = FH_CTRL.data.favorites or {}
-            if #favorites == 0 then return end
+        -- левое меню
+        imgui.BeginChild("##side", V2(fs * 10, 0), true)
+        guarded(function()
+            imgui.TextColored(ACC, U("FilippHelper"))
+            imgui.TextColored(GRAY, U("v" .. VERSION))
+            imgui.Separator()
             imgui.Spacing()
-            imgui.TextColored(ACC, EU(fromUi("ИЗБРАННОЕ")))
-            for _, index in ipairs(favorites) do drawNavButton(index, width, "favorite") end
-        end
 
-        local function drawNavEntries(width, horizontal)
-            local query = lower1251(trim(getBuf(navSearch)))
-            for _, group in ipairs(groups) do
-                local visible = {}
-                local groupMatch = query ~= "" and lower1251(group[1]):find(query, 1, true) ~= nil
-                for _, index in ipairs(group[2]) do
-                    local page = pages[index]
-                    local searchable = page and lower1251(page[1] .. " " .. (PAGE_SEARCH_TERMS[index] or ""))
-                    if page and index ~= 8 and (query == "" or groupMatch or searchable:find(query, 1, true)) then
-                        visible[#visible + 1] = index
-                    end
+            -- порядок кнопок: настройки всегда в самом низу
+            local order, settingsIdx = {}, 8
+            for i, p in ipairs(pages) do
+                if i == settingsIdx then
+                    settingsIdx = i
+                else
+                    order[#order + 1] = i
                 end
-                if #visible > 0 then
-                    imgui.Spacing()
-                    imgui.TextColored(GRAY, EU(group[1]))
+            end
+            order[#order + 1] = settingsIdx
+
+            for _, i in ipairs(order) do
+                local p = pages[i]
+                if i == settingsIdx then
                     imgui.Separator()
-                    for i, index in ipairs(visible) do
-                        drawNavButton(index, width)
-                        if horizontal and i % 2 == 1 and i < #visible then imgui.SameLine() end
-                    end
+                    imgui.Spacing()
                 end
+                local active = G.page == i
+                if active then imgui.PushStyleColor(imgui.Col.Button, ACC) end
+                local clicked = imgui.Button(U(p[1]) .. "##p" .. i, V2(-1, fs * 2.2))
+                if active then imgui.PopStyleColor() end
+                if clicked then G.page = i end
+                imgui.Spacing()
             end
-        end
+        end)
+        imgui.EndChild()
 
-        local function drawSidebar()
-            local sideW = math.min(math.max(fs * 10.0, sw * 0.17), fs * 12.5)
-            local sideBg = imgui.ImVec4(panelLift(br, 0.025), panelLift(bg_, 0.030), panelLift(bb, 0.045), cfg.lite and 1 or 0.985)
-            imgui.PushStyleColor(imgui.Col.ChildBg, sideBg)
-            local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
-            local childRoundPushed = false
-            if childRound ~= nil and type(imgui.PushStyleVar) == "function" then
-                local styleOk = pcall(imgui.PushStyleVar, childRound, math.max(10, fs * 0.8))
-                childRoundPushed = styleOk
-            end
-            imgui.BeginChild("##sidebar", V2(sideW, 0), false, noScrollbar)
+        imgui.SameLine()
 
-            imgui.TextColored(ACC, EU("FilippHelper"))
-            imgui.TextColored(GRAY, EU("v" .. VERSION))
-            imgui.Separator()
-            imgui.Spacing()
-
-            imgui.PushItemWidth(-1)
-            imgui.InputTextWithHint("##fhnavsearch", U(fromUi("Поиск раздела...")), navSearch, 64)
-            imgui.PopItemWidth()
-
-            drawFavorites(-1)
-            drawNavEntries(-1, false)
-
-            imgui.Spacing()
-            imgui.Separator()
-            drawNavButton(8, -1)
-            hint("BYFILIPP  /  SA-MP")
-            imgui.EndChild()
-
-            if childRoundPushed and type(imgui.PopStyleVar) == "function" then
-                pcall(imgui.PopStyleVar)
-            end
-            imgui.PopStyleColor()
-        end
-
-        local function drawMobileNav()
-            local navH = math.min(sh * 0.48, fs * 22)
-            local navW = math.max(fs * 7.2, (sw - fs * 4) * 0.46)
-            imgui.BeginChild("##mobileNav", V2(0, navH), false)
-            bigText("BYFILIPP  /  " .. U(fromUi("РАЗДЕЛЫ")), ACC)
-            imgui.PushItemWidth(-1)
-            imgui.InputTextWithHint("##fhnavsearchMobile", U(fromUi("Поиск раздела...")), navSearch, 64)
-            imgui.PopItemWidth()
-            drawFavorites(navW)
-            drawNavEntries(navW, true)
-            imgui.Spacing()
-            drawNavButton(8, -1)
-            imgui.EndChild()
-        end
-
-        local function getCurrentGroup()
-            for _, group in ipairs(groups) do
-                for _, index in ipairs(group[2]) do
-                    if index == G.page then return group[1] end
-                end
-            end
-            return fromUi("НАСТРОЙКИ")
-        end
-
-        local function drawWorkspace()
-            local page = pages[G.page] or pages[12]
-            local workBg = imgui.ImVec4(panelLift(br, 0.055), panelLift(bg_, 0.065), panelLift(bb, 0.090), cfg.lite and 1 or 0.985)
-            imgui.PushStyleColor(imgui.Col.ChildBg, workBg)
-            local childRound = imgui.StyleVar and imgui.StyleVar.ChildRounding
-            local childRoundPushed = false
-            if childRound ~= nil and type(imgui.PushStyleVar) == "function" then
-                local styleOk = pcall(imgui.PushStyleVar, childRound, math.max(10, fs * 0.8))
-                childRoundPushed = styleOk
-            end
-            imgui.BeginChild("##workspace", V2(0, 0), false)
-
-            if compact then
-                if imgui.Button(U(fromUi("РАЗДЕЛЫ")) .. "##navToggle", V2(fs * 7.0, fs * 1.85)) then
-                    G.navOpen = not G.navOpen
-                end
-                imgui.SameLine()
-            end
-
-            imgui.TextColored(ACC, EU("FilippHelper"))
-            imgui.SameLine()
-            hint("v" .. VERSION)
-            imgui.Separator()
-
-            imgui.TextColored(GRAY, EU(fromUi("ТЕКУЩИЙ РАЗДЕЛ  /  ") .. page[1]))
-            imgui.SameLine()
-            local favoriteLabel = FH_CTRL.isFavorite(G.page) and "[*]" or "[+]"
-            if imgui.Button(U(favoriteLabel) .. "##currentFavorite", V2(fs * 3.2, fs * 1.45)) then
-                local pageIndex = G.page
-                post(function()
-                    local added = FH_CTRL.toggleFavorite(pageIndex)
-                    fmsg(added and fromUi("Раздел добавлен в избранное.") or fromUi("Раздел убран из избранного."))
-                end)
-            end
-            imgui.Separator()
-
-            imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)
-            local pageOffset = (1 - pageProgress) * math.max(7, fs * 0.70)
-            imgui.SetCursorPosY(imgui.GetCursorPosY() + pageOffset)
-            guarded(function() page[2]() end)
-            imgui.EndChild()
-            imgui.EndChild()
-
-            if childRoundPushed and type(imgui.PopStyleVar) == "function" then
-                pcall(imgui.PopStyleVar)
-            end
-            imgui.PopStyleColor()
-        end
-
-        if compact and G.navOpen then drawMobileNav() end
-        if not compact then
-            drawSidebar()
-            imgui.SameLine(0, math.max(16, fs * 1.25))
-        end
-        drawWorkspace()
+        -- правая часть
+        imgui.BeginChild("##content", V2(0, 0), true)
+        guarded(function()
+            local page = pages[G.page] or pages[1]
+            page[2]()
+        end)
+        imgui.EndChild()
     end
+
     applyStyle = function()
         local st = imgui.GetStyle()
         local c, Col = st.Colors, imgui.Col
@@ -4673,17 +4541,15 @@ local function selNames()
         st.WindowPadding = V2(12, 12)
         st.FramePadding = V2(8, 6)
         st.ItemSpacing = V2(8, 8)
-        st.ScrollbarSize = 0
-        st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 0, 0, 0
-
-        if not cfg.lite then
+        if cfg.glass then
+            -- Liquid Glass: полупрозрачные панели, светлые тонкие границы, большие скругления
             st.WindowRounding, st.ChildRounding = 22, 16
             st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 12, 10, 12
-            set("WindowBg", br, bg_, bb, cfg.alpha * 0.60)
+            st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 1
+            set("WindowBg", br, bg_, bb, cfg.alpha * 0.6)
             set("ChildBg", 1, 1, 1, 0.06)
             set("Border", 1, 1, 1, 0.28)
             set("Text", 0.96, 0.97, 1.0)
-            set("TextDisabled", 0.62, 0.66, 0.74)
             set("FrameBg", 1, 1, 1, 0.08)
             set("FrameBgHovered", 1, 1, 1, 0.15)
             set("FrameBgActive", 1, 1, 1, 0.20)
@@ -4705,11 +4571,11 @@ local function selNames()
         else
             st.WindowRounding, st.ChildRounding = 10, 8
             st.FrameRounding, st.GrabRounding, st.ScrollbarRounding = 6, 6, 8
+            st.WindowBorderSize, st.ChildBorderSize, st.FrameBorderSize = 1, 1, 0
             set("WindowBg", br, bg_, bb, cfg.alpha)
             set("ChildBg", lift(br, 0.03), lift(bg_, 0.03), lift(bb, 0.04))
             set("Border", lift(br, 0.13), lift(bg_, 0.14), lift(bb, 0.18))
             set("Text", 0.92, 0.93, 0.95)
-            set("TextDisabled", 0.56, 0.59, 0.66)
             set("FrameBg", lift(br, 0.07), lift(bg_, 0.08), lift(bb, 0.10))
             set("FrameBgHovered", lift(br, 0.11), lift(bg_, 0.13), lift(bb, 0.17))
             set("FrameBgActive", lift(br, 0.13), lift(bg_, 0.16), lift(bb, 0.21))
@@ -4717,9 +4583,9 @@ local function selNames()
             set("TitleBgActive", lift(br, 0.04), lift(bg_, 0.05), lift(bb, 0.08))
             set("Button", lift(br, 0.09), lift(bg_, 0.10), lift(bb, 0.14))
             set("ButtonHovered", ar * 0.85, ag * 0.85, ab * 0.85)
-            set("ButtonActive", ar * 0.70, ag * 0.70, ab * 0.70)
-            set("Header", ar * 0.75, ag * 0.75, ab * 0.75, 0.60)
-            set("HeaderHovered", ar, ag, ab, 0.70)
+            set("ButtonActive", ar * 0.7, ag * 0.7, ab * 0.7)
+            set("Header", ar * 0.75, ag * 0.75, ab * 0.75, 0.6)
+            set("HeaderHovered", ar, ag, ab, 0.7)
             set("HeaderActive", ar, ag, ab)
             set("CheckMark", ar, ag, ab)
             set("SliderGrab", ar, ag, ab)
@@ -4728,8 +4594,9 @@ local function selNames()
         end
     end
 
+    -- декор стекла: мягкие цветные блики за панелями и световая полоса сверху
     local function drawGlass()
-        if cfg.lite or G.noDeco then return end
+        if not cfg.glass or G.noDeco then return end
         local ok, err = pcall(function()
             local dl = imgui.GetWindowDrawList()
             local p, sz = imgui.GetWindowPos(), imgui.GetWindowSize()
@@ -4740,7 +4607,7 @@ local function selNames()
             local ar, ag, ab = cfg.accent[1], cfg.accent[2], cfg.accent[3]
             local blobs = {
                 { 0.78, 0.15, ar, ag, ab },
-                { 0.25, 0.90, ab, ar, ag }
+                { 0.25, 0.90, ab, ar, ag },
             }
             local radius = h * 0.35
             for _, blob in ipairs(blobs) do
@@ -4819,44 +4686,15 @@ local function selNames()
         if not ok then G.initFailed = true pcall(FH_CTRL.captureError, "GUI initialization", err) end
     end)
 
-    local wasVisible = false
     imgui.OnFrame(function()
-        local on = G.show[0] and not G.disabled and not G.initFailed
-        if not on then
-            wasVisible = false
-        elseif not wasVisible then
-            G.openStarted = os.clock()
-            wasVisible = true
-        end
-        return on
+        return G.show[0] and not G.disabled and not G.initFailed
     end, function(self)
         self.HideCursor = false
-        updatePressAnimation()
-        local now = os.clock()
-        local openDuration = 0.28
-        local openProgress = easeOutCubic(G.openStarted, openDuration)
-        local opening = G.openStarted > 0 and (now - G.openStarted) < openDuration
-        local targetW, targetH = math.min(sw * 0.96, fs * 60), math.min(sh * 0.92, fs * 45)
-        if opening then
-            local scale = 0.92 + 0.08 * openProgress
-            imgui.SetNextWindowSize(V2(targetW * scale, targetH * scale), imgui.Cond.Always)
-            local offset = (1 - openProgress) * math.max(14, fs * 1.15)
-            imgui.SetNextWindowPos(V2(G.windowCenterX, G.windowCenterY + offset), imgui.Cond.Always, V2(0.5, 0.5))
-        else
-            imgui.SetNextWindowSize(V2(targetW, targetH), imgui.Cond.FirstUseEver)
-            imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
-        end
-        if imgui.Begin("ByFilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
+        imgui.SetNextWindowSize(V2(fs * 46, fs * 28), imgui.Cond.FirstUseEver)
+        imgui.SetNextWindowPos(V2(sw / 2, sh / 2), imgui.Cond.FirstUseEver, V2(0.5, 0.5))
+        if imgui.Begin("FilippHelper##fh", G.show, imgui.WindowFlags.NoCollapse) then
             drawGlass()
             guarded(drawBody)
-            if not opening and type(imgui.GetWindowPos) == "function" and type(imgui.GetWindowSize) == "function" then
-                local posOk, pos = pcall(imgui.GetWindowPos)
-                local sizeOk, size = pcall(imgui.GetWindowSize)
-                if posOk and sizeOk and pos and size then
-                    G.windowCenterX = pos.x + size.x * 0.5
-                    G.windowCenterY = pos.y + size.y * 0.5
-                end
-            end
         end
         imgui.End()
     end)
