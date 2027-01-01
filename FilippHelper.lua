@@ -1080,7 +1080,10 @@ function AI.jsonEncode(v)
     if v == JSON_NULL then return "null"
     elseif t == "string" then
         return '"' .. (v:gsub('[%c"\\]', function(c) return JSON_ESC[c] or string.format("\\u%04x", c:byte()) end)) .. '"'
-    elseif t == "number" or t == "boolean" then return tostring(v)
+    elseif t == "number" then
+        if v ~= v or v == math.huge or v == -math.huge then return "null" end
+        return tostring(v)
+    elseif t == "boolean" then return tostring(v)
     elseif t == "table" then
         local out = {}
         if #v > 0 then
@@ -1171,7 +1174,9 @@ function AI.jsonDecode(s)
             repeat pos = pos + 1 until not s:sub(pos, pos):match("%d")
         end
         local value = tonumber(s:sub(start, pos - 1))
-        if not value then error("invalid JSON number") end
+        if not value or value ~= value or value == math.huge or value == -math.huge then
+            error("invalid or non-finite JSON number")
+        end
         return value
     end
     local MAX_JSON_DEPTH = 64
