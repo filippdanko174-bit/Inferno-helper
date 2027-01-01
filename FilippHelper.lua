@@ -427,8 +427,8 @@ function FH_CTRL.append(fileName, line)
             pcall(os.remove, oldPath)
             local okRename, renamed = pcall(os.rename, path, oldPath)
             if not okRename or not renamed then
-                local trunc = io.open(path, "wb")
-                if trunc then trunc:close() end
+                -- Keep the original log intact when rotation is blocked.
+                print("[FH] log rotation skipped; retaining the active log")
             end
             f = io.open(path, "ab")
         end
