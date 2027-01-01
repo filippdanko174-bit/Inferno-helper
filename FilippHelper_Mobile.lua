@@ -299,14 +299,19 @@ function FH_CTRL.dataDir()
     return d
 end
 function FH_CTRL.backupFile(path)
-    pcall(function()
-        local src = io.open(path, "rb")
-        if not src then return end
-        local data = src:read("*a")
-        src:close()
-        local dst = io.open(path .. ".bak", "wb")
-        if dst then dst:write(data) dst:close() end
-    end)
+    local src = io.open(path, "rb")
+    if not src then return false end
+    local okRead, data = pcall(function() return src:read("*a") end)
+    local okClose = pcall(function() return src:close() end)
+    if not okRead or type(data) ~= "string" or not okClose then
+        return false
+    end
+    local ok, err = FH_CTRL.writeAtomic(path .. ".bak", data, false)
+    if not ok then
+        print("[FH] backup creation failed: " .. tostring(err))
+        return false
+    end
+    return true
 end
 function FH_CTRL.writeAtomic(path, data, keepBackup)
     local temp = path .. ".tmp"
@@ -2480,15 +2485,20 @@ function LD.merge()
 end
 
 function LD.saveRaw()
-    pcall(function()
-        local f = assert(io.open(ldDir() .. "/FilippHelper_leaders_raw.txt", "wb"))
-        for _, k in ipairs { "all", "online" } do
-            f:write("=== ", k == "all" and "/aleaders" or "/leaders", " ===\r\n")
-            f:write(((LD.raw[k] or LD.rawMiss[k] or "(диалог не пришёл)"):gsub("\r?\n", "\r\n")), "\r\n")
-        end
-        f:close()
-    end)
+    local rows = {}
+    for _, key in ipairs({ "all", "online" }) do
+        rows[#rows + 1] = "=== " .. (key == "all" and "/aleaders" or "/leaders") .. " ==="
+        local text = LD.raw[key] or LD.rawMiss[key] or "(dialog did not arrive)"
+        rows[#rows + 1] = tostring(text):gsub("\r?\n", "\r\n")
+    end
+    local path = ldDir() .. "/FilippHelper_leaders_raw.txt"
+    local data = table.concat(rows, "\r\n") .. "\r\n"
+    local ok, err = FH_CTRL.writeAtomic(path, data, true)
+    if not ok then pcall(FH_CTRL.captureError, "Leader raw log save", err) end
+    return ok
 end
+
+
 
 function LD.refresh()
     if LD.busy then return false end
@@ -2624,13 +2634,13 @@ end
 
 function LD.saveReport(text)
     local path = ldDir() .. "/FilippHelper_norm.txt"
-    local ok = pcall(function()
-        local f = assert(io.open(path, "wb"))
-        f:write((text:gsub("\n", "\r\n")))
-        f:close()
-    end)
+    local data = tostring(text or ""):gsub("\r?\n", "\r\n")
+    local ok, err = FH_CTRL.writeAtomic(path, data .. "\r\n", true)
+    if not ok then pcall(FH_CTRL.captureError, "Leader report save", err) end
     return ok and path or nil
 end
+
+
 
 function LD.saveNorm()
     local data = string.format("ghetto=%d\r\nmafia=%d\r\ngov=%d\r\n",
@@ -2835,19 +2845,23 @@ function AD.recalc()
 end
 
 function AD.saveRaw()
-    pcall(function()
-        local f = assert(io.open(ldDir() .. "/FilippHelper_getoffstats_raw.txt", "wb"))
-        for _, a in ipairs(AD.list) do
-            local r = AD.res[a.nick:lower()]
-            if r then
-                f:write("=== ", a.nick, " ===\r\n")
-                if #r.lines == 0 then f:write("(ответа не было)\r\n") end
-                for _, ln in ipairs(r.lines) do f:write(ln, "\r\n") end
-            end
+    local rows = {}
+    for _, admin in ipairs(AD.list) do
+        local record = AD.res[admin.nick:lower()]
+        if record then
+            rows[#rows + 1] = "=== " .. admin.nick .. " ==="
+            if #record.lines == 0 then rows[#rows + 1] = "(no response)" end
+            for _, line in ipairs(record.lines) do rows[#rows + 1] = tostring(line) end
         end
-        f:close()
-    end)
+    end
+    local path = ldDir() .. "/FilippHelper_getoffstats_raw.txt"
+    local data = #rows > 0 and (table.concat(rows, "\r\n") .. "\r\n") or ""
+    local ok, err = FH_CTRL.writeAtomic(path, data, true)
+    if not ok then pcall(FH_CTRL.captureError, "Admin raw log save", err) end
+    return ok
 end
+
+
 
 function AD.run(nicks)
     if AD.busy then return false end
@@ -2918,13 +2932,13 @@ end
 
 function AD.saveReport()
     local path = ldDir() .. "/FilippHelper_adm_norm.txt"
-    local ok = pcall(function()
-        local f = assert(io.open(path, "wb"))
-        f:write((AD.report():gsub("\n", "\r\n")))
-        f:close()
-    end)
+    local data = tostring(AD.report() or ""):gsub("\r?\n", "\r\n")
+    local ok, err = FH_CTRL.writeAtomic(path, data .. "\r\n", true)
+    if not ok then pcall(FH_CTRL.captureError, "Admin report save", err) end
     return ok and path or nil
 end
+
+
 
 local NR_TAG = { ghetto = "#ghetto", mafia = "#mafia", gov = "#goss", other = "#other" }
 
@@ -4412,7 +4426,7 @@ local function renderPageSafely(index, page)
     local profileName = buf(32)
     local logSearch = buf(48)
     local function profileRead(path)
-        local f = io.open(path, "rb")
+        local f = FH_CTRL.openWithBackup(path)
         if not f then return nil end
         local ok, data = pcall(function() return f:read("*a") end)
         pcall(function() f:close() end)
@@ -4420,30 +4434,12 @@ local function renderPageSafely(index, page)
         return nil
     end
     local function profileWrite(path, data)
-        local temp = path .. ".tmp"
-        local f = io.open(temp, "wb")
-        if not f then return false end
-        local okWrite, result = pcall(function() return f:write(data) end)
-        local okClose, closeResult = pcall(function() return f:close() end)
-        if not okWrite or result == nil or not okClose or closeResult == nil then
-            pcall(os.remove, temp)
+        local ok, err = FH_CTRL.writeAtomic(path, data, true)
+        if not ok then
+            pcall(FH_CTRL.captureError, "Profile file save", err)
             return false
         end
-        local okRename, renamed = pcall(os.rename, temp, path)
-        if okRename and renamed then return true end
-        local existing = io.open(path, "rb")
-        if existing then existing:close() end
-        local rollback = path .. ".write.bak"
-        if existing then
-            pcall(os.remove, rollback)
-            local okMove, moved = pcall(os.rename, path, rollback)
-            if not okMove or not moved then pcall(os.remove, temp) return false end
-        end
-        local okFinal, final = pcall(os.rename, temp, path)
-        if okFinal and final then return true end
-        if existing then pcall(os.rename, rollback, path) end
-        pcall(os.remove, temp)
-        return false
+        return true
     end
 
     local diagnosticChecks
