@@ -1018,7 +1018,7 @@ local function u8char(cp)
 end
 
 local JSON_NULL = {}
-local JSON_ESC = { ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\\n", ["\r"] = "\\r", ["\t"] = "\\t" }
+local JSON_ESC = { ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\n", ["\r"] = "\\r", ["\t"] = "\\t" }
 
 function AI.jsonEncode(v)
     local t = type(v)
@@ -3392,8 +3392,8 @@ local function setupGui()
                 for i = first, last do
                     local vehicle = matches[i]
                     local cardText = vehicle.name
-                        .. "\\nID " .. tostring(vehicle.id) .. "  •  " .. vehicle.kind
-                        .. (vehicle.alias ~= "" and ("\\n" .. vehicle.alias) or "")
+                        .. "\nID " .. tostring(vehicle.id) .. "  •  " .. vehicle.kind
+                        .. (vehicle.alias ~= "" and ("\n" .. vehicle.alias) or "")
                     if imgui.Selectable(U(cardText) .. "##vehPick" .. tostring(vehicle.id), false, 0, V2(cardWidth, fs * 3.35)) then
                         vehicleUi.selected = vehicle.id
                         vehicleUi.color1 = 0
