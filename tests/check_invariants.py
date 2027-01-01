@@ -722,7 +722,7 @@ def check_script(path: Path) -> None:
     notes_loader_end = source.index("local function findNote", notes_loader_start)
     if "FH_CTRL.openWithBackup(notesPath())" not in source[notes_loader_start:notes_loader_end]:
         fail(f"{path.name}: saved notes must load through the recovery-aware reader")
-    if "pcall(loadNotes)" not in source[notes_loader_end:]:
+    if "pcall(loadNotes)" not in source[notes_loader_start:notes_loader_end]:
         fail(f"{path.name}: saved notes are never loaded during startup")
 
     history_start = source.index("function FH_CTRL.loadHistory()")
