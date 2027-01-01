@@ -73,12 +73,12 @@ def check_script(path: Path) -> None:
             fail(f"{path.name}: vehicle search/catalog invariant missing: {marker}")
     if "local VEHICLE_BY_ID = {}" not in source or "VEHICLE_BY_ID[vehicleId] = vehicleModel" not in source or "VEHICLE_BY_ID[vehicleUi.selected]" not in source:
         fail(f"{path.name}: selected vehicle must be resolved by its real model ID")
-    alias_match = re.search(r"local VEHICLE_ALIAS_ENTRIES = \\[\\[([\\s\\S]*?)\\]\\]", source)
+    alias_match = re.search(r"local VEHICLE_ALIAS_ENTRIES = \[\[([\s\S]*?)\]\]", source)
     if not alias_match or len(alias_match.group(1).split(";")) < 100:
         fail(f"{path.name}: searchable Russian/English vehicle aliases are missing")
     if "VEHICLE_ALIASES[aliasId] = fromUi(aliasName)" not in source or "alias = VEHICLE_ALIASES[vehicleId] or \"\"" not in source:
         fail(f"{path.name}: aliases are not converted and attached to vehicle models")
-    palette_match = re.search(r"local VEHICLE_COLOR_HEX = \\[\\[([\\s\\S]*?)\\]\\]", source)
+    palette_match = re.search(r"local VEHICLE_COLOR_HEX = \[\[([\s\S]*?)\]\]", source)
     palette_ids = re.findall(r"[0-9A-Fa-f]{6}", palette_match.group(1)) if palette_match else []
     if len(palette_ids) != 256:
         fail(f"{path.name}: SA-MP color palette must contain exactly 256 color IDs")
