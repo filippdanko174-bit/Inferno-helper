@@ -48,8 +48,9 @@ def check_script(path: Path) -> None:
         "local query = normalizeVehicleSearch(trim(getBuf(B.vehSearch)))",
         'imgui.InputTextWithHint(\n                "##vehCatalogSearch"',
         'string.format(\n                "/veh %d %d %d %d %d"',
-        "B.vehColor1",
-        "B.vehColor2",
+        "vehicleUi.color1",
+        "vehicleUi.color2",
+        "VEHICLE_COLOR_SWATCHES[colorId + 1]",
         "vehicleUi.turbo",
         "vehicleUi.temporary",
         "if safeSend(commandToSend) then",
@@ -63,7 +64,7 @@ def check_script(path: Path) -> None:
             fail(f"{path.name}: vehicle creator invariant missing: {marker}")
     search_required = (
         "local function normalizeVehicleSearch(value)",
-        'local haystack = normalizeVehicleSearch(vehicle.name .. " " .. tostring(vehicle.id) .. " " .. vehicle.kind .. " " .. vehicle.typeKey)',
+        'local haystack = normalizeVehicleSearch(vehicle.name .. " " .. vehicle.alias .. " " .. tostring(vehicle.id) .. " " .. vehicle.kind .. " " .. vehicle.typeKey)',
         'local idText, vehicleName, typeKey = entry:match("^(%d+)|([^|]+)|([^|]+)$")',
         "VEHICLE_TYPE_LABELS[typeKey]",
     )
@@ -72,6 +73,25 @@ def check_script(path: Path) -> None:
             fail(f"{path.name}: vehicle search/catalog invariant missing: {marker}")
     if "local VEHICLE_BY_ID = {}" not in source or "VEHICLE_BY_ID[vehicleId] = vehicleModel" not in source or "VEHICLE_BY_ID[vehicleUi.selected]" not in source:
         fail(f"{path.name}: selected vehicle must be resolved by its real model ID")
+    alias_match = re.search(r"local VEHICLE_ALIAS_ENTRIES = \\[\\[([\\s\\S]*?)\\]\\]", source)
+    if not alias_match or len(alias_match.group(1).split(";")) < 100:
+        fail(f"{path.name}: searchable Russian/English vehicle aliases are missing")
+    if "VEHICLE_ALIASES[aliasId] = fromUi(aliasName)" not in source or "alias = VEHICLE_ALIASES[vehicleId] or \"\"" not in source:
+        fail(f"{path.name}: aliases are not converted and attached to vehicle models")
+    palette_match = re.search(r"local VEHICLE_COLOR_HEX = \\[\\[([\\s\\S]*?)\\]\\]", source)
+    palette_ids = re.findall(r"[0-9A-Fa-f]{6}", palette_match.group(1)) if palette_match else []
+    if len(palette_ids) != 256:
+        fail(f"{path.name}: SA-MP color palette must contain exactly 256 color IDs")
+    if "local index = #VEHICLE_COLOR_SWATCHES" not in source or "id = index" not in source:
+        fail(f"{path.name}: color swatches are not mapped to real zero-based color IDs")
+    if "vehicleUi.screen = \"catalog\"" not in source or "vehicleUi.screen = \"palette\"" not in source:
+        fail(f"{path.name}: vehicle creation screen navigation is incomplete")
+    if "local adminButtons = {" not in transport_page or transport_page.index("local adminButtons = {") > transport_page.index('if vehicleUi.screen == "admin" then'):
+        fail(f"{path.name}: vehicle administration actions must stay at the top")
+    if 'primary(fromUi("СОЗДАТЬ ТРАНСПОРТ  →")' not in transport_page:
+        fail(f"{path.name}: create vehicle navigation button is missing")
+    if "vehicleUi.colorSlot = slot" not in transport_page or "vehicleUi.color1 = colorId" not in transport_page or "vehicleUi.color2 = colorId" not in transport_page:
+        fail(f"{path.name}: palette choice is not applied to selected color slot")
 
     page4_start = source.index("pages[4] =")
     page10_start = source.index("pages[10] =", page4_start)
