@@ -2994,7 +2994,7 @@ local function setupGui()
     local function clearBuf(b) ffi.fill(b, ffi.sizeof(b), 0) end
     local bindSearch = buf(64)
     local sel = { report = 0, fraction = 0, bind = "", bindLine = 0, note = 0, roles = {} }
-    local vehicleUi = { screen = "admin", page = 1, lastQuery = "", selected = nil, colorPage = 1, colorSlot = 1, color1 = 0, color2 = 0, turbo = 0, temporary = 0 }
+    local vehicleUi = { screen = "admin", page = 1, lastQuery = "", filter = "all", selected = nil, colorPage = 1, colorSlot = 1, color1 = 0, color2 = 0, turbo = 0, temporary = 0 }
 
     local ucache = {}
     local function U(s)
@@ -3095,6 +3095,20 @@ local function setupGui()
         if query == "" then return true end
         local haystack = normalizeVehicleSearch(vehicle.name .. " " .. vehicle.alias .. " " .. tostring(vehicle.id) .. " " .. vehicle.kind .. " " .. vehicle.typeKey)
         return haystack:find(query, 1, true) ~= nil
+    end
+    local VEHICLE_FILTER_GROUPS = {
+        all = nil,
+        cars = { car = true, sport = true, muscle = true, lowrider = true, offroad = true },
+        moto = { bike = true },
+        air = { plane = true, helicopter = true },
+        water = { boat = true },
+        work = { service = true, utility = true, trailer = true, train = true },
+        rc = { rc = true }
+    }
+    local function vehicleMatchesFilter(vehicle, filter)
+        if not filter or filter == "all" then return true end
+        local group = VEHICLE_FILTER_GROUPS[filter]
+        return group ~= nil and group[vehicle.typeKey] == true
     end
 
     local pages = {}
@@ -3258,13 +3272,24 @@ local function setupGui()
 
     pages[10] = { fromUi("Транспорт"), function()
         if vehicleUi.screen == "admin" then
+            bigText(fromUi("ТРАНСПОРТ"), ACC)
+            hint(fromUi("Создание транспорта и административные действия разделены."))
+            bigText(fromUi("СОЗДАНИЕ ТРАНСПОРТА"), ACC)
+            if primary(fromUi("ОТКРЫТЬ КАТАЛОГ ТРАНСПОРТА  →"), V2(0, fs * 2.7)) then
+                vehicleUi.screen = "catalog"
+                vehicleUi.page = 1
+                vehicleUi.lastQuery = ""
+                vehicleUi.filter = "all"
+                clearBuf(B.vehSearch)
+            end
+            imgui.Spacing()
+            imgui.Separator()
+            imgui.Spacing()
+            bigText(fromUi("АДМИНИСТРИРОВАНИЕ"), ACC)
             local available = imgui.GetContentRegionAvail().x
             local buttonGap = fs * 0.45
             local buttonColumns = available >= fs * 30 and 2 or 1
             local buttonWidth = (available - buttonGap * (buttonColumns - 1)) / buttonColumns
-
-            bigText(fromUi("УПРАВЛЕНИЕ ТРАНСПОРТОМ"), ACC)
-            hint(fromUi("Административные действия находятся здесь. Создание транспорта открывается на отдельной странице."))
             local adminButtons = {
                 { "Заспавнить кары сервера", "##vehAdminSpawn", function() carsDo("spawn") end },
                 { "Удалить админ-кары", "##vehAdminDelete", function() carsDo("dv") end },
@@ -3279,33 +3304,54 @@ local function setupGui()
             if imgui.Button(U(fromUi("Отменить удаление")) .. "##vehAdminCancel", V2(buttonWidth, fs * 1.9)) then
                 post(function() stopVehicleTimer() end)
             end
-            imgui.Spacing()
-            imgui.Separator()
-            imgui.Spacing()
-            bigText(fromUi("СОЗДАНИЕ ТРАНСПОРТА"), ACC)
-            hint(fromUi("Каталог с поиском по ID, основному названию и дополнительным названиям."))
-            imgui.Spacing()
-            if primary(fromUi("СОЗДАТЬ ТРАНСПОРТ  →"), V2(0, fs * 2.5)) then
-                vehicleUi.screen = "catalog"
-                vehicleUi.page = 1
-                vehicleUi.lastQuery = ""
-            end
+
         elseif vehicleUi.screen == "catalog" then
-            if imgui.Button(U(fromUi("← Назад к управлению")) .. "##vehCatalogBack", V2(fs * 15, fs * 1.9)) then
+            if imgui.Button(U(fromUi("← Управление транспортом")) .. "##vehCatalogBack", V2(fs * 16, fs * 1.9)) then
                 vehicleUi.screen = "admin"
                 vehicleUi.selected = nil
             end
             imgui.Spacing()
-            bigText(fromUi("ВЫБОР МОДЕЛИ"), ACC)
-            hint(fromUi("Модели показывают ID и дополнительные названия. Поиск понимает русский и английский варианты."))
-            imgui.PushItemWidth(-1)
+            bigText(fromUi("КАТАЛОГ ТРАНСПОРТА"), ACC)
+            hint(fromUi("Найди модель по названию, ID или дополнительному имени, затем нажми на карточку."))
+
+            local searchWidth = math.max(fs * 8, imgui.GetContentRegionAvail().x - fs * 7)
+            imgui.PushItemWidth(searchWidth)
             imgui.InputTextWithHint(
                 "##vehCatalogSearch",
-                U(fromUi("Название, второе имя или ID...")),
+                U(fromUi("Поиск: название, ID, русский или английский вариант...")),
                 B.vehSearch,
                 64
             )
             imgui.PopItemWidth()
+            imgui.SameLine()
+            if imgui.Button(U(fromUi("Очистить")) .. "##vehSearchClear", V2(fs * 6, fs * 1.8)) then
+                clearBuf(B.vehSearch)
+                vehicleUi.lastQuery = ""
+                vehicleUi.page = 1
+            end
+
+            local filters = {
+                { "Все", "all" }, { "Авто", "cars" }, { "Мото", "moto" },
+                { "Воздух", "air" }, { "Вода", "water" }, { "Работа", "work" }, { "RC", "rc" }
+            }
+            local filterWidth = imgui.GetContentRegionAvail().x
+            local filterColumns = filterWidth >= fs * 42 and 7 or (filterWidth >= fs * 25 and 4 or 2)
+            local filterGap = fs * 0.25
+            local filterButtonWidth = (filterWidth - filterGap * (filterColumns - 1)) / filterColumns
+            for i, filter in ipairs(filters) do
+                local active = vehicleUi.filter == filter[2]
+                if active then
+                    imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.72, cfg.accent[2] * 0.72, cfg.accent[3] * 0.72, 1))
+                    imgui.PushStyleColor(imgui.Col.ButtonHovered, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1))
+                end
+                local clicked = imgui.Button(U(fromUi(filter[1])) .. "##vehFilter" .. filter[2], V2(filterButtonWidth, fs * 1.75))
+                if active then imgui.PopStyleColor(2) end
+                if clicked then
+                    vehicleUi.filter = filter[2]
+                    vehicleUi.page = 1
+                end
+                if i % filterColumns ~= 0 and i < #filters then imgui.SameLine(0, filterGap) end
+            end
 
             local query = normalizeVehicleSearch(trim(getBuf(B.vehSearch)))
             if query ~= vehicleUi.lastQuery then
@@ -3314,33 +3360,37 @@ local function setupGui()
             end
             local matches = {}
             for _, vehicle in ipairs(VEHICLE_CATALOG) do
-                if vehicleMatchesSearch(vehicle, query) then
+                if vehicleMatchesSearch(vehicle, query) and vehicleMatchesFilter(vehicle, vehicleUi.filter) then
                     matches[#matches + 1] = vehicle
                 end
             end
-            local columns = imgui.GetContentRegionAvail().x >= fs * 30 and 2 or 1
-            local pageSize = columns == 2 and 12 or 8
+            local excludedRhino = query == "432" or query == normalizeVehicleSearch("Rhino") or query == normalizeVehicleSearch("танк")
+            local available = imgui.GetContentRegionAvail().x
+            local columns = available >= fs * 58 and 3 or (available >= fs * 30 and 2 or 1)
+            local pageSize = columns * 5
             local pageCount = math.max(1, math.ceil(#matches / pageSize))
             if vehicleUi.page > pageCount then vehicleUi.page = pageCount end
-            hint(fromUi("Найдено: ") .. tostring(#matches) .. fromUi(" из ") .. tostring(#VEHICLE_CATALOG))
+            hint(fromUi("Найдено: ") .. tostring(#matches) .. fromUi(" моделей • страница ") .. tostring(vehicleUi.page) .. " / " .. tostring(pageCount))
             imgui.Spacing()
 
             if #matches == 0 then
-                if query == "432" or query == normalizeVehicleSearch("Rhino") or query == normalizeVehicleSearch("танк") then
-                    hint(fromUi("ID 432 — Rhino. Вооружённая модель исключена из доступного каталога."))
+                if excludedRhino then
+                    imgui.TextColored(GRAY, EU(fromUi("Rhino • ID 432 • недоступная модель")))
+                    hint(fromUi("Эта вооружённая модель исключена из каталога создания транспорта."))
                 else
-                    hint(fromUi("Ничего не найдено. Попробуй другое название или ID."))
+                    hint(fromUi("Ничего не найдено. Измени запрос или выбери фильтр «Все»."))
                 end
             else
                 local first = (vehicleUi.page - 1) * pageSize + 1
                 local last = math.min(#matches, first + pageSize - 1)
-                local cardWidth = (imgui.GetContentRegionAvail().x - (columns - 1) * fs * 0.5) / columns
+                local cardGap = fs * 0.45
+                local cardWidth = (imgui.GetContentRegionAvail().x - (columns - 1) * cardGap) / columns
                 for i = first, last do
                     local vehicle = matches[i]
                     local cardText = vehicle.name
-                        .. (vehicle.alias ~= "" and ("\n" .. vehicle.alias) or "")
-                        .. "\nID " .. tostring(vehicle.id) .. "  |  " .. vehicle.kind
-                    if imgui.Selectable(U(cardText) .. "##vehPick" .. tostring(vehicle.id), false, 0, V2(cardWidth, fs * 4.0)) then
+                        .. "\\nID " .. tostring(vehicle.id) .. "  •  " .. vehicle.kind
+                        .. (vehicle.alias ~= "" and ("\\n" .. vehicle.alias) or "")
+                    if imgui.Selectable(U(cardText) .. "##vehPick" .. tostring(vehicle.id), false, 0, V2(cardWidth, fs * 3.35)) then
                         vehicleUi.selected = vehicle.id
                         vehicleUi.color1 = 0
                         vehicleUi.color2 = 0
@@ -3348,12 +3398,12 @@ local function setupGui()
                         vehicleUi.temporary = 0
                         vehicleUi.screen = "configure"
                     end
-                    if columns == 2 and (i - first) % 2 == 0 and i < last then imgui.SameLine() end
+                    if columns > 1 and (i - first + 1) % columns ~= 0 and i < last then imgui.SameLine(0, cardGap) end
                 end
             end
             imgui.Spacing()
             if vehicleUi.page > 1 then
-                if imgui.Button(U(fromUi("← Назад")) .. "##vehPrev", V2(fs * 8, fs * 1.8)) then
+                if imgui.Button(U(fromUi("← Предыдущая")) .. "##vehPrev", V2(fs * 10, fs * 1.9)) then
                     vehicleUi.page = math.max(1, vehicleUi.page - 1)
                 end
                 imgui.SameLine()
@@ -3361,11 +3411,10 @@ local function setupGui()
             hint(fromUi("Страница ") .. tostring(vehicleUi.page) .. " / " .. tostring(pageCount))
             if vehicleUi.page < pageCount then
                 imgui.SameLine()
-                if imgui.Button(U(fromUi("Далее →")) .. "##vehNext", V2(fs * 8, fs * 1.8)) then
+                if imgui.Button(U(fromUi("Следующая →")) .. "##vehNext", V2(fs * 10, fs * 1.9)) then
                     vehicleUi.page = math.min(pageCount, vehicleUi.page + 1)
                 end
             end
-
         elseif vehicleUi.screen == "configure" then
             local selectedVehicle = vehicleUi.selected and VEHICLE_BY_ID[vehicleUi.selected] or nil
             if imgui.Button(U(fromUi("← К списку моделей")) .. "##vehBack", V2(fs * 15, fs * 1.9)) then
