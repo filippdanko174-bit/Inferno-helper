@@ -1574,6 +1574,46 @@ function FH_CTRL.announceMpWinner(name, prize)
         end
     end)
 end
+
+function FH_CTRL.announceCustomMp(text)
+    text = trim(tostring(text or "")):gsub("[%c]", " "):gsub("%s+", " ")
+    if text == "" then
+        fmsg(fromUi("Введи текст объявления МП."))
+        return false
+    end
+
+    local lines = {}
+    for part in (text .. ";;"):gmatch("(.-);;") do
+        part = trim(part)
+        if part ~= "" then
+            local command = "/aad [МП] " .. part
+            if #toGame(command) > MAX_CHAT_LEN then
+                fmsg(fromUi("Одна из строк слишком длинная для чата. Раздели текст на более короткие строки через ;;."))
+                return false
+            end
+            lines[#lines + 1] = command
+            if #lines > 5 then
+                fmsg(fromUi("За одно нажатие можно отправить не больше пяти строк МП."))
+                return false
+            end
+        end
+    end
+
+    if #lines == 0 then
+        fmsg(fromUi("Введи текст объявления МП."))
+        return false
+    end
+
+    return sendSeq(lines, SEND_GAP, function(success, sent, total)
+        if success then
+            FH_CTRL.record("Мероприятия", "Отправлен собственный текст МП (" .. tostring(sent) .. " строк)")
+            fmsg(fromUi("Текст МП отправлен."))
+        else
+            fmsg(fromUi("Не удалось отправить текст МП: " .. tostring(sent) .. "/" .. tostring(total) .. " строк."))
+        end
+    end)
+end
+
 local function uiEvents()
     local t = {}
     for i, e in ipairs(EVENTS) do t[i] = string.format("{FFFFFF}%s {A9A9A9}(/ev %s)", e[2], e[1]) end
@@ -2921,7 +2961,7 @@ local function setupGui()
     local function buf(n) return imgui.new.char[n]() end
     local B = {
         gwWord = buf(64), gwPrize = buf(96), reply = buf(512), evId = buf(12),
-        bindName = buf(24), bindText = buf(256), bindLine = buf(256), noteTitle = buf(48), noteText = buf(256), tpl = buf(160), claim = buf(64), evPrize = buf(96), evWinner = buf(32), evWinnerPrize = buf(96), chkWord = buf(24), chkSecs = buf(8), search = buf(48),
+        bindName = buf(24), bindText = buf(256), bindLine = buf(256), noteTitle = buf(48), noteText = buf(256), tpl = buf(160), claim = buf(64), evPrize = buf(96), evWinner = buf(32), evWinnerPrize = buf(96), evCustom = buf(512), chkWord = buf(24), chkSecs = buf(8), search = buf(48),
         aiUrl = buf(200), aiKey = buf(200), aiModel = buf(64), aiPrompt = buf(700),
     }
     local accBuf = imgui.new.float[3](cfg.accent[1], cfg.accent[2], cfg.accent[3])
@@ -2998,6 +3038,10 @@ local function setupGui()
         hint(fromUi("Команды игрового сервера отправляются самим скриптом после нажатия кнопок."))
         hint(fromUi("Пользовательские бинды запускаются из библиотеки биндера, а не вводом их имени в чат."))
         imgui.EndChild()
+        imgui.Spacing()
+        bigText(fromUi("Команды сервера"), ACC)
+        hint(fromUi("/veh [id авто] [цвет 1] [цвет 2] [Turbo 1/0] [временный 0/1] — создание автомобиля."))
+        hint(fromUi("Это команда сервера, а не команда самого ByFilippHelper."))
         imgui.Spacing()
         bigText(fromUi("Быстрый переход"), ACC)
         local shortcuts = {
@@ -3109,6 +3153,19 @@ local function setupGui()
                 post(function() announceEvent(key, arg) end)
             end
             if i % 3 ~= 0 then imgui.SameLine() end
+        end
+        imgui.Spacing()
+        imgui.Separator()
+        bigText(fromUi("Свой текст МП"), ACC)
+        hint(fromUi("Введи свой текст без /aad [МП]. Несколько сообщений разделяй через ;;."))
+        imgui.PushItemWidth(-1)
+        imgui.InputTextWithHint("##evcustom", U(fromUi("Текст объявления МП")), B.evCustom, 512)
+        imgui.PopItemWidth()
+        if primary(fromUi("Отправить свой текст МП"), V2(0, fs * 2.2)) then
+            local customText = getBuf(B.evCustom)
+            post(function()
+                if FH_CTRL.announceCustomMp(customText) then clearBuf(B.evCustom) end
+            end)
         end
         imgui.Spacing()
         imgui.Separator()
