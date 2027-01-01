@@ -714,6 +714,13 @@ def check_script(path: Path) -> None:
         if marker not in source:
             fail(f"{path.name}: GUI dependency failure is not reported: {marker}")
 
+    notes_loader_start = source.index("local function loadNotes()")
+    notes_loader_end = source.index("local function findNote", notes_loader_start)
+    if "FH_CTRL.openWithBackup(notesPath())" not in source[notes_loader_start:notes_loader_end]:
+        fail(f"{path.name}: saved notes must load through the recovery-aware reader")
+    if "pcall(loadNotes)" not in source[notes_loader_end:]:
+        fail(f"{path.name}: saved notes are never loaded during startup")
+
     if "local function renderPageSafely(index, page)" not in source or "G.failedPages[index]" not in source:
         fail(f"{path.name}: GUI page failures are not isolated")
     if "local ok, err = pcall(page[2])" not in source or "##retryPage" not in source:
