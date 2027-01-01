@@ -27,19 +27,25 @@ def check_script(path: Path) -> None:
     if "/veh [id авто] [цвет 1] [цвет 2] [Turbo 1/0] [временный 0/1]" not in help_page or "создание автомобиля" not in help_page:
         fail(f"{path.name}: /veh vehicle creation help is missing")
 
-    catalog_match = re.search(r"local VEHICLE_NAMES = \[\[([\s\S]*?)\]\]", source)
+    catalog_match = re.search(r"local VEHICLE_ENTRIES = \[\[([\s\S]*?)\]\]", source)
     if not catalog_match:
-        fail(f"{path.name}: vehicle ID catalogue is missing")
-    vehicle_names = [name for name in catalog_match.group(1).split("|") if name]
-    if len(vehicle_names) != 212 or len(set(vehicle_names)) != 212:
-        fail(f"{path.name}: expected 212 unique standard vehicle names, got {len(vehicle_names)}")
+        fail(f"{path.name}: ground vehicle catalogue is missing")
+    catalog_entries = [entry for entry in catalog_match.group(1).split(";") if entry]
+    catalog_rows = [entry.split("|") for entry in catalog_entries]
+    if len(catalog_rows) != 142:
+        fail(f"{path.name}: expected 142 regular ground vehicles, got {len(catalog_rows)}")
+    if any(len(row) != 3 or not row[0].isdigit() or not row[1] or not row[2] for row in catalog_rows):
+        fail(f"{path.name}: malformed ground vehicle entry")
+    vehicle_ids = [int(row[0]) for row in catalog_rows]
+    if len(set(vehicle_ids)) != len(vehicle_ids) or any(vehicle_id < 400 or vehicle_id > 611 for vehicle_id in vehicle_ids):
+        fail(f"{path.name}: vehicle IDs must be unique valid GTA:SA model IDs")
+
     transport_start = source.index("pages[10] =")
     transport_end = source.index("local function selNames()", transport_start)
     transport_page = source[transport_start:transport_end]
     vehicle_ui_required = (
         "vehicleMatchesSearch(vehicle, query)",
-        "local function normalizeVehicleSearch(value)",
-        'local haystack = normalizeVehicleSearch(vehicle.name .. " " .. tostring(vehicle.id) .. " " .. vehicle.kind)',
+        "local query = normalizeVehicleSearch(trim(getBuf(B.vehSearch)))",
         'imgui.InputTextWithHint(\n                "##vehCatalogSearch"',
         'string.format(\n                "/veh %d %d %d %d %d"',
         "B.vehColor1",
@@ -55,9 +61,15 @@ def check_script(path: Path) -> None:
     for marker in vehicle_ui_required:
         if marker not in transport_page:
             fail(f"{path.name}: vehicle creator invariant missing: {marker}")
-    if "VEHICLE_CATALOG[#VEHICLE_CATALOG + 1]" not in source or "vehicleId = 400 + vehicleIndex" not in source:
-        fail(f"{path.name}: vehicle IDs are not aligned to model names from 400")
-
+    search_required = (
+        "local function normalizeVehicleSearch(value)",
+        'local haystack = normalizeVehicleSearch(vehicle.name .. " " .. tostring(vehicle.id) .. " " .. vehicle.kind .. " " .. vehicle.typeKey)',
+        'local idText, vehicleName, typeKey = entry:match("^(%d+)|([^|]+)|([^|]+)$")',
+        "VEHICLE_TYPE_LABELS[typeKey]",
+    )
+    for marker in search_required:
+        if marker not in source:
+            fail(f"{path.name}: vehicle search/catalog invariant missing: {marker}")
 
     page4_start = source.index("pages[4] =")
     page10_start = source.index("pages[10] =", page4_start)
