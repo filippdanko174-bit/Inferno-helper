@@ -2266,22 +2266,41 @@ end
 local guiState
 
 local LD_GHETTO = {
-    { key = "ballas", name = "Southside Ballas", color = "FF1493" },
-    { key = "vagos", name = "LS Vagos", color = "FFD700" },
-    { key = "grove", name = "Grove Street", color = "3FB950" },
-    { key = "aztecas", name = "Varios Los Aztecas", color = "87CEEB" },
-    { key = "rifa", name = "Rifa Gang", color = "4169E1" },
+    { key = "ballas", fractionKey = "bal", name = "Southside Ballas", color = "FF1493" },
+    { key = "vagos", fractionKey = "vag", name = "LS Vagos", color = "FFD700" },
+    { key = "grove", fractionKey = "gro", name = "Grove Street", color = "3FB950" },
+    { key = "aztecas", fractionKey = "azt", name = "Varios Los Aztecas", color = "87CEEB" },
+    { key = "rifa", fractionKey = "rif", name = "Rifa Gang", color = "4169E1" },
 }
-local LD_CATCOL = { mafia = "FF8C00", gov = "1E90FF" }
-local LD_ORDER = { ghetto = 1, mafia = 2, gov = 3 }
+local LD_CATCOL = { mafia = "FF8C00", gov = "1E90FF", other = "8B949E" }
+local LD_ORDER = { ghetto = 1, mafia = 2, gov = 3, other = 4 }
 
 local function ldCat(fr)
-    local low = fr:lower()
+    local low = lower1251(tostring(fr or ""))
     for _, g in ipairs(LD_GHETTO) do
         if low:find(g.key, 1, true) then return "ghetto" end
     end
-    if fr:find("\224\244\232\255", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
-    return "gov"
+    if low:find("\224\244\232\255", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
+    for _, faction in ipairs(FRACTIONS) do
+        local factionName = lower1251(tostring(faction[2] or ""))
+        if factionName ~= "" and low:find(factionName, 1, true) then
+            if faction[4] == "gang" then return "ghetto" end
+            if faction[4] == "mafia" or faction[4] == "gov" then return faction[4] end
+        end
+    end
+    return "other"
+end
+
+local function ldGhettoMatches(fr, group)
+    local low = lower1251(tostring(fr or ""))
+    if low:find(group.key, 1, true) then return true end
+    for _, faction in ipairs(FRACTIONS) do
+        if faction[1] == group.fractionKey and faction[4] == "gang" then
+            local factionName = lower1251(tostring(faction[2] or ""))
+            if factionName ~= "" and low:find(factionName, 1, true) then return true end
+        end
+    end
+    return false
 end
 
 local function ldHM(min)
@@ -2346,7 +2365,8 @@ function LD.merge()
         end
     end
     table.sort(rows, function(a, b)
-        if a.cat ~= b.cat then return LD_ORDER[a.cat] < LD_ORDER[b.cat] end
+        local aOrder, bOrder = LD_ORDER[a.cat] or 99, LD_ORDER[b.cat] or 99
+        if aOrder ~= bOrder then return aOrder < bOrder end
         if a.fr ~= b.fr then return a.fr < b.fr end
         return a.nick < b.nick
     end)
@@ -2420,8 +2440,9 @@ function LD.report(scope)
             out[#out + 1] = "[COLOR=#C9D1D9]\203\232\228\229\240: \238\242\241\243\242\241\242\226\243\229\242[/COLOR]"
         else
             for _, r in ipairs(items) do
-                out[#out + 1] = string.format("[COLOR=#C9D1D9]\203\232\228\229\240: %s | \206\237\235\224\233\237: %s | %s[/COLOR]", r.nick, ldHM(r.min),
-                    r.min >= LD.norm[cat] and "\194\251\239\238\235\237\229\237\238" or "\205\229 \226\251\239\238\235\237\229\237\238")
+                local threshold = LD.norm[cat]
+                local status = threshold and (r.min >= threshold and "\194\251\239\238\235\237\229\237\238" or "\205\229 \226\251\239\238\235\237\229\237\238") or fromUi("Категория не распознана")
+                out[#out + 1] = string.format("[COLOR=#C9D1D9]\203\232\228\229\240: %s | \206\237\235\224\233\237: %s | %s[/COLOR]", r.nick, ldHM(r.min), status)
             end
         end
         out[#out + 1] = ""
@@ -2430,12 +2451,12 @@ function LD.report(scope)
         for _, g in ipairs(LD_GHETTO) do
             local items = {}
             for _, r in ipairs(LD.rows) do
-                if r.cat == "ghetto" and r.fr:lower():find(g.key, 1, true) then items[#items + 1] = r end
+                if r.cat == "ghetto" and ldGhettoMatches(r.fr, g) then items[#items + 1] = r end
             end
             block(g.name, g.color, items, "ghetto")
         end
     end
-    for _, cat in ipairs { "mafia", "gov" } do
+    for _, cat in ipairs { "mafia", "gov", "other" } do
         if scope == "all" or scope == cat then
             local order, by = {}, {}
             for _, r in ipairs(LD.rows) do
@@ -2464,12 +2485,12 @@ function LD.plain(scope)
         for _, g in ipairs(LD_GHETTO) do
             local items = {}
             for _, r in ipairs(LD.rows) do
-                if r.cat == "ghetto" and r.fr:lower():find(g.key, 1, true) then items[#items + 1] = r end
+                if r.cat == "ghetto" and ldGhettoMatches(r.fr, g) then items[#items + 1] = r end
             end
             add(g.name, items)
         end
     end
-    for _, cat in ipairs { "mafia", "gov" } do
+    for _, cat in ipairs { "mafia", "gov", "other" } do
         if scope == "all" or scope == cat then
             local order, by = {}, {}
             for _, r in ipairs(LD.rows) do
@@ -2528,7 +2549,7 @@ function LD.cmdNorm(p)
     local scope, fmt = "all", "struct"
     for w in trim(p or ""):lower():gmatch("%S+") do
         if w == "list" or w == "struct" or w == "forum" then fmt = w
-        elseif ({ ghetto = true, mafia = true, gov = true, all = true, lead = true })[w] then scope = w end
+        elseif ({ ghetto = true, mafia = true, gov = true, other = true, all = true, lead = true })[w] then scope = w end
     end
     if #LD.rows == 0 and not (fmt == "struct" and #AD.list > 0) then fmsg("\209\239\232\241\238\234 \235\232\228\229\240\238\226 \239\243\241\242. \209\237\224\247\224\235\224 /ldrefresh.") return end
     local text = LD.build(scope, fmt)
@@ -2704,7 +2725,7 @@ function AD.saveRaw()
             local r = AD.res[a.nick:lower()]
             if r then
                 f:write("=== ", a.nick, " ===\r\n")
-                if #r.lines == 0 then f:write("(\238\242\226\229\242\224 \237\229 \225\251\235\238)\\r\n") end
+                if #r.lines == 0 then f:write("(\238\242\226\229\242\224 \237\229 \225\251\235\238)\r\n") end
                 for _, ln in ipairs(r.lines) do f:write(ln, "\r\n") end
             end
         end
@@ -2806,9 +2827,9 @@ end
 
 function LD.struct(scope)
     local out = {}
-    for _, cat in ipairs { "ghetto", "mafia", "gov" } do
+    for _, cat in ipairs { "ghetto", "mafia", "gov", "other" } do
         if scope == "all" or scope == cat then
-            out[#out + 1] = NR_TAG[cat]
+            out[#out + 1] = NR_TAG[cat] or "#other"
             out[#out + 1] = ""
             out[#out + 1] = "\209\235\229\228\255\249\232\229 :"
             local n = 0
@@ -4049,7 +4070,7 @@ local function selNames()
 
     local ldBuf = { ghetto = imgui.new.int(LD.norm.ghetto), mafia = imgui.new.int(LD.norm.mafia), gov = imgui.new.int(LD.norm.gov) }
     local ldScope, ldFmt = "all", "struct"
-    local LD_SCOPES = { { "all", "\194\241\229" }, { "ghetto", "\195\229\242\242\238" }, { "mafia", "\204\224\244\232\232" }, { "gov", "\195\238\241\241 (\210\196)" }, { "lead", "\194\229\228\243\249\232\229" } }
+    local LD_SCOPES = { { "all", "\194\241\229" }, { "ghetto", "\195\229\242\242\238" }, { "mafia", "\204\224\244\232\232" }, { "gov", "\195\238\241\241 (\210\196)" }, { "other", fromUi("Прочее") }, { "lead", "\194\229\228\243\249\232\229" } }
     local adNorm = imgui.new.int(AD.norm)
     local notifyBuf = imgui.new.bool(FH_CTRL.prefs.notifications)
     local smartBuf = imgui.new.bool(FH_CTRL.prefs.smart)
@@ -4159,12 +4180,14 @@ local function selNames()
             for i, r in ipairs(LD.rows) do
                 if ldScope == "all" or r.cat == ldScope then
                     shown = shown + 1
-                    local done = r.min >= LD.norm[r.cat]
+                    local threshold = LD.norm[r.cat]
+                    local done = threshold ~= nil and r.min >= threshold
+                    local statusText = threshold and (done and "\194\251\239\238\235\237\229\237\238" or "\205\229 \226\251\239\238\235\237\229\237\238") or fromUi("Категория не распознана")
                     local w = imgui.GetContentRegionAvail().x
                     imgui.TextColored(GRAY, EU(r.fr))
                     imgui.SameLine(w * 0.30) imgui.Text(EU(r.nick))
                     imgui.SameLine(w * 0.58) imgui.TextColored(r.online and GREEN or GRAY, EU(ldHM(r.min)))
-                    imgui.SameLine(w * 0.70) imgui.TextColored(done and GREEN or RED, EU(done and "\194\251\239\238\235\237\229\237\238" or "\205\229 \226\251\239\238\235\237\229\237\238"))
+                                        imgui.SameLine(w * 0.70) imgui.TextColored(threshold and (done and GREEN or RED) or YEL, EU(statusText))
                     imgui.Indent(fs * 1.5)
                     local armed = LD.arm and LD.arm.nick == r.nick and os.clock() - LD.arm.t < 5
                     if armed then imgui.PushStyleColor(imgui.Col.Button, RED) end
