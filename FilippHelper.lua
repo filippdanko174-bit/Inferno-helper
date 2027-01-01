@@ -4187,7 +4187,7 @@ local function selNames()
                     imgui.TextColored(GRAY, EU(r.fr))
                     imgui.SameLine(w * 0.30) imgui.Text(EU(r.nick))
                     imgui.SameLine(w * 0.58) imgui.TextColored(r.online and GREEN or GRAY, EU(ldHM(r.min)))
-                                        imgui.SameLine(w * 0.70) imgui.TextColored(threshold and (done and GREEN or RED) or YEL, EU(statusText))
+                    imgui.SameLine(w * 0.70) imgui.TextColored(threshold and (done and GREEN or RED) or YEL, EU(statusText))
                     imgui.Indent(fs * 1.5)
                     local armed = LD.arm and LD.arm.nick == r.nick and os.clock() - LD.arm.t < 5
                     if armed then imgui.PushStyleColor(imgui.Col.Button, RED) end
