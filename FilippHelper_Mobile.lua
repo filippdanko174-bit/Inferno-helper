@@ -1315,13 +1315,13 @@ function AI.http(url, key, body, method)
     local okLaunch, handle = pcall(runner, url, key, body, method)
     if not okLaunch or not handle then return nil, "Could not start the AI background request." end
 
-    local started = os.clock()
+    local started = os.time()
     while true do
         local okStatus, state = pcall(function() return handle:status() end)
         if not okStatus then return nil, "AI worker status check failed: " .. tostring(state) end
         if state == "completed" then break end
         if state == "failed" or state == "canceled" then return nil, "AI background request failed." end
-        if os.clock() - started > 40 then
+        if os.difftime(os.time(), started) >= 40 then
             pcall(function() handle:cancel() end)
             return nil, "AI request timed out after 40 seconds."
         end
