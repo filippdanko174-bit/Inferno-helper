@@ -2810,7 +2810,7 @@ function AD.saveReport()
     return ok and path or nil
 end
 
-local NR_TAG = { ghetto = "#ghetto", mafia = "#mafia", gov = "#goss" }
+local NR_TAG = { ghetto = "#ghetto", mafia = "#mafia", gov = "#goss", other = "#other" }
 
 local function nrHM(min)
     return string.format("%d\247 %d\236\232\237", math.floor(min / 60), min % 60)
@@ -2822,7 +2822,7 @@ function AD.cat(role)
     if low:find("goss", 1, true) or low:find("gov", 1, true) or low:find("\227\238\241\241", 1, true) then return "gov" end
     if low:find("mafia", 1, true) or low:find("\236\224\244\232", 1, true) then return "mafia" end
     if low:find("ghetto", 1, true) or low:find("\227\229\242\242\238", 1, true) then return "ghetto" end
-    return nil
+    return "other"
 end
 
 function LD.struct(scope)
