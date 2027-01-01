@@ -149,12 +149,16 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: leader faction classification must use the authoritative FRACTIONS table")
     if 'return "other"' not in ldcat_block or 'return "gov"' in ldcat_block:
         fail(f"{path.name}: unknown factions must not be silently classified as government")
+    if 'low:find("mafia", 1, true)' not in ldcat_block:
+        fail(f"{path.name}: English-language mafia faction names must be recognized")
     if "fractionKey" not in source or "ldGhettoMatches(r.fr, g)" not in source or "faction[1] == group.fractionKey" not in ldghetto_block:
         fail(f"{path.name}: all five gang leader groups must match their canonical faction names")
     if 'other = 4' not in source or 'other = "#other"' not in source or '"other",' not in source:
         fail(f"{path.name}: unclassified factions must be visible in the Other category")
     if "local threshold = LD.norm[cat]" not in source or "local threshold = LD.norm[r.cat]" not in source:
         fail(f"{path.name}: unknown leader groups must not index missing norm settings")
+    if "local scopeColumns = scopeAvailable >= fs * 42 and 6 or (scopeAvailable >= fs * 28 and 4 or 2)" not in source:
+        fail(f"{path.name}: leader category filters must wrap on narrow screens")
     admin_cat_start = source.index("function AD.cat(role)")
     admin_cat_end = source.index("function LD.struct(scope)", admin_cat_start)
     if 'return "other"' not in source[admin_cat_start:admin_cat_end]:
