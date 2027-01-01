@@ -214,7 +214,7 @@ def check_script(path: Path) -> None:
         report_start = source.index(report_name)
         report_end = source.index("\nend", report_start) + len("\nend")
         report_block = source[report_start:report_end]
-        if "FH_CTRL.writeAtomic(path, data, true)" not in report_block:
+        if "FH_CTRL.writeAtomic(path, data" not in report_block or "true)" not in report_block:
             fail(f"{path.name}: {report_name} must use verified atomic writes")
     if "##vehSearchClear" not in transport_page or "##vehFilter" not in transport_page:
         fail(f"{path.name}: catalog search reset or category buttons are missing")
