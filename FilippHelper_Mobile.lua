@@ -4543,8 +4543,8 @@ local function selNames()
             end
             imgui.BeginChild("##sidebar", V2(sideW, 0), false, noScrollbar)
 
-            imgui.TextColored(ACC, U("FilippHelper"))
-            imgui.TextColored(GRAY, U("v" .. VERSION))
+            imgui.TextColored(ACC, EU("FilippHelper"))
+            imgui.TextColored(GRAY, EU("v" .. VERSION))
             imgui.Separator()
             imgui.Spacing()
 
@@ -4610,7 +4610,7 @@ local function selNames()
                 imgui.SameLine()
             end
 
-            imgui.TextColored(ACC, U("FilippHelper"))
+            imgui.TextColored(ACC, EU("FilippHelper"))
             imgui.SameLine()
             hint("v" .. VERSION)
             imgui.Separator()
