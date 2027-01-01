@@ -3020,7 +3020,7 @@ local function setupGui()
         return nil
     end
 
-    local G = { show = imgui.new.bool(false), page = 12, navOpen = false, errors = 0, disabled = false, initFailed = false, initialized = false, fs = fs, windowCenterX = sw / 2, windowCenterY = sh / 2, openStarted = 0, lastRenderedPage = 12, pageAnimAt = 0, pressStrength = 0 }
+    local G = { show = imgui.new.bool(false), page = 12, navOpen = false, errors = 0, failedPages = {}, disabled = false, initFailed = false, initialized = false, fs = fs, windowCenterX = sw / 2, windowCenterY = sh / 2, openStarted = 0, lastRenderedPage = 12, pageAnimAt = 0, pressStrength = 0 }
     local ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
     local YEL = imgui.ImVec4(1, 0.85, 0.35, 1)
     local GRAY = imgui.ImVec4(0.62, 0.65, 0.70, 1)
@@ -4126,6 +4126,30 @@ local function selNames()
         end
     end
 
+local function renderPageSafely(index, page)
+        local failure = G.failedPages[index]
+        if failure then
+            imgui.TextColored(RED, EU(fromUi("РАЗДЕЛ ВРЕМЕННО ОСТАНОВЛЕН")))
+            imgui.TextWrapped(EU(fromUi("В этом разделе произошла ошибка. Остальные разделы доступны, а подробности записаны в журнал.")))
+            if imgui.Button(U(fromUi("ПОВТОРИТЬ РАЗДЕЛ")) .. "##retryPage" .. tostring(index), V2(fs * 14, fs * 2)) then
+                G.failedPages[index] = nil
+            end
+            return
+        end
+
+        local ok, err = pcall(page[2])
+        if ok then return end
+
+        G.errors = G.errors + 1
+        G.failedPages[index] = true
+        pcall(FH_CTRL.captureError, "GUI page " .. tostring(index) .. " / " .. tostring(page[1]), err)
+        imgui.TextColored(RED, EU(fromUi("РАЗДЕЛ ВРЕМЕННО ОСТАНОВЛЕН")))
+        imgui.TextWrapped(EU(fromUi("В этом разделе произошла ошибка. Остальные разделы доступны, а подробности записаны в журнал.")))
+        if imgui.Button(U(fromUi("ПОВТОРИТЬ РАЗДЕЛ")) .. "##retryPage" .. tostring(index), V2(fs * 14, fs * 2)) then
+            G.failedPages[index] = nil
+        end
+    end
+
     local ldBuf = { ghetto = imgui.new.int(LD.norm.ghetto), mafia = imgui.new.int(LD.norm.mafia), gov = imgui.new.int(LD.norm.gov) }
     local ldScope, ldFmt = "all", "struct"
     local LD_SCOPES = { { "all", "Все" }, { "ghetto", "Гетто" }, { "mafia", "Мафии" }, { "gov", "Госс (ТД)" }, { "other", "Прочее" }, { "lead", "Ведущие" } }
@@ -4766,7 +4790,7 @@ local function selNames()
             imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)
             local pageOffset = (1 - pageProgress) * math.max(7, fs * 0.70)
             imgui.SetCursorPosY(imgui.GetCursorPosY() + pageOffset)
-            guarded(function() page[2]() end)
+            renderPageSafely(G.page, page)
             imgui.EndChild()
             imgui.EndChild()
 
