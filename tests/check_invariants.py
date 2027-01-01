@@ -968,6 +968,75 @@ print("Atomic persistence and recovery tests passed")
     print(f"[OK] {path.name}: atomic writes, fallback, rollback and backup recovery")
 
 
+def check_history_rotation(path: Path) -> None:
+    source = path.read_text(encoding="utf-8")
+    start = source.index("function FH_CTRL.loadHistory()")
+    end = source.index("\nFH_CTRL.loadHistory()", start + len("function FH_CTRL.loadHistory()"))
+    loader = source[start:end]
+    harness = r'''
+local FH_CTRL = { max = 4, data = { activity = {}, notifications = {} } }
+local directory = os.tmpname()
+os.remove(directory)
+assert(os.execute("mkdir -p " .. string.format("%q", directory)) == 0)
+function FH_CTRL.dataDir() return directory end
+function FH_CTRL.cleanText(value) return tostring(value or "") end
+function FH_CTRL.loadUnread(fallback) FH_CTRL.data.unread = fallback end
+LOADER
+
+local function write(name, rows)
+    local f = assert(io.open(directory .. "/" .. name, "wb"))
+    assert(f:write(table.concat(rows, "\r\n") .. "\r\n"))
+    assert(f:close())
+end
+
+write("FilippHelper_activity.log.old", {
+    "10:00\tSystem\told-1",
+    "10:01\tSystem\told-2",
+    "10:02\tSystem\told-3",
+})
+write("FilippHelper_activity.log", {
+    "10:03\tSystem\tnew-1",
+    "10:04\tSystem\tnew-2",
+    "10:05\tSystem\tnew-3",
+})
+write("FilippHelper_notifications.log.old", {
+    "10:00\tNotice\tnotice-old",
+})
+write("FilippHelper_notifications.log", {
+    "10:01\tNotice\tnotice-new",
+})
+
+FH_CTRL.loadHistory()
+assert(#FH_CTRL.data.activity == 4, "activity history cap must be respected")
+assert(FH_CTRL.data.activity[1].text == "new-3", "newest activity must appear first")
+assert(FH_CTRL.data.activity[2].text == "new-2")
+assert(FH_CTRL.data.activity[3].text == "new-1")
+assert(FH_CTRL.data.activity[4].text == "old-3", "rotated activity must be retained")
+assert(#FH_CTRL.data.notifications == 2, "rotated notification history must be merged")
+assert(FH_CTRL.data.notifications[1].text == "notice-new")
+assert(FH_CTRL.data.notifications[2].text == "notice-old")
+assert(FH_CTRL.data.unread == 2, "unread fallback must count merged notifications")
+
+os.remove(directory .. "/FilippHelper_activity.log.old")
+os.remove(directory .. "/FilippHelper_activity.log")
+os.remove(directory .. "/FilippHelper_notifications.log.old")
+os.remove(directory .. "/FilippHelper_notifications.log")
+os.execute("rmdir " .. string.format("%q", directory))
+print("Rotated history tests passed")
+'''
+    harness = harness.replace("LOADER", loader)
+    result = subprocess.run(
+        ["lua5.1", "-"],
+        input=harness,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        fail(f"{path.name}: rotated history tests failed: {result.stderr or result.stdout}")
+    print(f"[OK] {path.name}: rotated logs merge with current history in chronological order")
+
+
 def check_readme() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for target in re.findall(r"\]\(([^)]+)\)", readme):
@@ -983,6 +1052,7 @@ for name in SCRIPTS:
     check_script(ROOT / name)
     check_json_codec(ROOT / name)
     check_atomic_io(ROOT / name)
+    check_history_rotation(ROOT / name)
 check_readme()
 
 print("[OK] All repository invariants passed.")
