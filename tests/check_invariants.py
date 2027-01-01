@@ -105,10 +105,16 @@ def check_script(path: Path) -> None:
     catalog_screen_pos = transport_page.index('elseif vehicleUi.screen == "catalog" then')
     if not (admin_screen_pos < admin_buttons_pos < catalog_screen_pos):
         fail(f"{path.name}: admin controls must only render on the admin screen")
-    if 'primary(fromUi("СОЗДАТЬ ТРАНСПОРТ  →")' not in transport_page:
+    if 'primary(fromUi("ОТКРЫТЬ КАТАЛОГ ТРАНСПОРТА  →")' not in transport_page:
         fail(f"{path.name}: create vehicle navigation button is missing")
-    if 'ID 432 — Rhino. Вооружённая модель исключена из доступного каталога.' not in transport_page:
+    if 'Rhino • ID 432 • недоступная модель' not in transport_page:
         fail(f"{path.name}: excluded vehicle ID 432 must be explained in search results")
+    if "vehicleMatchesFilter(vehicle, vehicleUi.filter)" not in transport_page or "local VEHICLE_FILTER_GROUPS = {" not in source:
+        fail(f"{path.name}: vehicle category filters are missing")
+    if "##vehSearchClear" not in transport_page or "##vehFilter" not in transport_page:
+        fail(f"{path.name}: catalog search reset or category buttons are missing")
+    if 'primary(fromUi("ОТКРЫТЬ КАТАЛОГ ТРАНСПОРТА  →")' not in transport_page:
+        fail(f"{path.name}: prominent vehicle catalog entry button is missing")
     if "vehicleUi.colorSlot = slot" not in transport_page or "vehicleUi.color1 = colorId" not in transport_page or "vehicleUi.color2 = colorId" not in transport_page:
         fail(f"{path.name}: palette choice is not applied to selected color slot")
 
