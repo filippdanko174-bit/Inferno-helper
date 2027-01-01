@@ -27,6 +27,37 @@ def check_script(path: Path) -> None:
     if "/veh [id авто] [цвет 1] [цвет 2] [Turbo 1/0] [временный 0/1]" not in help_page or "создание автомобиля" not in help_page:
         fail(f"{path.name}: /veh vehicle creation help is missing")
 
+    catalog_match = re.search(r"local VEHICLE_NAMES = \\[\\[([\\s\\S]*?)\\]\\]", source)
+    if not catalog_match:
+        fail(f"{path.name}: vehicle ID catalogue is missing")
+    vehicle_names = [name for name in catalog_match.group(1).split("|") if name]
+    if len(vehicle_names) != 212 or len(set(vehicle_names)) != 212:
+        fail(f"{path.name}: expected 212 unique standard vehicle names, got {len(vehicle_names)}")
+    transport_start = source.index("pages[10] =")
+    transport_end = source.index("\\n    local function selNames()", transport_start)
+    transport_page = source[transport_start:transport_end]
+    vehicle_ui_required = (
+        "vehicleMatchesSearch(vehicle, query)",
+        'local haystack = lower1251(vehicle.name .. " " .. tostring(vehicle.id) .. " " .. vehicle.kind)',
+        'imgui.InputTextWithHint(\\n                "##vehCatalogSearch"',
+        'string.format(\\n                "/veh %d %d %d %d %d"',
+        "B.vehColor1",
+        "B.vehColor2",
+        "vehicleUi.turbo",
+        "vehicleUi.temporary",
+        "if safeSend(commandToSend) then",
+        "Создавать автомобили в зелёной зоне",
+        'carsDo("spawn")',
+        'carsDo("dv")',
+        'carsDo("fuel")',
+    )
+    for marker in vehicle_ui_required:
+        if marker not in transport_page:
+            fail(f"{path.name}: vehicle creator invariant missing: {marker}")
+    if "VEHICLE_CATALOG[#VEHICLE_CATALOG + 1]" not in source or "vehicleId = 400 + vehicleIndex" not in source:
+        fail(f"{path.name}: vehicle IDs are not aligned to model names from 400")
+
+
     page4_start = source.index("pages[4] =")
     page10_start = source.index("pages[10] =", page4_start)
     events_page = source[page4_start:page10_start]
