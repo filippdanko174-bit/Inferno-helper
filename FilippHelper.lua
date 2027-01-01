@@ -357,13 +357,14 @@ function FH_CTRL.writeAtomic(path, data, keepBackup)
     return true
 end
 function FH_CTRL.saveUnread()
-    pcall(function()
-        local count = math.max(0, math.floor(tonumber(FH_CTRL.data.unread) or 0))
-        local f = assert(io.open(FH_CTRL.dataDir() .. "/FilippHelper_notifications_state.txt", "wb"))
-        f:write(tostring(count), "\r\n")
-        f:close()
-    end)
+    local count = math.max(0, math.floor(tonumber(FH_CTRL.data.unread) or 0))
+    local path = FH_CTRL.dataDir() .. "/FilippHelper_notifications_state.txt"
+    local ok, err = FH_CTRL.writeAtomic(path, tostring(count) .. "\r\n", false)
+    if not ok then pcall(FH_CTRL.captureError, "Unread state save", err) end
+    return ok
 end
+
+
 function FH_CTRL.loadUnread(fallback)
     local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_notifications_state.txt", "rb")
     if f then
@@ -491,24 +492,17 @@ function FH_CTRL.loadFavorites()
 end
 
 function FH_CTRL.saveFavorites()
-    return pcall(function()
-        local path = FH_CTRL.dataDir() .. "/FilippHelper_favorites.txt"
-        local temp = path .. ".tmp"
-        local f = assert(io.open(temp, "wb"))
-        for _, id in ipairs(FH_CTRL.data.favorites or {}) do f:write(tostring(id), "\r\n") end
-        f:close()
-        local okRename, renamed = pcall(os.rename, temp, path)
-        if not okRename or not renamed then
-            local src = assert(io.open(temp, "rb"))
-            local data = src:read("*a") or ""
-            src:close()
-            local dst = assert(io.open(path, "wb"))
-            dst:write(data)
-            dst:close()
-            os.remove(temp)
-        end
-    end)
+    local rows = {}
+    for _, id in ipairs(FH_CTRL.data.favorites or {}) do
+        rows[#rows + 1] = tostring(id)
+    end
+    local data = #rows > 0 and (table.concat(rows, "\r\n") .. "\r\n") or ""
+    local path = FH_CTRL.dataDir() .. "/FilippHelper_favorites.txt"
+    local ok, err = FH_CTRL.writeAtomic(path, data, true)
+    if not ok then pcall(FH_CTRL.captureError, "Favorites save", err) end
+    return ok
 end
+
 
 function FH_CTRL.isFavorite(index)
     for _, id in ipairs(FH_CTRL.data.favorites or {}) do
@@ -574,17 +568,24 @@ local function sortedBindNames()
 end
 
 local function saveBinds()
-    local ok = pcall(function()
-        FH_CTRL.backupFile(bindPath())
-        local f = assert(io.open(bindPath(), "wb"))
-        for _, n in ipairs(sortedBindNames()) do
-            f:write("[", n, "]\r\n", "#delay ", tostring(binds[n].delay), "\r\n")
-            for _, l in ipairs(binds[n].lines) do f:write("> ", l, "\r\n") end
+    local rows = {}
+    for _, n in ipairs(sortedBindNames()) do
+        rows[#rows + 1] = "[" .. n .. "]"
+        rows[#rows + 1] = "#delay " .. tostring(binds[n].delay)
+        for _, line in ipairs(binds[n].lines) do
+            rows[#rows + 1] = "> " .. line
         end
-        f:close()
-    end)
-    if not ok then bmsg("\205\229 \243\228\224\235\238\241\252 \241\238\245\240\224\237\232\242\252 \225\232\237\228\229\240 \226 \244\224\233\235!") end
+    end
+    local data = #rows > 0 and (table.concat(rows, "\r\n") .. "\r\n") or ""
+    local ok, err = FH_CTRL.writeAtomic(bindPath(), data, true)
+    if not ok then
+        bmsg(fromUi("Не удалось безопасно сохранить биндер: ") .. tostring(err))
+        return false
+    end
+    return true
 end
+
+
 
 local bindStop = false
 
@@ -954,13 +955,18 @@ local DEFAULT_TEMPLATES = {
 }
 
 local function saveTemplates()
-    pcall(function()
-        FH_CTRL.backupFile(configDir() .. "/FilippHelper_templates.txt")
-        local f = assert(io.open(configDir() .. "/FilippHelper_templates.txt", "wb"))
-        for _, t in ipairs(templates) do f:write("> ", t, "\r\n") end
-        f:close()
-    end)
+    local rows = {}
+    for _, template in ipairs(templates) do
+        rows[#rows + 1] = "> " .. template
+    end
+    local data = #rows > 0 and (table.concat(rows, "\r\n") .. "\r\n") or ""
+    local path = configDir() .. "/FilippHelper_templates.txt"
+    local ok, err = FH_CTRL.writeAtomic(path, data, true)
+    if not ok then pcall(FH_CTRL.captureError, "Templates save", err) end
+    return ok
 end
+
+
 
 local function loadTemplates()
     local ok, err = pcall(function()
@@ -1789,17 +1795,23 @@ local function notesPath()
 end
 
 local function saveNotes()
-    local ok = pcall(function()
-        FH_CTRL.backupFile(notesPath())
-        local f = assert(io.open(notesPath(), "wb"))
-        for _, n in ipairs(notes) do
-            f:write("[", n.title, "]\r\n")
-            for _, l in ipairs(n.lines) do f:write("> ", l, "\r\n") end
+    local rows = {}
+    for _, note in ipairs(notes) do
+        rows[#rows + 1] = "[" .. note.title .. "]"
+        for _, line in ipairs(note.lines) do
+            rows[#rows + 1] = "> " .. line
         end
-        f:close()
-    end)
-    if not ok then fmsg("\205\229 \243\228\224\235\238\241\252 \241\238\245\240\224\237\232\242\252 \231\224\236\229\242\234\232 \226 \244\224\233\235!") end
+    end
+    local data = #rows > 0 and (table.concat(rows, "\r\n") .. "\r\n") or ""
+    local ok, err = FH_CTRL.writeAtomic(notesPath(), data, true)
+    if not ok then
+        fmsg(fromUi("Не удалось безопасно сохранить заметки: ") .. tostring(err))
+        return false
+    end
+    return true
 end
+
+
 
 local function loadNotes()
     local ok, err = pcall(function()
@@ -2588,12 +2600,16 @@ function LD.saveReport(text)
 end
 
 function LD.saveNorm()
-    pcall(function()
-        local f = assert(io.open(ldDir() .. "/FilippHelper_norm_cfg.txt", "wb"))
-        f:write("ghetto=", LD.norm.ghetto, "\r\nmafia=", LD.norm.mafia, "\r\ngov=", LD.norm.gov, "\r\n")
-        f:close()
-    end)
+    local data = string.format("ghetto=%d\r\nmafia=%d\r\ngov=%d\r\n",
+        tonumber(LD.norm.ghetto) or 120,
+        tonumber(LD.norm.mafia) or 120,
+        tonumber(LD.norm.gov) or 120)
+    local ok, err = FH_CTRL.writeAtomic(ldDir() .. "/FilippHelper_norm_cfg.txt", data, true)
+    if not ok then pcall(FH_CTRL.captureError, "Leader norms save", err) end
+    return ok
 end
+
+
 
 function LD.loadNorm()
     local f = io.open(ldDir() .. "/FilippHelper_norm_cfg.txt", "rb")
@@ -2652,22 +2668,28 @@ function AD.parse(text)
 end
 
 function AD.save()
-    pcall(function()
-        local f = assert(io.open(ldDir() .. "/FilippHelper_admins.txt", "wb"))
-        for _, a in ipairs(AD.list) do
-            if validAdminNick(a.nick) then f:write(a.nick, "|", tostring(a.role or ""):gsub("[%c|]", " "):sub(1, 80), "\r\n") end
+    local rows = {}
+    for _, admin in ipairs(AD.list) do
+        if validAdminNick(admin.nick) then
+            rows[#rows + 1] = admin.nick .. "|" .. tostring(admin.role or ""):gsub("[%c|]", " "):sub(1, 80)
         end
-        f:close()
-    end)
+    end
+    local data = #rows > 0 and (table.concat(rows, "\r\n") .. "\r\n") or ""
+    local ok, err = FH_CTRL.writeAtomic(ldDir() .. "/FilippHelper_admins.txt", data, true)
+    if not ok then pcall(FH_CTRL.captureError, "Admin list save", err) end
+    return ok
 end
 
+
+
 function AD.saveCfg()
-    pcall(function()
-        local f = assert(io.open(ldDir() .. "/FilippHelper_adm_cfg.txt", "wb"))
-        f:write("norm=", AD.norm, "\r\nkey=", AD.key, "\r\n")
-        f:close()
-    end)
+    local data = "norm=" .. tostring(AD.norm) .. "\r\nkey=" .. tostring(AD.key or "") .. "\r\n"
+    local ok, err = FH_CTRL.writeAtomic(ldDir() .. "/FilippHelper_adm_cfg.txt", data, true)
+    if not ok then pcall(FH_CTRL.captureError, "Admin check settings save", err) end
+    return ok
 end
+
+
 
 function AD.load()
     AD.list = {}
