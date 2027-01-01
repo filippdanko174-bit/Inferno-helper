@@ -3010,7 +3010,7 @@ local function setupGui()
         if pushed then imgui.PopFont() end
     end
     local function title(s, sub)
-        imgui.TextColored(ACC, U(s))
+        imgui.TextColored(ACC, EU(s))
         imgui.Separator()
         imgui.Spacing()
         if sub and sub ~= "" then hint(sub) end
@@ -4483,8 +4483,8 @@ local function selNames()
         -- левое меню
         imgui.BeginChild("##side", V2(fs * 10, 0), true)
         guarded(function()
-            imgui.TextColored(ACC, U("FilippHelper"))
-            imgui.TextColored(GRAY, U("v" .. VERSION))
+            imgui.TextColored(ACC, EU("FilippHelper"))
+            imgui.TextColored(GRAY, EU("v" .. VERSION))
             imgui.SameLine()
             local favoriteLabel = FH_CTRL.isFavorite(G.page) and "[*]" or "[+]"
             if imgui.Button(U(favoriteLabel) .. "##currentFavorite", V2(fs * 2.2, fs * 1.45)) then
