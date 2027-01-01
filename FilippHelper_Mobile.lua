@@ -620,26 +620,34 @@ local function runBind(name, arg)
     if not FH_CTRL.prefs.binder then bmsg("Модуль биндера отключён в центре модулей.") return false end
     local b = binds[name]
     if not b then return end
-    if bindRunning then bmsg("Дождитесь окончания предыдущего бинда (или /fstop).") return end
+    if bindRunning then bmsg(fromUi("Дождитесь окончания предыдущего сценария или остановите его кнопкой в Биндере.")) return end
     arg = arg or ""
     local param = tostring((arg ~= "") and arg or (watchedId or ""))
     local src, delay = b.lines, b.delay
     bindRunning, bindStop = true, false
     local bindThread = createThread("Binder automation", function()
         local ok, err = pcall(function()
+            local function waitInterruptible(milliseconds)
+                local remaining = math.max(0, math.floor(tonumber(milliseconds) or 0))
+                while remaining > 0 and not bindStop do
+                    local slice = math.min(100, remaining)
+                    wait(slice)
+                    remaining = remaining - slice
+                end
+            end
             local n = #src
             for i = 1, n do
                 if bindStop then break end
                 local line = bindTags(src[i], arg, param)
                 local w = line:match("{wait%((%d+)%)}")
                 line = trim((line:gsub("{wait%(%d+%)}", "")))
-                if w then wait(math.min(30000, tonumber(w) or 0)) end
+                if w then waitInterruptible(math.min(30000, tonumber(w) or 0)) end
                 if bindStop then break end
                 if line ~= "" then
                     if not safeSend(line) then
                         error("chat dispatch rejected at automation step " .. tostring(i))
                     end
-                    if i < n then wait(delay) end
+                    if i < n then waitInterruptible(delay) end
                 end
             end
         end)
@@ -687,24 +695,16 @@ local function loadBinds()
 end
 
 local function bindHelp()
-    sampShowDialog(4109, "FH | Биндер",
-        "{66CCFF}[ СВОЙ БИНДЕР ]\n\n{33CC33}/fbind {FFFFFF}- отдельное окно биндера (создание и правка без команд).\n\n" ..
-        "{FFFFFF}Создаёт свои команды: набрали {FFFF00}/имя{FFFFFF} -- отправились все строки бинда по очереди.\n\n" ..
-        "{66CCFF}/bnd add имя текст {FFFFFF}- создать бинд / добавить строку.\n" ..
-        "{FFFFFF}  Несколько строк сразу разделяйте {FFFF00}&{FFFFFF} (или {FFFF00};;{FFFFFF}), например:\n" ..
-        "{FFFF00}  /bnd add hi /aad Привет! & {wait(2000)} /aad Как дела?\n" ..
-        "{66CCFF}/bnd rm имя N {FFFFFF}- удалить строку N.\n" ..
-        "{66CCFF}/bnd del имя {FFFFFF}- удалить бинд целиком.\n" ..
-        "{66CCFF}/bnd delay имя мс {FFFFFF}- пауза между строками (300-10000, по умолчанию 1100).\n" ..
-        "{66CCFF}/bnd show имя {FFFFFF}- показать строки бинда.\n" ..
-        "{66CCFF}/bnd list {FFFFFF}- список всех биндов.\n\n" ..
-        "{9933FF}Подстановки в тексте: {FFFF00}{id}{FFFFFF} - ID из команды (/имя 12) или ID из /re,\n" ..
-        "{FFFF00}{arg}{FFFFFF} - всё после команды, {FFFF00}{myid}{FFFFFF} и {FFFF00}{mynick}{FFFFFF} - ваш ID и ник,\n" ..
-        "{FFFF00}{wait(мс)}{FFFFFF} - пауза перед строкой, {FFFF00}/fstop{FFFFFF} - остановить бинд.\n" ..
-        "{9933FF}Имя: латиница, цифры и _ (до 20 символов). Лимит: " .. BIND_MAX .. " биндов по " .. BIND_LINES .. " строк.",
-        "Закрыть", "", 0)
+    local text = "{66CCFF}[ БИНДЕР / СЦЕНАРИИ ]\n\n"
+        .. fromUi("Все сценарии создаются, редактируются и запускаются в разделе «Биндер» внутри /fh.\n\n")
+        .. fromUi("Для запуска выберите сценарий и нажмите «Запустить сценарий». Во время выполнения доступна кнопка «Остановить выполнение».\n\n")
+        .. "{FFFF00}{id}{FFFFFF} - ID из команды или /re.\n"
+        .. "{FFFF00}{arg}{FFFFFF} - аргументы запуска.\n"
+        .. "{FFFF00}{myid}{FFFFFF} / {FFFF00}{mynick}{FFFFFF} - ваш ID и ник.\n"
+        .. fromUi("{wait(мс)} - пауза между шагами. Остановка проверяется во время паузы.\n\n")
+        .. fromUi("Сценарий может содержать до ") .. tostring(BIND_LINES) .. fromUi(" строк. Максимум сценариев: ") .. tostring(BIND_MAX) .. "."
+    sampShowDialog(4109, "FH | " .. fromUi("Биндер"), text, fromUi("Закрыть"), "", 0)
 end
-
 local function bindAdd(name, text)
     if not name:match("^[%w_]+$") or #name > 20 then return false, "Имя: латиница, цифры и _ (до 20 символов)." end
     name = name:lower()
