@@ -4485,6 +4485,15 @@ local function selNames()
         guarded(function()
             imgui.TextColored(ACC, U("FilippHelper"))
             imgui.TextColored(GRAY, U("v" .. VERSION))
+            imgui.SameLine()
+            local favoriteLabel = FH_CTRL.isFavorite(G.page) and "[*]" or "[+]"
+            if imgui.Button(U(favoriteLabel) .. "##currentFavorite", V2(fs * 2.2, fs * 1.45)) then
+                local pageIndex = G.page
+                post(function()
+                    local added = FH_CTRL.toggleFavorite(pageIndex)
+                    fmsg(added and fromUi("Раздел добавлен в избранное.") or fromUi("Раздел убран из избранного."))
+                end)
+            end
             imgui.Separator()
             imgui.Spacing()
 
