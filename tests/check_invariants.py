@@ -70,6 +70,8 @@ def check_script(path: Path) -> None:
     for marker in search_required:
         if marker not in source:
             fail(f"{path.name}: vehicle search/catalog invariant missing: {marker}")
+    if "local VEHICLE_BY_ID = {}" not in source or "VEHICLE_BY_ID[vehicleId] = vehicleModel" not in source or "VEHICLE_BY_ID[vehicleUi.selected]" not in source:
+        fail(f"{path.name}: selected vehicle must be resolved by its real model ID")
 
     page4_start = source.index("pages[4] =")
     page10_start = source.index("pages[10] =", page4_start)
