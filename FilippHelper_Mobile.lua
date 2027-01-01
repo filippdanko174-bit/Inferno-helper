@@ -2281,7 +2281,7 @@ local function ldCat(fr)
     for _, g in ipairs(LD_GHETTO) do
         if low:find(g.key, 1, true) then return "ghetto" end
     end
-    if low:find("афия", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
+    if low:find("афия", 1, true) or low:find("mafia", 1, true) or low:find("yakuza", 1, true) then return "mafia" end
     for _, faction in ipairs(FRACTIONS) do
         local factionName = lower1251(tostring(faction[2] or ""))
         if factionName ~= "" and low:find(factionName, 1, true) then
@@ -4156,12 +4156,16 @@ local function selNames()
         local st = (AD.busy and AD.status) or (LD.busy and LD.status) or (AD.status ~= "" and AD.status) or LD.status
         imgui.TextColored((AD.busy or LD.busy) and YEL or GRAY, EU(st ~= "" and st or "Нажмите «Обновить всё»."))
         imgui.Spacing()
+        local scopeAvailable = imgui.GetContentRegionAvail().x
+        local scopeColumns = scopeAvailable >= fs * 42 and 6 or (scopeAvailable >= fs * 28 and 4 or 2)
+        local scopeGap = fs * 0.3
+        local scopeButtonWidth = (scopeAvailable - scopeGap * (scopeColumns - 1)) / scopeColumns
         for i, sc in ipairs(LD_SCOPES) do
-            if i > 1 then imgui.SameLine() end
             local act = ldScope == sc[1]
             if act then imgui.PushStyleColor(imgui.Col.Button, ACC) end
-            if imgui.Button(U(sc[2]) .. "##ldsc" .. i, V2(fs * 7, fs * 1.8)) then ldScope = sc[1] end
+            if imgui.Button(U(sc[2]) .. "##ldsc" .. i, V2(scopeButtonWidth, fs * 1.8)) then ldScope = sc[1] end
             if act then imgui.PopStyleColor() end
+            if i % scopeColumns ~= 0 and i < #LD_SCOPES then imgui.SameLine(0, scopeGap) end
         end
         imgui.Spacing()
         for i, f in ipairs { { "struct", "Структуры" }, { "forum", "Для форума" }, { "list", "Простой список" } } do
