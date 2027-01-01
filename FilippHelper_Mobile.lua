@@ -3046,16 +3046,19 @@ local function setupGui()
         bike = fromUi("Мотоциклы / велосипеды")
     }
     local VEHICLE_CATALOG = {}
+    local VEHICLE_BY_ID = {}
     for entry in string.gmatch(VEHICLE_ENTRIES, "([^;]+)") do
         local idText, vehicleName, typeKey = entry:match("^(%d+)|([^|]+)|([^|]+)$")
         local vehicleId = tonumber(idText)
         if vehicleId and vehicleName and VEHICLE_TYPE_LABELS[typeKey] then
-            VEHICLE_CATALOG[#VEHICLE_CATALOG + 1] = {
+            local vehicleModel = {
                 id = vehicleId,
                 name = vehicleName,
                 kind = VEHICLE_TYPE_LABELS[typeKey],
                 typeKey = typeKey
             }
+            VEHICLE_CATALOG[#VEHICLE_CATALOG + 1] = vehicleModel
+            VEHICLE_BY_ID[vehicleId] = vehicleModel
         end
     end
     local function normalizeVehicleSearch(value)
@@ -3229,7 +3232,7 @@ local function setupGui()
 
     pages[10] = { fromUi("Транспорт"), function()
         title(fromUi("Создание автомобиля"), fromUi("Выбери модель в каталоге, затем укажи цвета и параметры команды /veh."))
-        local selectedVehicle = vehicleUi.selected and VEHICLE_CATALOG[vehicleUi.selected - 399] or nil
+        local selectedVehicle = vehicleUi.selected and VEHICLE_BY_ID[vehicleUi.selected] or nil
 
         if selectedVehicle then
             if imgui.Button(U(fromUi("← К списку автомобилей")) .. "##vehBack", V2(fs * 15, fs * 1.9)) then
