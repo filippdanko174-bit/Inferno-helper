@@ -845,6 +845,100 @@ print("JSON codec tests passed")
     print(f"[OK] {path.name}: strict JSON parser round-trip and malformed-input tests")
 
 
+def check_atomic_io(path: Path) -> None:
+    source = path.read_text(encoding="utf-8")
+    backup_start = source.index("function FH_CTRL.backupFile(path)")
+    atomic_start = source.index("function FH_CTRL.writeAtomic(path, data, keepBackup)", backup_start)
+    recovery_start = source.index("function FH_CTRL.openWithBackup(path)", atomic_start)
+    load_start = source.index("\nFH_CTRL.loadPrefs()", recovery_start)
+    backup_block = source[backup_start:atomic_start]
+    atomic_block = source[atomic_start:recovery_start]
+    recovery_block = source[recovery_start:load_start]
+    harness = r'''
+local FH_CTRL = {}
+BACKUP
+ATOMIC
+RECOVERY
+
+local function read(path)
+    local f = io.open(path, "rb")
+    if not f then return nil end
+    local data = f:read("*a")
+    f:close()
+    return data
+end
+local function write(path, data)
+    local f = assert(io.open(path, "wb"))
+    assert(f:write(data))
+    assert(f:close())
+end
+
+local path = os.tmpname()
+for _, suffix in ipairs({".tmp", ".bak", ".replace-old"}) do os.remove(path .. suffix) end
+write(path, "first")
+assert(FH_CTRL.writeAtomic(path, "second", true))
+assert(read(path) == "second")
+assert(read(path .. ".bak") == "first")
+
+local originalRename = os.rename
+local rejectFirstReplace = true
+os.rename = function(from, to)
+    if from == path .. ".tmp" and to == path and rejectFirstReplace then
+        rejectFirstReplace = false
+        return nil, "simulated destination-in-use error"
+    end
+    return originalRename(from, to)
+end
+local fallbackOk = FH_CTRL.writeAtomic(path, "third", true)
+os.rename = originalRename
+assert(fallbackOk, "Windows-style replacement fallback failed")
+assert(read(path) == "third")
+assert(read(path .. ".bak") == "second")
+
+local before = read(path)
+os.rename = function(from, to)
+    if from == path .. ".tmp" and to == path then
+        return nil, "simulated replacement failure"
+    end
+    return originalRename(from, to)
+end
+local failed, failure = FH_CTRL.writeAtomic(path, "must-not-win", true)
+os.rename = originalRename
+assert(not failed, "atomic writer must report failed replacement")
+assert(read(path) == before, "failed replacement must restore the previous file")
+assert(read(path .. ".tmp") == nil, "failed replacement must remove its temporary file")
+
+os.remove(path)
+write(path .. ".replace-old", "interrupted-old-file")
+local restored, fromBackup = FH_CTRL.openWithBackup(path)
+assert(restored and fromBackup, "interrupted replacement was not recovered")
+assert(restored:read("*a") == "interrupted-old-file")
+restored:close()
+assert(read(path) == "interrupted-old-file")
+
+os.remove(path)
+write(path .. ".bak", "backup-file")
+local backup, usedBackup = FH_CTRL.openWithBackup(path)
+assert(backup and usedBackup, "backup fallback was not opened")
+assert(backup:read("*a") == "backup-file")
+backup:close()
+
+for _, suffix in ipairs({"", ".tmp", ".bak", ".replace-old"}) do os.remove(path .. suffix) end
+print("Atomic persistence and recovery tests passed")
+'''
+    harness = harness.replace("BACKUP", backup_block).replace("ATOMIC", atomic_block).replace("RECOVERY", recovery_block)
+    result = subprocess.run(
+        ["lua5.1", "-"],
+        input=harness,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        fail(f"{path.name}: atomic persistence tests failed: {result.stderr or result.stdout}")
+    print(f"[OK] {path.name}: atomic writes, fallback, rollback and backup recovery")
+
+
 def check_readme() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for target in re.findall(r"\]\(([^)]+)\)", readme):
@@ -859,6 +953,7 @@ def check_readme() -> None:
 for name in SCRIPTS:
     check_script(ROOT / name)
     check_json_codec(ROOT / name)
+    check_atomic_io(ROOT / name)
 check_readme()
 
 print("[OK] All repository invariants passed.")
