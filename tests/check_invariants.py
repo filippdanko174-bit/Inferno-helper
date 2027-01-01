@@ -979,7 +979,7 @@ local directory = os.tmpname()
 os.remove(directory)
 assert(os.execute("mkdir -p " .. string.format("%q", directory)) == 0)
 function FH_CTRL.dataDir() return directory end
-function FH_CTRL.cleanText(value) return (tostring(value or ""):gsub("[%c]", " ")) end
+function FH_CTRL.cleanText(value) local text = tostring(value or ""); text = text:gsub("[%c]", " "); text = text:gsub("%s+", " "); return (text:match("^%s*(.-)%s*$") or "") end
 function FH_CTRL.loadUnread(fallback) FH_CTRL.data.unread = fallback end
 LOADER
 
