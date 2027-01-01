@@ -38,7 +38,8 @@ def check_script(path: Path) -> None:
     transport_page = source[transport_start:transport_end]
     vehicle_ui_required = (
         "vehicleMatchesSearch(vehicle, query)",
-        'local haystack = lower1251(vehicle.name .. " " .. tostring(vehicle.id) .. " " .. vehicle.kind)',
+        "local function normalizeVehicleSearch(value)",
+        'local haystack = normalizeVehicleSearch(vehicle.name .. " " .. tostring(vehicle.id) .. " " .. vehicle.kind)',
         'imgui.InputTextWithHint(\n                "##vehCatalogSearch"',
         'string.format(\n                "/veh %d %d %d %d %d"',
         "B.vehColor1",
