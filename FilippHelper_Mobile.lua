@@ -407,7 +407,7 @@ end
 
 
 function FH_CTRL.loadUnread(fallback)
-    local f = io.open(FH_CTRL.dataDir() .. "/FilippHelper_notifications_state.txt", "rb")
+    local f = FH_CTRL.openWithBackup(FH_CTRL.dataDir() .. "/FilippHelper_notifications_state.txt")
     if f then
         local value = tonumber(f:read("*l") or "")
         f:close()
@@ -478,24 +478,27 @@ function FH_CTRL.loadHistory()
     pcall(function()
         local function readRows(fileName)
             local rows = {}
-            local f = io.open(FH_CTRL.dataDir() .. "/" .. fileName, "rb")
-            if f then
-                local size = f:seek("end") or 0
-                local startAt = math.max(0, size - 524288)
-                if startAt > 0 then
-                    f:seek("set", startAt)
-                    f:read("*l") -- discard the partial first row
-                else
-                    f:seek("set", 0)
-                end
-                for line in f:lines() do
-                    local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
-                    if t then
-                        rows[#rows + 1] = { time = t, kind = FH_CTRL.cleanText(k), text = FH_CTRL.cleanText(v) }
-                        if #rows > FH_CTRL.max then table.remove(rows, 1) end
+            -- Read the rotated log first, then the active log so newest entries stay last.
+            for _, candidate in ipairs({ fileName .. ".old", fileName }) do
+                local f = io.open(FH_CTRL.dataDir() .. "/" .. candidate, "rb")
+                if f then
+                    local size = f:seek("end") or 0
+                    local startAt = math.max(0, size - 524288)
+                    if startAt > 0 then
+                        f:seek("set", startAt)
+                        f:read("*l") -- discard the partial first row
+                    else
+                        f:seek("set", 0)
                     end
+                    for line in f:lines() do
+                        local t, k, v = line:match("^([^\t]+)\t([^\t]+)\t(.*)$")
+                        if t then
+                            rows[#rows + 1] = { time = t, kind = FH_CTRL.cleanText(k), text = FH_CTRL.cleanText(v) }
+                            if #rows > FH_CTRL.max then table.remove(rows, 1) end
+                        end
+                    end
+                    f:close()
                 end
-                f:close()
             end
             return rows
         end
