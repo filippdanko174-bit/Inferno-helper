@@ -1074,7 +1074,7 @@ local function u8char(cp)
 end
 
 local JSON_NULL = {}
-local JSON_ESC = { ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\n", ["\r"] = "\\r", ["\t"] = "\\t" }
+local JSON_ESC = { ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\\n", ["\r"] = "\\r", ["\t"] = "\\t" }
 
 function AI.jsonEncode(v)
     local t = type(v)
