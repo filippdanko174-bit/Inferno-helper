@@ -29,13 +29,13 @@ def check_script(path: Path) -> None:
 
     catalog_match = re.search(r"local VEHICLE_ENTRIES = \[\[([\s\S]*?)\]\]", source)
     if not catalog_match:
-        fail(f"{path.name}: ground vehicle catalogue is missing")
+        fail(f"{path.name}: vehicle catalogue is missing")
     catalog_entries = [entry for entry in catalog_match.group(1).split(";") if entry]
     catalog_rows = [entry.split("|") for entry in catalog_entries]
     if len(catalog_rows) != 212:
         fail(f"{path.name}: expected all 212 GTA:SA vehicle model IDs from 400 through 611, got {len(catalog_rows)}")
     if any(len(row) != 3 or not row[0].isdigit() or not row[1] or not row[2] for row in catalog_rows):
-        fail(f"{path.name}: malformed ground vehicle entry")
+        fail(f"{path.name}: malformed vehicle catalogue entry")
     vehicle_ids = [int(row[0]) for row in catalog_rows]
     if len(set(vehicle_ids)) != len(vehicle_ids) or set(vehicle_ids) != set(range(400, 612)):
         fail(f"{path.name}: all GTA:SA vehicle IDs 400..611 must be present exactly once")
@@ -53,6 +53,14 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: RC category is missing")
     if not any(row[2] == "military" for row in catalog_rows):
         fail(f"{path.name}: military vehicle category is missing")
+
+    type_labels_block = re.search(r"local VEHICLE_TYPE_LABELS = \{([\s\S]*?)\n    \}", source)
+    if not type_labels_block:
+        fail(f"{path.name}: vehicle type labels are missing")
+    type_labels = set(re.findall(r"^\s*([a-z_]+)\s*=", type_labels_block.group(1), re.MULTILINE))
+    vehicle_types = {row[2] for row in catalog_rows}
+    if not vehicle_types.issubset(type_labels):
+        fail(f"{path.name}: vehicle catalog contains types with no display label: {sorted(vehicle_types - type_labels)}")
 
     transport_start = source.index("pages[10] =")
     transport_end = source.index("local function selNames()", transport_start)
@@ -88,16 +96,22 @@ def check_script(path: Path) -> None:
     if "local VEHICLE_BY_ID = {}" not in source or "VEHICLE_BY_ID[vehicleId] = vehicleModel" not in source or "VEHICLE_BY_ID[vehicleUi.selected]" not in source:
         fail(f"{path.name}: selected vehicle must be resolved by its real model ID")
     alias_match = re.search(r"local VEHICLE_ALIAS_ENTRIES = \[\[([\s\S]*?)\]\]", source)
-    if not alias_match or len(alias_match.group(1).split(";")) < 100:
+    if not alias_match:
         fail(f"{path.name}: searchable Russian/English vehicle aliases are missing")
+    alias_rows = [entry.split("|") for entry in alias_match.group(1).split(";") if entry]
+    if any(len(row) != 2 or not row[0].isdigit() or not row[1].strip() for row in alias_rows):
+        fail(f"{path.name}: malformed vehicle alias entry")
+    alias_ids = [int(row[0]) for row in alias_rows]
+    if len(alias_ids) != len(set(alias_ids)) or set(alias_ids) != set(vehicle_ids):
+        fail(f"{path.name}: every vehicle ID must have exactly one searchable alias entry")
     if "VEHICLE_ALIASES[aliasId] = fromUi(aliasName)" not in source or "alias = VEHICLE_ALIASES[vehicleId] or \"\"" not in source:
         fail(f"{path.name}: aliases are not converted and attached to vehicle models")
     if source.index("local VEHICLE_ALIASES = {}") > source.index("local VEHICLE_CATALOG = {}"):
         fail(f"{path.name}: vehicle aliases must be initialized before the catalog models")
     palette_match = re.search(r"local VEHICLE_COLOR_HEX = \[\[([\s\S]*?)\]\]", source)
-    palette_ids = re.findall(r"[0-9A-Fa-f]{6}", palette_match.group(1)) if palette_match else []
-    if len(palette_ids) != 256:
-        fail(f"{path.name}: SA-MP color palette must contain exactly 256 color IDs")
+    palette_entries = palette_match.group(1).split() if palette_match else []
+    if len(palette_entries) != 256 or any(not re.fullmatch(r"[0-9A-Fa-f]{6}", item) for item in palette_entries):
+        fail(f"{path.name}: SA-MP color palette must contain exactly 256 valid six-digit colors")
     if "local index = #VEHICLE_COLOR_SWATCHES" not in source or "id = index" not in source:
         fail(f"{path.name}: color swatches are not mapped to real zero-based color IDs")
     if "vehicleUi.screen = \"catalog\"" not in source or "vehicleUi.screen = \"palette\"" not in source:
@@ -115,6 +129,16 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: missing vehicles need searchable Russian/English aliases")
     if "vehicleMatchesFilter(vehicle, vehicleUi.filter)" not in transport_page or "local VEHICLE_FILTER_GROUPS = {" not in source:
         fail(f"{path.name}: vehicle category filters are missing")
+    if 'if not filter or filter == "all" then return true end' not in source:
+        fail(f"{path.name}: the All filter must include every vehicle type")
+    filter_block = re.search(r"local VEHICLE_FILTER_GROUPS = \{([\s\S]*?)\n    \}", source)
+    filter_types = set(re.findall(r"([a-z_]+)\s*=\s*true", filter_block.group(1))) if filter_block else set()
+    if not vehicle_types.issubset(filter_types):
+        fail(f"{path.name}: some vehicle types cannot be reached through any category filter")
+    if "Эсперанто / Esperanto" not in source or "Глендейл / Glendale" not in source or "Оушеаник / Oceanic" not in source:
+        fail(f"{path.name}: common Russian aliases for every vehicle are incomplete")
+    if "недоступная модель" in transport_page or "исключена из каталога создания транспорта" in transport_page:
+        fail(f"{path.name}: stale Rhino exclusion message remains after full catalog coverage")
     if "##vehSearchClear" not in transport_page or "##vehFilter" not in transport_page:
         fail(f"{path.name}: catalog search reset or category buttons are missing")
     if 'primary(fromUi("ОТКРЫТЬ КАТАЛОГ ТРАНСПОРТА  →")' not in transport_page:
