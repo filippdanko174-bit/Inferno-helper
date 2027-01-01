@@ -703,6 +703,24 @@ def check_script(path: Path) -> None:
     if source.count("renderPageSafely(G.page, page)") != 1:
         fail(f"{path.name}: active page must render through its isolated error boundary")
 
+    bind_start = source.index("local function runBind(name, arg)")
+    bind_end = source.index("local function registerBind(name)", bind_start)
+    bind_block = source[bind_start:bind_end]
+    if "local function waitInterruptible(milliseconds)" not in bind_block or "while remaining > 0 and not bindStop do" not in bind_block:
+        fail(f"{path.name}: Binder waits must be interruptible")
+    if bind_block.count("waitInterruptible(") < 3:
+        fail(f"{path.name}: Binder must use interruptible waits for both explicit pauses and step delays")
+    if "/fstop" in bind_block:
+        fail(f"{path.name}: Binder must not advertise an unregistered /fstop command")
+
+    bind_help_start = source.index("local function bindHelp()")
+    bind_help_end = source.index("local function bindAdd", bind_help_start)
+    bind_help = source[bind_help_start:bind_help_end]
+    if "/bnd" in bind_help or "/fstop" in bind_help or "Создаёт свои команды" in bind_help:
+        fail(f"{path.name}: Binder help advertises commands that are not registered")
+    if "Остановить выполнение" not in bind_help or "в разделе" not in bind_help:
+        fail(f"{path.name}: Binder help must explain the actual GUI workflow")
+
     atomic_required = (
         "function FH_CTRL.writeAtomic(path, data, keepBackup)",
         'local temp = path .. ".tmp"',
@@ -754,6 +772,11 @@ assert(not multilineJson:find("\r", 1, true), "JSON encoder emitted a raw carria
 assert(AI.jsonDecode(multilineJson) == multiline, "JSON newline/control escape round-trip failed")
 local quoted = "quote: " .. string.char(34) .. " slash: " .. string.char(92)
 assert(AI.jsonDecode(AI.jsonEncode(quoted)) == quoted, "JSON quote/backslash round-trip failed")
+assert(AI.jsonEncode(math.huge) == "null", "JSON encoder must not emit Infinity")
+assert(AI.jsonEncode(-math.huge) == "null", "JSON encoder must not emit -Infinity")
+assert(AI.jsonEncode(0 / 0) == "null", "JSON encoder must not emit NaN")
+local overflowOk = pcall(AI.jsonDecode, "1e9999")
+assert(not overflowOk, "JSON decoder must reject non-finite numeric overflow")
 local invalid = {
     [=[{"a":1} trailing]=],
     [=[{a:1}]=],
