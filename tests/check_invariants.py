@@ -24,12 +24,27 @@ def check_script(path: Path) -> None:
     help_page = source[page1_start:page2_start]
     if "MENU_ROWS" in help_page or "Все команды" in help_page:
         fail(f"{path.name}: command directory is still exposed in the GUI")
+    if "/veh [id авто] [цвет 1] [цвет 2] [Turbo 1/0] [временный 0/1]" not in help_page or "создание автомобиля" not in help_page:
+        fail(f"{path.name}: /veh vehicle creation help is missing")
 
     page4_start = source.index("pages[4] =")
     page10_start = source.index("pages[10] =", page4_start)
     events_page = source[page4_start:page10_start]
     if "B.evWinner" not in events_page or "B.evWinnerPrize" not in events_page or "announceMpWinner" not in events_page:
         fail(f"{path.name}: manual MP winner announcement is missing from the GUI")
+    if "B.evCustom" not in events_page or "announceCustomMp" not in events_page:
+        fail(f"{path.name}: custom MP announcement input is missing from the GUI")
+    custom_mp_required = (
+        "function FH_CTRL.announceCustomMp(text)",
+        'local command = "/aad [МП] " .. part',
+        'if #toGame(command) > MAX_CHAT_LEN then',
+        'for part in (text .. ";;"):gmatch("(.-);;") do',
+        "if #lines > 5 then",
+        'sendSeq(lines, SEND_GAP, function(success, sent, total)',
+    )
+    for marker in custom_mp_required:
+        if marker not in source:
+            fail(f"{path.name}: custom MP sender validation is missing: {marker}")
     if "function FH_CTRL.announceMpWinner(name, prize)" not in source or '"/aad' not in source:
         fail(f"{path.name}: MP winner /aad sender is missing")
 
