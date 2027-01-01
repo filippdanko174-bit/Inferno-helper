@@ -734,6 +734,25 @@ def check_script(path: Path) -> None:
             fail(f"{path.name}: atomic settings persistence is incomplete: {marker}")
     if "local function saveCfg()" not in source or source.count("FH_CTRL.writeAtomic(path, table.concat(rows") < 2:
         fail(f"{path.name}: both control and main settings must use atomic replacement")
+    if "function FH_CTRL.openWithBackup(path)" not in source or 'local interruptedPath = path .. ".replace-old"' not in source:
+        fail(f"{path.name}: interrupted atomic writes must be recoverable")
+    if 'local backup = io.open(path .. ".bak", "rb")' not in source:
+        fail(f"{path.name}: backup fallback is missing")
+    for loader in (
+        "function FH_CTRL.loadPrefs()",
+        "function FH_CTRL.loadFavorites()",
+        "local function loadCfg()",
+        "local function loadTemplates()",
+        "local function loadNotes()",
+        "local function loadBindsUnsafe()",
+        "function LD.loadNorm()",
+        "function AD.load()",
+    ):
+        start = source.index(loader)
+        next_function = re.search(r"\n(?:local )?function ", source[start + len(loader):])
+        end = start + len(loader) + next_function.start() if next_function else len(source)
+        if "FH_CTRL.openWithBackup(" not in source[start:end]:
+            fail(f"{path.name}: {loader} must try a recoverable backup")
 
     if 'local function EU(s) return (toUi(tostring(s)):gsub("%%", "%%%%")) end' not in source:
         fail(f"{path.name}: safe ImGui format-string escaping helper is missing")
