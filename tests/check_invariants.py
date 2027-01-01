@@ -32,13 +32,25 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: ground vehicle catalogue is missing")
     catalog_entries = [entry for entry in catalog_match.group(1).split(";") if entry]
     catalog_rows = [entry.split("|") for entry in catalog_entries]
-    if len(catalog_rows) != 142:
-        fail(f"{path.name}: expected 142 regular ground vehicles, got {len(catalog_rows)}")
+    if len(catalog_rows) != 206:
+        fail(f"{path.name}: expected 206 non-weaponized GTA:SA vehicles, got {len(catalog_rows)}")
     if any(len(row) != 3 or not row[0].isdigit() or not row[1] or not row[2] for row in catalog_rows):
         fail(f"{path.name}: malformed ground vehicle entry")
     vehicle_ids = [int(row[0]) for row in catalog_rows]
     if len(set(vehicle_ids)) != len(vehicle_ids) or any(vehicle_id < 400 or vehicle_id > 611 for vehicle_id in vehicle_ids):
         fail(f"{path.name}: vehicle IDs must be unique valid GTA:SA model IDs")
+    if not any(row[2] == "helicopter" for row in catalog_rows):
+        fail(f"{path.name}: helicopter category is missing")
+    if not any(row[2] == "plane" for row in catalog_rows):
+        fail(f"{path.name}: airplane category is missing")
+    if not any(row[2] == "boat" for row in catalog_rows):
+        fail(f"{path.name}: boat category is missing")
+    if not any(row[2] == "train" for row in catalog_rows):
+        fail(f"{path.name}: train category is missing")
+    if not any(row[2] == "trailer" for row in catalog_rows):
+        fail(f"{path.name}: trailer category is missing")
+    if not any(row[2] == "rc" for row in catalog_rows):
+        fail(f"{path.name}: RC category is missing")
 
     transport_start = source.index("pages[10] =")
     transport_end = source.index("local function selNames()", transport_start)
