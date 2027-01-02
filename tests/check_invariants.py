@@ -799,7 +799,7 @@ def check_script(path: Path) -> None:
         "data.keysData",
         "spectateDirectionPressed(data.upDownKeys, true)",
         "spectateDirectionPressed(data.leftRightKeys, false)",
-        'imgui.OnFrame(function()' + "\n" + "        return watchedId ~= nil",
+        'imgui.OnFrame(function()' + "\n" + "        return FH_CTRL.watchedId ~= nil",
         "##ByFilippSpectateKeys",
         "WAITING FOR TARGET SYNC",
     )
