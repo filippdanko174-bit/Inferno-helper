@@ -139,7 +139,7 @@ end
 FH_CTRL = { secret = "", data = { activity = {}, notifications = {}, favorites = {}, errors = {}, toasts = {}, errorCount = 0, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true, toast = true, toastDuration = 4, toastPosition = 1, autoHp = true, uiScale = 1.0, fontScale = 1.0, animations = true, searchHotkey = 1, dashReports = true, dashAutomp = true, dashChecks = true, dashNotifications = true, dashQuickActions = true, dashActivity = true } }
 FH_CTRL.watchedId = nil
 FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }
-FH_CTRL.specUi = { tab = 3, command = nil }
+FH_CTRL.specUi = { tab = 1, command = nil }
 FH_CTRL.specLastIp = nil
 FH_CTRL.specAwaitIpUntil = 0
 FH_CTRL.specAwaitIpPlayerId = nil
@@ -5449,8 +5449,9 @@ local function renderPageSafely(index, page)
 
     local spectateKeyWindow = imgui.new.bool(true)
     local spectateKeyboardWindow = imgui.new.bool(true)
-    local specUi = FH_CTRL.specUi or { tab = 3, command = nil }
+    local specUi = FH_CTRL.specUi or { tab = 1, command = nil }
     FH_CTRL.specUi = specUi
+    if specUi.tab ~= 1 and specUi.tab ~= 2 then specUi.tab = 1 end
     local specBuffers = {
         days = buf(8), reason = buf(128), ip = buf(48), nick = buf(32),
         args = buf(160), search = buf(64)
@@ -5616,7 +5617,9 @@ local function renderPageSafely(index, page)
         self.HideCursor = false
         local okSpec, specErr = pcall(function()
             local width = math.min(sw - fs * 2, math.max(fs * 16, math.min(sw * 0.48, fs * 23)))
-            local height = math.min(sh - fs * 2, math.max(fs * 13, math.min(sh * 0.66, fs * 24)))
+            local desiredHeight = 17
+            if specUi.tab == 2 then desiredHeight = specUi.command and 21 or 13 end
+            local height = math.min(sh - fs * 2, math.max(fs * 11, fs * desiredHeight))
             imgui.SetNextWindowPos(V2(math.max(fs, sw - width - fs), math.max(fs, (sh - height) * 0.42)), imgui.Cond.Always)
             imgui.SetNextWindowSize(V2(width, height), imgui.Cond.Always)
             imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(cfg.bg[1] * 0.42, cfg.bg[2] * 0.42, cfg.bg[3] * 0.48, 0.97))
@@ -5640,50 +5643,17 @@ local function renderPageSafely(index, page)
                 imgui.TextColored(activeColor, EU("SPECTATE  /  ID " .. tostring(FH_CTRL.watchedId)))
                 imgui.SameLine()
                 imgui.TextColored(fresh and activeColor or idleColor, EU(status))
-                local tabWidth = (imgui.GetContentRegionAvail().x - fs * 0.6) / 3
-                local tabNames = { "ОБЗОР", "ПРОВЕРКИ", "КОМАНДЫ" }
-                local tabValues = { 1, 3, 4 }
-                for tabIndex = 1, 3 do
+                local tabWidth = (imgui.GetContentRegionAvail().x - fs * 0.3) / 2
+                local tabNames = { "ПРОВЕРКИ", "КОМАНДЫ" }
+                for tabIndex = 1, 2 do
                     if imgui.Button(EU(fromUi(tabNames[tabIndex])) .. "##specTab" .. tabIndex, V2(tabWidth, fs * 1.8)) then
-                        specUi.tab = tabValues[tabIndex]
+                        specUi.tab = tabIndex
                     end
-                    if tabIndex < 3 then imgui.SameLine() end
+                    if tabIndex < 2 then imgui.SameLine() end
                 end
                 imgui.Separator()
 
                 if specUi.tab == 1 then
-                    imgui.TextColored(activeColor, EU(fromUi("Наблюдаемый игрок")))
-                    imgui.TextWrapped(EU(fromUi((nick ~= "" and nick or "Имя пока недоступно") .. "  |  ID: " .. tostring(FH_CTRL.watchedId))))
-                    imgui.Text(EU(fromUi("Режим: " .. status)))
-                    if state.health ~= nil then
-                        imgui.SameLine()
-                        imgui.Text(EU(fromUi("Здоровье: " .. tostring(state.health))))
-                    end
-                    if state.armor ~= nil then
-                        imgui.SameLine()
-                        imgui.Text(EU(fromUi("Броня: " .. tostring(state.armor))))
-                    end
-                    if state.vehicleId ~= nil then
-                        imgui.Text(EU(fromUi("ID транспорта: " .. tostring(state.vehicleId))))
-                    end
-                    if fresh then
-                        imgui.TextColored(activeColor, EU(fromUi("Синхронизация: " .. tostring(math.floor(age * 1000)) .. " мс назад")))
-                    else
-                        imgui.TextColored(idleColor, EU(fromUi("Данные устарели. Показания клавиш не подставляются.")))
-                    end
-                    imgui.Spacing()
-                    if imgui.Button(EU(fromUi("Открыть проверки")) .. "##specOverviewChecks", V2(fs * 13, fs * 1.9)) then specUi.tab = 3 end
-                    imgui.SameLine()
-                    if imgui.Button(EU(fromUi("Проверить стату")) .. "##specOverviewStats", V2(fs * 13, fs * 2.1)) then
-                        specSendQuick({ label = "Статистика", command = "/getstats", target = true })
-                    end
-                    if FH_CTRL.specLastIp then
-                        imgui.TextColored(activeColor, EU(fromUi("Последний IP из /getip: " .. tostring(FH_CTRL.specLastIp))))
-                    else
-                        imgui.TextColored(idleColor, EU(fromUi("IP ещё не получен через /getip.")))
-                    end
-
-                elseif specUi.tab == 3 then
                     imgui.TextColored(activeColor, EU(fromUi("Быстрые проверки текущего игрока")))
                     imgui.TextWrapped(EU(fromUi("Команды проверки отправляются сразу. ID берётся из текущего спека.")))
                     imgui.PushItemWidth(-1)
@@ -5719,7 +5689,7 @@ local function renderPageSafely(index, page)
                     imgui.InputTextWithHint("##specCommandSearch", EU(fromUi("Поиск команды...")), specBuffers.search, 64)
                     imgui.PopItemWidth()
                     local query = trim(getBuf(specBuffers.search)):lower()
-                    imgui.BeginChild("##specCommandList", V2(0, fs * 9.0), false)
+                    imgui.BeginChild("##specCommandList", V2(0, fs * 5.2), false)
                     for groupIndex, group in ipairs(specCommandGroups) do
                         local anyMatch = query == ""
                         if not anyMatch then
