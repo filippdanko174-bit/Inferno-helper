@@ -791,6 +791,23 @@ def check_script(path: Path) -> None:
                    'stylePushed and type(imgui.PopStyleVar) == "function"'):
         if marker not in source:
             fail(f"{path.name}: Windows-style toast card / optional style guard is missing {marker}")
+    spectate_keys_required = (
+        "local spectateKeyState = { updated = 0, mode = nil, playerId = nil }",
+        "local function updateSpectateKeyState(playerId, data, mode)",
+        "function ev.onPlayerSync(playerId, data)",
+        "function ev.onVehicleSync(playerId, vehicleId, data)",
+        "data.keysData",
+        "spectateDirectionPressed(data.upDownKeys, true)",
+        "spectateDirectionPressed(data.leftRightKeys, false)",
+        'imgui.OnFrame(function()' + "\n" + "        return watchedId ~= nil",
+        "##ByFilippSpectateKeys",
+        "WAITING FOR TARGET SYNC",
+    )
+    for marker in spectate_keys_required:
+        if marker not in source:
+            fail(f"{path.name}: spectated player key overlay is missing {marker}")
+    if source.count("function ev.onPlayerSync(") != 1 or source.count("function ev.onVehicleSync(") != 1:
+        fail(f"{path.name}: spectate sync callbacks must be registered exactly once")
     report_record_marker = "FH_CTRL.record(" if path.name == "FilippHelper.lua" else 'FH_CTRL.record("Новый репорт"'
     if report_record_marker not in source or "local name, id, body" not in source:
         fail(f"{path.name}: new incoming reports must be recorded and notified")
