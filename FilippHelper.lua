@@ -63,62 +63,6 @@ local SEND_GAP = 1100
 local MAX_REPORTS = 15
 
 local watchedId = nil
-FH_CTRL.watchedId = nil
-FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }
-
-function FH_CTRL.FH_CTRL.resetSpectateKeyState()
-    FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }
-end
-
-function FH_CTRL.spectateKeyFlag(value, flag)
-    value = tonumber(value)
-    if not value or value < 0 then return false end
-    return math.floor(value / flag) % 2 == 1
-end
-
-function FH_CTRL.spectateDirectionPressed(value, negative)
-    value = tonumber(value)
-    if not value then return false end
-    value = math.floor(value) % 65536
-    if negative then return value == 65408 end
-    return value == 128
-end
-
-function FH_CTRL.updateSpectateKeyState(playerId, data, mode)
-    local targetId = tonumber(watchedId)
-    if not targetId or tonumber(playerId) ~= targetId or type(data) ~= "table" then
-        return false
-    end
-
-    local keys = tonumber(data.keysData) or 0
-    local nextState = {
-        playerId = targetId,
-        mode = mode,
-        updated = os.clock(),
-        w = FH_CTRL.spectateDirectionPressed(data.upDownKeys, true),
-        s = FH_CTRL.spectateDirectionPressed(data.upDownKeys, false),
-        a = FH_CTRL.spectateDirectionPressed(data.leftRightKeys, true),
-        d = FH_CTRL.spectateDirectionPressed(data.leftRightKeys, false)
-    }
-
-    if mode == "foot" then
-        nextState.shift = FH_CTRL.spectateKeyFlag(keys, 32)
-        nextState.space = FH_CTRL.spectateKeyFlag(keys, 8)
-        nextState.fire = FH_CTRL.spectateKeyFlag(keys, 4)
-        nextState.aim = FH_CTRL.spectateKeyFlag(keys, 128)
-        nextState.crouch = FH_CTRL.spectateKeyFlag(keys, 2)
-    else
-        nextState.space = FH_CTRL.spectateKeyFlag(keys, 128)
-        nextState.alt = FH_CTRL.spectateKeyFlag(keys, 4)
-        nextState.horn = FH_CTRL.spectateKeyFlag(keys, 2)
-        nextState.action = FH_CTRL.spectateKeyFlag(keys, 1)
-        nextState.lookLeft = FH_CTRL.spectateKeyFlag(keys, 256)
-        nextState.lookRight = FH_CTRL.spectateKeyFlag(keys, 64)
-    end
-
-    FH_CTRL.spectateKeyState = nextState
-    return true
-end
 local reports = {}
 
 local LOWER_MAP = {}
@@ -232,6 +176,62 @@ sendSeq = function(lines, gap, onDone, startDelay)
 end
 
 FH_CTRL = { secret = "", data = { activity = {}, notifications = {}, favorites = {}, errors = {}, toasts = {}, errorCount = 0, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true, toast = true, toastDuration = 4, toastPosition = 1, autoHp = true, uiScale = 1.0, fontScale = 1.0, animations = true, searchHotkey = 1, dashReports = true, dashAutomp = true, dashChecks = true, dashNotifications = true, dashQuickActions = true, dashActivity = true } }
+FH_CTRL.watchedId = nil
+FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }
+
+function FH_CTRL.resetSpectateKeyState()
+    FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }
+end
+
+function FH_CTRL.spectateKeyFlag(value, flag)
+    value = tonumber(value)
+    if not value or value < 0 then return false end
+    return math.floor(value / flag) % 2 == 1
+end
+
+function FH_CTRL.spectateDirectionPressed(value, negative)
+    value = tonumber(value)
+    if not value then return false end
+    value = math.floor(value) % 65536
+    if negative then return value == 65408 end
+    return value == 128
+end
+
+function FH_CTRL.updateSpectateKeyState(playerId, data, mode)
+    local targetId = tonumber(watchedId)
+    if not targetId or tonumber(playerId) ~= targetId or type(data) ~= "table" then
+        return false
+    end
+
+    local keys = tonumber(data.keysData) or 0
+    local nextState = {
+        playerId = targetId,
+        mode = mode,
+        updated = os.clock(),
+        w = FH_CTRL.spectateDirectionPressed(data.upDownKeys, true),
+        s = FH_CTRL.spectateDirectionPressed(data.upDownKeys, false),
+        a = FH_CTRL.spectateDirectionPressed(data.leftRightKeys, true),
+        d = FH_CTRL.spectateDirectionPressed(data.leftRightKeys, false)
+    }
+
+    if mode == "foot" then
+        nextState.shift = FH_CTRL.spectateKeyFlag(keys, 32)
+        nextState.space = FH_CTRL.spectateKeyFlag(keys, 8)
+        nextState.fire = FH_CTRL.spectateKeyFlag(keys, 4)
+        nextState.aim = FH_CTRL.spectateKeyFlag(keys, 128)
+        nextState.crouch = FH_CTRL.spectateKeyFlag(keys, 2)
+    else
+        nextState.space = FH_CTRL.spectateKeyFlag(keys, 128)
+        nextState.alt = FH_CTRL.spectateKeyFlag(keys, 4)
+        nextState.horn = FH_CTRL.spectateKeyFlag(keys, 2)
+        nextState.action = FH_CTRL.spectateKeyFlag(keys, 1)
+        nextState.lookLeft = FH_CTRL.spectateKeyFlag(keys, 256)
+        nextState.lookRight = FH_CTRL.spectateKeyFlag(keys, 64)
+    end
+
+    FH_CTRL.spectateKeyState = nextState
+    return true
+end
 
 function FH_CTRL.toast(title, message, kind)
     if not FH_CTRL.prefs.toast then return false end
