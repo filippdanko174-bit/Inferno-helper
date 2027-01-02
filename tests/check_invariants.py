@@ -802,7 +802,10 @@ def check_script(path: Path) -> None:
         "FH_CTRL.spectateDirectionPressed(data.leftRightKeys, false)",
         'imgui.OnFrame(function()' + "\n" + "        return FH_CTRL.watchedId ~= nil",
         "##ByFilippSpectateKeys",
-        "WAITING FOR TARGET SYNC",
+        "WAITING FOR SYNC",
+        "No recent sync: key states are not guessed",
+        "age <= 0.45",
+        "nextState.rmb = FH_CTRL.spectateKeyFlag(keys, 16)",
     )
     for marker in spectate_keys_required:
         if marker not in source:
