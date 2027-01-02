@@ -389,10 +389,14 @@ def check_script(path: Path) -> None:
             fail(f"{path.name}: reference left navigation panel is missing")
         if 'imgui.BeginChild("##content", V2(0, 0), true)' not in nav:
             fail(f"{path.name}: reference right content panel is missing")
-        if "local order, settingsIdx = {}, 8" not in nav or "order[#order + 1] = settingsIdx" not in nav:
-            fail(f"{path.name}: Settings must be pinned below all other pages")
-        if 'imgui.Button(U(p[1]) .. "##p" .. i, V2(-1, fs * 2.2))' not in nav:
-            fail(f"{path.name}: reference page buttons are missing")
+        if 'local groups = {' not in nav or '{ "ГЛАВНОЕ", { 12, 13, 3, 2, 4 } }' not in nav:
+            fail(f"{path.name}: reference grouped page navigation is missing")
+        if '{ "АДМИНИСТРИРОВАНИЕ", { 5, 10, 9 } }' not in nav or '{ "НОРМА", { 14 } }' not in nav:
+            fail(f"{path.name}: reference administration and norm groups are incomplete")
+        if 'for _, index in ipairs(group[2]) do drawBtn(index) end' not in nav or 'drawBtn(8)' not in nav:
+            fail(f"{path.name}: Settings must be pinned below the grouped pages")
+        if 'imgui.Button(U(page[1]) .. "##p" .. index, V2(-1, fs * 2.1))' not in nav:
+            fail(f"{path.name}: reference full-width page buttons are missing")
         if 'local page = pages[G.page] or pages[1]' not in nav:
             fail(f"{path.name}: selected page fallback is missing")
         if 'imgui.SetNextWindowSize(V2(fs * 46, fs * 28), imgui.Cond.FirstUseEver)' not in source:
@@ -402,8 +406,8 @@ def check_script(path: Path) -> None:
         if "local noScrollbar = (imgui.WindowFlags and imgui.WindowFlags.NoScrollbar) or 0" not in source:
             fail(f"{path.name}: page-level hidden-scrollbar flag is missing")
     else:
-        if '{ fromUi("НАСТРОЙКИ И СИСТЕМА"), { 8, 15, 16, 17, 18 } }' not in nav:
-            fail(f"{path.name}: Settings and system navigation group is incomplete")
+        if '{ fromUi("ГЛАВНОЕ"), { 12, 13, 3, 2, 4 } }' not in nav or '{ fromUi("СИСТЕМА"), { 15, 16, 17, 18 } }' not in nav:
+            fail(f"{path.name}: reference grouped navigation and system pages are incomplete")
         if 'local function drawNavButton(index, width, idScope)' not in nav:
             fail(f"{path.name}: navigation button does not accept a unique ID scope")
         if 'tostring(idScope or "regular") .. index' not in nav:
@@ -427,25 +431,25 @@ def check_script(path: Path) -> None:
             fail(f"{path.name}: framed child panels cause unwanted nested outlines")
         if "imgui.SameLine(0, math.max(16, fs * 1.25))" not in source:
             fail(f"{path.name}: sidebar and workspace need a clear gutter")
-    if "V2(0, fs * 3.8)" not in dashboard or "math.min(1, #FH_CTRL.data.activity)" not in dashboard:
-        fail(f"{path.name}: compact dashboard activity preview is missing")
-    for child in ("##dashHero", "##dashMetric", "##dashModule", "##dashActivity"):
+    if "V2(0, fs * 4.2)" not in dashboard or "math.min(3, #FH_CTRL.data.activity)" not in dashboard:
+        fail(f"{path.name}: reference dashboard activity preview is missing")
+    for child in ("##dashMetric", "##dashActivity"):
         line = next((row for row in dashboard.splitlines() if f'imgui.BeginChild("{child}' in row), "")
-        if "noScrollbar" not in line:
-            fail(f"{path.name}: dashboard child {child} still shows a scrollbar")
-    if "local modules = {" not in dashboard:
-        fail(f"{path.name}: dashboard module cards are missing")
+        if line and ", true" in line:
+            fail(f"{path.name}: dashboard child {child} still draws an unnecessary frame")
+    if "local actionGroups = {" not in dashboard:
+        fail(f"{path.name}: reference grouped quick-action layout is missing")
     else:
-        module_start = dashboard.index("local modules = {")
-        module_end = dashboard.index("\n        }", module_start)
-        module_block = dashboard[module_start:module_end]
-        if module_block.index('"ПРОВЕРКА"') > module_block.index('"РЕПОРТЫ"') or module_block.index('"РЕПОРТЫ"') > module_block.index('"РАЗДАЧИ"'):
-            fail(f"{path.name}: dashboard modules are not ordered by frequent use")
+        action_start = dashboard.index("local actionGroups = {")
+        action_end = dashboard.index("\n        }", action_start)
+        action_block = dashboard[action_start:action_end]
+        if action_block.index('"Проверка активности"') > action_block.index('"Список репортов"'):
+            fail(f"{path.name}: dashboard quick actions are not ordered by frequent use")
     if path.name != "FilippHelper.lua":
-        if 'fromUi("ЧАСТО ИСПОЛЬЗУЮТСЯ"), { 12, 13, 3, 2, 4 }' not in nav:
+        if '{ fromUi("ГЛАВНОЕ"), { 12, 13, 3, 2, 4 } }' not in nav:
             fail(f"{path.name}: frequent navigation items are not prioritized")
     else:
-        if "local order, settingsIdx = {}, 8" not in nav or "for i, p in ipairs(pages) do" not in nav:
+        if 'local groups = {' not in nav or 'for index, page in ipairs(pages) do' not in nav:
             fail(f"{path.name}: desktop pages no longer follow the uploaded reference menu order")
     if "roleColumns" not in check_page or "drawRoleRange(1, 7)" not in check_page or "drawRoleRange(8, #ROLES)" not in check_page:
         fail(f"{path.name}: responsive role grid is incomplete")
@@ -689,6 +693,13 @@ def check_script(path: Path) -> None:
     report_handler = source[handler_start:handler_end]
     if 'gsub("{%x%x%x%x%x%x%x%x}", "")' not in report_handler:
         fail(f"{path.name}: report parser does not strip 8-digit color tags")
+    notification_start = source.index("pages[16] =")
+    notification_end = source.index("pages[17] =", notification_start)
+    notification_page = source[notification_start:notification_end]
+    for marker in ('##fhNotificationCard', 'Отметить всё прочитанным', 'Единая лента сообщений и событий'):
+        if marker not in notification_page:
+            fail(f"{path.name}: reference-style notification center card layout is missing {marker}")
+
     if path.name == "FilippHelper.lua":
         if "if cfg.glass then" not in source or "st.WindowRounding, st.ChildRounding = 22, 16" not in source:
             fail(f"{path.name}: exact Liquid Glass style from the uploaded reference is missing")
@@ -719,13 +730,15 @@ def check_script(path: Path) -> None:
     if report_record_marker not in source or "local name, id, body" not in source:
         fail(f"{path.name}: new incoming reports must be recorded and notified")
     toast_position_required = (
+        "local slide = 1 - (1 - math.min(1, age / 0.35)) ^ 3",
         "local centered = FH_CTRL.prefs.toastPosition == 2",
-        "local pivot = centered and V2(0.5, 1) or V2(1, 1)",
-        "imgui.SetNextWindowPos(V2(x, sh - 14 - (i - 1) * fs * 5.0), imgui.Cond.Always, pivot)",
+        "local x = centered and ((sw - w) * 0.5) or (sw - (w + fs) * slide)",
+        "imgui.SetNextWindowPos(V2(x, fs * 3 + (i - 1) * fs * 5.0), imgui.Cond.Always)",
+        "dl:AddRectFilled(V2(p.x + 1, p.y + 8), V2(p.x + 5, p.y + size.y - 8), tintU32, 2)",
     )
     for marker in toast_position_required:
         if marker not in source:
-            fail(f"{path.name}: toast notifications are not anchored to the bottom edge")
+            fail(f"{path.name}: toast notifications do not follow the reference's animated top-right card layout")
     if path.name == "FilippHelper.lua":
         # The reference explicitly includes a single alpha slider in Settings.
         if source.count('imgui.SliderFloat("##alpha", alphaBuf, 0.5, 1.0)') != 1:
