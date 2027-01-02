@@ -5018,7 +5018,7 @@ local function renderPageSafely(index, page)
                 drawGlobalSearch()
             else
                 imgui.BeginChild("##workspacePage", V2(0, 0), false, page == pages[12] and noScrollbar or 0)
-                local pageOffset = FH_CTRL.prefs.animations == false and 0 or ((1 - pageProgress) * math.max(7, fs * 0.70))
+                local pageOffset = (1 - pageProgress) * math.max(7, fs * 0.70)
                 imgui.SetCursorPosY(imgui.GetCursorPosY() + pageOffset)
                 renderPageSafely(G.page, page)
                 imgui.EndChild()
