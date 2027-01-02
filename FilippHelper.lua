@@ -183,6 +183,12 @@ FH_CTRL.specLastIp = nil
 FH_CTRL.specAwaitIpUntil = 0
 FH_CTRL.specAwaitIpPlayerId = nil
 
+function FH_CTRL.specSendCommand(line)
+    line = tostring(line or "")
+    if line == "" or #line > 128 then return false end
+    return safeSend(line)
+end
+
 function FH_CTRL.resetSpectateKeyState()
     FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }
     FH_CTRL.specLastIp = nil
@@ -5401,7 +5407,7 @@ local function renderPageSafely(index, page)
             end
             line = line .. " " .. ip
         end
-        if safeSend(line) then
+        if FH_CTRL.specSendCommand(line) then
             if item.captureIp then
                 FH_CTRL.specAwaitIpUntil = os.clock() + 10
                 FH_CTRL.specAwaitIpPlayerId = tostring(targetId)
@@ -5456,7 +5462,7 @@ local function renderPageSafely(index, page)
         end
 
         line = line:gsub("[%c]", " ")
-        if #line > MAX_CHAT_LEN then return nil, "Команда длиннее лимита чата (" .. tostring(MAX_CHAT_LEN) .. " символов)." end
+        if #line > 128 then return nil, "Команда длиннее лимита чата (128 символов)." end
         return line
     end
 
@@ -5470,7 +5476,7 @@ local function renderPageSafely(index, page)
             FH_CTRL.toast("Нужно подтверждение", "Отметь подтверждение перед отправкой команды.", "warning")
             return
         end
-        if safeSend(line) then
+        if FH_CTRL.specSendCommand(line) then
             if specUi.command == "/getip" then
                 FH_CTRL.specAwaitIpUntil = os.clock() + 10
                 FH_CTRL.specAwaitIpPlayerId = tostring(FH_CTRL.watchedId or "")
@@ -5505,7 +5511,7 @@ local function renderPageSafely(index, page)
                 local nick = ""
                 if targetId and type(sampGetPlayerNickname) == "function" then
                     local nickOk, nickValue = pcall(sampGetPlayerNickname, targetId)
-                    if nickOk and nickValue then nick = fromGame(tostring(nickValue)) end
+                    if nickOk and nickValue then nick = tostring(nickValue) end
                 end
                 local status = fresh and (state.mode == "vehicle" and "ТРАНСПОРТ" or "ПЕШКОМ") or "НЕТ СВЕЖЕЙ СИНХРОНИЗАЦИИ"
 
