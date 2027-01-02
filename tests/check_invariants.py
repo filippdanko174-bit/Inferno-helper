@@ -792,13 +792,13 @@ def check_script(path: Path) -> None:
         if marker not in source:
             fail(f"{path.name}: Windows-style toast card / optional style guard is missing {marker}")
     spectate_keys_required = (
-        "local spectateKeyState = { updated = 0, mode = nil, playerId = nil }",
-        "local function updateSpectateKeyState(playerId, data, mode)",
+        "FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }",
+        "function FH_CTRL.updateSpectateKeyState(playerId, data, mode)",
         "function ev.onPlayerSync(playerId, data)",
         "function ev.onVehicleSync(playerId, vehicleId, data)",
         "data.keysData",
-        "spectateDirectionPressed(data.upDownKeys, true)",
-        "spectateDirectionPressed(data.leftRightKeys, false)",
+        "FH_CTRL.spectateDirectionPressed(data.upDownKeys, true)",
+        "FH_CTRL.spectateDirectionPressed(data.leftRightKeys, false)",
         'imgui.OnFrame(function()' + "\n" + "        return FH_CTRL.watchedId ~= nil",
         "##ByFilippSpectateKeys",
         "WAITING FOR TARGET SYNC",
