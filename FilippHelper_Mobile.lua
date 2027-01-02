@@ -5759,7 +5759,7 @@ local function renderPageSafely(index, page)
                     imgui.InputTextWithHint("##specCommandSearch", EU(fromUi("Поиск команды...")), specBuffers.search, 64)
                     imgui.PopItemWidth()
                     local query = trim(getBuf(specBuffers.search)):lower()
-                    imgui.BeginChild("##specCommandList", V2(0, fs * 9.0), true)
+                    imgui.BeginChild("##specCommandList", V2(0, fs * 9.0), false)
                     for groupIndex, group in ipairs(specCommandGroups) do
                         local anyMatch = query == ""
                         if not anyMatch then
