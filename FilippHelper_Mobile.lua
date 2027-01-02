@@ -5117,7 +5117,9 @@ local function renderPageSafely(index, page)
     end
     imgui.OnFrame(function()
         return FH_CTRL.prefs.toast and FH_CTRL.data.toasts and #FH_CTRL.data.toasts > 0
-    end, function()
+    end, function(self)
+        -- Notifications are display-only: hide the game cursor unless the main helper is open.
+        self.HideCursor = not (G.show and G.show[0])
         local okToast, toastErr = pcall(function()
             local queue = FH_CTRL.data.toasts or {}
             local now = os.clock()
