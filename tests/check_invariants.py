@@ -538,8 +538,8 @@ def check_script(path: Path) -> None:
         if marker not in source:
             fail(f"{path.name}: missing UI upgrade invariant: {marker}")
     if path.name == "FilippHelper.lua":
-        if "local visibleFavorites = {}" not in source:
-            fail(f"{path.name}: desktop favorites must be listed above regular navigation")
+        if "local visibleFavorites = {}" not in source or 'drawBtn(index, "favorite")' not in source or 'scope ~= "favorite"' not in source:
+            fail(f"{path.name}: favorites must remain independently accessible from regular navigation")
         if "imgui.BeginChild(\"##content\", V2(0, 0), true)" not in source:
             fail(f"{path.name}: desktop reference content pane was replaced")
     else:
