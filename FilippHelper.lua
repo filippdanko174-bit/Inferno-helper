@@ -3777,82 +3777,83 @@ local function selNames()
 
 
     pages[12] = { fromUi("Главная"), function()
+        title(fromUi("Главная"), fromUi("Быстрые действия и состояние"))
+
         local active = CHK and CHK.active
         local checkedCount = (CHK and CHK.list and #CHK.list) or 0
-
-        imgui.BeginChild("##dashHero", V2(0, fs * 5.8), false, noScrollbar)
-        hint(fromUi("BYFILIPP  /  CONTROL CENTER"))
-        bigText(fromUi(active and "ПРОВЕРКА АКТИВНА" or "ПАНЕЛЬ УПРАВЛЕНИЯ ГОТОВА"), active and GREEN or ACC)
-        hint(fromUi("Все административные инструменты, события и настройки собраны в одном окне."))
-        imgui.Spacing()
-        local heroWidth = imgui.GetContentRegionAvail().x
-        local heroButtonW = math.min(math.max(fs * 9.5, (heroWidth - fs) / 2), fs * 17)
-        if primary(fromUi("ОТКРЫТЬ РЕПОРТЫ") .. "##heroReports", V2(heroButtonW, fs * 2.0)) then G.page = 3 end
-        imgui.SameLine()
-        if imgui.Button(U(fromUi("МЕРОПРИЯТИЯ")) .. "##heroEvents", V2(heroButtonW, fs * 2.0)) then G.page = 4 end
-        imgui.EndChild()
-
-        imgui.Spacing()
-        imgui.TextColored(ACC, EU(fromUi("ПОКАЗАТЕЛИ СЕССИИ")))
-        local available = imgui.GetContentRegionAvail().x
-        local columns = available >= fs * 44 and 4 or (available >= fs * 21 and 2 or 1)
-        local gap = fs * 0.55
-        local cardW = (available - gap * (columns - 1)) / columns
+        local reportCount = type(reports) == "table" and #reports or 0
         local stats = {
-            { "РЕПОРТЫ", tostring(FH_CTRL.data.reports), ACC, "Получено за сессию" },
-            { "ОТВЕТЫ", tostring(FH_CTRL.data.replies), GREEN, "Отправлено за сессию" },
-            { "ПРОВЕРКА", tostring(checkedCount), active and GREEN or GRAY, active and "Игроков в проверке" or "Сейчас не запущена" },
-            { "БИНДЕР", tostring(#sortedBindNames()), YEL, "Заготовок в библиотеке" }
+            { "Репортов в списке", tostring(reportCount), ACC, "Текущая очередь" },
+            { "Авто-/mp", cfg.automp and "ВКЛ" or "ВЫКЛ", cfg.automp and GREEN or GRAY, "Автоматизация мероприятий" },
+            { "Проверка активности", active and tostring(checkedCount) or "НЕТ", active and GREEN or GRAY, active and "Игроков в проверке" or "Сейчас не запущена" },
+            { "ID из /re", tostring(watchedId or "-"), YEL, "Последний отслеживаемый ID" }
         }
+
+        local available = imgui.GetContentRegionAvail().x
+        local columns = available >= fs * 43 and 4 or (available >= fs * 20 and 2 or 1)
+        local gap = fs * 0.45
+        local tileW = (available - gap * (columns - 1)) / columns
         for i, item in ipairs(stats) do
-            imgui.BeginChild("##dashMetric" .. i, V2(cardW, fs * 4.45), false, noScrollbar)
+            imgui.BeginChild("##dashMetric" .. i, V2(tileW, fs * 4.2), false)
             hint(fromUi(item[1]))
             imgui.Spacing()
             bigText(item[2], item[3])
             hint(fromUi(item[4]))
             imgui.EndChild()
-            if i % columns ~= 0 and i < #stats then imgui.SameLine() end
+            if i % columns ~= 0 and i < #stats then imgui.SameLine(0, gap) end
         end
 
-        imgui.Spacing()
-        imgui.TextColored(ACC, EU(fromUi("МОДУЛИ И ИНСТРУМЕНТЫ")))
-        hint(fromUi("Быстрый доступ к основным разделам помощника."))
-        imgui.Spacing()
-        local moduleWidth = imgui.GetContentRegionAvail().x
-        local moduleColumns = moduleWidth >= fs * 38 and 3 or (moduleWidth >= fs * 19 and 2 or 1)
-        local moduleGap = fs * 0.55
-        local moduleCardW = (moduleWidth - moduleGap * (moduleColumns - 1)) / moduleColumns
-        local modules = {
-            { "ПРОВЕРКА", "Проверка состава и должностей", 13 },
-            { "РЕПОРТЫ", "Очередь и ответы игрокам", 3 },
-            { "РАЗДАЧИ", "Запуск и настройка раздач", 2 },
-            { "МЕРОПРИЯТИЯ", "Анонсы и победители МП", 4 },
-            { "АВТОМАТИЗАЦИЯ", "Сценарии и последовательности", 6 },
-            { "ПАМЯТКИ", "Личные заметки и шпаргалки", 7 }
+        local actionGroups = {
+            { "ПРОВЕРКИ И РЕПОРТЫ", {
+                { "Проверка активности", 13 },
+                { "Список репортов", 3 },
+                { "Центр уведомлений", 16 }
+            } },
+            { "АДМИНИСТРИРОВАНИЕ", {
+                { "Фракции", 5 },
+                { "Транспорт", 10 },
+                { "Занять место", 9 },
+                { "Норма", 14 }
+            } },
+            { "МЕРОПРИЯТИЯ И ИНСТРУМЕНТЫ", {
+                { "Раздача призов", 2 },
+                { "Мероприятия", 4 },
+                { "Автоматизация и биндер", 6 },
+                { "Памятки и шпаргалки", 7 },
+                { "Информация сервера", 11 },
+                { "Команды и справка", 1 }
+            } }
         }
-        for i, item in ipairs(modules) do
-            imgui.BeginChild("##dashModule" .. i, V2(moduleCardW, fs * 4.6), false, noScrollbar)
-            bigText(fromUi(item[1]), ACC)
-            hint(fromUi(item[2]))
+
+        for groupIndex, group in ipairs(actionGroups) do
             imgui.Spacing()
-            local openW = math.max(fs * 6.5, moduleCardW - fs * 1.5)
-            if imgui.Button(U(fromUi("ОТКРЫТЬ")) .. "##moduleOpen" .. i, V2(openW, fs * 1.65)) then G.page = item[3] end
-            imgui.EndChild()
-            if i % moduleColumns ~= 0 and i < #modules then imgui.SameLine() end
+            imgui.TextColored(ACC, EU(fromUi(group[1])))
+            local width = imgui.GetContentRegionAvail().x
+            local actionColumns = width >= fs * 42 and 3 or (width >= fs * 21 and 2 or 1)
+            local actionGap = fs * 0.45
+            local buttonW = (width - actionGap * (actionColumns - 1)) / actionColumns
+            for i, action in ipairs(group[2]) do
+                if imgui.Button(U(fromUi(action[1])) .. "##dashAction" .. groupIndex .. "_" .. i, V2(buttonW, fs * 2.15)) then
+                    G.page = action[2]
+                end
+                if i % actionColumns ~= 0 and i < #group[2] then
+                    imgui.SameLine(0, actionGap)
+                end
+            end
         end
 
         imgui.Spacing()
-        imgui.BeginChild("##dashActivity", V2(0, fs * 3.8), false, noScrollbar)
+        imgui.BeginChild("##dashActivity", V2(0, fs * 4.2), false)
         imgui.TextColored(ACC, EU(fromUi("ПОСЛЕДНЯЯ АКТИВНОСТЬ")))
-        hint(fromUi("События, зарегистрированные самим помощником."))
+        hint(fromUi("Недавние события, зарегистрированные помощником."))
         imgui.Spacing()
         local shown = 0
-        for i = 1, math.min(1, #FH_CTRL.data.activity) do
+        for i = 1, math.min(3, #FH_CTRL.data.activity) do
             local event = FH_CTRL.data.activity[i]
-            imgui.TextColored(GRAY, EU(event.time .. "  /  " .. event.kind))
-            imgui.TextWrapped(EU(event.text))
-            if i < math.min(1, #FH_CTRL.data.activity) then imgui.Separator() end
+            imgui.TextColored(GRAY, EU(tostring(event.time or "") .. "  /  " .. tostring(event.kind or "")))
+            imgui.TextWrapped(EU(tostring(event.text or "")))
             shown = shown + 1
+            if i < math.min(3, #FH_CTRL.data.activity) then imgui.Separator() end
         end
         if shown == 0 then hint(fromUi("Пока нет событий. Активность появится здесь после работы помощника.")) end
         imgui.EndChild()
@@ -4543,30 +4544,52 @@ local function renderPageSafely(index, page)
         end
     end }
 
-    pages[16] = { "\211\226\229\228\238\236\235\229\237\232\255", function()
-        title("\214\229\237\242\240\032\243\226\229\228\238\236\235\229\237\232\233", "\197\228\232\237\224\255\032\235\229\237\242\224\032\241\238\238\225\249\229\237\232\233\032\232\032\241\238\225\251\242\232\233")
-        imgui.TextColored(ACC, EU("\205\229\239\240\238\247\232\242\224\237\237\251\245\058" .. tostring(FH_CTRL.data.unread)))
-        if imgui.Button(U("\206\242\236\229\242\232\242\252\032\226\241\184\032\239\240\238\247\232\242\224\237\237\251\236"), V2(fs * 15, fs * 2)) then FH_CTRL.data.unread = 0 FH_CTRL.saveUnread() end
+    pages[16] = { fromUi("Уведомления"), function()
+        title(fromUi("Центр уведомлений"), fromUi("Единая лента сообщений и событий"))
+
+        local unread = tonumber(FH_CTRL.data.unread) or 0
+        imgui.TextColored(ACC, EU(fromUi("Непрочитанных: ") .. tostring(unread)))
+        if imgui.Button(U(fromUi("Отметить всё прочитанным")) .. "##notifyReadAll", V2(fs * 15, fs * 2)) then
+            FH_CTRL.data.unread = 0
+            FH_CTRL.saveUnread()
+        end
         imgui.SameLine()
-        if imgui.Button(U("\206\247\232\241\242\232\242\252"), V2(fs * 8, fs * 2)) then
+        if imgui.Button(U(fromUi("Очистить")) .. "##notifyClear", V2(fs * 8, fs * 2)) then
             FH_CTRL.data.notifications = {}
             FH_CTRL.data.unread = 0
             FH_CTRL.saveUnread()
             pcall(os.remove, FH_CTRL.dataDir() .. "/FilippHelper_notifications.log")
         end
+
         imgui.BeginChild("##fhnotifications", V2(0, fs * 23), false)
-        for i = 1, math.min(#FH_CTRL.data.notifications, 80) do
+        local notificationCount = math.min(#FH_CTRL.data.notifications, 80)
+        for i = 1, notificationCount do
             local e = FH_CTRL.data.notifications[i]
-            local kind = cleanControlLogText(e.kind)
-            local message = cleanControlLogText(e.text)
-            imgui.TextColored(ACC, EU(e.time .. "  |  " .. kind))
+            local kind = cleanControlLogText(tostring(e.kind or ""))
+            local message = cleanControlLogText(tostring(e.text or ""))
+            local lowerKind = string.lower(kind)
+            local tint = ACC
+            if lowerKind:find("error", 1, true) or lowerKind:find("ошиб", 1, true) then
+                tint = RED
+            elseif lowerKind:find("warning", 1, true) or lowerKind:find("предупреж", 1, true) then
+                tint = YEL
+            elseif lowerKind:find("success", 1, true) or lowerKind:find("успеш", 1, true) then
+                tint = GREEN
+            end
+
+            imgui.BeginChild("##fhNotificationCard" .. i, V2(0, fs * 4.2), false)
+            imgui.TextColored(tint, EU("●"))
+            imgui.SameLine()
+            imgui.TextColored(ACC, EU(tostring(e.time or "") .. "  /  " .. kind))
             imgui.TextWrapped(EU(message))
+            imgui.EndChild()
             imgui.Separator()
         end
-        if #FH_CTRL.data.notifications == 0 then hint("\205\238\226\251\245\032\243\226\229\228\238\236\235\229\237\232\233\032\239\238\234\224\032\237\229\242\046") end
+        if notificationCount == 0 then
+            hint(fromUi("Новых уведомлений пока нет."))
+        end
         imgui.EndChild()
     end }
-
     pages[17] = { "\204\238\228\243\235\232\032\232\032\228\232\224\227\237\238\241\242\232\234\224", function()
         title("\204\238\228\243\235\232\032\232\032\228\232\224\227\237\238\241\242\232\234\224", "\209\238\241\242\238\255\237\232\229\032\234\238\236\239\238\237\229\237\242\238\226\032\232\032\228\238\241\242\243\239\237\251\245\032\225\232\225\235\232\238\242\229\234")
         imgui.BeginChild("##fhmodules", V2(0, fs * 9), false)
@@ -4758,11 +4781,10 @@ local function renderPageSafely(index, page)
     }
     local br, bg_, bb = cfg.bg[1], cfg.bg[2], cfg.bg[3]
     local function drawBody()
-        -- левое меню
         imgui.BeginChild("##side", V2(fs * 10, 0), true)
         guarded(function()
-            imgui.TextColored(ACC, EU("FilippHelper"))
-            imgui.TextColored(GRAY, EU("v" .. VERSION))
+            bigText("FilippHelper", ACC)
+            imgui.TextColored(GRAY, EU(fromUi("by ByFilipp  ·  v" .. VERSION)))
             imgui.SameLine()
             local favoriteLabel = FH_CTRL.isFavorite(G.page) and "[*]" or "[+]"
             if imgui.Button(U(favoriteLabel) .. "##currentFavorite", V2(fs * 2.2, fs * 1.45)) then
@@ -4775,36 +4797,44 @@ local function renderPageSafely(index, page)
             imgui.Separator()
             imgui.Spacing()
 
-            -- порядок кнопок: настройки всегда в самом низу
-            local order, settingsIdx = {}, 8
-            for i, p in ipairs(pages) do
-                if i == settingsIdx then
-                    settingsIdx = i
-                else
-                    order[#order + 1] = i
-                end
-            end
-            order[#order + 1] = settingsIdx
-
-            for _, i in ipairs(order) do
-                local p = pages[i]
-                if i == settingsIdx then
-                    imgui.Separator()
-                    imgui.Spacing()
-                end
-                local active = G.page == i
+            local groups = {
+                { "ГЛАВНОЕ", { 12, 13, 3, 2, 4 } },
+                { "АДМИНИСТРИРОВАНИЕ", { 5, 10, 9 } },
+                { "НОРМА", { 14 } },
+                { "ИНСТРУМЕНТЫ", { 6, 7, 1, 11 } },
+                { "СИСТЕМА", { 15, 16, 17, 18 } }
+            }
+            local used = {}
+            local function drawBtn(index)
+                local page = pages[index]
+                if not page then return end
+                used[index] = true
+                local active = G.page == index
                 if active then imgui.PushStyleColor(imgui.Col.Button, ACC) end
-                local clicked = imgui.Button(U(p[1]) .. "##p" .. i, V2(-1, fs * 2.2))
+                local clicked = imgui.Button(U(page[1]) .. "##p" .. index, V2(-1, fs * 2.1))
                 if active then imgui.PopStyleColor() end
-                if clicked then G.page = i end
-                imgui.Spacing()
+                if clicked then G.page = index end
             end
+
+            for _, group in ipairs(groups) do
+                imgui.Spacing()
+                imgui.TextColored(GRAY, EU(fromUi(group[1])))
+                for _, index in ipairs(group[2]) do drawBtn(index) end
+            end
+
+            for index, page in ipairs(pages) do
+                if not used[index] and index ~= 8 then drawBtn(index) end
+            end
+
+            imgui.Separator()
+            imgui.Spacing()
+            drawBtn(8)
+            imgui.Spacing()
+            hint(fromUi("Поддержка: @ByFilipp123"))
         end)
         imgui.EndChild()
-
         imgui.SameLine()
 
-        -- правая часть
         imgui.BeginChild("##content", V2(0, 0), true)
         local page = pages[G.page] or pages[1]
         renderPageSafely(G.page, page)
@@ -4958,25 +4988,36 @@ local function renderPageSafely(index, page)
             local count = math.min(4, #queue)
             for i = 1, count do
                 local item = queue[i]
+                local created = tonumber(item.created) or now
+                local age = math.max(0, now - created)
+                local duration = math.max(0.5, (tonumber(item.expires) or (now + 4)) - created)
+                local slide = 1 - (1 - math.min(1, age / 0.35)) ^ 3
+                local fadeIn = math.min(1, age / 0.22)
+                local fadeOut = age > duration - 0.35 and math.max(0, (duration - age) / 0.35) or 1
+                local fade = math.min(fadeIn, fadeOut)
+                local w = math.max(fs * 12, math.min(sw - fs * 2, fs * 22))
                 local centered = FH_CTRL.prefs.toastPosition == 2
-                local x = centered and (sw * 0.5) or (sw - 14)
-                local pivot = centered and V2(0.5, 1) or V2(1, 1)
-                imgui.SetNextWindowPos(V2(x, sh - 14 - (i - 1) * fs * 5.0), imgui.Cond.Always, pivot)
-                imgui.SetNextWindowSize(V2(math.max(fs * 12, math.min(sw - fs * 2, fs * 22)), 0), imgui.Cond.Always)
+                local x = centered and ((sw - w) * 0.5) or (sw - (w + fs) * slide)
+                imgui.SetNextWindowPos(V2(x, fs * 3 + (i - 1) * fs * 5.0), imgui.Cond.Always)
+                imgui.SetNextWindowSize(V2(w, 0), imgui.Cond.Always)
+
                 local tint = ACC
                 if item.kind == "error" then tint = RED
                 elseif item.kind == "success" then tint = GREEN
                 elseif item.kind == "warning" then tint = YEL end
-                imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(0.075, 0.082, 0.115, 0.985))
-                imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(0.25, 0.29, 0.38, 0.82))
-                imgui.PushStyleColor(imgui.Col.Text, imgui.ImVec4(0.91, 0.93, 0.97, 1.0))
-                local styleVar = imgui.StyleVar and imgui.StyleVar.WindowRounding
+
+                imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(cfg.bg[1] * 0.42, cfg.bg[2] * 0.42, cfg.bg[3] * 0.48, 0.96))
+                imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.58))
+                imgui.PushStyleColor(imgui.Col.Text, imgui.ImVec4(0.93, 0.95, 0.99, 1.0))
+                local styleVar = imgui.StyleVar and imgui.StyleVar.Alpha
                 local stylePushed = false
                 if styleVar ~= nil and type(imgui.PushStyleVar) == "function" then
-                    local styleOk = pcall(imgui.PushStyleVar, styleVar, math.max(8, fs * 0.62))
+                    local styleOk = pcall(imgui.PushStyleVar, styleVar, fade)
                     stylePushed = styleOk
                 end
                 if imgui.Begin("##ByFilippToast" .. i, toastWindows[i], toastFlags) then
+                    local dl = imgui.GetWindowDrawList()
+                    local p = imgui.GetWindowPos()
                     imgui.TextColored(tint, EU("●"))
                     imgui.SameLine()
                     imgui.TextColored(imgui.ImVec4(0.67, 0.72, 0.81, 1.0), EU("BYFILIPP HELPER"))
@@ -4986,6 +5027,9 @@ local function renderPageSafely(index, page)
                     imgui.TextColored(tint, EU(item.title or fromUi("Уведомление")))
                     imgui.Spacing()
                     imgui.TextWrapped(EU(item.message or ""))
+                    local size = imgui.GetWindowSize()
+                    local tintU32 = imgui.ColorConvertFloat4ToU32(tint)
+                    dl:AddRectFilled(V2(p.x + 1, p.y + 8), V2(p.x + 5, p.y + size.y - 8), tintU32, 2)
                 end
                 imgui.End()
                 if stylePushed and type(imgui.PopStyleVar) == "function" then
