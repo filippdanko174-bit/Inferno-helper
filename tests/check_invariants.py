@@ -517,6 +517,38 @@ def check_script(path: Path) -> None:
             continue  # PC now follows the uploaded fixed two-pane layout.
         if marker not in source:
             fail(f"{path.name}: missing stability-suite invariant: {marker}")
+    ui_upgrade_required = (
+        "uiScale",
+        "fontScale",
+        "FontGlobalScale",
+        "searchHotkey",
+        "local function processUiHotkeys()",
+        "local function drawGlobalSearch()",
+        'imgui.InputTextWithHint("##fhNotificationSearch"',
+        'local notificationFilter = "all"',
+        "dashReports",
+        "dashAutomp",
+        "dashChecks",
+        "dashNotifications",
+        "dashQuickActions",
+        "dashActivity",
+        "if FH_CTRL.prefs.animations == false then return 1 end",
+    )
+    for marker in ui_upgrade_required:
+        if marker not in source:
+            fail(f"{path.name}: missing UI upgrade invariant: {marker}")
+    if path.name == "FilippHelper.lua":
+        if "local visibleFavorites = {}" not in source:
+            fail(f"{path.name}: desktop favorites must be listed above regular navigation")
+        if "imgui.BeginChild(\"##content\", V2(0, 0), true)" not in source:
+            fail(f"{path.name}: desktop reference content pane was replaced")
+    else:
+        if "drawFavorites(-1)" not in source or "##fhGlobalSearchHeader" not in source:
+            fail(f"{path.name}: mobile favorites or global search entry is missing")
+        for slider_call in ("imgui.SliderFloat(", "imgui.SliderInt(", "imgui.VSliderFloat(", "imgui.VSliderInt(", "imgui.DragFloat(", "imgui.DragInt("):
+            if slider_call in source:
+                fail(f"{path.name}: mobile scale controls must use compact steppers, not sliders")
+
     expected_platform = "PC / MoonLoader" if path.name == "FilippHelper.lua" else "Android / MonetLoader"
     if f'"Platform: " .. "{expected_platform}"' not in source:
         fail(f"{path.name}: diagnostic report platform label is incorrect")
