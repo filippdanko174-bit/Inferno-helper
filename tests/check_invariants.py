@@ -576,8 +576,8 @@ def check_script(path: Path) -> None:
         if "imgui.BeginChild(\"##content\", V2(0, 0), true)" not in source:
             fail(f"{path.name}: desktop reference content pane was replaced")
     else:
-        if "drawFavorites(-1)" not in source or "##fhGlobalSearchHeader" not in source:
-            fail(f"{path.name}: mobile favorites or global search entry is missing")
+        if "drawFavorites(-1)" not in source or 'imgui.InputTextWithHint("##fhGlobalSearch"' not in source:
+            fail(f"{path.name}: mobile favorites or integrated global search field is missing")
         for slider_call in ("imgui.SliderFloat(", "imgui.SliderInt(", "imgui.VSliderFloat(", "imgui.VSliderInt(", "imgui.DragFloat(", "imgui.DragInt("):
             if slider_call in source:
                 fail(f"{path.name}: mobile scale controls must use compact steppers, not sliders")
