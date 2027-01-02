@@ -794,22 +794,27 @@ def check_script(path: Path) -> None:
     spectate_keys_required = (
         "FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }",
         "function FH_CTRL.resetSpectateKeyState()",
-        "function FH_CTRL.updateSpectateKeyState(playerId, data, mode)",
+        "function FH_CTRL.updateSpectateKeyState(playerId, data, mode, vehicleId)",
         "function ev.onPlayerSync(playerId, data)",
         "function ev.onVehicleSync(playerId, vehicleId, data)",
         "data.keysData",
         "FH_CTRL.spectateDirectionPressed(data.upDownKeys, true)",
         "FH_CTRL.spectateDirectionPressed(data.leftRightKeys, false)",
         'imgui.OnFrame(function()' + "\n" + "        return FH_CTRL.watchedId ~= nil",
-        "##ByFilippSpectateKeys",
-        "WAITING FOR SYNC",
-        "No recent sync: key states are not guessed",
+        "##ByFilippSpectateConsole",
+        "КЛАВИШИ",
+        "ПРОВЕРКИ",
+        "КОМАНДЫ",
+        "##specCommandList",
+        "##specSendCommand",
         "age <= 0.45",
         "nextState.rmb = FH_CTRL.spectateKeyFlag(keys, 16)",
+        "FH_CTRL.specLastIp = ip",
+        "FH_CTRL.specAwaitIpUntil = os.clock() + 10",
     )
     for marker in spectate_keys_required:
         if marker not in source:
-            fail(f"{path.name}: spectated player key overlay is missing {marker}")
+            fail(f"{path.name}: spectate admin console is missing {marker}")
     fh_init_pos = source.index("FH_CTRL = { secret =")
     spectate_state_init_pos = source.index("FH_CTRL.watchedId = nil")
     if spectate_state_init_pos < fh_init_pos:
