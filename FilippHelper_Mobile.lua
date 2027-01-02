@@ -5622,10 +5622,6 @@ local function renderPageSafely(index, page)
             local height = math.min(sh - fs * 2, math.max(fs * 11, fs * desiredHeight))
             imgui.SetNextWindowPos(V2(math.max(fs, sw - width - fs), math.max(fs, (sh - height) * 0.42)), imgui.Cond.Always)
             imgui.SetNextWindowSize(V2(width, height), imgui.Cond.Always)
-            imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(cfg.bg[1] * 0.42, cfg.bg[2] * 0.42, cfg.bg[3] * 0.48, 0.97))
-            imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.68))
-            imgui.PushStyleColor(imgui.Col.Text, imgui.ImVec4(0.93, 0.95, 0.99, 1.0))
-
             if imgui.Begin("##ByFilippSpectateConsole", spectateKeyWindow, specWindowFlags) then
                 local state = FH_CTRL.spectateKeyState or {}
                 local age = (tonumber(state.updated) or 0) > 0 and (os.clock() - state.updated) or 999
@@ -5646,9 +5642,15 @@ local function renderPageSafely(index, page)
                 local tabWidth = (imgui.GetContentRegionAvail().x - fs * 0.3) / 2
                 local tabNames = { "ПРОВЕРКИ", "КОМАНДЫ" }
                 for tabIndex = 1, 2 do
+                    local selectedTab = specUi.tab == tabIndex
+                    if selectedTab then
+                        imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.74, cfg.accent[2] * 0.74, cfg.accent[3] * 0.74, 1))
+                        imgui.PushStyleColor(imgui.Col.ButtonHovered, activeColor)
+                    end
                     if imgui.Button(EU(fromUi(tabNames[tabIndex])) .. "##specTab" .. tabIndex, V2(tabWidth, fs * 1.8)) then
                         specUi.tab = tabIndex
                     end
+                    if selectedTab then imgui.PopStyleColor(2) end
                     if tabIndex < 2 then imgui.SameLine() end
                 end
                 imgui.Separator()
@@ -5767,7 +5769,6 @@ local function renderPageSafely(index, page)
                 end
             end
             imgui.End()
-            imgui.PopStyleColor(3)
 
             -- Компактная клавиатура закреплена в левом нижнем углу.
             local state = FH_CTRL.spectateKeyState or {}
@@ -5775,25 +5776,25 @@ local function renderPageSafely(index, page)
             local fresh = age >= 0 and age <= 0.45
             local activeColor = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
             local idleColor = imgui.ImVec4(0.48, 0.53, 0.62, 0.82)
-            local keyIdle = imgui.ImVec4(cfg.bg[1] * 0.72, cfg.bg[2] * 0.72, cfg.bg[3] * 0.78, 1.0)
+            local uiColors = imgui.GetStyle().Colors
+            local keyIdle = uiColors[imgui.Col.Button]
+            local keyHover = uiColors[imgui.Col.ButtonHovered]
+            local keyPressed = uiColors[imgui.Col.ButtonActive]
             local keyActive = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
             local keyboardWidth = math.min(sw - fs * 2, math.max(fs * 17, math.min(sw * 0.52, fs * 22)))
             imgui.SetNextWindowPos(V2(fs, math.max(fs, sh - fs * 13.0)), imgui.Cond.Always)
             imgui.SetNextWindowSize(V2(keyboardWidth, 0), imgui.Cond.Always)
-            imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(cfg.bg[1] * 0.42, cfg.bg[2] * 0.42, cfg.bg[3] * 0.48, 0.97))
-            imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.68))
-            imgui.PushStyleColor(imgui.Col.Text, imgui.ImVec4(0.93, 0.95, 0.99, 1.0))
-            if imgui.Begin("##ByFilippSpectateKeyboard", spectateKeyboardWindow, specWindowFlags) then
+            local keyboardFlags = specWindowFlags + ((imgui.WindowFlags and imgui.WindowFlags.NoBackground) or 0)
+            if imgui.Begin("##ByFilippSpectateKeyboard", spectateKeyboardWindow, keyboardFlags) then
                 imgui.TextColored(activeColor, EU("КЛАВИШИ  /  ID " .. tostring(FH_CTRL.watchedId)))
                 imgui.SameLine()
                 imgui.TextColored(fresh and activeColor or idleColor, EU(fresh and (state.mode == "vehicle" and "ТРАНСПОРТ" or "ПЕШКОМ") or "НЕТ СИНХРОНИЗАЦИИ"))
                 local function drawSpecKey(label, pressed, keyWidth)
                     imgui.PushStyleColor(imgui.Col.Button, fresh and pressed and keyActive or keyIdle)
-                    imgui.PushStyleColor(imgui.Col.ButtonHovered, fresh and pressed and keyActive or keyIdle)
-                    imgui.PushStyleColor(imgui.Col.ButtonActive, keyActive)
-                    imgui.PushStyleColor(imgui.Col.Text, fresh and pressed and imgui.ImVec4(0.04, 0.05, 0.07, 1.0) or imgui.ImVec4(0.91, 0.93, 0.97, 1.0))
+                    imgui.PushStyleColor(imgui.Col.ButtonHovered, fresh and pressed and keyActive or keyHover)
+                    imgui.PushStyleColor(imgui.Col.ButtonActive, keyPressed)
                     imgui.Button(EU(label), V2(keyWidth or fs * 2.7, fs * 2.15))
-                    imgui.PopStyleColor(4)
+                    imgui.PopStyleColor(3)
                 end
                 local function keyGap() imgui.SameLine() end
                 imgui.SetCursorPosX(imgui.GetCursorPosX() + fs * 6.7)
@@ -5832,7 +5833,6 @@ local function renderPageSafely(index, page)
                 end
             end
             imgui.End()
-            imgui.PopStyleColor(3)
         end)
         if not okSpec then print("[ByFilippHelper] spectate console error: " .. tostring(specErr)) end
     end)
