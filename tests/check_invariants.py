@@ -24,7 +24,7 @@ def check_ui_encoding(path: Path, source: str) -> None:
 
     helpers = source[start:end]
     harness = r"""
-local enc8 = { encode = function(value) return "CP1251:" .. value end }
+local enc8 = { encode = function(_, value) return "CP1251:" .. value end }
 HELPERS
 local utf8Text = "Прозрачность фона"
 assert(isUtf8(utf8Text), "valid UTF-8 text was rejected")
