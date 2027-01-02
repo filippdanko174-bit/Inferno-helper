@@ -5431,87 +5431,404 @@ local function renderPageSafely(index, page)
     end)
 
     local spectateKeyWindow = imgui.new.bool(true)
+    local specUi = FH_CTRL.specUi or { tab = 1, command = nil }
+    FH_CTRL.specUi = specUi
+    local specBuffers = {
+        days = buf(8), reason = buf(128), ip = buf(48), nick = buf(32),
+        args = buf(160), search = buf(64)
+    }
+    local specConfirm = imgui.new.bool(false)
+    local specWindowFlags = 0
+    for _, flagName in ipairs({ "NoTitleBar", "NoResize", "NoMove", "NoCollapse", "NoSavedSettings" }) do
+        local flagValue = imgui.WindowFlags and imgui.WindowFlags[flagName]
+        if type(flagValue) == "number" then specWindowFlags = specWindowFlags + flagValue end
+    end
+
+    local specCommandGroups = {
+        { title = "Уровень 1", commands = { "/mutelist", "/jaillist", "/skin", "/togphone", "/pm", "/re", "/agm", "/flip", "/carhp", "/wantedlist" } },
+        { title = "Уровень 2", commands = { "/getstats", "/goto", "/gethere", "/ptp", "/sp", "/freeze", "/unfreeze", "/alock" } },
+        { title = "Уровень 3", commands = { "/giveveh", "/slap", "/warehouse", "/mark", "/gotomark", "/fuelcars", "/clear" } },
+        { title = "Уровень 4", commands = { "/spveh", "/livep", "/kickpb" } },
+        { title = "Уровень 5", commands = { "/mute", "/unmute", "/warmans", "/givegun", "/gm", "/ban", "/warn" } },
+        { title = "Уровень 6", commands = { "/jail", "/unjail", "/balance", "/unwarn" } },
+        { title = "Уровень 7", commands = { "/getoffstats", "/getban" } },
+        { title = "Уровень 8", commands = { "/delveh" } },
+        { title = "Уровень 9", commands = { "/offgoto", "/house", "/biz", "/banip", "/getpick", "/agl", "/templeader", "/mp", "/setvw" } },
+        { title = "Уровень 10", commands = { "/setmats", "/vmute", "/vunmute", "/lban", "/sban", "/chatsms", "/chat", "/hp", "/sethp", "/makeleader", "/agiverank" } },
+        { title = "Уровень 11", commands = { "/uval", "/offhelper", "/avig", "/hcheck", "/money", "/startpb", "/startrace", "/setskin", "/setbizprod", "/adelblock" } },
+        { title = "Уровень 12", commands = { "/kick", "/adeldesc", "/checkinv" } },
+        { title = "Дополнительно", commands = { "/getip", "/pgetip", "/getbanip" } }
+    }
+
+    local specQuickChecks = {
+        { label = "Статистика", command = "/getstats", target = true },
+        { label = "Оффлайн-стата", command = "/getoffstats", target = true },
+        { label = "Причина бана", command = "/getban", target = true },
+        { label = "Получить IP", command = "/getip", target = true, captureIp = true },
+        { label = "Инвентарь", command = "/checkinv", target = true },
+        { label = "Список мутов", command = "/mutelist" },
+        { label = "Список деморгана", command = "/jaillist" },
+        { label = "Список розыска", command = "/wantedlist" },
+        { label = "Предупреждения", command = "/warmans" },
+        { label = "Балансы мафий", command = "/balance" },
+        { label = "Список хелперов", command = "/hcheck" },
+        { label = "Голоса на выборах", command = "/getpick" }
+    }
+
+    local function specSelectCommand(command)
+        specUi.command = command
+        specConfirm[0] = false
+        if command == "/ban" or command == "/sban" or command == "/banip" then
+            ffi.copy(specBuffers.days, "")
+            ffi.copy(specBuffers.reason, "")
+        elseif command == "/warn" or command == "/kick" or command == "/avig" then
+            ffi.copy(specBuffers.reason, "")
+            if command == "/avig" then ffi.copy(specBuffers.nick, "") end
+        elseif command == "/pgetip" or command == "/getbanip" then
+            if (trim(getBuf(specBuffers.ip)) == "") and FH_CTRL.specLastIp then
+                ffi.copy(specBuffers.ip, tostring(FH_CTRL.specLastIp))
+            end
+        else
+            ffi.copy(specBuffers.args, "")
+        end
+    end
+
+    local function specSendQuick(item)
+        local line = item.command
+        local targetId = tonumber(FH_CTRL.watchedId)
+        if item.target then
+            if not targetId then
+                FH_CTRL.toast("Спек недоступен", "Не удалось определить ID наблюдаемого игрока.", "warning")
+                return
+            end
+            line = line .. " " .. tostring(math.floor(targetId))
+        elseif item.ip then
+            local ip = trim(getBuf(specBuffers.ip))
+            if ip == "" then ip = tostring(FH_CTRL.specLastIp or "") end
+            if ip == "" then
+                FH_CTRL.toast("Нужен IP", "Сначала укажи IP или получи его через /getip.", "warning")
+                return
+            end
+            line = line .. " " .. ip
+        end
+        if safeSend(line) then
+            if item.captureIp then
+                FH_CTRL.specAwaitIpUntil = os.clock() + 10
+                FH_CTRL.specAwaitIpPlayerId = tostring(targetId)
+            end
+            FH_CTRL.toast("Команда отправлена", line, "success")
+        else
+            FH_CTRL.toast("Не удалось отправить", line, "error")
+        end
+    end
+
+    local function specBuildSelectedCommand()
+        local command = tostring(specUi.command or "")
+        if command == "" then return nil, "Сначала выбери команду." end
+        local targetId = tonumber(FH_CTRL.watchedId)
+        local id = targetId and tostring(math.floor(targetId)) or nil
+        local days = trim(getBuf(specBuffers.days))
+        local reason = trim(getBuf(specBuffers.reason))
+        local ip = trim(getBuf(specBuffers.ip))
+        local nick = trim(getBuf(specBuffers.nick))
+        local args = trim(getBuf(specBuffers.args))
+        local line
+
+        if command == "/ban" or command == "/sban" then
+            if not id then return nil, "Нет ID наблюдаемого игрока." end
+            if not days:match("^%d+$") or tonumber(days) < 1 then return nil, "Укажи количество дней числом." end
+            if reason == "" then return nil, "Укажи причину." end
+            line = command .. " " .. id .. " " .. days .. " " .. reason
+        elseif command == "/banip" then
+            if ip == "" then return nil, "Укажи IP-адрес." end
+            if not days:match("^%d+$") or tonumber(days) < 1 then return nil, "Укажи количество дней числом." end
+            if reason == "" then return nil, "Укажи причину." end
+            line = command .. " " .. ip .. " " .. days .. " " .. reason
+        elseif command == "/mute" or command == "/jail" or command == "/getstats"
+            or command == "/getoffstats" or command == "/getban" or command == "/checkinv"
+            or command == "/getip" or command == "/makeleader" then
+            if not id then return nil, "Нет ID наблюдаемого игрока." end
+            line = command .. " " .. id
+        elseif command == "/warn" or command == "/kick" then
+            if not id then return nil, "Нет ID наблюдаемого игрока." end
+            if reason == "" then return nil, "Укажи причину." end
+            line = command .. " " .. id .. " " .. reason
+        elseif command == "/avig" then
+            if nick == "" then return nil, "Укажи ник игрока." end
+            if reason == "" then return nil, "Укажи причину." end
+            line = command .. " " .. nick .. " " .. reason
+        elseif command == "/pgetip" or command == "/getbanip" then
+            if ip == "" then ip = tostring(FH_CTRL.specLastIp or "") end
+            if ip == "" then return nil, "Укажи IP-адрес или сначала выполни /getip." end
+            line = command .. " " .. ip
+        else
+            line = command .. (args ~= "" and (" " .. args) or "")
+        end
+
+        line = line:gsub("[%c]", " ")
+        if #line > MAX_CHAT_LEN then return nil, "Команда длиннее лимита чата (" .. tostring(MAX_CHAT_LEN) .. " символов)." end
+        return line
+    end
+
+    local function specSendSelectedCommand()
+        local line, err = specBuildSelectedCommand()
+        if not line then
+            FH_CTRL.toast("Проверь параметры", err or "Команда не готова.", "warning")
+            return
+        end
+        if not specConfirm[0] then
+            FH_CTRL.toast("Нужно подтверждение", "Отметь подтверждение перед отправкой команды.", "warning")
+            return
+        end
+        if safeSend(line) then
+            if specUi.command == "/getip" then
+                FH_CTRL.specAwaitIpUntil = os.clock() + 10
+                FH_CTRL.specAwaitIpPlayerId = tostring(FH_CTRL.watchedId or "")
+            end
+            FH_CTRL.toast("Команда отправлена", line, "success")
+            specConfirm[0] = false
+        else
+            FH_CTRL.toast("Не удалось отправить", line, "error")
+        end
+    end
+
     imgui.OnFrame(function()
         return FH_CTRL.watchedId ~= nil
     end, function(self)
-        self.HideCursor = not (G.show and G.show[0])
+        self.HideCursor = false
         local okSpec, specErr = pcall(function()
-            local width = math.max(fs * 17, math.min(sw - fs * 2, fs * 29))
-            imgui.SetNextWindowPos(V2((sw - width) * 0.5, math.max(fs, sh - fs * 8.5)), imgui.Cond.Always)
-            imgui.SetNextWindowSize(V2(width, 0), imgui.Cond.Always)
-            imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(cfg.bg[1] * 0.42, cfg.bg[2] * 0.42, cfg.bg[3] * 0.48, 0.96))
-            imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.58))
+            local width = math.max(fs * 20, math.min(sw - fs * 2, fs * 36))
+            local height = math.max(fs * 15, math.min(sh - fs * 2, fs * 34))
+            imgui.SetNextWindowPos(V2((sw - width) * 0.5, math.max(fs, sh - height - fs)), imgui.Cond.Always)
+            imgui.SetNextWindowSize(V2(width, height), imgui.Cond.Always)
+            imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(cfg.bg[1] * 0.42, cfg.bg[2] * 0.42, cfg.bg[3] * 0.48, 0.97))
+            imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.68))
             imgui.PushStyleColor(imgui.Col.Text, imgui.ImVec4(0.93, 0.95, 0.99, 1.0))
 
-            if imgui.Begin("##ByFilippSpectateKeys", spectateKeyWindow, toastFlags) then
+            if imgui.Begin("##ByFilippSpectateConsole", spectateKeyWindow, specWindowFlags) then
                 local state = FH_CTRL.spectateKeyState or {}
-                -- Sync packets arrive frequently; expire quickly instead of displaying stale presses.
                 local age = (tonumber(state.updated) or 0) > 0 and (os.clock() - state.updated) or 999
                 local fresh = age >= 0 and age <= 0.45
                 local activeColor = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
-                local idleColor = imgui.ImVec4(0.48, 0.53, 0.62, 0.78)
-                local keyIdle = imgui.ImVec4(cfg.bg[1] * 0.72, cfg.bg[2] * 0.72, cfg.bg[3] * 0.78, 1.0)
-                local keyActive = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
+                local idleColor = imgui.ImVec4(0.48, 0.53, 0.62, 0.82)
+                local targetId = tonumber(FH_CTRL.watchedId)
+                local nick = ""
+                if targetId and type(sampGetPlayerNickname) == "function" then
+                    local nickOk, nickValue = pcall(sampGetPlayerNickname, targetId)
+                    if nickOk and nickValue then nick = fromGame(tostring(nickValue)) end
+                end
+                local status = fresh and (state.mode == "vehicle" and "ТРАНСПОРТ" or "ПЕШКОМ") or "НЕТ СВЕЖЕЙ СИНХРОНИЗАЦИИ"
 
-                imgui.TextColored(activeColor, EU("SPECTATE / ID " .. tostring(FH_CTRL.watchedId)))
+                imgui.TextColored(activeColor, EU("SPECTATE  /  ID " .. tostring(FH_CTRL.watchedId)))
                 imgui.SameLine()
-                local status = fresh and (state.mode == "vehicle" and "VEHICLE" or "ON FOOT") or "WAITING FOR SYNC"
                 imgui.TextColored(fresh and activeColor or idleColor, EU(status))
-
-                local function drawSpecKey(label, pressed, width)
-                    imgui.PushStyleColor(imgui.Col.Button, fresh and pressed and keyActive or keyIdle)
-                    imgui.PushStyleColor(imgui.Col.ButtonHovered, fresh and pressed and keyActive or keyIdle)
-                    imgui.PushStyleColor(imgui.Col.ButtonActive, keyActive)
-                    imgui.PushStyleColor(imgui.Col.Text, fresh and pressed and imgui.ImVec4(0.04, 0.05, 0.07, 1.0) or imgui.ImVec4(0.91, 0.93, 0.97, 1.0))
-                    imgui.Button(EU(label), V2(width or fs * 2.8, fs * 2.55))
-                    imgui.PopStyleColor(4)
+                local tabWidth = (imgui.GetContentRegionAvail().x - fs * 0.9) / 4
+                local tabNames = { "ОБЗОР", "КЛАВИШИ", "ПРОВЕРКИ", "КОМАНДЫ" }
+                for tabIndex = 1, 4 do
+                    if imgui.Button(EU(fromUi(tabNames[tabIndex])) .. "##specTab" .. tabIndex, V2(tabWidth, fs * 2.0)) then
+                        specUi.tab = tabIndex
+                    end
+                    if tabIndex < 4 then imgui.SameLine() end
                 end
+                imgui.Separator()
 
-                local function gap()
+                if specUi.tab == 1 then
+                    imgui.TextColored(activeColor, EU(fromUi("Наблюдаемый игрок")))
+                    imgui.TextWrapped(EU(fromUi((nick ~= "" and nick or "Имя пока недоступно") .. "  |  ID: " .. tostring(FH_CTRL.watchedId))))
+                    imgui.Text(EU(fromUi("Режим: " .. status)))
+                    if state.health ~= nil then
+                        imgui.SameLine()
+                        imgui.Text(EU(fromUi("Здоровье: " .. tostring(state.health))))
+                    end
+                    if state.armor ~= nil then
+                        imgui.SameLine()
+                        imgui.Text(EU(fromUi("Броня: " .. tostring(state.armor))))
+                    end
+                    if state.vehicleId ~= nil then
+                        imgui.Text(EU(fromUi("ID транспорта: " .. tostring(state.vehicleId))))
+                    end
+                    if fresh then
+                        imgui.TextColored(activeColor, EU(fromUi("Синхронизация: " .. tostring(math.floor(age * 1000)) .. " мс назад")))
+                    else
+                        imgui.TextColored(idleColor, EU(fromUi("Данные устарели. Показания клавиш не подставляются.")))
+                    end
+                    imgui.Spacing()
+                    if imgui.Button(EU(fromUi("Открыть клавиатуру")) .. "##specOverviewKeys", V2(fs * 13, fs * 2.1)) then specUi.tab = 2 end
                     imgui.SameLine()
-                end
+                    if imgui.Button(EU(fromUi("Проверить стату")) .. "##specOverviewStats", V2(fs * 13, fs * 2.1)) then
+                        specSendQuick({ label = "Статистика", command = "/getstats", target = true })
+                    end
+                    if FH_CTRL.specLastIp then
+                        imgui.TextColored(activeColor, EU(fromUi("Последний IP из /getip: " .. tostring(FH_CTRL.specLastIp))))
+                    else
+                        imgui.TextColored(idleColor, EU(fromUi("IP ещё не получен через /getip.")))
+                    end
 
-                -- Compact keyboard layout: WASD cluster, then modifier/action keys.
-                imgui.Spacing()
-                imgui.SetCursorPosX(imgui.GetCursorPosX() + fs * 7.0)
-                drawSpecKey("W", state.w)
-                imgui.NewLine()
-                imgui.SetCursorPosX(imgui.GetCursorPosX() + fs * 3.8)
-                drawSpecKey("A", state.a)
-                gap()
-                drawSpecKey("S", state.s)
-                gap()
-                drawSpecKey("D", state.d)
-                imgui.NewLine()
-                if state.mode == "vehicle" then
-                    drawSpecKey("SPACE", state.space, fs * 5.2)
-                    gap()
-                    drawSpecKey("H", state.horn)
-                    gap()
-                    drawSpecKey("ACT", state.action, fs * 3.5)
-                    gap()
-                    drawSpecKey("Q", state.lookLeft)
-                    gap()
-                    drawSpecKey("E", state.lookRight)
+                elseif specUi.tab == 2 then
+                    imgui.TextColored(activeColor, EU(fromUi("Клавиши наблюдаемого игрока")))
+                    local keyIdle = imgui.ImVec4(cfg.bg[1] * 0.72, cfg.bg[2] * 0.72, cfg.bg[3] * 0.78, 1.0)
+                    local keyActive = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
+                    local function drawSpecKey(label, pressed, keyWidth)
+                        imgui.PushStyleColor(imgui.Col.Button, fresh and pressed and keyActive or keyIdle)
+                        imgui.PushStyleColor(imgui.Col.ButtonHovered, fresh and pressed and keyActive or keyIdle)
+                        imgui.PushStyleColor(imgui.Col.ButtonActive, keyActive)
+                        imgui.PushStyleColor(imgui.Col.Text, fresh and pressed and imgui.ImVec4(0.04, 0.05, 0.07, 1.0) or imgui.ImVec4(0.91, 0.93, 0.97, 1.0))
+                        imgui.Button(EU(label), V2(keyWidth or fs * 3.0, fs * 2.55))
+                        imgui.PopStyleColor(4)
+                    end
+                    local function keyGap() imgui.SameLine() end
+                    imgui.Spacing()
+                    imgui.SetCursorPosX(imgui.GetCursorPosX() + fs * 7.0)
+                    drawSpecKey("W", state.w)
+                    imgui.NewLine()
+                    imgui.SetCursorPosX(imgui.GetCursorPosX() + fs * 3.8)
+                    drawSpecKey("A", state.a)
+                    keyGap()
+                    drawSpecKey("S", state.s)
+                    keyGap()
+                    drawSpecKey("D", state.d)
+                    imgui.NewLine()
+                    if state.mode == "vehicle" then
+                        drawSpecKey("SPACE", state.space, fs * 5.2)
+                        keyGap()
+                        drawSpecKey("H", state.horn)
+                        keyGap()
+                        drawSpecKey("ACT", state.action, fs * 3.5)
+                        keyGap()
+                        drawSpecKey("Q", state.lookLeft)
+                        keyGap()
+                        drawSpecKey("E", state.lookRight)
+                    else
+                        drawSpecKey("SHIFT", state.shift, fs * 4.2)
+                        keyGap()
+                        drawSpecKey("CTRL", state.ctrl, fs * 3.5)
+                        keyGap()
+                        drawSpecKey("SPACE", state.space, fs * 5.2)
+                        keyGap()
+                        drawSpecKey("LMB", state.lmb, fs * 3.5)
+                        keyGap()
+                        drawSpecKey("RMB", state.rmb, fs * 3.5)
+                    end
+                    imgui.Spacing()
+                    if not fresh then imgui.TextColored(idleColor, EU(fromUi("Ожидание свежего пакета синхронизации..."))) end
+
+                elseif specUi.tab == 3 then
+                    imgui.TextColored(activeColor, EU(fromUi("Быстрые проверки текущего игрока")))
+                    imgui.TextWrapped(EU(fromUi("Команды проверки отправляются сразу. ID берётся из текущего спека.")))
+                    imgui.PushItemWidth(-1)
+                    imgui.InputTextWithHint("##specCheckIp", EU(fromUi("IP для /getbanip или /pgetip")), specBuffers.ip, 48)
+                    imgui.PopItemWidth()
+                    if FH_CTRL.specLastIp then
+                        imgui.TextColored(idleColor, EU(fromUi("Последний IP: " .. tostring(FH_CTRL.specLastIp))))
+                        imgui.SameLine()
+                        if imgui.Button(EU(fromUi("Подставить")) .. "##specUseLastIp") then
+                            ffi.copy(specBuffers.ip, tostring(FH_CTRL.specLastIp))
+                        end
+                    end
+                    local quickWidth = (imgui.GetContentRegionAvail().x - fs * 0.6) / 2
+                    for checkIndex, item in ipairs(specQuickChecks) do
+                        if imgui.Button(EU(fromUi(item.label)) .. "##specQuick" .. checkIndex, V2(quickWidth, fs * 2.15)) then
+                            specSendQuick(item)
+                        end
+                        if checkIndex % 2 == 1 then imgui.SameLine() end
+                    end
+                    imgui.Separator()
+                    if imgui.Button(EU(fromUi("Причина бана IP")) .. "##specGetBanIp", V2(quickWidth, fs * 2.15)) then
+                        specSendQuick({ command = "/getbanip", ip = true })
+                    end
+                    imgui.SameLine()
+                    if imgui.Button(EU(fromUi("Найти по IP")) .. "##specPGetIp", V2(quickWidth, fs * 2.15)) then
+                        specSendQuick({ command = "/pgetip", ip = true })
+                    end
+
                 else
-                    drawSpecKey("SHIFT", state.shift, fs * 4.2)
-                    gap()
-                    drawSpecKey("CTRL", state.ctrl, fs * 3.5)
-                    gap()
-                    drawSpecKey("SPACE", state.space, fs * 5.2)
-                    gap()
-                    drawSpecKey("LMB", state.lmb, fs * 3.5)
-                    gap()
-                    drawSpecKey("RMB", state.rmb, fs * 3.5)
-                end
-                if not fresh then
-                    imgui.TextColored(idleColor, EU("No recent sync: key states are not guessed"))
+                    imgui.TextColored(activeColor, EU(fromUi("Команды сервера")))
+                    imgui.TextWrapped(EU(fromUi("Выбери команду. Для известных форм ID подставляется из текущего спека; неизвестные аргументы вводятся вручную.")))
+                    imgui.PushItemWidth(-1)
+                    imgui.InputTextWithHint("##specCommandSearch", EU(fromUi("Поиск команды...")), specBuffers.search, 64)
+                    imgui.PopItemWidth()
+                    local query = trim(getBuf(specBuffers.search)):lower()
+                    imgui.BeginChild("##specCommandList", V2(0, fs * 9.0), true)
+                    for groupIndex, group in ipairs(specCommandGroups) do
+                        local anyMatch = query == ""
+                        if not anyMatch then
+                            for _, command in ipairs(group.commands) do
+                                if command:lower():find(query, 1, true) then anyMatch = true break end
+                            end
+                        end
+                        if anyMatch and imgui.CollapsingHeader(EU(fromUi(group.title)) .. "##specGroup" .. groupIndex) then
+                            for _, command in ipairs(group.commands) do
+                                if query == "" or command:lower():find(query, 1, true) then
+                                    if imgui.Selectable(EU(command) .. "##specCommand" .. command, specUi.command == command) then
+                                        specSelectCommand(command)
+                                    end
+                                end
+                            end
+                        end
+                    end
+                    imgui.EndChild()
+
+                    if specUi.command and specUi.command ~= "" then
+                        imgui.Separator()
+                        imgui.TextColored(activeColor, EU(fromUi("Выбрано: " .. specUi.command)))
+                        local command = specUi.command
+                        if command == "/ban" or command == "/sban" then
+                            imgui.Text(EU(fromUi("ID берётся из текущего спека: " .. tostring(FH_CTRL.watchedId))))
+                            imgui.Text(EU(fromUi("Количество дней")))
+                            imgui.PushItemWidth(-1) imgui.InputText("##specDays", specBuffers.days, 8) imgui.PopItemWidth()
+                            imgui.Text(EU(fromUi("Причина")))
+                            imgui.PushItemWidth(-1) imgui.InputText("##specReason", specBuffers.reason, 128) imgui.PopItemWidth()
+                        elseif command == "/banip" then
+                            imgui.Text(EU(fromUi("IP-адрес")))
+                            imgui.PushItemWidth(-1) imgui.InputText("##specBanIp", specBuffers.ip, 48) imgui.PopItemWidth()
+                            imgui.Text(EU(fromUi("Количество дней")))
+                            imgui.PushItemWidth(-1) imgui.InputText("##specBanIpDays", specBuffers.days, 8) imgui.PopItemWidth()
+                            imgui.Text(EU(fromUi("Причина")))
+                            imgui.PushItemWidth(-1) imgui.InputText("##specBanIpReason", specBuffers.reason, 128) imgui.PopItemWidth()
+                        elseif command == "/warn" or command == "/kick" then
+                            imgui.Text(EU(fromUi("ID берётся из текущего спека: " .. tostring(FH_CTRL.watchedId))))
+                            imgui.Text(EU(fromUi("Причина")))
+                            imgui.PushItemWidth(-1) imgui.InputText("##specTargetReason", specBuffers.reason, 128) imgui.PopItemWidth()
+                        elseif command == "/avig" then
+                            imgui.Text(EU(fromUi("Ник игрока")))
+                            imgui.PushItemWidth(-1) imgui.InputText("##specAvigNick", specBuffers.nick, 32) imgui.PopItemWidth()
+                            imgui.Text(EU(fromUi("Причина")))
+                            imgui.PushItemWidth(-1) imgui.InputText("##specAvigReason", specBuffers.reason, 128) imgui.PopItemWidth()
+                        elseif command == "/mute" or command == "/jail" or command == "/getstats"
+                            or command == "/getoffstats" or command == "/getban" or command == "/checkinv"
+                            or command == "/getip" or command == "/makeleader" then
+                            imgui.Text(EU(fromUi("ID будет взят из текущего спека: " .. tostring(FH_CTRL.watchedId))))
+                        elseif command == "/pgetip" or command == "/getbanip" then
+                            imgui.Text(EU(fromUi("IP-адрес")))
+                            imgui.PushItemWidth(-1) imgui.InputText("##specSelectedIp", specBuffers.ip, 48) imgui.PopItemWidth()
+                            if FH_CTRL.specLastIp then imgui.TextColored(idleColor, EU(fromUi("Последний полученный IP: " .. tostring(FH_CTRL.specLastIp)))) end
+                        else
+                            imgui.Text(EU(fromUi("Аргументы команды (без имени команды)")))
+                            imgui.PushItemWidth(-1)
+                            imgui.InputTextWithHint("##specRawArgs", EU(fromUi("Введи параметры по подсказке сервера...")), specBuffers.args, 160)
+                            imgui.PopItemWidth()
+                            if FH_CTRL.watchedId ~= nil and imgui.Button(EU(fromUi("Подставить ID спека")) .. "##specPasteId") then
+                                ffi.copy(specBuffers.args, tostring(FH_CTRL.watchedId))
+                            end
+                        end
+                        imgui.Spacing()
+                        imgui.Checkbox(EU(fromUi("Подтверждаю отправку команды")), specConfirm)
+                        if imgui.Button(EU(fromUi("ОТПРАВИТЬ КОМАНДУ")) .. "##specSendCommand", V2(-1, fs * 2.35)) then
+                            specSendSelectedCommand()
+                        end
+                        local preview, previewError = specBuildSelectedCommand()
+                        if preview then
+                            imgui.TextWrapped(EU(fromUi("Предпросмотр: " .. preview)))
+                        elseif previewError then
+                            imgui.TextColored(idleColor, EU(fromUi(previewError)))
+                        end
+                    end
                 end
             end
             imgui.End()
             imgui.PopStyleColor(3)
         end)
-        if not okSpec then print("[ByFilippHelper] spectate keys overlay error: " .. tostring(specErr)) end
+        if not okSpec then print("[ByFilippHelper] spectate console error: " .. tostring(specErr)) end
     end)
 
     function G.ready() return not G.disabled and not G.initFailed end
