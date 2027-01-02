@@ -3745,7 +3745,7 @@ local function selNames()
             { "Репортов в списке", tostring(reportCount), ACC, "Текущая очередь" },
             { "Авто-/mp", cfg.automp and "ВКЛ" or "ВЫКЛ", cfg.automp and GREEN or GRAY, "Автоматизация мероприятий" },
             { "Проверка активности", active and tostring(checkedCount) or "НЕТ", active and GREEN or GRAY, active and "Игроков в проверке" or "Сейчас не запущена" },
-            { "ID из /re", tostring(watchedId or "-"), YEL, "Последний отслеживаемый ID" }
+            { "УВЕДОМЛЕНИЯ", tostring(#FH_CTRL.data.notifications), YEL, "Событий в центре уведомлений" }
         }
 
         local available = imgui.GetContentRegionAvail().x
