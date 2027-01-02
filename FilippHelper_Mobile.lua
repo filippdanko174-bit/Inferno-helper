@@ -139,9 +139,16 @@ end
 FH_CTRL = { secret = "", data = { activity = {}, notifications = {}, favorites = {}, errors = {}, toasts = {}, errorCount = 0, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true, toast = true, toastDuration = 4, toastPosition = 1, autoHp = true, uiScale = 1.0, fontScale = 1.0, animations = true, searchHotkey = 1, dashReports = true, dashAutomp = true, dashChecks = true, dashNotifications = true, dashQuickActions = true, dashActivity = true } }
 FH_CTRL.watchedId = nil
 FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }
+FH_CTRL.specUi = { tab = 1, command = nil }
+FH_CTRL.specLastIp = nil
+FH_CTRL.specAwaitIpUntil = 0
+FH_CTRL.specAwaitIpPlayerId = nil
 
 function FH_CTRL.resetSpectateKeyState()
     FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }
+    FH_CTRL.specLastIp = nil
+    FH_CTRL.specAwaitIpUntil = 0
+    FH_CTRL.specAwaitIpPlayerId = nil
 end
 
 function FH_CTRL.spectateKeyFlag(value, flag)
@@ -158,7 +165,7 @@ function FH_CTRL.spectateDirectionPressed(value, negative)
     return value == 128
 end
 
-function FH_CTRL.updateSpectateKeyState(playerId, data, mode)
+function FH_CTRL.updateSpectateKeyState(playerId, data, mode, vehicleId)
     local targetId = tonumber(watchedId)
     if not targetId or tonumber(playerId) ~= targetId or type(data) ~= "table" then
         return false
@@ -169,6 +176,10 @@ function FH_CTRL.updateSpectateKeyState(playerId, data, mode)
         playerId = targetId,
         mode = mode,
         updated = os.clock(),
+        health = tonumber(data.health or data.playerHealth),
+        armor = tonumber(data.armor or data.armour),
+        vehicleId = tonumber(vehicleId),
+        weaponId = tonumber(data.weaponId),
         w = FH_CTRL.spectateDirectionPressed(data.upDownKeys, true),
         s = FH_CTRL.spectateDirectionPressed(data.upDownKeys, false),
         a = FH_CTRL.spectateDirectionPressed(data.leftRightKeys, true),
@@ -5864,6 +5875,18 @@ local function onServerMessageImpl(color, text)
     pcall(chkCollect, text)
     if AD.expect then pcall(AD.chat, text) end
     local clean = text:gsub("{%x%x%x%x%x%x%x%x}", ""):gsub("{%x%x%x%x%x%x}", ""):gsub("%c", "")
+    if (tonumber(FH_CTRL.specAwaitIpUntil) or 0) >= os.clock() then
+        local ip = text:match("(%d+%.%d+%.%d+%.%d+)")
+        if ip then
+            local a, b, c, d = ip:match("^(%d+)%.(%d+)%.(%d+)%.(%d+)$")
+            a, b, c, d = tonumber(a), tonumber(b), tonumber(c), tonumber(d)
+            if a and b and c and d and a <= 255 and b <= 255 and c <= 255 and d <= 255 then
+                FH_CTRL.specLastIp = ip
+                FH_CTRL.specAwaitIpUntil = 0
+                FH_CTRL.toast("IP получен", ip .. "  |  /pgetip", "success")
+            end
+        end
+    end
     if not clean:find("Репорт", 1, true) then return end
 
     local name, id, body = clean:match("Репорт от ([A-Za-z0-9_]+)%[(%d+)%]%s*:%s*(.+)")
@@ -5889,15 +5912,21 @@ end
 
 function ev.onSendCommand(command)
     if type(command) ~= "string" then return end
-    local id = command:match("^/re%s+(%d+)")
+    local normalized = command:lower()
+    local id = normalized:match("^/re%s+(%d+)")
     if id then
         watchedId = id
         FH_CTRL.watchedId = id
         FH_CTRL.resetSpectateKeyState()
-    elseif command:match("^/re%s+off") or command:match("^/reoff") then
+    elseif normalized:match("^/re%s+off") or normalized:match("^/reoff") then
         watchedId = nil
         FH_CTRL.watchedId = nil
         FH_CTRL.resetSpectateKeyState()
+    end
+    local ipTarget = normalized:match("^/getip%s+(%d+)")
+    if ipTarget and tostring(ipTarget) == tostring(FH_CTRL.watchedId) then
+        FH_CTRL.specAwaitIpUntil = os.clock() + 10
+        FH_CTRL.specAwaitIpPlayerId = tostring(ipTarget)
     end
 end
 
@@ -5907,7 +5936,7 @@ function ev.onPlayerSync(playerId, data)
 end
 
 function ev.onVehicleSync(playerId, vehicleId, data)
-    local ok, err = pcall(FH_CTRL.updateSpectateKeyState, playerId, data, "vehicle")
+    local ok, err = pcall(FH_CTRL.updateSpectateKeyState, playerId, data, "vehicle", vehicleId)
     if not ok then pcall(FH_CTRL.captureError, "Spectate vehicle sync", err) end
 end
 
