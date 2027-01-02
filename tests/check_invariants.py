@@ -793,6 +793,7 @@ def check_script(path: Path) -> None:
             fail(f"{path.name}: Windows-style toast card / optional style guard is missing {marker}")
     spectate_keys_required = (
         "FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }",
+        "function FH_CTRL.resetSpectateKeyState()",
         "function FH_CTRL.updateSpectateKeyState(playerId, data, mode)",
         "function ev.onPlayerSync(playerId, data)",
         "function ev.onVehicleSync(playerId, vehicleId, data)",
@@ -806,6 +807,10 @@ def check_script(path: Path) -> None:
     for marker in spectate_keys_required:
         if marker not in source:
             fail(f"{path.name}: spectated player key overlay is missing {marker}")
+    fh_init_pos = source.index("FH_CTRL = { secret =")
+    spectate_state_init_pos = source.index("FH_CTRL.watchedId = nil")
+    if spectate_state_init_pos < fh_init_pos:
+        fail(f"{path.name}: spectator state is initialized before FH_CTRL exists")
     if source.count("function ev.onPlayerSync(") != 1 or source.count("function ev.onVehicleSync(") != 1:
         fail(f"{path.name}: spectate sync callbacks must be registered exactly once")
     report_record_marker = "FH_CTRL.record(" if path.name == "FilippHelper.lua" else 'FH_CTRL.record("Новый репорт"'
