@@ -4943,10 +4943,14 @@ local function renderPageSafely(index, page)
             end
 
             local favorites = FH_CTRL.data.favorites or {}
-            if #favorites > 0 then
+            local visibleFavorites = {}
+            for _, index in ipairs(favorites) do
+                if index ~= 8 and pages[index] then visibleFavorites[#visibleFavorites + 1] = index end
+            end
+            if #visibleFavorites > 0 then
                 imgui.Spacing()
                 imgui.TextColored(ACC, EU(fromUi("ИЗБРАННОЕ")))
-                for _, index in ipairs(favorites) do drawBtn(index) end
+                for _, index in ipairs(visibleFavorites) do drawBtn(index) end
             end
             if imgui.Button(U(fromUi("Глобальный поиск")) .. "##fhGlobalSearchOpenPC", V2(-1, fs * 1.8)) then G.searchOpen = true end
             for _, group in ipairs(groups) do
@@ -4973,9 +4977,6 @@ local function renderPageSafely(index, page)
         if G.searchOpen then
             drawGlobalSearch()
         else
-            imgui.TextColored(ACC, EU(page[1]))
-            imgui.SameLine()
-            if imgui.Button(U(fromUi("Поиск")) .. "##fhGlobalSearchHeaderPC", V2(fs * 8, fs * 1.7)) then G.searchOpen = true end
             if FH_CTRL.prefs.animations ~= false then
                 if G.lastRenderedPage ~= G.page then G.lastRenderedPage, G.pageAnimAt = G.page, os.clock() end
                 local pageProgress = easeOutCubic(G.pageAnimAt or 0, 0.18)
