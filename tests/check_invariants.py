@@ -11,8 +11,44 @@ def fail(message: str) -> None:
     print(f"[FAIL] {message}")
     raise SystemExit(1)
 
+def check_ui_encoding(path: Path, source: str) -> None:
+    if path.name != "FilippHelper.lua":
+        return
+
+    start = source.find("local function isUtf8(s)")
+    end = source.find("\nlocal function fromUi(s)", start)
+    if start < 0 or end < 0:
+        fail(f"{path.name}: UTF-8/CP1251 detection helper is missing")
+    if source.index("local function hint(s)") > source.index("local function title(s, sub)"):
+        fail(f"{path.name}: title() captures hint as a global instead of a local function")
+
+    helpers = source[start:end]
+    harness = r"""
+local enc8 = { encode = function(value) return "CP1251:" .. value end }
+HELPERS
+local utf8Text = "Прозрачность фона"
+assert(isUtf8(utf8Text), "valid UTF-8 text was rejected")
+assert(toUi(utf8Text) == utf8Text, "UTF-8 GUI text was encoded twice")
+local cp1251Text = string.char(207, 240, 238, 231, 240, 224, 247, 237, 238, 241, 242, 252)
+assert(not isUtf8(cp1251Text), "legacy CP1251 text was mistaken for UTF-8")
+assert(toUi(cp1251Text) == "CP1251:" .. cp1251Text, "legacy CP1251 text was not converted")
+assert(not isUtf8(string.char(0xC0, 0xAF)), "overlong UTF-8 sequence was accepted")
+"""
+    harness = harness.replace("HELPERS", helpers)
+    result = subprocess.run(
+        ["lua5.1", "-"],
+        input=harness,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        fail(f"{path.name}: GUI text encoding tests failed: {result.stderr or result.stdout}")
+    print(f"[OK] {path.name}: GUI text encoding and local hint scope")
+
 def check_script(path: Path) -> None:
     source = path.read_text(encoding="utf-8")
+    check_ui_encoding(path, source)
     page_ids = [int(value) for value in re.findall(r"pages\[(\d+)\]\s*=", source)]
     if set(page_ids) != EXPECTED_PAGES:
         fail(f"{path.name}: expected pages 1..18, got {sorted(set(page_ids))}")
