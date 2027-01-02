@@ -178,7 +178,7 @@ end
 FH_CTRL = { secret = "", data = { activity = {}, notifications = {}, favorites = {}, errors = {}, toasts = {}, errorCount = 0, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true, toast = true, toastDuration = 4, toastPosition = 1, autoHp = true, uiScale = 1.0, fontScale = 1.0, animations = true, searchHotkey = 1, dashReports = true, dashAutomp = true, dashChecks = true, dashNotifications = true, dashQuickActions = true, dashActivity = true } }
 FH_CTRL.watchedId = nil
 FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }
-FH_CTRL.specUi = { tab = 1, command = nil }
+FH_CTRL.specUi = { tab = 3, command = nil }
 FH_CTRL.specLastIp = nil
 FH_CTRL.specAwaitIpUntil = 0
 FH_CTRL.specAwaitIpPlayerId = nil
@@ -5327,7 +5327,8 @@ local function renderPageSafely(index, page)
     end)
 
     local spectateKeyWindow = imgui.new.bool(true)
-    local specUi = FH_CTRL.specUi or { tab = 1, command = nil }
+    local spectateKeyboardWindow = imgui.new.bool(true)
+    local specUi = FH_CTRL.specUi or { tab = 3, command = nil }
     FH_CTRL.specUi = specUi
     local specBuffers = {
         days = buf(8), reason = buf(128), ip = buf(48), nick = buf(32),
@@ -5493,9 +5494,9 @@ local function renderPageSafely(index, page)
     end, function(self)
         self.HideCursor = false
         local okSpec, specErr = pcall(function()
-            local width = math.max(fs * 20, math.min(sw - fs * 2, fs * 36))
-            local height = math.max(fs * 15, math.min(sh - fs * 2, fs * 34))
-            imgui.SetNextWindowPos(V2((sw - width) * 0.5, math.max(fs, sh - height - fs)), imgui.Cond.Always)
+            local width = math.min(sw - fs * 2, math.max(fs * 16, math.min(sw * 0.48, fs * 23)))
+            local height = math.min(sh - fs * 2, math.max(fs * 13, math.min(sh * 0.66, fs * 24)))
+            imgui.SetNextWindowPos(V2(math.max(fs, sw - width - fs), math.max(fs, (sh - height) * 0.42)), imgui.Cond.Always)
             imgui.SetNextWindowSize(V2(width, height), imgui.Cond.Always)
             imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(cfg.bg[1] * 0.42, cfg.bg[2] * 0.42, cfg.bg[3] * 0.48, 0.97))
             imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.68))
@@ -5518,13 +5519,14 @@ local function renderPageSafely(index, page)
                 imgui.TextColored(activeColor, EU("SPECTATE  /  ID " .. tostring(FH_CTRL.watchedId)))
                 imgui.SameLine()
                 imgui.TextColored(fresh and activeColor or idleColor, EU(status))
-                local tabWidth = (imgui.GetContentRegionAvail().x - fs * 0.9) / 4
-                local tabNames = { "ОБЗОР", "КЛАВИШИ", "ПРОВЕРКИ", "КОМАНДЫ" }
-                for tabIndex = 1, 4 do
-                    if imgui.Button(EU(fromUi(tabNames[tabIndex])) .. "##specTab" .. tabIndex, V2(tabWidth, fs * 2.0)) then
-                        specUi.tab = tabIndex
+                local tabWidth = (imgui.GetContentRegionAvail().x - fs * 0.6) / 3
+                local tabNames = { "ОБЗОР", "ПРОВЕРКИ", "КОМАНДЫ" }
+                local tabValues = { 1, 3, 4 }
+                for tabIndex = 1, 3 do
+                    if imgui.Button(EU(fromUi(tabNames[tabIndex])) .. "##specTab" .. tabIndex, V2(tabWidth, fs * 1.8)) then
+                        specUi.tab = tabValues[tabIndex]
                     end
-                    if tabIndex < 4 then imgui.SameLine() end
+                    if tabIndex < 3 then imgui.SameLine() end
                 end
                 imgui.Separator()
 
@@ -5549,7 +5551,7 @@ local function renderPageSafely(index, page)
                         imgui.TextColored(idleColor, EU(fromUi("Данные устарели. Показания клавиш не подставляются.")))
                     end
                     imgui.Spacing()
-                    if imgui.Button(EU(fromUi("Открыть клавиатуру")) .. "##specOverviewKeys", V2(fs * 13, fs * 2.1)) then specUi.tab = 2 end
+                    if imgui.Button(EU(fromUi("Открыть проверки")) .. "##specOverviewChecks", V2(fs * 13, fs * 1.9)) then specUi.tab = 3 end
                     imgui.SameLine()
                     if imgui.Button(EU(fromUi("Проверить стату")) .. "##specOverviewStats", V2(fs * 13, fs * 2.1)) then
                         specSendQuick({ label = "Статистика", command = "/getstats", target = true })
@@ -5559,54 +5561,6 @@ local function renderPageSafely(index, page)
                     else
                         imgui.TextColored(idleColor, EU(fromUi("IP ещё не получен через /getip.")))
                     end
-
-                elseif specUi.tab == 2 then
-                    imgui.TextColored(activeColor, EU(fromUi("Клавиши наблюдаемого игрока")))
-                    local keyIdle = imgui.ImVec4(cfg.bg[1] * 0.72, cfg.bg[2] * 0.72, cfg.bg[3] * 0.78, 1.0)
-                    local keyActive = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
-                    local function drawSpecKey(label, pressed, keyWidth)
-                        imgui.PushStyleColor(imgui.Col.Button, fresh and pressed and keyActive or keyIdle)
-                        imgui.PushStyleColor(imgui.Col.ButtonHovered, fresh and pressed and keyActive or keyIdle)
-                        imgui.PushStyleColor(imgui.Col.ButtonActive, keyActive)
-                        imgui.PushStyleColor(imgui.Col.Text, fresh and pressed and imgui.ImVec4(0.04, 0.05, 0.07, 1.0) or imgui.ImVec4(0.91, 0.93, 0.97, 1.0))
-                        imgui.Button(EU(label), V2(keyWidth or fs * 3.0, fs * 2.55))
-                        imgui.PopStyleColor(4)
-                    end
-                    local function keyGap() imgui.SameLine() end
-                    imgui.Spacing()
-                    imgui.SetCursorPosX(imgui.GetCursorPosX() + fs * 7.0)
-                    drawSpecKey("W", state.w)
-                    imgui.NewLine()
-                    imgui.SetCursorPosX(imgui.GetCursorPosX() + fs * 3.8)
-                    drawSpecKey("A", state.a)
-                    keyGap()
-                    drawSpecKey("S", state.s)
-                    keyGap()
-                    drawSpecKey("D", state.d)
-                    imgui.NewLine()
-                    if state.mode == "vehicle" then
-                        drawSpecKey("SPACE", state.space, fs * 5.2)
-                        keyGap()
-                        drawSpecKey("H", state.horn)
-                        keyGap()
-                        drawSpecKey("ACT", state.action, fs * 3.5)
-                        keyGap()
-                        drawSpecKey("Q", state.lookLeft)
-                        keyGap()
-                        drawSpecKey("E", state.lookRight)
-                    else
-                        drawSpecKey("SHIFT", state.shift, fs * 4.2)
-                        keyGap()
-                        drawSpecKey("CTRL", state.ctrl, fs * 3.5)
-                        keyGap()
-                        drawSpecKey("SPACE", state.space, fs * 5.2)
-                        keyGap()
-                        drawSpecKey("LMB", state.lmb, fs * 3.5)
-                        keyGap()
-                        drawSpecKey("RMB", state.rmb, fs * 3.5)
-                    end
-                    imgui.Spacing()
-                    if not fresh then imgui.TextColored(idleColor, EU(fromUi("Ожидание свежего пакета синхронизации..."))) end
 
                 elseif specUi.tab == 3 then
                     imgui.TextColored(activeColor, EU(fromUi("Быстрые проверки текущего игрока")))
@@ -5719,6 +5673,71 @@ local function renderPageSafely(index, page)
                             imgui.TextColored(idleColor, EU(fromUi(previewError)))
                         end
                     end
+                end
+            end
+            imgui.End()
+            imgui.PopStyleColor(3)
+
+            -- Компактная клавиатура закреплена в левом нижнем углу.
+            local state = FH_CTRL.spectateKeyState or {}
+            local age = (tonumber(state.updated) or 0) > 0 and (os.clock() - state.updated) or 999
+            local fresh = age >= 0 and age <= 0.45
+            local activeColor = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
+            local idleColor = imgui.ImVec4(0.48, 0.53, 0.62, 0.82)
+            local keyIdle = imgui.ImVec4(cfg.bg[1] * 0.72, cfg.bg[2] * 0.72, cfg.bg[3] * 0.78, 1.0)
+            local keyActive = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
+            local keyboardWidth = math.min(sw - fs * 2, math.max(fs * 17, math.min(sw * 0.52, fs * 22)))
+            imgui.SetNextWindowPos(V2(fs, math.max(fs, sh - fs * 10.2)), imgui.Cond.Always)
+            imgui.SetNextWindowSize(V2(keyboardWidth, 0), imgui.Cond.Always)
+            imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(cfg.bg[1] * 0.42, cfg.bg[2] * 0.42, cfg.bg[3] * 0.48, 0.97))
+            imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.68))
+            imgui.PushStyleColor(imgui.Col.Text, imgui.ImVec4(0.93, 0.95, 0.99, 1.0))
+            if imgui.Begin("##ByFilippSpectateKeyboard", spectateKeyboardWindow, specWindowFlags) then
+                imgui.TextColored(activeColor, EU("КЛАВИШИ  /  ID " .. tostring(FH_CTRL.watchedId)))
+                imgui.SameLine()
+                imgui.TextColored(fresh and activeColor or idleColor, EU(fresh and (state.mode == "vehicle" and "ТРАНСПОРТ" or "ПЕШКОМ") or "НЕТ СИНХРОНИЗАЦИИ"))
+                local function drawSpecKey(label, pressed, keyWidth)
+                    imgui.PushStyleColor(imgui.Col.Button, fresh and pressed and keyActive or keyIdle)
+                    imgui.PushStyleColor(imgui.Col.ButtonHovered, fresh and pressed and keyActive or keyIdle)
+                    imgui.PushStyleColor(imgui.Col.ButtonActive, keyActive)
+                    imgui.PushStyleColor(imgui.Col.Text, fresh and pressed and imgui.ImVec4(0.04, 0.05, 0.07, 1.0) or imgui.ImVec4(0.91, 0.93, 0.97, 1.0))
+                    imgui.Button(EU(label), V2(keyWidth or fs * 2.7, fs * 2.15))
+                    imgui.PopStyleColor(4)
+                end
+                local function keyGap() imgui.SameLine() end
+                imgui.SetCursorPosX(imgui.GetCursorPosX() + fs * 6.7)
+                drawSpecKey("W", state.w)
+                imgui.NewLine()
+                imgui.SetCursorPosX(imgui.GetCursorPosX() + fs * 3.5)
+                drawSpecKey("A", state.a)
+                keyGap()
+                drawSpecKey("S", state.s)
+                keyGap()
+                drawSpecKey("D", state.d)
+                imgui.NewLine()
+                if state.mode == "vehicle" then
+                    drawSpecKey("SPACE", state.space, fs * 4.2)
+                    keyGap()
+                    drawSpecKey("H", state.horn)
+                    keyGap()
+                    drawSpecKey("ACT", state.action, fs * 3.0)
+                    keyGap()
+                    drawSpecKey("Q", state.lookLeft)
+                    keyGap()
+                    drawSpecKey("E", state.lookRight)
+                else
+                    drawSpecKey("SHIFT", state.shift, fs * 3.5)
+                    keyGap()
+                    drawSpecKey("CTRL", state.ctrl, fs * 3.0)
+                    keyGap()
+                    drawSpecKey("SPACE", state.space, fs * 4.2)
+                    keyGap()
+                    drawSpecKey("LMB", state.lmb, fs * 2.7)
+                    keyGap()
+                    drawSpecKey("RMB", state.rmb, fs * 2.7)
+                end
+                if not fresh then
+                    imgui.TextColored(idleColor, EU(fromUi("Ожидание свежего пакета синхронизации...")))
                 end
             end
             imgui.End()
