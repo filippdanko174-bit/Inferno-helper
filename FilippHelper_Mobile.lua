@@ -20,6 +20,61 @@ local SEND_GAP = 1100
 local MAX_REPORTS = 15
 
 local watchedId = nil
+local spectateKeyState = { updated = 0, mode = nil, playerId = nil }
+
+local function resetSpectateKeyState()
+    spectateKeyState = { updated = 0, mode = nil, playerId = nil }
+end
+
+local function spectateKeyFlag(value, flag)
+    value = tonumber(value)
+    if not value or value < 0 then return false end
+    return math.floor(value / flag) % 2 == 1
+end
+
+local function spectateDirectionPressed(value, negative)
+    value = tonumber(value)
+    if not value then return false end
+    value = math.floor(value) % 65536
+    if negative then return value == 65408 end
+    return value == 128
+end
+
+local function updateSpectateKeyState(playerId, data, mode)
+    local targetId = tonumber(watchedId)
+    if not targetId or tonumber(playerId) ~= targetId or type(data) ~= "table" then
+        return false
+    end
+
+    local keys = tonumber(data.keysData) or 0
+    local nextState = {
+        playerId = targetId,
+        mode = mode,
+        updated = os.clock(),
+        w = spectateDirectionPressed(data.upDownKeys, true),
+        s = spectateDirectionPressed(data.upDownKeys, false),
+        a = spectateDirectionPressed(data.leftRightKeys, true),
+        d = spectateDirectionPressed(data.leftRightKeys, false)
+    }
+
+    if mode == "foot" then
+        nextState.shift = spectateKeyFlag(keys, 32)
+        nextState.space = spectateKeyFlag(keys, 8)
+        nextState.fire = spectateKeyFlag(keys, 4)
+        nextState.aim = spectateKeyFlag(keys, 128)
+        nextState.crouch = spectateKeyFlag(keys, 2)
+    else
+        nextState.space = spectateKeyFlag(keys, 128)
+        nextState.alt = spectateKeyFlag(keys, 4)
+        nextState.horn = spectateKeyFlag(keys, 2)
+        nextState.action = spectateKeyFlag(keys, 1)
+        nextState.lookLeft = spectateKeyFlag(keys, 256)
+        nextState.lookRight = spectateKeyFlag(keys, 64)
+    end
+
+    spectateKeyState = nextState
+    return true
+end
 local reports = {}
 
 local function lowerCyr(c)
@@ -5373,6 +5428,70 @@ local function renderPageSafely(index, page)
         if not okToast then print("[ByFilippHelper] toast overlay error: " .. tostring(toastErr)) end
     end)
 
+    local spectateKeyWindow = imgui.new.bool(true)
+    imgui.OnFrame(function()
+        return watchedId ~= nil
+    end, function(self)
+        self.HideCursor = not (G.show and G.show[0])
+        local okSpec, specErr = pcall(function()
+            local width = math.max(fs * 17, math.min(sw - fs * 2, fs * 29))
+            imgui.SetNextWindowPos(V2((sw - width) * 0.5, math.max(fs, sh - fs * 8.5)), imgui.Cond.Always)
+            imgui.SetNextWindowSize(V2(width, 0), imgui.Cond.Always)
+            imgui.PushStyleColor(imgui.Col.WindowBg, imgui.ImVec4(cfg.bg[1] * 0.42, cfg.bg[2] * 0.42, cfg.bg[3] * 0.48, 0.96))
+            imgui.PushStyleColor(imgui.Col.Border, imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 0.58))
+            imgui.PushStyleColor(imgui.Col.Text, imgui.ImVec4(0.93, 0.95, 0.99, 1.0))
+
+            if imgui.Begin("##ByFilippSpectateKeys", spectateKeyWindow, toastFlags) then
+                local state = spectateKeyState or {}
+                local fresh = (tonumber(state.updated) or 0) > 0 and (os.clock() - state.updated) <= 1.6
+                local activeColor = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
+                local idleColor = imgui.ImVec4(0.48, 0.53, 0.62, 0.78)
+
+                imgui.TextColored(activeColor, EU("SPECTATE / ID " .. tostring(watchedId)))
+                imgui.SameLine()
+                local status = fresh and (state.mode == "vehicle" and "IN VEHICLE" or "ON FOOT") or "NO SYNC DATA"
+                imgui.TextColored(fresh and activeColor or idleColor, EU(status))
+
+                if fresh then
+                    local function drawSpecKey(label, pressed)
+                        imgui.TextColored(pressed and activeColor or idleColor, EU("[" .. label .. "]"))
+                        imgui.SameLine()
+                    end
+
+                    imgui.Text(EU("MOVE"))
+                    imgui.SameLine()
+                    drawSpecKey("W", state.w)
+                    drawSpecKey("A", state.a)
+                    drawSpecKey("S", state.s)
+                    drawSpecKey("D", state.d)
+                    imgui.NewLine()
+
+                    imgui.Text(EU("ACTIONS"))
+                    imgui.SameLine()
+                    if state.mode == "vehicle" then
+                        drawSpecKey("SPACE", state.space)
+                        drawSpecKey("ALT", state.alt)
+                        drawSpecKey("H", state.horn)
+                        drawSpecKey("ACTION", state.action)
+                        drawSpecKey("Q", state.lookLeft)
+                        drawSpecKey("E", state.lookRight)
+                    else
+                        drawSpecKey("SHIFT", state.shift)
+                        drawSpecKey("SPACE", state.space)
+                        drawSpecKey("CTRL/LMB", state.fire)
+                        drawSpecKey("RMB", state.aim)
+                        drawSpecKey("C", state.crouch)
+                    end
+                else
+                    imgui.TextColored(idleColor, EU("WAITING FOR TARGET SYNC"))
+                end
+            end
+            imgui.End()
+            imgui.PopStyleColor(3)
+        end)
+        if not okSpec then print("[ByFilippHelper] spectate keys overlay error: " .. tostring(specErr)) end
+    end)
+
     function G.ready() return not G.disabled and not G.initFailed end
     function G.toggle() G.show[0] = not G.show[0] end
     return G
@@ -5432,8 +5551,23 @@ end
 function ev.onSendCommand(command)
     if type(command) ~= "string" then return end
     local id = command:match("^/re%s+(%d+)")
-    if id then watchedId = id
-    elseif command:match("^/re%s+off") or command:match("^/reoff") then watchedId = nil end
+    if id then
+        watchedId = id
+        resetSpectateKeyState()
+    elseif command:match("^/re%s+off") or command:match("^/reoff") then
+        watchedId = nil
+        resetSpectateKeyState()
+    end
+end
+
+function ev.onPlayerSync(playerId, data)
+    local ok, err = pcall(updateSpectateKeyState, playerId, data, "foot")
+    if not ok then pcall(FH_CTRL.captureError, "Spectate player sync", err) end
+end
+
+function ev.onVehicleSync(playerId, vehicleId, data)
+    local ok, err = pcall(updateSpectateKeyState, playerId, data, "vehicle")
+    if not ok then pcall(FH_CTRL.captureError, "Spectate vehicle sync", err) end
 end
 
 
