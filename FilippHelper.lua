@@ -4931,13 +4931,16 @@ local function renderPageSafely(index, page)
                 { "СИСТЕМА", { 15, 16, 17, 18 } }
             }
             local used = {}
-            local function drawBtn(index)
+            local function drawBtn(index, scope)
                 local page = pages[index]
-                if not page or used[index] then return end
-                used[index] = true
+                if not page then return end
+                if scope ~= "favorite" then
+                    if used[index] then return end
+                    used[index] = true
+                end
                 local active = G.page == index
                 if active then imgui.PushStyleColor(imgui.Col.Button, ACC) end
-                local clicked = imgui.Button(U(page[1]) .. "##p" .. index, V2(-1, fs * 2.1))
+                local clicked = imgui.Button(U(page[1]) .. "##p" .. tostring(scope or "regular") .. index, V2(-1, fs * 2.1))
                 if active then imgui.PopStyleColor() end
                 if clicked then G.page = index end
             end
@@ -4950,7 +4953,7 @@ local function renderPageSafely(index, page)
             if #visibleFavorites > 0 then
                 imgui.Spacing()
                 imgui.TextColored(ACC, EU(fromUi("ИЗБРАННОЕ")))
-                for _, index in ipairs(visibleFavorites) do drawBtn(index) end
+                for _, index in ipairs(visibleFavorites) do drawBtn(index, "favorite") end
             end
             if imgui.Button(U(fromUi("Глобальный поиск")) .. "##fhGlobalSearchOpenPC", V2(-1, fs * 1.8)) then G.searchOpen = true end
             for _, group in ipairs(groups) do
