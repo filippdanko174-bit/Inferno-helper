@@ -176,15 +176,16 @@ function FH_CTRL.updateSpectateKeyState(playerId, data, mode)
     }
 
     if mode == "foot" then
-        nextState.shift = FH_CTRL.spectateKeyFlag(keys, 32)
-        nextState.space = FH_CTRL.spectateKeyFlag(keys, 8)
-        nextState.fire = FH_CTRL.spectateKeyFlag(keys, 4)
-        nextState.aim = FH_CTRL.spectateKeyFlag(keys, 128)
-        nextState.crouch = FH_CTRL.spectateKeyFlag(keys, 2)
+        -- SA-MP keysData: sprint=8, jump=32, fire=4, secondary attack=16, crouch=2.
+        nextState.shift = FH_CTRL.spectateKeyFlag(keys, 8)
+        nextState.space = FH_CTRL.spectateKeyFlag(keys, 32)
+        nextState.lmb = FH_CTRL.spectateKeyFlag(keys, 4)
+        nextState.rmb = FH_CTRL.spectateKeyFlag(keys, 16)
+        nextState.ctrl = FH_CTRL.spectateKeyFlag(keys, 2)
     else
+        -- In vehicles key 128 is handbrake; fire/action/look flags retain SA-MP bit values.
         nextState.space = FH_CTRL.spectateKeyFlag(keys, 128)
-        nextState.alt = FH_CTRL.spectateKeyFlag(keys, 4)
-        nextState.horn = FH_CTRL.spectateKeyFlag(keys, 2)
+        nextState.horn = FH_CTRL.spectateKeyFlag(keys, 4)
         nextState.action = FH_CTRL.spectateKeyFlag(keys, 1)
         nextState.lookLeft = FH_CTRL.spectateKeyFlag(keys, 256)
         nextState.lookRight = FH_CTRL.spectateKeyFlag(keys, 64)
@@ -5444,47 +5445,67 @@ local function renderPageSafely(index, page)
 
             if imgui.Begin("##ByFilippSpectateKeys", spectateKeyWindow, toastFlags) then
                 local state = FH_CTRL.spectateKeyState or {}
-                local fresh = (tonumber(state.updated) or 0) > 0 and (os.clock() - state.updated) <= 1.6
+                -- Sync packets arrive frequently; expire quickly instead of displaying stale presses.
+                local age = (tonumber(state.updated) or 0) > 0 and (os.clock() - state.updated) or 999
+                local fresh = age >= 0 and age <= 0.45
                 local activeColor = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
                 local idleColor = imgui.ImVec4(0.48, 0.53, 0.62, 0.78)
+                local keyIdle = imgui.ImVec4(cfg.bg[1] * 0.72, cfg.bg[2] * 0.72, cfg.bg[3] * 0.78, 1.0)
+                local keyActive = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
 
                 imgui.TextColored(activeColor, EU("SPECTATE / ID " .. tostring(FH_CTRL.watchedId)))
                 imgui.SameLine()
-                local status = fresh and (state.mode == "vehicle" and "IN VEHICLE" or "ON FOOT") or "NO SYNC DATA"
+                local status = fresh and (state.mode == "vehicle" and "VEHICLE" or "ON FOOT") or "WAITING FOR SYNC"
                 imgui.TextColored(fresh and activeColor or idleColor, EU(status))
 
-                if fresh then
-                    local function drawSpecKey(label, pressed)
-                        imgui.TextColored(pressed and activeColor or idleColor, EU("[" .. label .. "]"))
-                        imgui.SameLine()
-                    end
+                local function drawSpecKey(label, pressed, width)
+                    imgui.PushStyleColor(imgui.Col.Button, fresh and pressed and keyActive or keyIdle)
+                    imgui.PushStyleColor(imgui.Col.ButtonHovered, fresh and pressed and keyActive or keyIdle)
+                    imgui.PushStyleColor(imgui.Col.ButtonActive, keyActive)
+                    imgui.PushStyleColor(imgui.Col.Text, fresh and pressed and imgui.ImVec4(0.04, 0.05, 0.07, 1.0) or imgui.ImVec4(0.91, 0.93, 0.97, 1.0))
+                    imgui.Button(EU(label), V2(width or fs * 2.8, fs * 2.55))
+                    imgui.PopStyleColor(4)
+                end
 
-                    imgui.Text(EU("MOVE"))
+                local function gap()
                     imgui.SameLine()
-                    drawSpecKey("W", state.w)
-                    drawSpecKey("A", state.a)
-                    drawSpecKey("S", state.s)
-                    drawSpecKey("D", state.d)
-                    imgui.NewLine()
+                end
 
-                    imgui.Text(EU("ACTIONS"))
-                    imgui.SameLine()
-                    if state.mode == "vehicle" then
-                        drawSpecKey("SPACE", state.space)
-                        drawSpecKey("ALT", state.alt)
-                        drawSpecKey("H", state.horn)
-                        drawSpecKey("ACTION", state.action)
-                        drawSpecKey("Q", state.lookLeft)
-                        drawSpecKey("E", state.lookRight)
-                    else
-                        drawSpecKey("SHIFT", state.shift)
-                        drawSpecKey("SPACE", state.space)
-                        drawSpecKey("CTRL/LMB", state.fire)
-                        drawSpecKey("RMB", state.aim)
-                        drawSpecKey("C", state.crouch)
-                    end
+                -- Compact keyboard layout: WASD cluster, then modifier/action keys.
+                imgui.Spacing()
+                imgui.SetCursorPosX(imgui.GetCursorPosX() + fs * 7.0)
+                drawSpecKey("W", state.w)
+                imgui.NewLine()
+                imgui.SetCursorPosX(imgui.GetCursorPosX() + fs * 3.8)
+                drawSpecKey("A", state.a)
+                gap()
+                drawSpecKey("S", state.s)
+                gap()
+                drawSpecKey("D", state.d)
+                imgui.NewLine()
+                if state.mode == "vehicle" then
+                    drawSpecKey("SPACE", state.space, fs * 5.2)
+                    gap()
+                    drawSpecKey("H", state.horn)
+                    gap()
+                    drawSpecKey("ACT", state.action, fs * 3.5)
+                    gap()
+                    drawSpecKey("Q", state.lookLeft)
+                    gap()
+                    drawSpecKey("E", state.lookRight)
                 else
-                    imgui.TextColored(idleColor, EU("WAITING FOR TARGET SYNC"))
+                    drawSpecKey("SHIFT", state.shift, fs * 4.2)
+                    gap()
+                    drawSpecKey("CTRL", state.ctrl, fs * 3.5)
+                    gap()
+                    drawSpecKey("SPACE", state.space, fs * 5.2)
+                    gap()
+                    drawSpecKey("LMB", state.lmb, fs * 3.5)
+                    gap()
+                    drawSpecKey("RMB", state.rmb, fs * 3.5)
+                end
+                if not fresh then
+                    imgui.TextColored(idleColor, EU("No recent sync: key states are not guessed"))
                 end
             end
             imgui.End()
