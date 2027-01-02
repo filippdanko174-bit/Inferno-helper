@@ -9,7 +9,50 @@ if encOk and encoding then
     enc8 = encoding.UTF8
 end
 local GUI_ENCODING_OK = enc8 ~= nil
-local function toUi(s) if enc8 then return enc8:encode(s) end return s end
+local function isUtf8(s)
+    local i, n = 1, #s
+    while i <= n do
+        local b1 = s:byte(i)
+        if b1 <= 0x7F then
+            i = i + 1
+        elseif b1 >= 0xC2 and b1 <= 0xDF then
+            local b2 = s:byte(i + 1)
+            if not b2 or b2 < 0x80 or b2 > 0xBF then return false end
+            i = i + 2
+        elseif b1 == 0xE0 then
+            local b2, b3 = s:byte(i + 1, i + 2)
+            if not b2 or not b3 or b2 < 0xA0 or b2 > 0xBF or b3 < 0x80 or b3 > 0xBF then return false end
+            i = i + 3
+        elseif (b1 >= 0xE1 and b1 <= 0xEC) or (b1 >= 0xEE and b1 <= 0xEF) then
+            local b2, b3 = s:byte(i + 1, i + 2)
+            if not b2 or not b3 or b2 < 0x80 or b2 > 0xBF or b3 < 0x80 or b3 > 0xBF then return false end
+            i = i + 3
+        elseif b1 == 0xED then
+            local b2, b3 = s:byte(i + 1, i + 2)
+            if not b2 or not b3 or b2 < 0x80 or b2 > 0x9F or b3 < 0x80 or b3 > 0xBF then return false end
+            i = i + 3
+        elseif b1 == 0xF0 then
+            local b2, b3, b4 = s:byte(i + 1, i + 3)
+            if not b2 or not b3 or not b4 or b2 < 0x90 or b2 > 0xBF or b3 < 0x80 or b3 > 0xBF or b4 < 0x80 or b4 > 0xBF then return false end
+            i = i + 4
+        elseif b1 >= 0xF1 and b1 <= 0xF3 then
+            local b2, b3, b4 = s:byte(i + 1, i + 3)
+            if not b2 or not b3 or not b4 or b2 < 0x80 or b2 > 0xBF or b3 < 0x80 or b3 > 0xBF or b4 < 0x80 or b4 > 0xBF then return false end
+            i = i + 4
+        elseif b1 == 0xF4 then
+            local b2, b3, b4 = s:byte(i + 1, i + 3)
+            if not b2 or not b3 or not b4 or b2 < 0x80 or b2 > 0x8F or b3 < 0x80 or b3 > 0xBF or b4 < 0x80 or b4 > 0xBF then return false end
+            i = i + 4
+        else
+            return false
+        end
+    end
+    return true
+end
+local function toUi(s)
+    if enc8 and not isUtf8(s) then return enc8:encode(s) end
+    return s
+end
 local function fromUi(s) if enc8 then return enc8:decode(s) end return s end
 local function toGame(s) return s end
 local function fromGame(s) return s end
@@ -3159,6 +3202,8 @@ local function setupGui()
     end
     local function EU(s) return (toUi(tostring(s)):gsub("%%", "%%%%")) end
 
+    local function hint(s) return imgui.TextColored(GRAY, EU(s)) end
+
     local function bigText(s, color)
         local pushed = G.big and pcall(imgui.PushFont, G.big)
         imgui.TextColored(color or ACC, EU(s))
@@ -3178,8 +3223,6 @@ local function setupGui()
         imgui.PopStyleColor(2)
         return clicked
     end
-
-    local function hint(s) return imgui.TextColored(GRAY, EU(s)) end
 
 
     -- Complete GTA: San Andreas vehicle model range: IDs 400 through 611, including special and military vehicles.
