@@ -63,22 +63,20 @@ local SEND_GAP = 1100
 local MAX_REPORTS = 15
 
 local watchedId = nil
-local spectateKeyState = { updated = 0, mode = nil, playerId = nil }
 FH_CTRL.watchedId = nil
-FH_CTRL.spectateKeyState = spectateKeyState
+FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }
 
-local function resetSpectateKeyState()
-    spectateKeyState = { updated = 0, mode = nil, playerId = nil }
-    FH_CTRL.spectateKeyState = spectateKeyState
+function FH_CTRL.FH_CTRL.resetSpectateKeyState()
+    FH_CTRL.spectateKeyState = { updated = 0, mode = nil, playerId = nil }
 end
 
-local function spectateKeyFlag(value, flag)
+function FH_CTRL.spectateKeyFlag(value, flag)
     value = tonumber(value)
     if not value or value < 0 then return false end
     return math.floor(value / flag) % 2 == 1
 end
 
-local function spectateDirectionPressed(value, negative)
+function FH_CTRL.spectateDirectionPressed(value, negative)
     value = tonumber(value)
     if not value then return false end
     value = math.floor(value) % 65536
@@ -86,7 +84,7 @@ local function spectateDirectionPressed(value, negative)
     return value == 128
 end
 
-local function updateSpectateKeyState(playerId, data, mode)
+function FH_CTRL.updateSpectateKeyState(playerId, data, mode)
     local targetId = tonumber(watchedId)
     if not targetId or tonumber(playerId) ~= targetId or type(data) ~= "table" then
         return false
@@ -97,28 +95,27 @@ local function updateSpectateKeyState(playerId, data, mode)
         playerId = targetId,
         mode = mode,
         updated = os.clock(),
-        w = spectateDirectionPressed(data.upDownKeys, true),
-        s = spectateDirectionPressed(data.upDownKeys, false),
-        a = spectateDirectionPressed(data.leftRightKeys, true),
-        d = spectateDirectionPressed(data.leftRightKeys, false)
+        w = FH_CTRL.spectateDirectionPressed(data.upDownKeys, true),
+        s = FH_CTRL.spectateDirectionPressed(data.upDownKeys, false),
+        a = FH_CTRL.spectateDirectionPressed(data.leftRightKeys, true),
+        d = FH_CTRL.spectateDirectionPressed(data.leftRightKeys, false)
     }
 
     if mode == "foot" then
-        nextState.shift = spectateKeyFlag(keys, 32)
-        nextState.space = spectateKeyFlag(keys, 8)
-        nextState.fire = spectateKeyFlag(keys, 4)
-        nextState.aim = spectateKeyFlag(keys, 128)
-        nextState.crouch = spectateKeyFlag(keys, 2)
+        nextState.shift = FH_CTRL.spectateKeyFlag(keys, 32)
+        nextState.space = FH_CTRL.spectateKeyFlag(keys, 8)
+        nextState.fire = FH_CTRL.spectateKeyFlag(keys, 4)
+        nextState.aim = FH_CTRL.spectateKeyFlag(keys, 128)
+        nextState.crouch = FH_CTRL.spectateKeyFlag(keys, 2)
     else
-        nextState.space = spectateKeyFlag(keys, 128)
-        nextState.alt = spectateKeyFlag(keys, 4)
-        nextState.horn = spectateKeyFlag(keys, 2)
-        nextState.action = spectateKeyFlag(keys, 1)
-        nextState.lookLeft = spectateKeyFlag(keys, 256)
-        nextState.lookRight = spectateKeyFlag(keys, 64)
+        nextState.space = FH_CTRL.spectateKeyFlag(keys, 128)
+        nextState.alt = FH_CTRL.spectateKeyFlag(keys, 4)
+        nextState.horn = FH_CTRL.spectateKeyFlag(keys, 2)
+        nextState.action = FH_CTRL.spectateKeyFlag(keys, 1)
+        nextState.lookLeft = FH_CTRL.spectateKeyFlag(keys, 256)
+        nextState.lookRight = FH_CTRL.spectateKeyFlag(keys, 64)
     end
 
-    spectateKeyState = nextState
     FH_CTRL.spectateKeyState = nextState
     return true
 end
@@ -5437,21 +5434,21 @@ function ev.onSendCommand(command)
     if id then
         watchedId = id
         FH_CTRL.watchedId = id
-        resetSpectateKeyState()
+        FH_CTRL.resetSpectateKeyState()
     elseif command:match("^/re%s+off") or command:match("^/reoff") then
         watchedId = nil
         FH_CTRL.watchedId = nil
-        resetSpectateKeyState()
+        FH_CTRL.resetSpectateKeyState()
     end
 end
 
 function ev.onPlayerSync(playerId, data)
-    local ok, err = pcall(updateSpectateKeyState, playerId, data, "foot")
+    local ok, err = pcall(FH_CTRL.updateSpectateKeyState, playerId, data, "foot")
     if not ok then pcall(FH_CTRL.captureError, "Spectate player sync", err) end
 end
 
 function ev.onVehicleSync(playerId, vehicleId, data)
-    local ok, err = pcall(updateSpectateKeyState, playerId, data, "vehicle")
+    local ok, err = pcall(FH_CTRL.updateSpectateKeyState, playerId, data, "vehicle")
     if not ok then pcall(FH_CTRL.captureError, "Spectate vehicle sync", err) end
 end
 
