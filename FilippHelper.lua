@@ -4940,7 +4940,12 @@ local function renderPageSafely(index, page)
                 end
                 local active = G.page == index
                 if active then imgui.PushStyleColor(imgui.Col.Button, ACC) end
-                local clicked = imgui.Button(U(page[1]) .. "##p" .. tostring(scope or "regular") .. index, V2(-1, fs * 2.1))
+                local clicked
+                if scope == "favorite" then
+                    clicked = imgui.Button(U(page[1]) .. "##favorite" .. index, V2(-1, fs * 2.1))
+                else
+                    clicked = imgui.Button(U(page[1]) .. "##p" .. index, V2(-1, fs * 2.1))
+                end
                 if active then imgui.PopStyleColor() end
                 if clicked then G.page = index end
             end
