@@ -415,6 +415,39 @@ def check_script(path: Path) -> None:
         if 'drawNavButton(index, width, "favorite")' not in nav:
             fail(f"{path.name}: favorite buttons do not use a separate ImGui ID scope")
 
+    auto_hp_required = (
+        "local AUTO_HP_HEALTH_LIMIT = 350",
+        "type(getCarHealth) ~= \"function\"",
+        "local okDriver, driver = pcall(getDriverOfCar, vehicle)",
+        "if not okDriver or driver ~= PLAYER_PED then return end",
+        'if safeSend("/hp") then',
+        "autoHpState.sentForVehicle = true",
+        "autoHpState.retryAt = now + 10",
+        "autoHpBuf = imgui.new.bool(FH_CTRL.prefs.autoHp ~= false)",
+        "FH_CTRL.prefs.autoHp = autoHpBuf[0] and true or false",
+        "local toastPositionOptions = { { \"Справа\", 1 }, { \"По центру\", 2 }, { \"Слева\", 3 } }",
+        "elseif position == 3 then",
+        "local function drawGlobalSearchResults()",
+        'imgui.InputTextWithHint("##fhGlobalSearch"',
+    )
+    for marker in auto_hp_required:
+        if marker not in source:
+            fail(f"{path.name}: requested auto /hp, toast placement or integrated search behavior missing: {marker}")
+    if 'page = 12' not in source[source.index("local G = {"):source.index("local G = {") + 500]:
+        fail(f"{path.name}: helper must open on the dashboard")
+    if 'index ~= 1' not in source[source.index("local function drawGlobalSearchResults()"):source.index("local function drawBody()")]:
+        fail(f"{path.name}: Help page is still searchable")
+    if path.name == "FilippHelper.lua":
+        if 'if not used[index] and index ~= 1 and index ~= 8 then drawBtn(index) end' not in source:
+            fail(f"{path.name}: Help page remains in desktop navigation")
+        if 'imgui.Button(U(fromUi("Глобальный поиск"))' in source:
+            fail(f"{path.name}: old sidebar search button remains")
+    else:
+        if '{ 6, 7, 11 }' not in source or "index ~= 1 and index ~= 8" not in source:
+            fail(f"{path.name}: Help page remains in Android navigation")
+    if "military = { military = true, ids = { [433] = true, [470] = true } }" not in source:
+        fail(f"{path.name}: military support-vehicle category is incomplete")
+
     dashboard_start = source.index("pages[12] =")
     dashboard_end = source.index("pages[13] =", dashboard_start)
     dashboard = source[dashboard_start:dashboard_end]
