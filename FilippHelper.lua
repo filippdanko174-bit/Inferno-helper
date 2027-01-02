@@ -175,7 +175,7 @@ sendSeq = function(lines, gap, onDone, startDelay)
     return SENDQ.pump()
 end
 
-FH_CTRL = { secret = "", data = { activity = {}, notifications = {}, favorites = {}, errors = {}, toasts = {}, errorCount = 0, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true, toast = true, toastDuration = 4, toastPosition = 1, uiScale = 1.0, fontScale = 1.0, animations = true, searchHotkey = 1, dashReports = true, dashAutomp = true, dashChecks = true, dashNotifications = true, dashQuickActions = true, dashActivity = true } }
+FH_CTRL = { secret = "", data = { activity = {}, notifications = {}, favorites = {}, errors = {}, toasts = {}, errorCount = 0, unread = 0, reports = 0, replies = 0, started = os.time() }, max = 120, prefs = { notifications = true, smart = true, binder = true, ai = true, toast = true, toastDuration = 4, toastPosition = 1, autoHp = true, uiScale = 1.0, fontScale = 1.0, animations = true, searchHotkey = 1, dashReports = true, dashAutomp = true, dashChecks = true, dashNotifications = true, dashQuickActions = true, dashActivity = true } }
 
 function FH_CTRL.toast(title, message, kind)
     if not FH_CTRL.prefs.toast then return false end
@@ -313,7 +313,7 @@ function FH_CTRL.loadPrefs()
                 elseif k == "toastDuration" then
                     FH_CTRL.prefs[k] = math.max(2, math.min(8, tonumber(v) or 4))
                 elseif k == "toastPosition" then
-                    FH_CTRL.prefs[k] = (tonumber(v) == 2) and 2 or 1
+                    FH_CTRL.prefs[k] = math.max(1, math.min(3, math.floor(tonumber(v) or 1)))
                 elseif k == "uiScale" then
                     FH_CTRL.prefs[k] = math.max(0.80, math.min(1.25, tonumber(v) or 1.0))
                 elseif k == "fontScale" then
@@ -3148,7 +3148,7 @@ local function setupGui()
         return nil
     end
 
-    local G = { show = imgui.new.bool(false), page = 1, navOpen = false, errors = 0, failedPages = {}, disabled = false, initFailed = false, initialized = false, fs = fs }
+    local G = { show = imgui.new.bool(false), page = 12, navOpen = false, errors = 0, failedPages = {}, disabled = false, initFailed = false, initialized = false, fs = fs, searchFocusPending = false }
     local ACC = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1)
     local YEL = imgui.ImVec4(1, 0.85, 0.35, 1)
     local GRAY = imgui.ImVec4(0.62, 0.65, 0.70, 1)
@@ -3175,6 +3175,7 @@ local function setupGui()
     local accBuf = imgui.new.float[3](cfg.accent[1], cfg.accent[2], cfg.accent[3])
     local bgBuf = imgui.new.float[3](cfg.bg[1], cfg.bg[2], cfg.bg[3])
     local autoBuf = imgui.new.bool(cfg.automp)
+    local autoHpBuf = imgui.new.bool(FH_CTRL.prefs.autoHp ~= false)
     local alphaBuf = imgui.new.float(cfg.alpha)
     local glassBuf = imgui.new.bool(cfg.glass)
     local toastBuf = imgui.new.bool(FH_CTRL.prefs.toast)
@@ -3321,12 +3322,14 @@ local function setupGui()
         water = { boat = true },
         work = { service = true, utility = true, trailer = true, train = true },
         rc = { rc = true },
-        military = { military = true }
+        military = { military = true, ids = { [433] = true, [470] = true } }
     }
     local function vehicleMatchesFilter(vehicle, filter)
         if not filter or filter == "all" then return true end
         local group = VEHICLE_FILTER_GROUPS[filter]
-        return group ~= nil and group[vehicle.typeKey] == true
+        if not group then return false end
+        if group[vehicle.typeKey] == true then return true end
+        return group.ids ~= nil and group.ids[vehicle.id] == true
     end
 
     local pages = {}
@@ -3822,7 +3825,7 @@ local function selNames()
         local actionGroups = {
             { "ПРОВЕРКИ И РЕПОРТЫ", { { "Проверка активности", 13 }, { "Список репортов", 3 }, { "Центр уведомлений", 16 } } },
             { "АДМИНИСТРИРОВАНИЕ", { { "Фракции", 5 }, { "Транспорт", 10 }, { "Занять место", 9 }, { "Норма", 14 } } },
-            { "МЕРОПРИЯТИЯ И ИНСТРУМЕНТЫ", { { "Раздача призов", 2 }, { "Мероприятия", 4 }, { "Автоматизация и биндер", 6 }, { "Памятки и шпаргалки", 7 }, { "Информация сервера", 11 }, { "Команды и справка", 1 } } }
+            { "МЕРОПРИЯТИЯ И ИНСТРУМЕНТЫ", { { "Раздача призов", 2 }, { "Мероприятия", 4 }, { "Автоматизация и биндер", 6 }, { "Памятки и шпаргалки", 7 }, { "Информация сервера", 11 }, { "Профили и резервные копии", 18 } } }
         }
         if FH_CTRL.prefs.dashQuickActions ~= false then
             for groupIndex, group in ipairs(actionGroups) do
@@ -4175,6 +4178,11 @@ local function selNames()
             post(saveCfg)
         end
         hint("\210\238 \230\229 \226\240\243\247\237\243\254: /mpa. \207\229\240\229\234\235\254\247\224\242\229\235\252 \234\238\236\224\237\228\238\233: /fhset automp on|off.")
+        if imgui.Checkbox(U(fromUi("Авто /hp при сильном повреждении машины")), autoHpBuf) then
+            FH_CTRL.prefs.autoHp = autoHpBuf[0] and true or false
+            FH_CTRL.savePrefs()
+        end
+        hint(fromUi("Отправляет /hp один раз, когда ты за рулём и прочность машины не выше 350/1000."))
         imgui.Spacing() imgui.Separator() imgui.Spacing()
         title("\200\200-\238\242\226\229\242\251 \237\224 \240\229\239\238\240\242\251")
         hint("\203\254\225\238\233 \241\229\240\226\232\241 \241 OpenAI-\241\238\226\236\229\241\242\232\236\251\236 API (chat/completions). \205\243\230\237\251 \225\232\225\235\232\238\242\229\234\232 effil \232 requests.")
@@ -4204,10 +4212,25 @@ local function selNames()
             FH_CTRL.savePrefs()
         end
         imgui.PopItemWidth()
-        if imgui.Button(U("\209\236\229\237\232\242\252\032\239\238\235\238\230\229\237\232\229\032\243\226\229\228\238\236\235\229\237\232\233"), V2(fs * 15, fs * 1.8)) then
-            FH_CTRL.prefs.toastPosition = (FH_CTRL.prefs.toastPosition == 1) and 2 or 1
-            FH_CTRL.savePrefs()
-            FH_CTRL.toast("ByFilippHelper", FH_CTRL.prefs.toastPosition == 1 and "\211\226\229\228\238\236\235\229\237\232\255\032\241\239\240\224\226\224" or "\211\226\229\228\238\236\235\229\237\232\255\032\239\238\032\246\229\237\242\240\243", "success")
+        imgui.Text(EU(fromUi("Расположение уведомлений")))
+        local toastPositionOptions = { { "Справа", 1 }, { "По центру", 2 }, { "Слева", 3 } }
+        local toastPositionWidth = imgui.GetContentRegionAvail().x
+        local toastPositionGap = fs * 0.30
+        local toastPositionButtonWidth = (toastPositionWidth - toastPositionGap * 2) / 3
+        for i, option in ipairs(toastPositionOptions) do
+            local selected = tonumber(FH_CTRL.prefs.toastPosition) == option[2]
+            if selected then
+                imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(cfg.accent[1] * 0.70, cfg.accent[2] * 0.70, cfg.accent[3] * 0.70, 1))
+                imgui.PushStyleColor(imgui.Col.ButtonHovered, ACC)
+            end
+            local clicked = imgui.Button(U(fromUi(option[1])) .. "##toastPosition" .. option[2], V2(toastPositionButtonWidth, fs * 1.8))
+            if selected then imgui.PopStyleColor(2) end
+            if clicked then
+                FH_CTRL.prefs.toastPosition = option[2]
+                FH_CTRL.savePrefs()
+                FH_CTRL.toast("ByFilippHelper", fromUi("Положение уведомлений: " .. option[1]), "success")
+            end
+            if i < #toastPositionOptions then imgui.SameLine(0, toastPositionGap) end
         end
         title("\206 \241\234\240\232\239\242\229")
         imgui.Text(EU("ByFilippHelper - \234\240\243\242\238\233 \239\238\236\238\249\237\232\234 \224\228\236\232\237\232\241\242\240\224\242\238\240\224: \240\229\239\238\240\242\251, \240\224\231\228\224\247\232, \239\240\238\226\229\240\234\232,"))
@@ -4757,6 +4780,7 @@ local function renderPageSafely(index, page)
                             aiBuf[0] = FH_CTRL.prefs.ai and true or false
                             toastBuf[0] = FH_CTRL.prefs.toast and true or false
                             toastDurationBuf[0] = FH_CTRL.prefs.toastDuration or 4
+                            autoHpBuf[0] = FH_CTRL.prefs.autoHp ~= false
                             uiScaleBuf[0] = FH_CTRL.prefs.uiScale or 1.0
                             fontScaleBuf[0] = FH_CTRL.prefs.fontScale or 1.0
                             animationsBuf[0] = FH_CTRL.prefs.animations ~= false
@@ -4865,12 +4889,16 @@ local function renderPageSafely(index, page)
             end
         end
         if searchDown and not G.searchShortcutWasDown then
-            G.searchOpen = not G.searchOpen
-            if not G.searchOpen then clearBuf(globalSearch) end
+            G.searchOpen = true
+            G.searchFocusPending = true
         end
         G.searchShortcutWasDown = searchDown
         local escapeDown = keyDown(27)
-        if G.searchOpen and escapeDown and not G.escapeShortcutWasDown then G.searchOpen = false clearBuf(globalSearch) end
+        if escapeDown and not G.escapeShortcutWasDown then
+            G.searchOpen = false
+            G.searchFocusPending = false
+            clearBuf(globalSearch)
+        end
         G.escapeShortcutWasDown = escapeDown
         local quickMap = { {49, 12}, {50, 3}, {51, 16}, {52, 6}, {53, 13}, {54, 8} }
         local quickDown, targetPage = false, nil
@@ -4881,28 +4909,36 @@ local function renderPageSafely(index, page)
         G.quickShortcutWasDown = quickDown
     end
 
-    local function drawGlobalSearch()
-        title(fromUi("Глобальный поиск"), fromUi("Поиск по разделам и функциям помощника"))
-        imgui.PushItemWidth(-1)
-        imgui.InputTextWithHint("##fhGlobalSearch", U(fromUi("Например: репорты, уведомления, Binder, транспорт...")), globalSearch, 80)
-        imgui.PopItemWidth()
+    local function drawGlobalSearchResults()
         local query = lower1251(trim(getBuf(globalSearch)))
-        imgui.BeginChild("##fhGlobalSearchResults", V2(0, fs * 15), false)
-        local shown = 0
-        if query ~= "" then
-            for index, page in ipairs(pages) do
+        if query == "" then return false end
+        local results = {}
+        for index, page in ipairs(pages) do
+            if index ~= 1 and page then
                 local searchable = lower1251(tostring(page[1] or "") .. " " .. tostring(PAGE_SEARCH_TERMS[index] or ""))
-                if searchable:find(query, 1, true) then
-                    if imgui.Button(U(page[1]) .. "  ->##fhGlobalResult" .. index, V2(-1, fs * 1.9)) then G.page = index G.searchOpen = false clearBuf(globalSearch) end
-                    shown = shown + 1
-                end
+                if searchable:find(query, 1, true) then results[#results + 1] = index end
             end
         end
-        if query == "" then hint(fromUi("Введи запрос, чтобы найти нужный раздел или инструмент."))
-        elseif shown == 0 then hint(fromUi("Ничего не найдено. Попробуй другое название или ключевое слово."))
-        else hint(fromUi("Найдено разделов: ") .. tostring(shown)) end
+        local visible = math.min(#results, 6)
+        local panelHeight = fs * math.max(2.2, visible * 1.9 + 0.35)
+        imgui.BeginChild("##fhGlobalSearchResults", V2(0, panelHeight), false)
+        if #results == 0 then
+            hint(fromUi("Ничего не найдено. Попробуй другое название или ключевое слово."))
+        else
+            for i = 1, visible do
+                local index = results[i]
+                local page = pages[index]
+                if imgui.Button(U(page[1]) .. "  ->##fhGlobalResult" .. index, V2(-1, fs * 1.75)) then
+                    G.page = index
+                    G.searchOpen = false
+                    G.searchFocusPending = false
+                    clearBuf(globalSearch)
+                end
+            end
+            if #results > visible then hint(fromUi("Ещё результатов: ") .. tostring(#results - visible)) end
+        end
         imgui.EndChild()
-        if imgui.Button(U(fromUi("Закрыть поиск")) .. "##fhCloseSearch", V2(fs * 10, fs * 1.8)) then G.searchOpen = false clearBuf(globalSearch) end
+        return true
     end
 
     local function drawBody()
@@ -4927,7 +4963,7 @@ local function renderPageSafely(index, page)
                 { "ГЛАВНОЕ", { 12, 13, 3, 2, 4 } },
                 { "АДМИНИСТРИРОВАНИЕ", { 5, 10, 9 } },
                 { "НОРМА", { 14 } },
-                { "ИНСТРУМЕНТЫ", { 6, 7, 1, 11 } },
+                { "ИНСТРУМЕНТЫ", { 6, 7, 11 } },
                 { "СИСТЕМА", { 15, 16, 17, 18 } }
             }
             local used = {}
@@ -4953,14 +4989,13 @@ local function renderPageSafely(index, page)
             local favorites = FH_CTRL.data.favorites or {}
             local visibleFavorites = {}
             for _, index in ipairs(favorites) do
-                if index ~= 8 and pages[index] then visibleFavorites[#visibleFavorites + 1] = index end
+                if index ~= 1 and index ~= 8 and pages[index] then visibleFavorites[#visibleFavorites + 1] = index end
             end
             if #visibleFavorites > 0 then
                 imgui.Spacing()
                 imgui.TextColored(ACC, EU(fromUi("ИЗБРАННОЕ")))
                 for _, index in ipairs(visibleFavorites) do drawBtn(index, "favorite") end
             end
-            if imgui.Button(U(fromUi("Глобальный поиск")) .. "##fhGlobalSearchOpenPC", V2(-1, fs * 1.8)) then G.searchOpen = true end
             for _, group in ipairs(groups) do
                 imgui.Spacing()
                 imgui.TextColored(GRAY, EU(fromUi(group[1])))
@@ -4968,7 +5003,7 @@ local function renderPageSafely(index, page)
             end
 
             for index, page in ipairs(pages) do
-                if not used[index] and index ~= 8 then drawBtn(index) end
+                if not used[index] and index ~= 1 and index ~= 8 then drawBtn(index) end
             end
 
             imgui.Separator()
@@ -4981,10 +5016,21 @@ local function renderPageSafely(index, page)
         imgui.SameLine()
 
         imgui.BeginChild("##content", V2(0, 0), true)
-        local page = pages[G.page] or pages[1]
-        if G.searchOpen then
-            drawGlobalSearch()
+        local page = pages[G.page] or pages[12]
+        imgui.TextColored(ACC, EU(page[1]))
+        imgui.SameLine()
+        if G.searchFocusPending then
+            pcall(function() imgui.SetKeyboardFocusHere() end)
+            G.searchFocusPending = false
+        end
+        imgui.PushItemWidth(-1)
+        imgui.InputTextWithHint("##fhGlobalSearch", U(fromUi("Поиск по помощнику: разделы, функции, транспорт...")), globalSearch, 80)
+        imgui.PopItemWidth()
+        if trim(getBuf(globalSearch)) ~= "" then
+            G.searchOpen = true
+            drawGlobalSearchResults()
         else
+            G.searchOpen = false
             if FH_CTRL.prefs.animations ~= false then
                 if G.lastRenderedPage ~= G.page then G.lastRenderedPage, G.pageAnimAt = G.page, os.clock() end
                 local pageProgress = easeOutCubic(G.pageAnimAt or 0, 0.18)
@@ -5154,8 +5200,15 @@ local function renderPageSafely(index, page)
                 local fade = math.min(fadeIn, fadeOut)
                 if FH_CTRL.prefs.animations == false then slide, fade = 1, 1 end
                 local w = math.max(fs * 12, math.min(sw - fs * 2, fs * 22))
-                local centered = FH_CTRL.prefs.toastPosition == 2
-                local x = centered and ((sw - w) * 0.5) or (sw - (w + fs) * slide)
+                local position = math.max(1, math.min(3, tonumber(FH_CTRL.prefs.toastPosition) or 1))
+                local x
+                if position == 2 then
+                    x = (sw - w) * 0.5
+                elseif position == 3 then
+                    x = fs - (w + fs) * (1 - slide)
+                else
+                    x = sw - (w + fs) * slide
+                end
                 imgui.SetNextWindowPos(V2(x, fs * 3 + (i - 1) * fs * 5.0), imgui.Cond.Always)
                 imgui.SetNextWindowSize(V2(w, 0), imgui.Cond.Always)
 
@@ -5262,6 +5315,69 @@ function ev.onSendCommand(command)
     elseif command:match("^/re%s+off") or command:match("^/reoff") then watchedId = nil end
 end
 
+
+local AUTO_HP_HEALTH_LIMIT = 350
+local autoHpState = { vehicle = nil, sentForVehicle = false, retryAt = 0 }
+
+local function autoHpTick()
+    if not FH_CTRL or not FH_CTRL.prefs or FH_CTRL.prefs.autoHp == false then
+        autoHpState.vehicle = nil
+        autoHpState.sentForVehicle = false
+        autoHpState.retryAt = 0
+        return
+    end
+    if type(PLAYER_PED) ~= "number"
+       or type(isCharInAnyCar) ~= "function"
+       or type(getCarCharIsUsing) ~= "function"
+       or type(getDriverOfCar) ~= "function"
+       or type(getCarHealth) ~= "function" then
+        return
+    end
+
+    local okInCar, inCar = pcall(isCharInAnyCar, PLAYER_PED)
+    if not okInCar or not inCar then
+        autoHpState.vehicle = nil
+        autoHpState.sentForVehicle = false
+        autoHpState.retryAt = 0
+        return
+    end
+
+    local okVehicle, vehicle = pcall(getCarCharIsUsing, PLAYER_PED)
+    if not okVehicle or not vehicle or vehicle == 0 then return end
+    if type(doesVehicleExist) == "function" then
+        local okExists, exists = pcall(doesVehicleExist, vehicle)
+        if not okExists or not exists then return end
+    end
+
+    local okDriver, driver = pcall(getDriverOfCar, vehicle)
+    if not okDriver or driver ~= PLAYER_PED then return end
+
+    local okHealth, health = pcall(getCarHealth, vehicle)
+    health = tonumber(health)
+    if not okHealth or not health then return end
+
+    if autoHpState.vehicle ~= vehicle then
+        autoHpState.vehicle = vehicle
+        autoHpState.sentForVehicle = false
+        autoHpState.retryAt = 0
+    end
+    if health >= 850 then
+        autoHpState.sentForVehicle = false
+        return
+    end
+
+    local now = os.clock()
+    if health <= AUTO_HP_HEALTH_LIMIT and health >= 0
+       and not autoHpState.sentForVehicle and now >= autoHpState.retryAt then
+        autoHpState.retryAt = now + 10
+        if safeSend("/hp") then
+            autoHpState.sentForVehicle = true
+            FH_CTRL.toast("Авто /hp", "Обнаружено сильное повреждение машины. Команда /hp отправлена.", "success")
+            FH_CTRL.record("Авто /hp", "Команда отправлена при прочности " .. tostring(math.floor(health)) .. "/1000.")
+        end
+    end
+end
+
 function main()
     if type(isSampAvailable) ~= "function" then
         print("[ByFilippHelper] SA-MP API is unavailable; script stopped.")
@@ -5307,9 +5423,16 @@ function main()
     fmsg("{FFD700}ByFilippHelper v" .. VERSION .. " {FFFFFF}- \231\224\227\240\243\230\229\237")
     fmsg("{A9A9A9}\206\234\237\238: {FFFF00}/fh {A9A9A9}| \243\239\240\224\226\235\229\237\232\229\32\234\237\238\239\234\224\236\232 {A9A9A9}| \239\238\228\228\229\240\230\234\224: {FFFF00}@ByFilipp123")
 
+    local nextAutoHpCheck = 0
     while true do
         wait(100)
         runPosted()
+        local now = os.clock()
+        if now >= nextAutoHpCheck then
+            nextAutoHpCheck = now + 0.5
+            local okHp, errHp = pcall(autoHpTick)
+            if not okHp then pcall(FH_CTRL.captureError, "Auto /hp", errHp) end
+        end
         local okT, errT = pcall(uiTick)
         if not okT then pcall(FH_CTRL.captureError, "Main tick", errT) end
     end
