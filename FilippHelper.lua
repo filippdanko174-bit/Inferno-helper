@@ -64,9 +64,12 @@ local MAX_REPORTS = 15
 
 local watchedId = nil
 local spectateKeyState = { updated = 0, mode = nil, playerId = nil }
+FH_CTRL.watchedId = nil
+FH_CTRL.spectateKeyState = spectateKeyState
 
 local function resetSpectateKeyState()
     spectateKeyState = { updated = 0, mode = nil, playerId = nil }
+    FH_CTRL.spectateKeyState = spectateKeyState
 end
 
 local function spectateKeyFlag(value, flag)
@@ -116,6 +119,7 @@ local function updateSpectateKeyState(playerId, data, mode)
     end
 
     spectateKeyState = nextState
+    FH_CTRL.spectateKeyState = nextState
     return true
 end
 local reports = {}
@@ -5309,7 +5313,7 @@ local function renderPageSafely(index, page)
 
     local spectateKeyWindow = imgui.new.bool(true)
     imgui.OnFrame(function()
-        return watchedId ~= nil
+        return FH_CTRL.watchedId ~= nil
     end, function(self)
         self.HideCursor = not (G.show and G.show[0])
         local okSpec, specErr = pcall(function()
@@ -5321,12 +5325,12 @@ local function renderPageSafely(index, page)
             imgui.PushStyleColor(imgui.Col.Text, imgui.ImVec4(0.93, 0.95, 0.99, 1.0))
 
             if imgui.Begin("##ByFilippSpectateKeys", spectateKeyWindow, toastFlags) then
-                local state = spectateKeyState or {}
+                local state = FH_CTRL.spectateKeyState or {}
                 local fresh = (tonumber(state.updated) or 0) > 0 and (os.clock() - state.updated) <= 1.6
                 local activeColor = imgui.ImVec4(cfg.accent[1], cfg.accent[2], cfg.accent[3], 1.0)
                 local idleColor = imgui.ImVec4(0.48, 0.53, 0.62, 0.78)
 
-                imgui.TextColored(activeColor, EU("SPECTATE / ID " .. tostring(watchedId)))
+                imgui.TextColored(activeColor, EU("SPECTATE / ID " .. tostring(FH_CTRL.watchedId)))
                 imgui.SameLine()
                 local status = fresh and (state.mode == "vehicle" and "IN VEHICLE" or "ON FOOT") or "NO SYNC DATA"
                 imgui.TextColored(fresh and activeColor or idleColor, EU(status))
@@ -5432,9 +5436,11 @@ function ev.onSendCommand(command)
     local id = command:match("^/re%s+(%d+)")
     if id then
         watchedId = id
+        FH_CTRL.watchedId = id
         resetSpectateKeyState()
     elseif command:match("^/re%s+off") or command:match("^/reoff") then
         watchedId = nil
+        FH_CTRL.watchedId = nil
         resetSpectateKeyState()
     end
 end
