@@ -796,8 +796,11 @@ def check_script(path: Path) -> None:
         fail(f"{path.name}: new incoming reports must be recorded and notified")
     toast_position_required = (
         "local slide = 1 - (1 - math.min(1, age / 0.35)) ^ 3",
-        "local centered = FH_CTRL.prefs.toastPosition == 2",
-        "local x = centered and ((sw - w) * 0.5) or (sw - (w + fs) * slide)",
+        "local position = math.max(1, math.min(3, tonumber(FH_CTRL.prefs.toastPosition) or 1))",
+        "x = (sw - w) * 0.5",
+        "elseif position == 3 then",
+        "x = fs - (w + fs) * (1 - slide)",
+        "x = sw - (w + fs) * slide",
         "imgui.SetNextWindowPos(V2(x, fs * 3 + (i - 1) * fs * 5.0), imgui.Cond.Always)",
         "dl:AddRectFilled(V2(p.x + 1, p.y + 8), V2(p.x + 5, p.y + size.y - 8), tintU32, 2)",
     )
