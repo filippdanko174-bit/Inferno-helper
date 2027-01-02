@@ -397,7 +397,7 @@ def check_script(path: Path) -> None:
             fail(f"{path.name}: Settings must be pinned below the grouped pages")
         if 'imgui.Button(U(page[1]) .. "##p" .. index, V2(-1, fs * 2.1))' not in nav:
             fail(f"{path.name}: reference full-width page buttons are missing")
-        if 'local page = pages[G.page] or pages[1]' not in nav:
+        if 'local page = pages[G.page] or pages[12]' not in nav:
             fail(f"{path.name}: selected page fallback is missing")
         if 'imgui.SetNextWindowSize(V2(fs * 46, fs * 28), imgui.Cond.FirstUseEver)' not in source:
             fail(f"{path.name}: reference 46x28 window size is missing")
@@ -556,7 +556,7 @@ def check_script(path: Path) -> None:
         "FontGlobalScale",
         "searchHotkey",
         "local function processUiHotkeys()",
-        "local function drawGlobalSearch()",
+        "local function drawGlobalSearchResults()",
         'imgui.InputTextWithHint("##fhNotificationSearch"',
         'local notificationFilter = "all"',
         "dashReports",
