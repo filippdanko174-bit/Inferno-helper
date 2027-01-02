@@ -4172,20 +4172,26 @@ local function selNames()
         imgui.Spacing()
         imgui.Spacing()
         title(fromUi("Масштаб, текст и анимации"))
-        imgui.Text(EU(fromUi("Масштаб интерфейса (применится после перезапуска)")))
-        imgui.PushItemWidth(fs * 15)
-        if imgui.SliderFloat("##fhUiScale", uiScaleBuf, 0.80, 1.25, "%.2fx") then
-            FH_CTRL.prefs.uiScale = math.max(0.80, math.min(1.25, tonumber(uiScaleBuf[0]) or 1.0))
-            FH_CTRL.savePrefs()
+        local function scaleStepper(label, key, buffer, minValue, maxValue, step, suffix)
+            imgui.Text(EU(fromUi(label)))
+            if imgui.Button(U("−") .. "##" .. key .. "Down", V2(fs * 3.2, fs * 1.8)) then
+                local value = math.max(minValue, math.min(maxValue, (tonumber(buffer[0]) or 1.0) - step))
+                buffer[0] = value
+                FH_CTRL.prefs[key] = value
+                FH_CTRL.savePrefs()
+            end
+            imgui.SameLine()
+            imgui.TextColored(ACC, EU(string.format("%.2fx", tonumber(buffer[0]) or 1.0) .. (suffix or "")))
+            imgui.SameLine()
+            if imgui.Button(U("+") .. "##" .. key .. "Up", V2(fs * 3.2, fs * 1.8)) then
+                local value = math.max(minValue, math.min(maxValue, (tonumber(buffer[0]) or 1.0) + step))
+                buffer[0] = value
+                FH_CTRL.prefs[key] = value
+                FH_CTRL.savePrefs()
+            end
         end
-        imgui.PopItemWidth()
-        imgui.Text(EU(fromUi("Размер текста")))
-        imgui.PushItemWidth(fs * 15)
-        if imgui.SliderFloat("##fhFontScale", fontScaleBuf, 0.80, 1.35, "%.2fx") then
-            FH_CTRL.prefs.fontScale = math.max(0.80, math.min(1.35, tonumber(fontScaleBuf[0]) or 1.0))
-            FH_CTRL.savePrefs()
-        end
-        imgui.PopItemWidth()
+        scaleStepper("Масштаб интерфейса (применится после перезапуска)", "uiScale", uiScaleBuf, 0.80, 1.25, 0.05)
+        scaleStepper("Размер текста", "fontScale", fontScaleBuf, 0.80, 1.35, 0.05)
         if imgui.Checkbox(U(fromUi("Плавные анимации интерфейса")), animationsBuf) then FH_CTRL.prefs.animations = animationsBuf[0] and true or false FH_CTRL.savePrefs() end
         local hotkeyNames = { "Ctrl + K", "Ctrl + Space", "Ctrl + Shift + F" }
         local hotkeyIndex = math.max(1, math.min(3, tonumber(FH_CTRL.prefs.searchHotkey) or 1))
